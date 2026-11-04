@@ -1,0 +1,136 @@
+// Lesson G7U01 L6 - transcribed from curriculum/content/G7U01-L6-repeating-decimals-and-fractions.md
+// Repeating decimals are written with "..." notation (the app renders plain text, no overline).
+import type { PracticeItem } from "../u04";
+
+export const G7U01L6_GOAL =
+  "I can write a repeating decimal, turn fractions like 1/3, 5/9, 4/11 and 1/6 into repeating decimals by dividing, and name the fraction for the classic repeating families (ninths and elevenths).";
+
+export const G7U01L6_VOCAB = [
+  { term: "Repeating decimal", def: "a decimal whose digits cycle forever in a fixed pattern: 0.333..., 0.3636..." },
+  { term: "Bar notation", def: "a bar written over the repeating block to show it repeats forever: 0.333... is written with a bar over the 3; 0.3636... with a bar over 36." },
+  { term: "Repetend", def: "the block of digits that repeats: in 0.7272... the repetend is 72; in 0.1666... it is just 6." },
+  { term: "Terminate", def: "to end (from L5): a terminating decimal stops; a repeating decimal never does." },
+];
+
+export const G7U01L6_TEACHING = {
+  workedExample:
+    "Divide 1 by 9 and watch the remainders. Step 1: 1.000 / 9: 9 goes into 10 once, remainder 1. Bring down a 0: 10 again. Remainder 1 again. Step 2: The remainder is 1 forever, so the quotient digit is 1 forever: 1/9 = 0.111... Step 3: Bar notation writes this exactly, with a bar over the repeating 1. The whole ninths family follows the pattern: n/9 repeats the single digit n - so 2/9 = 0.222..., 5/9 = 0.555..., 7/9 = 0.777... Thirds are ninths in disguise: 1/3 = 3/9 = 0.333... and 2/3 = 6/9 = 0.666... On the number line, 0.333... sits a hair to the RIGHT of 0.3 - the endless 3s keep adding tiny amounts past 0.300.",
+  selfExplanation: {
+    prompt: "The division 1 / 9 never ends because...",
+    choices: [
+      "The remainder keeps coming back to 1, so the same step repeats forever",
+      "9 is an unlucky divisor",
+    ],
+    answer: "The remainder keeps coming back to 1, so the same step repeats forever",
+  },
+  paired: "Write 5/9 as a repeating decimal. -> 0.555...",
+  faded:
+    "\"2/3 = 6/9, and 6/9 as a repeating decimal is ___\" -> 0.666...",
+};
+
+export const G7U01L6_ITEMS: PracticeItem[] = [
+  {
+    n: 1, type: "short",
+    question: "Write 1/3 as a repeating decimal.",
+    answer: "0.33...", accept: ["0.333...", "0.3 repeating"],
+    hints: [
+      "Divide 1 by 3 and watch the remainder - what keeps happening?",
+      "The remainder is 1 after every step, so the quotient digit repeats.",
+      "1 / 3 = 0.333... - the 3 repeats forever.",
+    ],
+  },
+  {
+    n: 2, type: "short",
+    question: "Write 5/9 as a repeating decimal.",
+    answer: "0.55...", accept: ["0.555...", "0.5 repeating"],
+    hints: [
+      "What is the ninths pattern from the worked example?",
+      "n/9 repeats the single digit n - the numerator becomes the repetend.",
+      "5/9 = 0.555... - the 5 repeats forever.",
+    ],
+  },
+  {
+    n: 3, type: "mc",
+    question: "The decimal 0.272727... is equal to:",
+    choices: ["27/100", "3/11", "11/27", "exactly 0.27"], answer: "3/11",
+    hints: [
+      "The repetend is 27, a two-digit block - which family uses two-digit blocks here?",
+      "Elevenths: n/11 repeats the block 9 x n. Find n with 9 x n = 27.",
+      "n = 3, so 0.272727... = 3/11. (27/100 and exactly 0.27 stop after two digits - they are approximations, not equals.)",
+    ],
+  },
+  {
+    n: 4, type: "short",
+    question: "Write 4/11 as a repeating decimal.",
+    answer: "0.3636...", accept: ["0.36 repeating", "0.363636..."],
+    hints: [
+      "Use the elevenths family: the repetend is 9 x numerator.",
+      "9 x 4 = 36 - that is the repeating block.",
+      "4/11 = 0.363636... - the block 36 repeats forever.",
+    ],
+  },
+  {
+    n: 5, type: "short",
+    question: "Write 0.777... as a fraction.",
+    answer: "7/9",
+    hints: [
+      "A one-digit repetend 7 - which family is built from single repeating digits?",
+      "Ninths: a single repeating digit n means n/9.",
+      "0.777... = 7/9. (Check: 7 / 9 = 0.777...)",
+    ],
+  },
+  {
+    n: 6, type: "short",
+    question: "Write 1/6 as a repeating decimal. Be careful which digits repeat.",
+    answer: "0.1666...", accept: ["0.16 repeating", "0.1666"],
+    hints: [
+      "Divide 1 by 6, step by step, and track remainders: 1, then 4, then 4...",
+      "The first digit (1) never comes back; the 6 repeats. Only what repeats goes under the bar.",
+      "1/6 = 0.1666... - only the 6 repeats.",
+    ],
+  },
+  {
+    n: 7, type: "short",
+    question: "Two pizzas are shared equally among 3 friends. How much pizza does each friend get? Give the answer as a fraction, then as a repeating decimal.",
+    answer: "2/3 = 0.66...", accept: ["2/3 of a pizza = 0.666...", "2/3", "0.666...", "0.6 repeating"],
+    hints: [
+      "Amount shared / number sharing - what fraction is that?",
+      "2 / 3, or scale to ninths: 2/3 = 6/9.",
+      "2/3 = 6/9 = 0.666... - the 6 repeats forever.",
+    ],
+  },
+  {
+    n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    question:
+      "Nia writes: \"1/6 = 0.16, and the decimal terminates, because the digits stop at 6.\" Find Nia's mistake and write 1/6 correctly.",
+    answer: "0.1666... - it repeats, it does not terminate", accept: ["The digits do not stop - they repeat. Dividing 1 by 6 leaves remainder 4 at every step after the first, so the quotient is 0.1666... forever: 1/6 is a repeating decimal. 0.16 is only a rounded approximation (0.16 = 4/25, not 1/6).", "0.1666..."],
+    hints: [
+      "Keep dividing 1.0000 by 6 one more step than Nia did. What digit comes next, and what is the remainder?",
+      "The remainder is 4 again - the same situation as before, so the same digit 6 must come out again, forever.",
+      "A remainder that repeats means the digit repeats: 0.1666..., with only the 6 repeating. Termination needs remainder 0 (L4), which never happens here.",
+    ],
+    wrongFeedback:
+      "The bar covers EXACTLY the block that repeats - no more, no less. In 0.1666... the 1 happens once; only the 6 repeats. And 0.16 is close to 1/6 but not equal to it - 0.16 is exactly 4/25. A repeating decimal is exact only when you write the repetition (or the fraction).",
+  },
+  {
+    n: 9, type: "short",
+    question: "Which is greater, 0.333... or 0.3? Explain with the number line.",
+    answer: "0.333...", accept: ["0.333... is greater - it continues past 0.300, so it lands slightly to the right of 0.3 on the number line"],
+    hints: [
+      "Write both numbers to four decimal places.",
+      "0.3000 vs 0.3333 - compare digit by digit from the tenths place.",
+      "Tenths equal (3), hundredths: 0 vs 3 - 0.333... wins from there and keeps going.",
+    ],
+  },
+  {
+    n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
+    question:
+      "Write 8/11 as a repeating decimal.",
+    answer: "0.7272...", accept: ["0.72 repeating", "0.727272..."],
+    hints: [
+      "Elevenths: what is 9 x 8?",
+      "The repetend is the two-digit block 72.",
+      "8/11 = 0.727272... - the block 72 repeats forever. (Check by division: 8.00 / 11 gives 0.72 with the remainders cycling.)",
+    ],
+  },
+];
