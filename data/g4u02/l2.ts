@@ -1,0 +1,150 @@
+// Lesson G4U02 L2 - transcribed from curriculum/content/G4U02-add-subtract.md
+import type { PracticeItem } from "../u04";
+
+export const G4U02L2_GOAL =
+  "I can subtract whole numbers and decimals within 10 000 using the standard algorithm - regrouping from the place to the left when a column does not have enough - and check my answer by adding it back.";
+
+export const G4U02L2_VOCAB = [
+  { term: "Difference", def: "the result of a subtraction." },
+  { term: "Regroup (borrowing)", def: "in subtraction, trading 1 of a place for 10 of the place to its right so a column has enough to subtract." },
+  { term: "Check by adding", def: "adding the difference to the number you subtracted; if you get the starting number back, the subtraction is right." },
+];
+
+export const G4U02L2_TEACHING = {
+  workedExample:
+    "5,032 - 1,847. Step 1 (estimate): 5,000 - 1,800 is about 3,200. Step 2 (align and subtract right to left): ones 2 - 7 will not go - the ones need a trade. But the tens place is 0 and the hundreds place is 0 too, so the trade has to travel all the way from the thousands. Full chain: regroup 1 thousand into 10 hundreds (thousands 5 -> 4, hundreds 0 -> 10); regroup 1 of those hundreds into 10 tens (hundreds 10 -> 9, tens 0 -> 10); regroup 1 of those tens into 10 ones (tens 10 -> 9, ones 2 -> 12). Now every column can subtract. Step 3 (subtract): ones 12 - 7 = 5; tens 9 - 4 = 5; hundreds 9 - 8 = 1; thousands 4 - 1 = 3. Step 4: Difference = 3,185. Check by adding: 3,185 + 1,847 = 5,032. Estimate about 3,200 - reasonable.",
+  selfExplanation: {
+    prompt: "Before subtracting, the ones column of 5,032 - 1,847 needed a chain of trades because...",
+    choices: [
+      "Both the tens and hundreds places were 0, so the trade had to come from the thousands place and pass through",
+      "Subtraction is not allowed with zeros",
+    ],
+    answer: "Both the tens and hundreds places were 0, so the trade had to come from the thousands place and pass through",
+  },
+  paired: "6,403 - 2,568 -> 3,835 (regroup chain through the 0 tens: ones 13 - 8 = 5; tens 9 - 6 = 3; hundreds needs a regroup from the thousands: 13 - 5 = 8; thousands 5 - 2 = 3)",
+  faded:
+    "\"8,120 - 3,475: after regrouping, ones 10 - 5 = 5; tens 11 - 7 = 4; hundreds 0 - 4 needs a trade from thousands: 10 - 4 = 6; thousands 7 - 3 = ___\" -> 4 (difference 4,645)",
+};
+
+export const G4U02L2_ITEMS: PracticeItem[] = [
+  {
+    n: 1, type: "short",
+    question: "7,650 - 2,384 = ___",
+    answer: "5,266", accept: ["5266"],
+    hints: [
+      "Estimate: about what? Then look at the ones column - can you subtract right away?",
+      "Two columns need trades: ones and tens. Mark them before you compute.",
+      "Ones become 10 - 4; tens become 14 - 8 after two trades; the hundreds digit drops by one because it lent.",
+    ],
+    wrongFeedback:
+      "Ones 0 - 4 needs a trade: 10 - 4 = 6 (tens drop 5 -> 4). Tens 4 - 8 needs a trade: 14 - 8 = 6 (hundreds drop 6 -> 5). Hundreds 5 - 3 = 2. Thousands 7 - 2 = 5.",
+  },
+  {
+    n: 2, type: "short",
+    question: "9.3 - 4.57 = ___",
+    answer: "4.73",
+    hints: [
+      "Pad 9.3 to hundredths first. What does it become?",
+      "Both decimal columns need a trade; the second trade comes from the ones place.",
+      "Hundredths: 10 - 7. Tenths: 12 - 5 after the ones lend. Ones: the 9 has lent one, so it is 8 - 4.",
+    ],
+    wrongFeedback:
+      "Pad to 9.30. Hundredths 0 - 7: trade -> 10 - 7 = 3. Tenths: 2 - 5 after lending: trade from the ones -> 12 - 5 = 7. Ones: 8 - 4 = 4.",
+  },
+  {
+    n: 3, type: "mc",
+    question: "6,000 - 2,475 = ___",
+    choices: ["3,525", "3,625", "4,525", "3,475"], answer: "3,525",
+    hints: [
+      "Three columns in 6,000 are zeros. Where does the first trade come from?",
+      "After the chain, every column of the top number is 9 or 10 except the thousands, which is 5.",
+      "Subtract column by column from the right using the traded digits: 5, 2, 5, 3.",
+    ],
+    wrongFeedback:
+      "The trade chain runs through BOTH zeros: 6,000 becomes 5 thousands, 9 hundreds, 9 tens, 10 ones. Then 10 - 5 = 5; 9 - 7 = 2; 9 - 4 = 5; 5 - 2 = 3 -> 3,525. Check: 3,525 + 2,475 = 6,000.",
+  },
+  {
+    n: 4, type: "short",
+    question: "52.08 - 17.5 = ___",
+    answer: "34.58",
+    hints: [
+      "Pad the shorter decimal. Which columns will need trades?",
+      "The tenths column borrows from the ones; the ones then borrow from the tens.",
+      "Hundredths 8; tenths 10 - 5; ones 11 - 7 after trades; tens 4 - 1.",
+    ],
+    wrongFeedback:
+      "Pad 17.5 to 17.50. Hundredths 8 - 0 = 8. Tenths 0 - 5: trade from the ones -> 10 - 5 = 5 (ones drop 2 -> 1). Ones 1 - 7: trade from the tens -> 11 - 7 = 4 (tens drop 5 -> 4). Tens 4 - 1 = 3.",
+  },
+  {
+    n: 5, type: "short",
+    question: "A library has 4,820 books. 1,365 are checked out. How many books are on the shelves?",
+    answer: "3,455 books", accept: ["3,455", "3455"],
+    hints: [
+      "Are we joining or taking away? Estimate the answer.",
+      "The ones and tens columns both need trades from their left neighbours.",
+      "Ones: 10 - 5. Tens: 11 - 6 after the hundreds lend. Hundreds: the 8 lent one, so 7 - 3.",
+    ],
+    wrongFeedback:
+      "Taking away means subtract: 4,820 - 1,365. Ones 0 - 5: trade -> 10 - 5 = 5. Tens: 1 - 6 after lending: trade -> 11 - 6 = 5. Hundreds 7 - 3 = 4. Thousands 4 - 1 = 3.",
+  },
+  {
+    n: 6, type: "short",
+    question: "10.00 - 6.84 = ___",
+    answer: "3.16",
+    hints: [
+      "The top number is all zeros after the 1. Where must the trades start?",
+      "Trade step by step: tens -> ones -> tenths -> hundredths, leaving 9, 9, 10.",
+      "Now subtract each column with the traded top digits.",
+    ],
+    wrongFeedback:
+      "The chain runs from the tens: 10.00 becomes 9 ones, 9 tenths, 10 hundredths. Hundredths 10 - 4 = 6; tenths 9 - 8 = 1; ones 9 - 6 = 3.",
+  },
+  {
+    n: 7, type: "short",
+    question: "8,204 - 5,678 = ___",
+    answer: "2,526", accept: ["2526"],
+    hints: [
+      "Estimate first. Then find the columns that cannot subtract as written.",
+      "The ones trade must travel through the empty tens place from the hundreds.",
+      "After trades: ones 14 - 8; tens 9 - 7; hundreds 11 - 6 (after a thousand trade); thousands 7 - 5.",
+    ],
+    wrongFeedback:
+      "Ones 4 - 8: the tens place is 0, so the trade travels from the hundreds: ones become 14 - 8 = 6, tens become 9 - 7 = 2, hundreds drop 2 -> 1, and 1 - 6 needs a thousand trade: 11 - 6 = 5, thousands 7 - 5 = 2.",
+  },
+  {
+    n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    question:
+      "Rosa computes 7.2 - 3.47 and gets 4.27. She padded 7.2 as 7.20, but when a column would not subtract, she just wrote the difference between the two digits (for 0 - 7 she wrote 7). Find Rosa's mistake and give the correct difference.",
+    answer: "3.73", accept: ["Rosa's mistake: in the standard algorithm you may never subtract a larger digit from a smaller one by flipping them. When a column is short, you REGROUP from the place to the left. Correct difference = 3.73. Check by adding: 3.73 + 3.47 = 7.20.", "The correct difference is 3.73"],
+    hints: [
+      "Check Rosa's answer by adding: does 4.27 + 3.47 give back 7.20? (It gives 7.74 - so something is wrong.)",
+      "Look at her hundredths column: 0 - 7. What must happen BEFORE subtracting there?",
+      "Trade 1 tenth for 10 hundredths and redo the column; then the tenths column needs its own trade from the ones.",
+    ],
+  },
+  {
+    n: 9, type: "short",
+    question: "Sam has $50.00. He buys a game for $37.85. How much money does he have left?",
+    answer: "$12.15", accept: ["12.15"],
+    hints: [
+      "Money left means subtract. Estimate: 50 - 38 is about 12.",
+      "All the action is in the trading chain - rewrite 50.00 after trades as 49.9(10).",
+      "Subtract the traded columns: hundredths from 10, tenths from 9, ones from 9, tens from 4.",
+    ],
+    wrongFeedback:
+      "50.00 - 37.85: the trade chain turns 50.00 into 4 tens, 9 ones, 9 tenths, 10 hundredths. Hundredths 10 - 5 = 5; tenths 9 - 8 = 1; ones 9 - 7 = 2; tens 4 - 3 = 1.",
+  },
+  {
+    n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
+    question:
+      "A warehouse had 9,240 boxes. Trucks took away 3,875 boxes in the morning and 2,460 boxes in the afternoon. How many boxes are left?",
+    answer: "2,905 boxes", accept: ["2,905", "2905"],
+    hints: [
+      "Two take-aways happen. Will you subtract twice, or combine the loads first? Estimate the final answer.",
+      "First step: 9,240 - 3,875. The ones and hundreds columns trade.",
+      "Take that result and subtract the afternoon load, 2,460.",
+    ],
+    wrongFeedback:
+      "Work in two steps: 9,240 - 3,875 = 5,365; then 5,365 - 2,460 = 2,905. (Or add the loads first: 3,875 + 2,460 = 6,335; 9,240 - 6,335 = 2,905.) Check by adding back: 2,905 + 2,460 + 3,875 = 9,240.",
+  },
+];
