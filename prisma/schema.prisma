@@ -1,0 +1,100 @@
+// Nexvar Math Academy — Milestone 2 schema (adapted subset of handoff README §11).
+// Content (lessons, questions, quizzes) stays in code under data/, so progress
+// rows reference lessons/units by slug string, NOT foreign keys into content tables.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                   String    @id @default(uuid())
+  email                String    @unique
+  name                 String
+  role                 String // 'student' | 'parent' | 'teacher'
+  clerkId              String?   @unique @map("clerk_id")
+  createdAt            DateTime  @default(now()) @map("created_at")
+  // Trial & subscription (trial model, 2026-11-03): every new account gets a
+  // 30-day free trial from sign-up; afterwards an active subscription (or a
+  // manual 'comped' activation) is required for full access.
+  trialEndsAt          DateTime? @map("trial_ends_at")
+  subscriptionStatus   String    @default("trialing") @map("subscription_status") // trialing | active | expired | comped
+  stripeCustomerId     String?   @map("stripe_customer_id")
+  stripeSubscriptionId String?   @map("stripe_subscription_id")
+  currentPeriodEnd     DateTime? @map("current_period_end")
+  students             Student[] @relation("StudentUser")
+  children             Student[] @relation("StudentParent")
+
+  @@map("users")
+}
+
+model Student {
+  id               String            @id @default(uuid())
+  userId           String?           @map("user_id")
+  user             User?             @relation("StudentUser", fields: [userId], references: [id])
+  parentId         String?           @map("parent_id")
+  parent           User?             @relation("StudentParent", fields: [parentId], references: [id])
+  displayName      String?           @map("display_name")
+  grade            Int               @default(6)
+  province         String            @default("Alberta")
+  streak           Int               @default(0)
+  streakLast       DateTime?         @map("streak_last") @db.Date
+  xpTotal          Int               @default(0) @map("xp_total")
+  anonKey          String?           @unique @map("anon_key")
+  createdAt        DateTime          @default(now()) @map("created_at")
+  lessonProgress   LessonProgress[]
+  practiceSessions PracticeSession[]
+  quizResults      QuizResult[]
+
+  @@map("students")
+}
+
+model LessonProgress {
+  id          String    @id @default(uuid())
+  studentId   String    @map("student_id")
+  student     Student   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  lessonSlug  String    @map("lesson_slug")
+  unitSlug    String    @map("unit_slug")
+  status      String    @default("not_started") // not_started | in_progress | completed | mastered
+  scorePct    Int?      @map("score_pct")
+  attempts    Int       @default(0)
+  completedAt DateTime? @map("completed_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  @@unique([studentId, lessonSlug])
+  @@map("lesson_progress")
+}
+
+model PracticeSession {
+  id          String   @id @default(uuid())
+  studentId   String   @map("student_id")
+  student     Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  lessonSlug  String   @map("lesson_slug")
+  scorePct    Int      @map("score_pct")
+  correct     Int
+  total       Int
+  gatesPassed Boolean  @map("gates_passed")
+  hintsUsed   Int      @default(0) @map("hints_used")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@map("practice_sessions")
+}
+
+model QuizResult {
+  id        String   @id @default(uuid())
+  studentId String   @map("student_id")
+  student   Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  unitSlug  String   @map("unit_slug")
+  form      String // "A" | "B"
+  scorePct  Int      @map("score_pct")
+  correct   Int
+  total     Int
+  passed    Boolean
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("quiz_results")
+}
