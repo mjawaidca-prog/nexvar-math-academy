@@ -1,0 +1,42 @@
+import { notFound } from "next/navigation";
+import AppShell from "@/components/AppShell";
+import { PracticeRunner } from "@/components/ProgressRunner";
+import { gateItemsOfItems } from "@/data/catalog";
+import { T3_ALL_UNITS, getT3UnitLesson } from "@/data/t3catalog";
+
+// NOTE on the odd param names: same nested-segment pattern as the Grade 6
+// generic practice route (Next.js forbids two sibling dynamic segments with
+// different names). Here the first segment (param name "lessonId") actually
+// carries the T3 UNIT id (t3u01…t3u11) and "unitLessonId" carries the lesson
+// id (e.g. t3u01-1). The URLs are exactly /t3/practice/<unitId>/<lessonId>.
+export function generateStaticParams() {
+  return T3_ALL_UNITS.flatMap((u) =>
+    u.lessons.map((l) => ({ lessonId: u.meta.unitId, unitLessonId: l.id })),
+  );
+}
+
+export default async function T3UnitLessonPracticePage({
+  params,
+}: {
+  params: Promise<{ lessonId: string; unitLessonId: string }>;
+}) {
+  const { lessonId: unitId, unitLessonId: lessonId } = await params;
+  const found = getT3UnitLesson(unitId, lessonId);
+  if (!found) notFound();
+  const { unit, lesson, content } = found;
+
+  return (
+    <AppShell title={`Practice · ${unit.meta.title} — ${lesson.code} ${lesson.title}`}>
+      <PracticeRunner
+        lessonSlug={lesson.id}
+        unitSlug={unitId}
+        items={content.items}
+        withHints
+        gateItems={gateItemsOfItems(content.items)}
+        minScore={8}
+        title={`${lesson.code} practice`}
+        finishNote="Below mastery, the next step is a corrective in a different representation, then a parallel-form retake with new numbers. Two loops maximum, then a human steps in."
+      />
+    </AppShell>
+  );
+}
