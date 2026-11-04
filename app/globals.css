@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --color-maple: #C8392B;
+  --color-maple-deep: #9A2B20;
+  --color-maple-soft: #FBEAE7;
+  --color-mblue: #3E7BC9;
+  --color-mblue-soft: #E8F1FB;
+  --color-sky: #F1F7FD;
+  --color-mgreen: #3FAE6E;
+  --color-mgreen-soft: #E4F4EC;
+  --color-gold: #E0A23C;
+  --color-gold-soft: #FFF6E6;
+  --color-cream: #FBF7F1;
+  --color-ink: #2A2520;
+  --color-ink2: #6B6259;
+  --color-ink3: #8A8178;
+  --color-line: #ECE5DC;
+  --color-line2: #F0E9E0;
+  --color-line3: #E4DCD1;
+  --font-display: var(--font-bricolage), sans-serif;
+  --font-sans: var(--font-jakarta), sans-serif;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-jakarta), sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes mm-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes mm-pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  60% { transform: scale(1.08); }
+  100% { transform: scale(1); opacity: 1; }
+}
+.animate-float { animation: mm-float 6s ease-in-out infinite; }
+.animate-pop { animation: mm-pop 0.5s ease both; }
