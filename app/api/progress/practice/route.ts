@@ -1,0 +1,116 @@
+import { NextResponse, type NextRequest } from "next/server";
+import { dbReady, prisma } from "@/lib/db";
+import { getAccessContext, STUDENT_COOKIE, STUDENT_COOKIE_OPTIONS } from "@/lib/student";
+import { buildProgressSummary, utcDateKey, utcDateOnly } from "@/lib/progress";
+import { accessInfoFor, isTasteLesson } from "@/lib/access";
+
+
+interface PracticeBody {
+  lessonSlug?: unknown;
+  unitSlug?: unknown;
+  correct?: unknown;
+  total?: unknown;
+  gatesPassed?: unknown;
+  hintsUsed?: unknown;
+}
+
+function asInt(v: unknown): number | null {
+  const n = Number(v);
+  return Number.isFinite(n) ? Math.round(n) : null;
+}
+
+/**
+ * Records a finished practice set: stores the session, upserts the lesson's
+ * progress (best score kept; mastered = ≥80% AND gates passed), awards XP
+ * (10 per correct answer) and advances the daily streak.
+ * Responds with the student's full progress summary.
+ */
+export async function POST(req: NextRequest) {
+  if (!dbReady) {
+    return NextResponse.json({ ok: false, reason: "db_not_configured" });
+  }
+  try {
+    const body = (await req.json().catch(() => null)) as PracticeBody | null;
+    const lessonSlug = typeof body?.lessonSlug === "string" ? body.lessonSlug : null;
+    const unitSlug = typeof body?.unitSlug === "string" ? body.unitSlug : "u04";
+    const correct = asInt(body?.correct);
+    const total = asInt(body?.total);
+    const hintsUsed = asInt(body?.hintsUsed) ?? 0;
+    const gatesPassed = body?.gatesPassed === true;
+    if (!lessonSlug || correct === null || total === null || total <= 0) {
+      return NextResponse.json({ ok: false, reason: "bad_request" });
+    }
+    const scorePct = Math.max(0, Math.min(100, Math.round((correct / total) * 100)));
+    const masteredNow = scorePct >= 80 && gatesPassed;
+
+    const { student, setCookieValue, user, access } = await getAccessContext(req);
+
+    // Trial-model gate: an expired account locks (progress stays readable
+    // via GET, nothing is recorded); a guest may only record the taste
+    // lessons — everything else needs an account in its free month.
+    if (access === "expired" || (access === "guest" && !isTasteLesson(lessonSlug))) {
+      const res = NextResponse.json({
+        ok: false,
+        reason: access === "expired" ? "trial_expired" : "signup_required",
+        access: accessInfoFor(user),
+      });
+      if (setCookieValue) {
+        res.cookies.set(STUDENT_COOKIE, setCookieValue, STUDENT_COOKIE_OPTIONS);
+      }
+      return res;
+    }
+
+    await prisma.practiceSession.create({
+      data: { studentId: student.id, lessonSlug, scorePct, correct, total, gatesPassed, hintsUsed },
+    });
+
+    const existing = await prisma.lessonProgress.findUnique({
+      where: { studentId_lessonSlug: { studentId: student.id, lessonSlug } },
+    });
+    const alreadyMastered = existing?.status === "mastered";
+    await prisma.lessonProgress.upsert({
+      where: { studentId_lessonSlug: { studentId: student.id, lessonSlug } },
+      create: {
+        studentId: student.id,
+        lessonSlug,
+        unitSlug,
+        status: masteredNow ? "mastered" : "in_progress",
+        scorePct,
+        attempts: 1,
+        completedAt: masteredNow ? new Date() : null,
+      },
+      update: {
+        unitSlug,
+        // Never demote a mastered lesson on a later weaker attempt.
+        status: masteredNow || alreadyMastered ? "mastered" : "in_progress",
+        scorePct: Math.max(existing?.scorePct ?? 0, scorePct),
+        attempts: { increment: 1 },
+        completedAt: masteredNow && !existing?.completedAt ? new Date() : existing?.completedAt ?? null,
+      },
+    });
+
+    // XP + streak.
+    const todayKey = utcDateKey(new Date());
+    const lastKey = student.streakLast ? utcDateKey(student.streakLast) : null;
+    let streak = student.streak;
+    let streakLast = student.streakLast;
+    if (lastKey !== todayKey) {
+      const yesterdayKey = utcDateKey(new Date(Date.now() - 24 * 60 * 60 * 1000));
+      streak = lastKey === yesterdayKey ? student.streak + 1 : 1;
+      streakLast = utcDateOnly(todayKey);
+    }
+    await prisma.student.update({
+      where: { id: student.id },
+      data: { xpTotal: { increment: correct * 10 }, streak, streakLast },
+    });
+
+    const summary = await buildProgressSummary(student.id);
+    const res = NextResponse.json({ ...summary, access: accessInfoFor(user) });
+    if (setCookieValue) {
+      res.cookies.set(STUDENT_COOKIE, setCookieValue, STUDENT_COOKIE_OPTIONS);
+    }
+    return res;
+  } catch {
+    return NextResponse.json({ ok: false, reason: "db_error" });
+  }
+}

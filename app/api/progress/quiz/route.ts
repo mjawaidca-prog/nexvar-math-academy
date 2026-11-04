@@ -1,0 +1,70 @@
+import { NextResponse, type NextRequest } from "next/server";
+import { dbReady, prisma } from "@/lib/db";
+import { getAccessContext, STUDENT_COOKIE, STUDENT_COOKIE_OPTIONS } from "@/lib/student";
+import { buildProgressSummary } from "@/lib/progress";
+import { accessInfoFor } from "@/lib/access";
+
+
+interface QuizBody {
+  unitSlug?: unknown;
+  form?: unknown;
+  correct?: unknown;
+  total?: unknown;
+  passed?: unknown;
+}
+
+function asInt(v: unknown): number | null {
+  const n = Number(v);
+  return Number.isFinite(n) ? Math.round(n) : null;
+}
+
+/**
+ * Records a finished quiz attempt (form "A" or "B") for the cookie student.
+ * Responds with the student's full progress summary.
+ */
+export async function POST(req: NextRequest) {
+  if (!dbReady) {
+    return NextResponse.json({ ok: false, reason: "db_not_configured" });
+  }
+  try {
+    const body = (await req.json().catch(() => null)) as QuizBody | null;
+    const unitSlug = typeof body?.unitSlug === "string" ? body.unitSlug : "u04";
+    const form = body?.form === "B" ? "B" : body?.form === "A" ? "A" : null;
+    const correct = asInt(body?.correct);
+    const total = asInt(body?.total);
+    const passed = body?.passed === true;
+    if (!form || correct === null || total === null || total <= 0) {
+      return NextResponse.json({ ok: false, reason: "bad_request" });
+    }
+    const scorePct = Math.max(0, Math.min(100, Math.round((correct / total) * 100)));
+
+    const { student, setCookieValue, user, access } = await getAccessContext(req);
+
+    // Trial-model gate: quizzes are account territory — guests get the
+    // taste lessons only, and an expired account locks until it subscribes.
+    if (access === "expired" || access === "guest") {
+      const res = NextResponse.json({
+        ok: false,
+        reason: access === "expired" ? "trial_expired" : "signup_required",
+        access: accessInfoFor(user),
+      });
+      if (setCookieValue) {
+        res.cookies.set(STUDENT_COOKIE, setCookieValue, STUDENT_COOKIE_OPTIONS);
+      }
+      return res;
+    }
+
+    await prisma.quizResult.create({
+      data: { studentId: student.id, unitSlug, form, scorePct, correct, total, passed },
+    });
+
+    const summary = await buildProgressSummary(student.id);
+    const res = NextResponse.json({ ...summary, access: accessInfoFor(user) });
+    if (setCookieValue) {
+      res.cookies.set(STUDENT_COOKIE, setCookieValue, STUDENT_COOKIE_OPTIONS);
+    }
+    return res;
+  } catch {
+    return NextResponse.json({ ok: false, reason: "db_error" });
+  }
+}
