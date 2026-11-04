@@ -1,0 +1,153 @@
+// Lesson G5U07 L2 - transcribed from curriculum/content/G5U07-ratios.md
+import type { PracticeItem } from "../u04";
+
+export const G5U07L2_GOAL =
+  "I can write the same part-whole relationship four ways - as a ratio, a fraction, a decimal, and a percent - and move from any one form to the others.";
+
+export const G5U07L2_VOCAB = [
+  { term: "Percent", def: "a part-whole ratio that compares a quantity to 100, written with the % sign: 75% means 75 out of 100." },
+  { term: "Part-whole relationship", def: "how one part compares to the whole it belongs to (3 of 4 equal parts)." },
+  { term: "Decimal form", def: "the same relationship written as a decimal number (3/4 written as 0.75)." },
+  { term: "\"Out of\"", def: "the words that name a part-whole count: \"3 out of 4\" means the part is 3 and the whole is 4." },
+];
+
+export const G5U07L2_TEACHING = {
+  workedExample:
+    "In a class survey, 3 out of 4 students chose soccer. Step 1: Ratio (part-to-whole, from L1): 3 : 4. Step 2: Fraction: the part over the whole: 3/4. Step 3: Decimal: 3/4 means 3 / 4, and on the number line 3/4 sits at 0.75 (three quarters of the way from 0 to 1). Bar model, in words: a bar split into 4 equal parts, 3 shaded - the shaded part is 3 : 4, 3/4, and 0.75 of the bar, all at once. Ratio table, in words: part = 3, whole = 4. Say it plainly: the numbers 3 and 4 never change. Only the writing changes.",
+  selfExplanation: {
+    prompt: "Why is the decimal for 3 out of 4 equal to 0.75 and not 0.34?",
+    choices: [
+      "Because the decimal must name the same amount of the whole: 3/4 of one whole is 0.75; 0.34 would be a different, smaller amount",
+      "Because decimals always put the bigger digit last",
+    ],
+    answer: "Because the decimal must name the same amount of the whole: 3/4 of one whole is 0.75; 0.34 would be a different, smaller amount",
+  },
+  paired: "1 out of 2 students has a library card. Write the relationship as a ratio, a fraction, and a decimal -> 1 : 2; 1/2; 0.5",
+  faded:
+    "\"2 out of 5 parts are shaded: fraction = 2/5, decimal = ___\" -> 0.4",
+};
+
+export const G5U07L2_ITEMS: PracticeItem[] = [
+  {
+    n: 1, type: "short",
+    question: "Write 3/5 as a part-whole ratio and as a decimal.",
+    answer: "3 : 5; 0.6", accept: ["3 : 5 and 0.6", "3:5; 0.6", "3:5, 0.6"],
+    hints: [
+      "In 3/5, which number is the part and which is the whole?",
+      "Bar model: 5 equal parts, 3 shaded. The ratio names the same shaded-to-whole comparison. For the decimal, rewrite with denominator 10: 3/5 = 6/10.",
+      "Ratio: (part) : (whole). Decimal: read 6/10 as a decimal.",
+    ],
+    wrongFeedback:
+      "The ratio keeps the same two numbers: 3 to 5. For the decimal, 3/5 = 6/10 = 0.6.",
+  },
+  {
+    n: 2, type: "short",
+    question: "Write 0.35 as a fraction and as a percent.",
+    answer: "35/100; 35%", accept: ["35/100 and 35%", "35/100, 35%"],
+    hints: [
+      "What place is the 5 in, in 0.35? What does that say the denominator is?",
+      "Hundred grid: 0.35 shades 35 of 100 squares. The fraction counts shaded squares over all squares.",
+      "Fraction: 35 over 100. Percent: the shaded count itself, with a % sign.",
+    ],
+    wrongFeedback:
+      "0.35 is 35 hundredths: 35/100. A percent is that same amount out of 100.",
+  },
+  {
+    n: 3, type: "short",
+    question: "Write 45% as a fraction and as a decimal.",
+    answer: "45/100; 0.45", accept: ["45/100 and 0.45", "45/100, 0.45"],
+    hints: [
+      "What does the % sign promise about the whole?",
+      "Hundred grid: 45% shades 45 squares out of 100.",
+      "Fraction: 45 over 100. Decimal: 45 hundredths written in decimal places.",
+    ],
+    wrongFeedback:
+      "45% means 45 out of 100 - that is the fraction. Hundredths give the decimal 0.45.",
+  },
+  {
+    n: 4, type: "mc",
+    question: "Which is NOT the same relationship as 1 out of 4?",
+    choices: ["1 : 4", "1/4", "0.14", "25%"], answer: "0.14",
+    hints: [
+      "Convert each option back to \"out of 4\" thinking - which one names a different amount of the whole?",
+      "1/4 sits at 0.25 on the number line and equals 25/100. Check option C against the number line: 0.14 is much closer to 0.",
+      "The odd one out is the decimal that does not equal 0.25.",
+    ],
+    wrongFeedback:
+      "1/4 = 0.25, not 0.14. Writing the two numbers side by side after a decimal point is not a conversion.",
+  },
+  {
+    n: 5, type: "mc",
+    question: "9 out of 10 written as a percent is:",
+    choices: ["9%", "90%", "0.9%", "19%"], answer: "90%",
+    hints: [
+      "Percent means out of 100. What must 9/10 be renamed as?",
+      "Hundred grid: 9 full rows of 10 = 90 squares.",
+      "Write the renamed amount (out of 100) with a % sign.",
+    ],
+    wrongFeedback:
+      "9/10 = 90/100. The percent renames the amount out of 100 - it is 90%.",
+  },
+  {
+    n: 6, type: "short",
+    question: "6 out of 8 players scored a goal. Write this relationship as a percent.",
+    answer: "75%", accept: ["75% (6/8 = 3/4 = 75/100)"],
+    hints: [
+      "What fraction is 6 out of 8? Can it be renamed as quarters?",
+      "Bar: 8 parts, 6 shaded = 3 of 4 quarter-parts. Quarters rename to hundredths: each quarter is 25/100.",
+      "3 quarters x 25 = the percent number.",
+    ],
+    wrongFeedback:
+      "6/8 is the same amount as 3/4. Three quarters of 100 is 75, so 75%.",
+  },
+  {
+    n: 7, type: "short",
+    question: "In a class of 20 students, 5 students take the bus. Write this part-whole relationship all four ways: ratio, fraction, decimal, percent.",
+    answer: "5 : 20; 5/20; 0.25; 25%", accept: ["5:20; 5/20; 0.25; 25%", "5 : 20, 5/20, 0.25, 25%"],
+    hints: [
+      "Name the part and the whole. Those two numbers appear in every form.",
+      "Ratio table: part = 5, whole = 20. Rename 5/20 with denominator 100 (multiply both by 5) - that one rename unlocks the decimal and the percent.",
+      "Ratio: 5 : (whole). Fraction: 5/(whole). Decimal and percent: read them off the renamed /100 fraction.",
+    ],
+    wrongFeedback:
+      "Keep the part (5) and whole (20) fixed. 5/20 = 25/100, which gives both the decimal and the percent.",
+  },
+  {
+    n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    question:
+      "Jae says: \"3 out of 10 is 3%, because the first number is 3.\" Find Jae's error and write the correct percent.",
+    answer: "30%", accept: ["Error: a percent must rename the amount out of 100; the part number alone is not the percent. 3/10 = 30/100, so the correct percent is 30%.", "30 percent"],
+    hints: [
+      "Is 3 out of 10 the same amount as 3 out of 100? Picture both bars.",
+      "Hundred grid: 3/10 shades 3 full rows - count the squares.",
+      "The percent is the number of shaded squares out of 100: rename 3/10 as (something)/100 first.",
+    ],
+    wrongFeedback:
+      "3 out of 10 is much more than 3 out of 100. Rename the fraction with denominator 100 first.",
+  },
+  {
+    n: 9, type: "short",
+    question: "Write 0.8 as a fraction and as a percent.",
+    answer: "8/10; 80%", accept: ["4/5; 80%", "8/10 and 80%", "8/10, 80%"],
+    hints: [
+      "0.8 is 8 of which place value - tenths or hundredths?",
+      "Number line: 0.8 is 8 tenths of the way to 1; out of 100 it is 80 hundredths.",
+      "Fraction: 8 over 10. Percent: 80 with a % sign.",
+    ],
+    wrongFeedback:
+      "0.8 is 8 tenths: 8/10. Out of 100 that same amount is 80, so 80%.",
+  },
+  {
+    n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
+    question:
+      "A goalie saved 17 out of 20 shots. Write this relationship all four ways: ratio, fraction, decimal, percent.",
+    answer: "17 : 20; 17/20; 0.85; 85%", accept: ["17:20; 17/20; 0.85; 85%", "17 : 20, 17/20, 0.85, 85%"],
+    hints: [
+      "Name the part and the whole; they stay fixed in all four forms.",
+      "Rename 17/20 to hundredths: multiply both numbers by 5.",
+      "Ratio: 17 : (whole). Decimal: the hundredths rename in decimal places. Percent: the hundredths count with a % sign.",
+    ],
+    wrongFeedback:
+      "17/20 = 85/100 (multiply both numbers by 5). The decimal is 85 hundredths, and the percent is 85%.",
+  },
+];
