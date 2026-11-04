@@ -1,0 +1,69 @@
+// Quiz B - retake form (parallel to Quiz A)
+// Transcribed from curriculum/content/G8U02-roots-irrationals.md (outcomes AB-G8-8N1.2/8N3)
+// No hints in quizzes, by design - hint rungs are empty placeholders.
+
+import type { PracticeItem } from "../u04";
+
+export const G8U02_QUIZB_ITEMS: PracticeItem[] = [
+  {
+    n: 1, type: "short",
+    question: "Is 0.818181... (the block \"81\" repeats) rational or irrational? Justify in one sentence.",
+    answer: "Rational", accept: ["Rational - the decimal repeats the fixed block \"81\" forever (it is 81/99 = 9/11 written out)"],
+    hints: ["", "", ""],
+  },
+  {
+    n: 2, type: "short",
+    question: "Is -√27 rational or irrational? Justify.",
+    answer: "Irrational", accept: ["Irrational - 27 is a non-perfect square (25 < 27 < 36), so √27 ≈ 5.196 is non-terminating and non-repeating; the minus sign doesn't change the family"],
+    hints: ["", "", ""],
+  },
+  {
+    n: 3, type: "mc",
+    question: "Which number is NOT a perfect square?",
+    choices: ["121", "132", "144", "81"], answer: "132",
+    hints: ["", "", ""],
+  },
+  {
+    n: 4, type: "short",
+    question: "Express 45 as a product of two identical numbers, and then as a power.",
+    answer: "45 = √45 x √45 = (√45)^2",
+    hints: ["", "", ""],
+  },
+  {
+    n: 5, type: "short",
+    question: "Solve x^2 = 121, giving the complete solution.",
+    answer: "x = ±11", accept: ["11 and -11", "x = 11 or x = -11"],
+    hints: ["", "", ""],
+  },
+  {
+    n: 6, type: "short",
+    question: "Between which two whole numbers is √105?",
+    answer: "10 and 11",
+    hints: ["", "", ""],
+  },
+  {
+    n: 7, type: "short",
+    question: "Approximate √105 to the nearest tenth, showing the squared tests you used.",
+    answer: "≈ 10.2", accept: ["About 10.2 (10.2^2 = 104.04, short by 0.96; 10.3^2 = 106.09, over by 1.09 - 10.2 wins)", "10.2"],
+    hints: ["", "", ""],
+  },
+  {
+    n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    question:
+      "Leo says: \"√13 must be rational, because my calculator shows 3.605551275 - the decimal stops, so it terminates.\" Find his error and give the correct classification of √13.",
+    answer: "Irrational", accept: ["The calculator shows a rounded, cut-off window of the decimal - the display stops, the number doesn't. 13 is a non-perfect square, so √13 = 3.6055512754... continues forever without repeating: √13 is irrational, and 3.605551275 is only an approximate value."],
+    hints: ["", "", ""],
+  },
+  {
+    n: 9, type: "short", gate: true, gateLabel: "Gate - ordering",
+    question: "Order from least to greatest: 2.4, √6, √5, 2.3.",
+    answer: "√5 < 2.3 < 2.4 < √6", accept: ["√5, 2.3, 2.4, √6"],
+    hints: ["", "", ""],
+  },
+  {
+    n: 10, type: "short",
+    question: "A square has area 88 cm2. Write its exact side length, then approximate the side length to the nearest tenth.",
+    answer: "Exact: √88 cm; approximate: ≈ 9.4 cm", accept: ["√88 cm; about 9.4 cm"],
+    hints: ["", "", ""],
+  },
+];
