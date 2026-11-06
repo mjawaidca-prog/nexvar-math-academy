@@ -202,14 +202,14 @@ export const G4U01L1_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "A town's population is 850,362. (a) What is the value of the digit 5? (b) The town grows by 10 hundreds. What is the new population?",
-    answer: "(a) 50,000 (b) 851,362", accept: ["50,000; 851,362", "50000 and 851362", "50,000, 851,362"],
+      "A town's population is 850,362. The town grows by 10 hundreds. What is the new population?",
+    answer: "851,362", accept: ["851362"],
     hints: [
-      "For (a), which place holds the 5? For (b), what is 10 hundreds worth in thousands?",
-      "(a) Chart: 8 hundred thousands, 5 ten thousands. (b) 10 hundreds = 1,000; add 1,000 to 850,362.",
-      "(a) 5 copies of the ten-thousands place. (b) Only the thousands digit changes when you add exactly one thousand.",
+      "What is 10 hundreds worth in thousands?",
+      "10 hundreds = 1,000. Add 1,000 to 850,362.",
+      "Only the thousands digit changes when you add exactly one thousand: 850,362 + 1,000.",
     ],
     wrongFeedback:
-      "For (a): the 5 is in the ten thousands place. For (b): 10 hundreds is the same as 1 thousand, so the thousands digit grows by 1.",
+      "10 hundreds is the same as 1 thousand, so add 1,000: only the thousands digit grows by 1 — 850,362 becomes 851,362.",
   },
 ];

@@ -55,6 +55,7 @@ model Student {
   lessonProgress   LessonProgress[]
   practiceSessions PracticeSession[]
   quizResults      QuizResult[]
+  tutorDailyUsage  TutorDailyUsage[]
 
   @@map("students")
 }
@@ -103,4 +104,19 @@ model QuizResult {
   createdAt DateTime @default(now()) @map("created_at")
 
   @@map("quiz_results")
+}
+
+// Maple AI tutor daily cap (2026-11-06): one row per student per UTC day
+// counting tutor exchanges, so /api/tutor can enforce a server-side daily
+// message limit per student (TUTOR_DAILY_LIMIT, default 100). The day key
+// is the UTC YYYY-MM-DD string from lib/progress.ts utcDateKey.
+model TutorDailyUsage {
+  id        String  @id @default(uuid())
+  studentId String  @map("student_id")
+  student   Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  day       String // UTC date key YYYY-MM-DD (lib/progress.ts utcDateKey)
+  count     Int     @default(0)
+
+  @@unique([studentId, day])
+  @@map("tutor_daily_usage")
 }

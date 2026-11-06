@@ -1,8 +1,9 @@
 import { headers } from "next/headers";
 import { NextResponse, type NextRequest } from "next/server";
-import { dbReady } from "@/lib/db";
+import { dbReady, prisma } from "@/lib/db";
 import { getAccessContext } from "@/lib/student";
 import { accessStateFor } from "@/lib/access";
+import { utcDateKey } from "@/lib/progress";
 import {
   callTutor,
   tutorConfigured,
@@ -23,6 +24,9 @@ import {
  * window held in instance memory (best effort on serverless — it bounds
  * bursts and runaway loops, which is what it exists for), plus hard caps
  * on history length and message size before anything reaches the provider.
+ * Signed-in students additionally get a server-side daily message cap
+ * (TUTOR_DAILY_LIMIT, default 50) counted in tutor_daily_usage; the cap
+ * fails open if the database is unavailable.
  */
 
 const WINDOW_MS = 10 * 60 * 1000;
@@ -95,15 +99,17 @@ export async function POST(req: NextRequest) {
   // everyone is treated as a guest (taste limits) rather than failing.
   let identity = "guest";
   let limit = LIMIT_GUEST;
+  let signedInStudentId: string | null = null;
   if (dbReady) {
     try {
-      const { user } = await getAccessContext(req);
+      const { user, student } = await getAccessContext(req);
       if (user) {
         if (accessStateFor(user) === "expired") {
           return NextResponse.json({ ok: false, reason: "subscription" });
         }
         identity = `user:${user.id}`;
         limit = LIMIT_ACCOUNT;
+        signedInStudentId = student.id;
       }
     } catch {
       // Resolution failed — fall through as guest; the tutor still helps.
@@ -115,6 +121,29 @@ export async function POST(req: NextRequest) {
   }
   if (rateLimited(identity, limit)) {
     return NextResponse.json({ ok: false, reason: "rate_limited" });
+  }
+
+  // Server-side daily cap for signed-in students (guests keep the rate
+  // limit only). Fail open: a database hiccup must never silence Maple,
+  // matching this route's no-DB behaviour everywhere else.
+  if (signedInStudentId) {
+    const dailyCap = Number(process.env.TUTOR_DAILY_LIMIT) || 50;
+    try {
+      const day = utcDateKey(new Date());
+      const usage = await prisma.tutorDailyUsage.findUnique({
+        where: { studentId_day: { studentId: signedInStudentId, day } },
+      });
+      if ((usage?.count ?? 0) >= dailyCap) {
+        return NextResponse.json({ ok: false, reason: "daily_limit" });
+      }
+      await prisma.tutorDailyUsage.upsert({
+        where: { studentId_day: { studentId: signedInStudentId, day } },
+        create: { studentId: signedInStudentId, day, count: 1 },
+        update: { count: { increment: 1 } },
+      });
+    } catch {
+      // DB unavailable — treat as no cap and proceed to the provider.
+    }
   }
 
   const result = await callTutor(messages, settings, context);

@@ -118,9 +118,16 @@ export default function ProfileSwitcher() {
               </div>
               <div className="mt-3">
                 {isActive ? (
-                  <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-maple">
-                    ● Learning now
-                  </span>
+                  <>
+                    <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-maple">
+                      ● Learning now
+                    </span>
+                    {p.locked && (
+                      <span className="block mt-1 text-[11px] font-bold uppercase tracking-[0.08em] text-ink3">
+                        🔒 Paused on your plan
+                      </span>
+                    )}
+                  </>
                 ) : p.locked ? (
                   <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-ink3">
                     🔒 Paused on your plan

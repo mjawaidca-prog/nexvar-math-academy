@@ -238,6 +238,10 @@ export default function TutorChat() {
           pushNote(
             "Whoa, that's a lot of questions in a few minutes! 🍁 Take a breath, try the last hint on your own, and ask me again in a little while."
           );
+        } else if (json.reason === "daily_limit") {
+          pushNote(
+            "Maple has already helped with 50 questions today — that's a lot of great thinking! Maple will be ready again tomorrow."
+          );
         } else if (json.reason === "tutor_unconfigured" || json.reason === "provider_error" || json.reason === "provider_busy") {
           pushNote(
             "I can't reach my thinking engine just this second — please try again in a moment. Your lesson's hint ladder (the 💡 button on the question) still works!"
