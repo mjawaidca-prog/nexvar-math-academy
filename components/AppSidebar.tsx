@@ -12,7 +12,7 @@ const ITEMS = [
   { href: "/grades/3", label: "Grade 3", icon: "▤" },
   { href: "/grades/4", label: "Grade 4", icon: "▤" },
   { href: "/grades/5", label: "Grade 5", icon: "▤" },
-  { href: "/grades/6", label: "Curriculum", icon: "▤" },
+  { href: "/grades/6", label: "Grade 6", icon: "▤" },
   { href: "/grades/7", label: "Grade 7", icon: "▤" },
   { href: "/grades/8", label: "Grade 8", icon: "▤" },
   { href: "/grades/9", label: "Grade 9", icon: "▤" },
