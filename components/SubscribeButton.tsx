@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useAccess } from "@/lib/useAccess";
-import type { PlanKey } from "@/lib/stripe";
+import type { BillingPeriod, PlanKey } from "@/lib/stripe";
 
 /**
  * The pricing call-to-action, aware of the visitor's access state:
@@ -17,9 +17,11 @@ import type { PlanKey } from "@/lib/stripe";
  */
 export default function SubscribeButton({
   plan,
+  period = "monthly",
   className,
 }: {
   plan: PlanKey;
+  period?: BillingPeriod;
   className?: string;
 }) {
   const { settled, access } = useAccess();
@@ -53,7 +55,7 @@ export default function SubscribeButton({
       const res = await fetch("/api/stripe/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan }),
+        body: JSON.stringify({ plan, period }),
       });
       const json = (await res.json()) as { ok?: boolean; url?: string };
       if (json.ok && json.url) {

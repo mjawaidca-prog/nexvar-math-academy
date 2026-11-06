@@ -6,7 +6,12 @@ import {
   STUDENT_COOKIE,
   STUDENT_COOKIE_OPTIONS,
 } from "@/lib/student";
-import { getStripe, priceIdFor, type PlanKey } from "@/lib/stripe";
+import {
+  getStripe,
+  priceIdFor,
+  type BillingPeriod,
+  type PlanKey,
+} from "@/lib/stripe";
 
 /**
  * Starts a hosted Stripe Checkout for a plan and returns its URL.
@@ -27,16 +32,18 @@ export async function POST(req: NextRequest) {
   }
 
   let plan: PlanKey;
+  let period: BillingPeriod = "monthly";
   try {
-    const body = (await req.json()) as { plan?: string };
+    const body = (await req.json()) as { plan?: string; period?: string };
     if (body.plan !== "student" && body.plan !== "family") {
       return NextResponse.json({ ok: false, reason: "bad_plan" });
     }
     plan = body.plan;
+    if (body.period === "annual") period = "annual";
   } catch {
     return NextResponse.json({ ok: false, reason: "bad_request" });
   }
-  const price = priceIdFor(plan);
+  const price = priceIdFor(plan, period);
   if (!price) {
     return NextResponse.json({ ok: false, reason: "stripe_unconfigured" });
   }
