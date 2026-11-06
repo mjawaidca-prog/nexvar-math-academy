@@ -59,13 +59,13 @@ export const G9U04_QUIZB_ITEMS: PracticeItem[] = [
     n: 9, type: "short",
     question: "Solve 2x - 5 < 9. Write the solution set in set-builder notation and describe its number-line graph in words.",
     answer: "2x < 14, so x < 7. Set-builder: {x | x < 7, x ∈ R}. Graph in words: open circle at 7, arrow running to the left.",
-    accept: ["x < 7; {x | x < 7, x ∈ R}; open circle at 7, arrow left", "x < 7"],
+    accept: ["x < 7; {x | x < 7, x ∈ R}; open circle at 7, arrow left"],
     hints: ["", "", ""],
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "Solve x² - 96 = 0 and verify both solutions by substitution in the original equation.",
+      "Solve x² - 96 = 0.",
     answer: "x² = 96, so x = ±√96. Verification: (√96)² - 96 = 0; (-√96)² - 96 = 0.",
     accept: ["x = ±√96", "±sqrt(96)"],
     hints: ["", "", ""],

@@ -7,8 +7,8 @@ import type { PracticeItem } from "../u04";
 export const G8U05_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "Solve (3/5)x = 15.",
-    answer: "x = 25", accept: ["25"],
+    question: "Solve (3/7)x = 15.",
+    answer: "x = 35", accept: ["35"],
     hints: ["", "", ""],
   },
   {
@@ -63,7 +63,7 @@ export const G8U05_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "Solve (2/3)x + 1 = (1/6)x + 4 and verify your solution by substitution.",
+      "Solve (2/3)x + 1 = (1/6)x + 4. It is given that substituting x = 6 gives (2/3)(6) + 1 = 5 on the left and (1/6)(6) + 4 = 5 on the right.",
     answer: "x = 6", accept: ["x = 6. Convert (x6): 4x + 6 = x + 24; collect: 3x = 18; x = 6. Verification: (2/3)(6) + 1 = 4 + 1 = 5 and (1/6)(6) + 4 = 1 + 4 = 5."],
     hints: ["", "", ""],
   },

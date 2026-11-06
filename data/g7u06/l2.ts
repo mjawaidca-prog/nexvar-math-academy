@@ -1,5 +1,6 @@
 // Lesson G7U06 L2 - transcribed from curriculum/content/G7U06-L2-evaluating-expressions.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G7U06L2_GOAL =
   "I can evaluate an expression - substitute the given value(s) for the variable(s) and calculate carefully, following the order of operations.";
@@ -19,12 +20,31 @@ export const G7U06L2_TEACHING = {
     choices: [
       "The order of operations: x and / come before + and -",
       "Because 3 is written first",
+      "Because multiplication always gives a bigger answer than addition",
     ],
     answer: "The order of operations: x and / come before + and -",
   },
   paired: "Evaluate 2n + 6 when n = 7. -> 20 (2(7) + 6 = 14 + 6)",
   faded:
     "\"5m - 2 at m = 4: 5(4) - 2 = ___\" -> 18",
+  visuals: {
+    workedExample: {
+      kind: "array",
+      layout: "groups",
+      clusters: [{ dots: [{ tone: "a", count: 5 }] }, { dots: [{ tone: "a", count: 5 }] }, { dots: [{ tone: "a", count: 5 }] }, { dots: [{ tone: "b", count: 4 }] }],
+      joiner: "+",
+      caption:
+      "3x + 4 with x = 5 substituted, drawn as numbers: three groups of 5, then 4 more. Multiply before adding — the three groups make 15, and 15 + 4 = 19.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "array",
+      layout: "groups",
+      clusters: [{ dots: [{ tone: "a", count: 7 }] }, { dots: [{ tone: "a", count: 7 }] }, { dots: [{ tone: "b", count: 6 }] }],
+      joiner: "+",
+      caption:
+      "2n + 6 at n = 7: two groups of 7 and 6 more. 2(7) = 14, and 14 + 6 = 20.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G7U06L2_ITEMS: PracticeItem[] = [
@@ -37,6 +57,8 @@ export const G7U06L2_ITEMS: PracticeItem[] = [
       "Substitute: 5(3) + 2. Multiply before adding.",
       "15 + 2 = 17.",
     ],
+    wrongFeedback:
+      "Substitute first: 5(3) + 2. Multiply before adding: 15 + 2 = 17.",
   },
   {
     n: 2, type: "short",
@@ -47,6 +69,8 @@ export const G7U06L2_ITEMS: PracticeItem[] = [
       "24 - 3(5). Multiplication comes before subtraction.",
       "24 - 15 = 9.",
     ],
+    wrongFeedback:
+      "Substitute and multiply before subtracting: 24 - 3(5) = 24 - 15 = 9.",
   },
   {
     n: 3, type: "mc",
@@ -69,6 +93,8 @@ export const G7U06L2_ITEMS: PracticeItem[] = [
       "Substitute: 3 + 4^2. Powers come before addition: 4^2 = 16.",
       "3 + 16 = 19.",
     ],
+    wrongFeedback:
+      "Powers come before addition: 3 + 4^2 = 3 + 16 = 19. The power applies to 4 alone, not to 3 + 4.",
   },
   {
     n: 5, type: "short",
@@ -79,6 +105,8 @@ export const G7U06L2_ITEMS: PracticeItem[] = [
       "8(6) + 5: multiply first.",
       "48 + 5 = $53.",
     ],
+    wrongFeedback:
+      "Substitute t = 6: 8(6) + 5 = 48 + 5 = $53. The $5 booking fee is added once, after the per-ticket cost.",
   },
   {
     n: 6, type: "mc",
@@ -89,6 +117,8 @@ export const G7U06L2_ITEMS: PracticeItem[] = [
       "30 / 5. (B subtracts, C multiplies, D adds - none of those is what the expression says.)",
       "30 / 5 = 6.",
     ],
+    wrongFeedback:
+      "30/n means 30 divided by n. At n = 5: 30 / 5 = 6.",
   },
   {
     n: 7, type: "short",
@@ -99,6 +129,8 @@ export const G7U06L2_ITEMS: PracticeItem[] = [
       "2(4) + 3(5). Multiply each part: 8 and 15.",
       "8 + 15 = 23.",
     ],
+    wrongFeedback:
+      "Substitute both values and multiply each part before adding: 2(4) + 3(5) = 8 + 15 = 23.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
@@ -122,16 +154,20 @@ export const G7U06L2_ITEMS: PracticeItem[] = [
       "Substitute k = 9: 3 + 2(9). Multiply before adding.",
       "3 + 18 = $21.",
     ],
+    wrongFeedback:
+      "Substitute k = 9: 3 + 2(9) = 3 + 18 = $21. Multiply the distance part before adding the starting charge.",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - two substitutions, both must be right",
     question: "Evaluate x/4 + 7 (a) when x = 20 and (b) when x = 8.",
     answer: "(a) 12 (b) 9",
-    accept: ["12; 9", "(a) 12, (b) 9", "12 and 9"],
+    accept: ["12; 9", "12, 9", "(a) 12, (b) 9", "12 and 9"],
     hints: [
       "Do the two parts separately, writing each substitution out in full.",
       "(a) 20/4 + 7: division before addition -> 5 + 7. (b) 8/4 + 7 -> 2 + 7.",
       "(a) 12; (b) 9. Notice the pattern: multiplying the input by 2.5 did not multiply the value by 2.5, because of the +7 constant.",
     ],
+    wrongFeedback:
+      "(a) Divide before adding: 20/4 + 7 = 5 + 7 = 12. (b) 8/4 + 7 = 2 + 7 = 9. The +7 is added after the division in both parts, which is why the bigger input does not scale the answer.",
   },
 ];

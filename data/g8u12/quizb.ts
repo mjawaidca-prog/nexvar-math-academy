@@ -7,8 +7,8 @@ import type { PracticeItem } from "../u04";
 export const G8U12_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "A marble is drawn from a bag, put back, and drawn again: are the two draws independent or dependent? Give the reason in one phrase.",
-    answer: "Independent", accept: ["Independent - replacing the marble restores the bag; the second draw's sample space is unchanged"],
+    question: "A card is drawn from a deck, shown, shuffled back in, and another card is drawn: are the two draws independent or dependent? Give the reason in one phrase.",
+    answer: "Independent", accept: ["Independent - the card is returned and the deck restored; the second draw's sample space is unchanged"],
     hints: ["", "", ""],
   },
   {
@@ -19,8 +19,8 @@ export const G8U12_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 3, type: "short",
-    question: "A spinner with 4 equal sections is spun twice. Find P(section A on both spins) (the sections are A, B, C, D).",
-    answer: "1/16", accept: ["1/16 (4 x 4 table = 16 pairs; (A,A) is 1)"],
+    question: "A spinner with 5 equal sections (A, B, C, D, E) is spun twice. Find P(section C on both spins).",
+    answer: "1/25", accept: ["1/25 (5 x 5 table = 25 pairs; (C,C) is 1)"],
     hints: ["", "", ""],
   },
   {
@@ -49,14 +49,14 @@ export const G8U12_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
-    question: "A bag holds 4 red and 1 blue marble. Two marbles are drawn WITHOUT replacement. Jess says: \"The tree has 5 branches, then 5 branches again, so there are 25 outcomes and P(red on both draws) = 16/25.\" Find Jess's mistake and give the correct probability.",
-    answer: "3/5", accept: ["Jess modelled WITH replacement. Without replacement the second draw has only 4 branches (one marble is gone), so the sample space has 5 x 4 = 20 outcomes - and the (same marble, same marble) pairs are impossible. Red-red = 4 x 3 = 12. Correct P = 12/20 = 3/5.", "12/20"],
+    question: "Ruth says: \"There are 11 possible sums when two dice are rolled (2, 3, ..., 12), so P(the dice add to 11) = 1/11.\" Find Ruth's mistake and give the correct probability.",
+    answer: "1/18", accept: ["The 11 sums are not equally likely, so they cannot serve as the counting space. The sample space is the 36 ordered pairs. Pairs summing to 11: (5,6), (6,5) - 2 pairs. Correct P = 2/36 = 1/18.", "2/36"],
     hints: ["", "", ""],
   },
   {
     n: 9, type: "short", gate: true, gateLabel: "Gate - must-pass",
-    question: "A bag holds 2 red and 3 blue marbles, all labelled. Two marbles are drawn WITHOUT replacement. Model the sample space and find P(the two marbles are the same colour). Show your counting.",
-    answer: "2/5", accept: ["Total outcomes 5 x 4 = 20. Same colour: red-red = 2 x 1 = 2 outcomes; blue-blue = 3 x 2 = 6 outcomes. Favourable = 8. P = 8/20 = 2/5.", "8/20"],
+    question: "A bag holds 3 red and 2 blue marbles, all labelled. A marble is drawn, REPLACED, and drawn again. Find P(the two marbles are the same colour).",
+    answer: "13/25", accept: ["Total endpoints 5 x 5 = 25. Same colour: red-red = 3 x 3 = 9 endpoints; blue-blue = 2 x 2 = 4 endpoints. Favourable = 13. P = 13/25.", "13/25 (with replacement: red-red 3/5 x 3/5 = 9/25, blue-blue 2/5 x 2/5 = 4/25; 9/25 + 4/25 = 13/25)"],
     hints: ["", "", ""],
   },
   {

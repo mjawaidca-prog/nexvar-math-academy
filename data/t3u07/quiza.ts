@@ -7,8 +7,8 @@ import type { PracticeItem } from "../u04";
 export const T3U07_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "For angle A in a right triangle, the opposite side is 9 cm, the adjacent side is 12 cm and the hypotenuse is 15 cm. Write tan A as a decimal.",
-    answer: "0.75", accept: ["0.75 (9/12)"],
+    question: "For angle A in a right triangle, the opposite side is 10 cm, the adjacent side is 24 cm and the hypotenuse is 26 cm. Write tan A as a decimal, to three decimal places.",
+    answer: "0.417", accept: ["0.417 (10/24)"],
     hints: ["", "", ""],
   },
   {
@@ -25,8 +25,8 @@ export const T3U07_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 4, type: "short",
-    question: "A ladder is 12 m long and leans at 48° to the ground. sin 48° ≈ 0.743. How high up the wall does the ladder reach?",
-    answer: "About 8.9 m", accept: ["8.9 m", "8.916 m", "≈ 8.9 m"],
+    question: "A ladder is 10 m long and leans at 55° to the ground. sin 55° ≈ 0.819. How high up the wall does the ladder reach?",
+    answer: "About 8.2 m", accept: ["8.2 m", "8.19 m", "≈ 8.2 m"],
     hints: ["", "", ""],
   },
   {
@@ -65,7 +65,7 @@ export const T3U07_QUIZA_ITEMS: PracticeItem[] = [
     question:
       "A playground slide makes a 24° angle with the ground. tan 24° ≈ 0.445 and sin 24° ≈ 0.407. The slide's horizontal run is 5 m. (a) How high is the top of the slide above the ground? (b) How long is the sliding surface itself? (A1 in part (b): isolate the hypotenuse of the sine ratio.)",
     answer: "(a) About 2.2 m (b) About 5.5 m",
-    accept: ["(a) height = 5 x 0.445 = 2.225, about 2.2 m. (b) surface = height / sin 24° = 2.225 / 0.407 ≈ 5.5 m (dividing is the A1 isolation, since the surface is the hypotenuse in the denominator of sine)", "(a) 2.225 m (b) 5.467 m", "(a) 2.2 m (b) 5.4 m"],
+    accept: ["(a) height = 5 x 0.445 = 2.225, about 2.2 m. (b) surface = height / sin 24° = 2.225 / 0.407 ≈ 5.5 m (dividing is the A1 isolation, since the surface is the hypotenuse in the denominator of sine)", "(a) 2.225 m (b) 5.467 m"],
     hints: ["", "", ""],
   },
 ];

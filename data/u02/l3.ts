@@ -38,17 +38,21 @@ export const U02L3_ITEMS: PracticeItem[] = [
       "Tree: 18 → 2 × 9, and 9 → 3 × 3. All leaves prime?",
       "18 = 2 × 3 × 3. Check: 2 × 9 = 18. ✓",
     ],
+    wrongFeedback:
+      "Split until every leaf is prime: 18 → 2 × 9, and 9 is not prime — it splits once more into 3 × 3. So 18 = 2 × 3 × 3.",
   },
   {
     n: 2, type: "short",
-    question: "Write the prime factorization of 28.",
-    answer: "2 × 2 × 7",
-    accept: ["2 x 2 x 7", "2x2x7", "2² × 7", "2^2 x 7", "2^2x7"],
+    question: "Write the prime factorization of 44.",
+    answer: "2 × 2 × 11",
+    accept: ["2 x 2 x 11", "2x2x11", "2² × 11", "2^2 x 11", "2^2x11"],
     hints: [
-      "28 is even — which prime comes out first?",
-      "Ladder: 28 ÷ 2 = 14; 14 ÷ 2 = 7; 7 is prime, divide by 7 to reach 1.",
-      "28 = 2 × 2 × 7. Check: 4 × 7 = 28. ✓",
+      "44 is even — which prime comes out first?",
+      "Ladder: 44 ÷ 2 = 22; 22 ÷ 2 = 11; 11 is prime, divide by 11 to reach 1.",
+      "44 = 2 × 2 × 11. Check: 4 × 11 = 44. ✓",
     ],
+    wrongFeedback:
+      "44 is even, so 2 comes out first — twice: 44 ÷ 2 = 22, 22 ÷ 2 = 11, and 11 is prime. So 44 = 2 × 2 × 11. Check: 4 × 11 = 44.",
   },
   {
     n: 3, type: "mc",
@@ -59,6 +63,8 @@ export const U02L3_ITEMS: PracticeItem[] = [
       "15 and 9 are composite, so the first two choices can't be prime factorizations. Between the last two, multiply them out: which lands on 45?",
       "3 × 3 × 5 = 45; 3 × 5 × 5 = 75.",
     ],
+    wrongFeedback:
+      "A prime factorization contains primes only: 15 and 9 are composite, so the first two choices are unfinished trees. Multiply the survivors out: 3 × 3 × 5 = 45, while 3 × 5 × 5 = 75.",
   },
   {
     n: 4, type: "mc",
@@ -69,6 +75,8 @@ export const U02L3_ITEMS: PracticeItem[] = [
       "Tree backwards: 4 × 3 = 12, 12 × 5 = the mystery number.",
       "2 × 2 × 3 × 5 = 60.",
     ],
+    wrongFeedback:
+      "Multiply the primes back in stages: 2 × 2 = 4, 4 × 3 = 12, 12 × 5 = 60. The number is 60.",
   },
   {
     n: 5, type: "short",
@@ -80,6 +88,8 @@ export const U02L3_ITEMS: PracticeItem[] = [
       "Ladder: 48 ÷ 2 = 24; ÷ 2 = 12; ÷ 2 = 6; ÷ 2 = 3; ÷ 3 = 1. Count the 2s down the side.",
       "Four 2s and one 3: 48 = 2 × 2 × 2 × 2 × 3. Check: 16 × 3 = 48. ✓",
     ],
+    wrongFeedback:
+      "Keep dividing by 2 while the quotient stays even: 48 → 24 → 12 → 6 → 3, then one 3. Four 2s and a 3: 48 = 2 × 2 × 2 × 2 × 3.",
   },
   {
     n: 6, type: "short",
@@ -91,6 +101,8 @@ export const U02L3_ITEMS: PracticeItem[] = [
       "Tree: each 10 → 2 × 5, so the leaves are 2, 5, 2, 5.",
       "Tidy them: 100 = 2 × 2 × 5 × 5. Check: 4 × 25 = 100. ✓",
     ],
+    wrongFeedback:
+      "Split each 10 hiding inside 100: 10 → 2 × 5, twice over. The leaves are 2, 5, 2, 5, tidied as 100 = 2 × 2 × 5 × 5.",
   },
   {
     n: 7, type: "short",
@@ -102,6 +114,8 @@ export const U02L3_ITEMS: PracticeItem[] = [
       "Ladder: 56 ÷ 2 = 28; ÷ 2 = 14; ÷ 2 = 7; ÷ 7 = 1.",
       "56 = 2 × 2 × 2 × 7. Check: 8 × 7 = 56. ✓",
     ],
+    wrongFeedback:
+      "Climb the ladder with 2s: 56 ÷ 2 = 28, ÷ 2 = 14, ÷ 2 = 7, and 7 is prime. Three 2s and a 7: 56 = 2 × 2 × 2 × 7.",
   },
   {
     n: 8, type: "short",
@@ -113,25 +127,27 @@ export const U02L3_ITEMS: PracticeItem[] = [
       "Tree: 7 is prime; 12 → 3 × 4 → 3 × (2 × 2). Gather the leaves.",
       "84 = 2 × 2 × 3 × 7. Check: 4 × 21 = 84. ✓",
     ],
+    wrongFeedback:
+      "Every branch must end in a prime: 84 = 7 × 12, and 12 splits to 3 × 4, and 4 splits to 2 × 2. Gather all the leaves: 84 = 2 × 2 × 3 × 7.",
   },
   {
     n: 9, type: "short", gate: true, gateLabel: "Gate — error analysis",
-    question: "Ben writes: “36 = 4 × 9, so the prime factorization of 36 is 4 × 9.” Find Ben's mistake and finish the job.",
-    answer: "4 and 9 are composite, so the tree isn't finished. Splitting both: 4 = 2 × 2 and 9 = 3 × 3, so 36 = 2 × 2 × 3 × 3.",
-    accept: ["36 = 2 × 2 × 3 × 3", "2 x 2 x 3 x 3", "2² × 3²", "2^2 x 3^2"],
+    question: "Ben writes: “54 = 6 × 9, so the prime factorization of 54 is 6 × 9.” Find Ben's mistake and finish the job.",
+    answer: "6 and 9 are composite, so the tree isn't finished. Splitting both: 6 = 2 × 3 and 9 = 3 × 3, so 54 = 2 × 3 × 3 × 3.",
+    accept: ["54 = 2 × 3 × 3 × 3", "2 x 3 x 3 x 3", "2 × 3³", "2 x 3^3"],
     hints: [
-      "A prime factorization may contain only primes. Are 4 and 9 prime?",
-      "Keep Ben's tree growing: split the 4 branch and the 9 branch until every leaf is prime.",
-      "Leaves: 2, 2, 3, 3 → 36 = 2 × 2 × 3 × 3.",
+      "A prime factorization may contain only primes. Are 6 and 9 prime?",
+      "Keep Ben's tree growing: split the 6 branch and the 9 branch until every leaf is prime.",
+      "Leaves: 2, 3, 3, 3 → 54 = 2 × 3 × 3 × 3.",
     ],
     wrongFeedback:
-      "4 and 9 are composite — the tree isn't finished. A prime factorization has primes only. Split both branches: 36 = 2 × 2 × 3 × 3.",
+      "6 and 9 are composite — the tree isn't finished. A prime factorization has primes only. Split both branches: 54 = 2 × 3 × 3 × 3.",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate — same primes from different trees",
     question: "Sofia builds a tree for 72 starting 72 = 9 × 8. Jay starts 72 = 6 × 12. Do they end with the same prime factorization? Show the finished factorization.",
     answer: "Yes — both end at 72 = 2 × 2 × 2 × 3 × 3.",
-    accept: ["2 × 2 × 2 × 3 × 3", "2 x 2 x 2 x 3 x 3", "2x2x2x3x3", "2³ × 3²", "2^3 x 3^2", "Yes"],
+    accept: ["2 × 2 × 2 × 3 × 3", "2 x 2 x 2 x 3 x 3", "2x2x2x3x3", "2³ × 3²", "2^3 x 3^2"],
     hints: [
       "Finish Sofia's tree first: split 9, then split 8, then split what 8 gives you.",
       "Finish Jay's: 6 → 2 × 3; 12 → 3 × 4 → 3 × (2 × 2). Compare the leaf collections, not the shapes.",

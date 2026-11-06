@@ -19,6 +19,7 @@ export const G9U03L6_TEACHING = {
     choices: [
       "Because expanding (x + p)(x + q) produces the constant pq and the x-coefficient p + q - factoring must undo the expansion exactly",
       "Because 7 and 12 are the two numbers printed in the question",
+      "Because the constants must multiply to 7 and add to 12, matching the printed order",
     ],
     answer: "Because expanding (x + p)(x + q) produces the constant pq and the x-coefficient p + q - factoring must undo the expansion exactly",
   },
@@ -37,6 +38,8 @@ export const G9U03L6_ITEMS: PracticeItem[] = [
       "Pairs: (1, 20) sum 21; (2, 10) sum 12; (4, 5) sum 9.",
       "The pair is 4 and 5 - both positive, since c and b are both positive. Write each as the constant of a binomial.",
     ],
+    wrongFeedback:
+      "Find a pair multiplying to 20 and adding to 9: 4 and 5. So (x + 4)(x + 5) - expand to check: x^2 + 9x + 20 ✓.",
   },
   {
     n: 2, type: "short",
@@ -47,16 +50,20 @@ export const G9U03L6_ITEMS: PracticeItem[] = [
       "Pairs for 28: (1, 28), (2, 14), (4, 7) - check the negative versions' sums.",
       "-4 + -7 = -11 and (-4)(-7) = 28. Write the two binomials with those constants.",
     ],
+    wrongFeedback:
+      "Product +28, sum -11: both constants negative - -4 and -7 multiply to 28 and add to -11: (x - 4)(x - 7).",
   },
   {
     n: 3, type: "mc",
     question: "x^2 + x - 6 factors as:",
-    choices: ["(x + 3)(x - 2)", "(x - 3)(x + 2)", "(x + 6)(x - 1)", "(x + 2)(x - 3)"], answer: "(x + 3)(x - 2)",
+    choices: ["(x + 3)(x - 2)", "(x - 3)(x + 2)", "(x + 6)(x - 1)", "(x - 6)(x + 1)"], answer: "(x + 3)(x - 2)",
     hints: [
       "Test options by their two targets: the constants must multiply to -6 and add to +1.",
       "(x - 3)(x + 2)'s constants give product -6 but sum -1. (x + 6)(x - 1)'s give product -6 but sum +5. (x + 2)(x - 3)'s give product -6 but sum -1.",
       "Only one option has constants with product -6 AND sum +1: 3 and -2. Find it.",
     ],
+    wrongFeedback:
+      "Product -6, sum +1: opposite signs - 3 and -2 multiply to -6 and add to +1: (x + 3)(x - 2). Watch for distractors that are the same product with factors swapped.",
   },
   {
     n: 4, type: "short",
@@ -67,6 +74,8 @@ export const G9U03L6_ITEMS: PracticeItem[] = [
       "This is a difference of squares with a = x and b = 7. The identity is (a - b)(a + b).",
       "Place x and 7 into the identity's two brackets, one with a minus, one with a plus.",
     ],
+    wrongFeedback:
+      "Difference of squares: a^2 - b^2 = (a - b)(a + b). Here a = x, b = 7: (x - 7)(x + 7). There is no middle term to find.",
   },
   {
     n: 5, type: "short",
@@ -77,6 +86,8 @@ export const G9U03L6_ITEMS: PracticeItem[] = [
       "25x^2 = (5x)^2 and 16 = 4^2, so a = 5x and b = 4 in the difference-of-squares identity.",
       "Write (a - b)(a + b) with a = 5x, b = 4.",
     ],
+    wrongFeedback:
+      "Both terms are squares: 25x^2 = (5x)^2 and 16 = 4^2. Difference of squares: (5x - 4)(5x + 4).",
   },
   {
     n: 6, type: "short",
@@ -87,23 +98,27 @@ export const G9U03L6_ITEMS: PracticeItem[] = [
       "Pairs: (1, 9) sum 10; (3, 3) sum 6. The pair is the same number twice.",
       "Both binomials are identical, so the factored form is a square: write the binomial (constant 3) raised to the power 2.",
     ],
+    wrongFeedback:
+      "Product 9, sum 6: the pair is 3 and 3 - a repeated factor, written as a square: (x + 3)^2.",
   },
   {
     n: 7, type: "short",
     question: "Decide, with justification: is x^2 + 4x + 7 factorable over the integers?",
     answer: "No - it is non-factorable over the integers. The factor pairs of 7 are (1, 7) with sum 8 and (-1, -7) with sum -8; no pair sums to 4, and all pairs have been checked.",
-    accept: ["Non-factorable over the integers"],
+    accept: ["No - no factor pair of 7 sums to 4"],
     hints: [
       "The claim \"non-factorable\" must be earned: list EVERY factor pair of 7, positive and negative.",
       "Pairs: (1, 7) and (-1, -7) - 7 is prime, so there are no others. Their sums are 8 and -8.",
       "Neither sum is the required 4, and the list is complete - that completeness is the justification. State the conclusion with the exhausted list as evidence.",
     ],
+    wrongFeedback:
+      "A verdict must be earned by exhaustion: the factor pairs of 7 are (1, 7), sum 8, and (-1, -7), sum -8. Neither sums to 4, so x^2 + 4x + 7 is non-factorable over the integers.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Priya factors x^2 - 3x - 10 as (x - 5)(x - 2). Expand her answer to check it, find her mistake, and give the correct factorization.",
-    answer: "Priya's expansion: (x - 5)(x - 2) = x^2 - 7x + 10, which is not x^2 - 3x - 10. Her mistake: with c = -10 negative, the two constants must have OPPOSITE signs (their product is negative); she used two negatives, which made both the constant (+10) and the sum (-7) wrong. Correct: (x - 5)(x + 2) - check: x^2 + 2x - 5x - 10 = x^2 - 3x - 10.",
+    answer: "(x - 5)(x + 2)",
     accept: ["(x - 5)(x + 2)"],
     hints: [
       "Check Priya by expanding her brackets. Compare all three numbers - constant and x-coefficient - with the original.",
@@ -122,16 +137,20 @@ export const G9U03L6_ITEMS: PracticeItem[] = [
       "Pairs of 15: (1, 15) sum 16; (3, 5) sum 8.",
       "The pair 3 and 5 becomes the two constants. Write each side as a binomial, in cm.",
     ],
+    wrongFeedback:
+      "Factor pairs of 15 adding to 8: 3 and 5. The sides are (x + 3) cm and (x + 5) cm - expand to check against x^2 + 8x + 15.",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
-    question: "Factor x^2 - 2x - 24 completely, then verify your factorization by expanding it.",
-    answer: "(x - 6)(x + 4). Verification: (x - 6)(x + 4) = x^2 + 4x - 6x - 24 = x^2 - 2x - 24 - the original is recovered.",
+    question: "Factor x^2 - 2x - 24 completely.",
+    answer: "(x - 6)(x + 4)",
     accept: ["(x - 6)(x + 4)"],
     hints: [
       "Product -24, sum -2. c is negative: opposite signs, and the constant with the larger absolute value takes b's (negative) sign.",
       "Pairs for 24: (1, 24), (2, 12), (3, 8), (4, 6). With opposite signs, which pair can differ by 2?",
       "6 and 4 differ by 2; make the 6 negative and the 4 positive so the sum is -2. Write the binomials, then expand them as your verification.",
     ],
+    wrongFeedback:
+      "Product -24, sum -2: opposite signs, and the larger constant takes the negative sign - that is -6 and +4. Expand (x - 6)(x + 4) to check: x^2 - 2x - 24, the original.",
   },
 ];

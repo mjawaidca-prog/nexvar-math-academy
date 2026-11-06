@@ -20,13 +20,13 @@ export const G8U11_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 3, type: "short",
     question: "A histogram of ages at a concert uses wide intervals (0-17, 18-35, 36-53, 54-71) and looks fairly flat. Redrawn with intervals of width 6 (0-5, 6-11, 12-17, ...), it shows a tall peak of young children. Explain how the same data can produce both pictures.",
-    answer: "The wide intervals merge the young children's cluster with neighbouring ages into single bars, flattening the picture; the width-6 intervals separate the cluster out as its own bars", accept: ["The wide intervals merge the young children's cluster with neighbouring ages into single bars, flattening the picture; the width-6 intervals separate the cluster out as its own bars. The data never changed - interval size changed the visible shape."],
+    answer: "The wide intervals merge the young children's cluster with neighbouring ages into single bars, flattening the picture; the width-6 intervals separate the cluster out as its own bars", accept: ["The wide intervals merge the young children's cluster with neighbouring ages into single bars, flattening the picture; the width-6 intervals separate the cluster out as its own bars. The data never changed - interval size changed the visible shape.", "Wide intervals hide the young children's peak"],
     hints: ["", "", ""],
   },
   {
     n: 4, type: "short",
-    question: "A player scored these points in 7 games: 5, 6, 6, 7, 8, 9, 50. Give the typical value that best represents the player's usual game, name the statistic you used, and say why in one sentence.",
-    answer: "Median = 7 points", accept: ["Median = 7 points. The mean (91 / 7 = 13) is pulled up by the 50-point game; the distribution is skewed right, so the median typifies a usual game.", "7 (median)"],
+    question: "A player scored these points in 7 games: 4, 5, 7, 7, 8, 9, 44. Give the typical value that best represents the player's usual game, name the statistic you used, and say why in one sentence.",
+    answer: "Median = 7 points", accept: ["Median = 7 points. The mean (84 / 7 = 12) is pulled up by the 44-point game; the distribution is skewed right, so the median typifies a usual game.", "7 (median)"],
     hints: ["", "", ""],
   },
   {
@@ -55,8 +55,8 @@ export const G8U11_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 9, type: "short", gate: true, gateLabel: "Gate - must-pass",
-    question: "A school has 500 students. A circle graph of how they get to school shows: Bus 40%, Walk 30%, Car 20%, Bike 10%. Find each category's central angle and the number of students in each category.",
-    answer: "Angles: Bus 144°, Walk 108°, Car 72°, Bike 36°. Counts: Bus 200, Walk 150, Car 100, Bike 50", accept: ["Angles: Bus 144°, Walk 108°, Car 72°, Bike 36° (sum 360°). Counts: Bus 200, Walk 150, Car 100, Bike 50 (sum 500)."],
+    question: "A school has 400 students. A circle graph of how they get to school shows: Bus 55%, Walk 20%, Car 15%, Bike 10%. Find each category's central angle and the number of students in each category.",
+    answer: "Angles: Bus 198°, Walk 72°, Car 54°, Bike 36°. Counts: Bus 220, Walk 80, Car 60, Bike 40", accept: ["Angles: Bus 198°, Walk 72°, Car 54°, Bike 36° (sum 360°). Counts: Bus 220, Walk 80, Car 60, Bike 40 (sum 400).", "198°, 72°, 54°, 36°; 220, 80, 60, 40"],
     hints: ["", "", ""],
   },
   {

@@ -1,5 +1,6 @@
 // Lesson F4 — transcribed from curriculum/content/U04-F4-related-denominators.md
 import type { PracticeItem } from "../u04";
+import type { Teaching } from "./index";
 
 export const F4_GOAL =
   "I can rewrite two fractions so both use the same denominator — first by finding the relating factor when one denominator is a multiple of the other, and with the product of the denominators when they are not related.";
@@ -11,19 +12,47 @@ export const F4_VOCAB = [
   { term: "Multiple", def: "the result of multiplying a number by a whole number: multiples of 3 are 3, 6, 9, 12, …" },
 ];
 
-export const F4_TEACHING = {
+export const F4_TEACHING: Teaching = {
   workedExample:
-    "Rewrite 2/3 and 5/6 with a common denominator. Step 1: Are the denominators related? 6 is a multiple of 3 — yes. Step 2: The relating factor is 6 ÷ 3 = 2. Step 3: Scale 2/3 by 2: 2/3 = 4/6. The other fraction already uses sixths: 5/6 stays 5/6. Result: 4/6 and 5/6. Nothing was added — both fractions now count parts of the same size. Model: a bar in thirds with 2 shaded, redrawn in sixths with 4 shaded, beside the sixths bar with 5 shaded, and a 0–2 number line in sixths showing both points, 4/6 and 5/6.",
+    "Rewrite 2/3 and 5/6 with a common denominator. Step 1: Are the denominators related? 6 is a multiple of 3 — yes. Step 2: The relating factor is 6 ÷ 3 = 2. Step 3: Scale 2/3 by 2: 2/3 = 4/6. The other fraction already uses sixths: 5/6 stays 5/6. Result: 4/6 and 5/6. Nothing was added — both fractions now count parts of the same size.",
   selfExplanation: {
     prompt: "Why did only one fraction need a new name?",
     choices: [
-      "The other fraction already counted sixths, the target size",
-      "One fraction is always left alone as a rule",
+      "5/6 already counted sixths, the target size — renaming it would not change its count of sixth-parts",
+      "The bigger fraction is never renamed",
+      "Only the first fraction in a question is renamed",
     ],
-    answer: "The other fraction already counted sixths, the target size",
+    answer: "5/6 already counted sixths, the target size — renaming it would not change its count of sixth-parts",
   },
   paired: "Rewrite 3/4 and 7/8 with a common denominator. → 6/8 and 7/8 (relating factor 2)",
   faded: "“Rewrite 5/6 and 11/12: 12 is a multiple of 6, the relating factor is 2, so 5/6 = ___/12 and 11/12 stays.” → 10/12",
+  visuals: {
+    workedExample: {
+      kind: "fraction",
+      bars: [
+        { label: "2/3", parts: 3, shaded: 2 },
+        { label: "4/6", parts: 6, shaded: 4 },
+        { label: "5/6", parts: 6, shaded: 5, tone: "b" },
+      ],
+      line: {
+        divisions: 6,
+        points: [
+          { at: { n: 4, d: 6 }, label: "4/6" },
+          { at: { n: 5, d: 6 }, label: "5/6", tone: "b" },
+        ],
+      },
+      caption: "Now both fractions count sixths — same-size parts.",
+    },
+    paired: {
+      kind: "fraction",
+      bars: [
+        { label: "3/4", parts: 4, shaded: 3 },
+        { label: "6/8", parts: 8, shaded: 6 },
+        { label: "7/8", parts: 8, shaded: 7, tone: "b" },
+      ],
+      caption: "3/4 renamed in eighths is 6/8 — beside 7/8.",
+    },
+  },
 };
 
 export const F4_ITEMS: PracticeItem[] = [
@@ -36,6 +65,8 @@ export const F4_ITEMS: PracticeItem[] = [
       "On the bar, thirds redrawn as sixths: each third becomes 2 sixths. The relating factor is 2.",
       "Scale 1/3 by 2: 2/6. 5/6 already uses sixths.",
     ],
+    wrongFeedback:
+      "Only the fraction counting thirds needed a new name: scale BOTH numbers of 1/3 by 2 — 2/6. If only the denominator changed (1/6), the amount shrank: 1/6 is a smaller point than 1/3.",
   },
   {
     n: 2, type: "short",
@@ -46,6 +77,8 @@ export const F4_ITEMS: PracticeItem[] = [
       "Fifths redrawn as tenths on the bar: 3 fifths become 6 tenths.",
       "Scale 3/5 by 2: 6/10. 7/10 stays.",
     ],
+    wrongFeedback:
+      "10 is a multiple of 5, so only 3/5 moves: scale it by 2 to get 6/10. A renamed fraction keeps its amount — 3/10 would be a smaller amount than 3/5.",
   },
   {
     n: 3, type: "short",
@@ -56,6 +89,8 @@ export const F4_ITEMS: PracticeItem[] = [
       "Scale each fraction by its own factor — the point on the line does not move.",
       "5/6 scaled by 4 is 20/24; 3/8 scaled by 3 is 9/24.",
     ],
+    wrongFeedback:
+      "Each fraction has its own factor: 6 → 24 is ×4, so 5/6 = 20/24; 8 → 24 is ×3, so 3/8 = 9/24. Using the same factor for both moves one of the points.",
   },
   {
     n: 4, type: "mc",
@@ -66,6 +101,8 @@ export const F4_ITEMS: PracticeItem[] = [
       "The numerator must be scaled by the same factor, 3.",
       "2 × 3 = 6, so 2/7 = 6/21.",
     ],
+    wrongFeedback:
+      "7 → 21 is a factor of 3, and the numerator scales by the same 3: 2 × 3 = 6. 2/21 kept the old count with smaller parts — a smaller amount than 2/7.",
   },
   {
     n: 5, type: "mc",
@@ -76,6 +113,8 @@ export const F4_ITEMS: PracticeItem[] = [
       "Product 6: scale 1/2 by 3 and 1/3 by 2. Watch which fraction gets which factor.",
       "1/2 = 3/6 and 1/3 = 2/6.",
     ],
+    wrongFeedback:
+      "Watch which fraction gets which factor: 1/2 scales by 3 (→ 3/6) and 1/3 scales by 2 (→ 2/6). Swapping the factors swaps the sizes — 1/2 is the bigger fraction, so its new name must stay bigger.",
   },
   {
     n: 6, type: "short",
@@ -86,6 +125,16 @@ export const F4_ITEMS: PracticeItem[] = [
       "On the bar, quarters redrawn as eighths: each quarter becomes 2 eighths.",
       "Scale 3/4 by 2: 6/8. 5/8 already uses eighths.",
     ],
+    wrongFeedback:
+      "Quarters become eighths by scaling by 2: 3/4 = 6/8, and 5/8 already counts eighths. If 3/4 kept its numerator (3/8), the ribbon would have shrunk.",
+    visual: {
+      kind: "fraction",
+      bars: [
+        { label: "3/4 m = 6/8 m", parts: 8, shaded: 6 },
+        { label: "5/8 m", parts: 8, shaded: 5, tone: "b" },
+      ],
+      caption: "Both ribbons in eighths: 6/8 m and 5/8 m.",
+    },
   },
   {
     n: 7, type: "short",
@@ -96,6 +145,8 @@ export const F4_ITEMS: PracticeItem[] = [
       "Thirds redrawn as sixths on the bar: 2 thirds become 4 sixths.",
       "Scale 2/3 by 2: 4/6. 5/6 stays.",
     ],
+    wrongFeedback:
+      "Only the thirds needed renaming: 2/3 scaled by 2 is 4/6, and the water already counts sixths. A rename never changes the amount — 2/6 would be less milk than 2/3.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate — error analysis",
@@ -119,6 +170,17 @@ export const F4_ITEMS: PracticeItem[] = [
       "On the line, both points are past 1. Quarters redrawn as eighths: 3 quarters become 6 eighths.",
       "Scale 3/4 by 2: 6/8. 9/8 stays.",
     ],
+    wrongFeedback:
+      "9/8 already counts eighths — being past 1 is fine, it does not need to change. Only 3/4 is renamed: scaled by 2, it is 6/8. If 9/8 moved, its point on the line moved too.",
+    visual: {
+      kind: "fraction",
+      bars: [
+        { label: "1 whole", parts: 8, shaded: 8 },
+        { label: "9/8", parts: 8, shaded: 1 },
+        { label: "3/4 = 6/8", parts: 8, shaded: 6, tone: "b" },
+      ],
+      caption: "9/8 is a whole bar and 1 more eighth; 3/4 is 6/8.",
+    },
   },
   {
     n: 10, type: "short",
@@ -129,5 +191,7 @@ export const F4_ITEMS: PracticeItem[] = [
       "Product: 8 × 5 = 40. Scale 3/8 by 5 and 2/5 by 8.",
       "3/8 = 15/40 and 2/5 = 16/40.",
     ],
+    wrongFeedback:
+      "8 and 5 are not related, so the common denominator is the product, 40. 3/8 scales by 5 (→ 15/40) and 2/5 scales by 8 (→ 16/40) — each fraction takes the OTHER denominator as its factor.",
   },
 ];

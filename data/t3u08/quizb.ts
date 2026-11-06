@@ -45,7 +45,7 @@ export const T3U08_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 7, type: "short",
     question: "Estimate the angle that opens to about the same width as a 45° referent and a 22.5° referent laid side by side.",
-    answer: "About 67.5°", accept: ["67.5°", "any estimate roughly 63°-72°"],
+    answer: "About 67.5°", accept: ["67.5°", "65°", "70°", "63°", "72°", "60°", "75°"],
     hints: ["", "", ""],
   },
   {
@@ -63,14 +63,9 @@ export const T3U08_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 10, type: "mc", gate: true, gateLabel: "Gate - must-pass",
-    question: "Which sequence correctly replicates a given angle at a new vertex, using compass and straightedge?",
-    choices: [
-      "1) Draw an arc centred at the new vertex. 2) Draw the second arm so it looks right.",
-      "1) Draw an arc centred at the original vertex, crossing both arms at P and Q. 2) With the SAME opening, draw an arc centred at the new vertex, crossing its arm at P'. 3) Set the compass to the distance from P to Q; from P', mark Q' on the new arc. 4) Draw the ray from the new vertex through Q'.",
-      "1) Measure the original with a protractor. 2) Redraw the same measure with the protractor at the new vertex.",
-      "1) Draw an arc at the original vertex. 2) Use a different, wider opening for the arc at the new vertex. 3) Join the new vertex to any point on its arc.",
-    ],
-    answer: "1) Draw an arc centred at the original vertex, crossing both arms at P and Q. 2) With the SAME opening, draw an arc centred at the new vertex, crossing its arm at P'. 3) Set the compass to the distance from P to Q; from P', mark Q' on the new arc. 4) Draw the ray from the new vertex through Q'.",
+    question: "Which sequence correctly bisects an angle with compass and straightedge?",
+    choices: ["1) Draw an arc centred at the vertex. 2) Draw arcs from the two crossing points using different openings for each. 3) Join the vertex to wherever the arcs cross.", "1) Estimate the middle of the angle by eye. 2) Draw the ray.", "1) Draw an arc centred at the vertex, crossing both arms. 2) From each crossing point, draw arcs with the SAME opening that cross inside the angle. 3) Draw the ray from the vertex through the crossing point of the arcs.", "1) Measure the angle with a protractor and divide by 2. 2) Draw the ray at the half-measure."],
+    answer: "1) Draw an arc centred at the vertex, crossing both arms. 2) From each crossing point, draw arcs with the SAME opening that cross inside the angle. 3) Draw the ray from the vertex through the crossing point of the arcs.",
     hints: ["", "", ""],
   },
 ];

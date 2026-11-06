@@ -56,8 +56,8 @@ export const G8U09_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 9, type: "short",
-    question: "A right triangular prism: the triangular bases have base 6 cm, height 4 cm, and side lengths 5 cm, 5 cm, 6 cm. The prism's length is 8 cm. Find the total surface area.",
-    answer: "152 cm2", accept: ["152 cm²", "152"],
+    question: "A right triangular prism: the triangular bases have base 24 cm, height 5 cm, and side lengths 13 cm, 13 cm, 24 cm. The prism's length is 8 cm. Find the total surface area.",
+    answer: "520 cm2", accept: ["520 cm²", "520"],
     hints: ["", "", ""],
   },
   {

@@ -2,6 +2,7 @@
 // Data transcribed from curriculum/content/U08-L1..L7 and U08-QUIZ-A-and-B.md
 
 import type { Lesson, PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 import { U08L1_GOAL, U08L1_ITEMS, U08L1_TEACHING, U08L1_VOCAB } from "./l1";
 import { U08L2_GOAL, U08L2_ITEMS, U08L2_TEACHING, U08L2_VOCAB } from "./l2";
 import { U08L3_GOAL, U08L3_ITEMS, U08L3_TEACHING, U08L3_VOCAB } from "./l3";
@@ -38,6 +39,10 @@ export interface U08LessonData {
     selfExplanation: { prompt: string; choices: string[]; answer: string };
     paired: string;
     faded: string;
+    visuals?: {
+      workedExample?: VisualSpec;
+      paired?: VisualSpec;
+    };
   };
   items: PracticeItem[];
 }

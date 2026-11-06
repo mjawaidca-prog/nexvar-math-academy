@@ -16,10 +16,11 @@ export const G9U03L3_TEACHING = {
   selfExplanation: {
     prompt: "In (3x^2)(-2x^3), why is the exponent 5 and not 6?",
     choices: [
-      "Exponents add under multiplication: 2 + 3 = 5. Multiplying the exponents (2 · 3) would be the power-of-a-power move, which is not what is happening here",
+      "Exponents add under multiplication: 2 + 3 = 5. Multiplying exponents is the power-of-a-power move, not this one",
       "Because the coefficient -6 \"uses up\" one power",
+      "Because the coefficients multiply to -6, and -6 needs one power taken away",
     ],
-    answer: "Exponents add under multiplication: 2 + 3 = 5. Multiplying the exponents (2 · 3) would be the power-of-a-power move, which is not what is happening here",
+    answer: "Exponents add under multiplication: 2 + 3 = 5. Multiplying exponents is the power-of-a-power move, not this one",
   },
   paired: "Multiply (6x)(2x^2). -> 12x^3 (6 · 2 = 12; x · x^2 = x^3)",
   faded:
@@ -36,6 +37,8 @@ export const G9U03L3_ITEMS: PracticeItem[] = [
       "Coefficients: 4 · 3. Powers: x^3 · x^2 - exponents add under multiplication.",
       "Coefficient 12; exponent 3 + 2 = 5. Assemble the two pieces.",
     ],
+    wrongFeedback:
+      "Multiply coefficients and add exponents: 4 · 3 = 12 and x^3 · x^2 = x^5. Result: 12x^5 - the exponents add, they do not multiply.",
   },
   {
     n: 2, type: "short",
@@ -46,6 +49,8 @@ export const G9U03L3_ITEMS: PracticeItem[] = [
       "Coefficients: 7 · 2 = 14, with the negative sign. Powers: x · x^4 - remember plain x is x^1.",
       "Exponent: 1 + 4 = 5. Assemble with the negative sign in front.",
     ],
+    wrongFeedback:
+      "Sign first: negative · positive = negative. Then -7 · 2 = -14 and x · x^4 = x^5: -14x^5.",
   },
   {
     n: 3, type: "mc",
@@ -56,6 +61,8 @@ export const G9U03L3_ITEMS: PracticeItem[] = [
       "Sign: positive x negative = negative. Coefficient: 5 · 3 = 15. -15x^2 is the trap - it forgot that x^2 · x still has to happen.",
       "Exponent: 2 + 1 = 3. Find the option with negative sign, 15, and exponent 3.",
     ],
+    wrongFeedback:
+      "5 · (-3) = -15, and x^2 · x = x^3 (exponents 2 + 1). Result: -15x^3.",
   },
   {
     n: 4, type: "short",
@@ -66,6 +73,8 @@ export const G9U03L3_ITEMS: PracticeItem[] = [
       "Section 1: 2x · 3x. Section 2: 2x · 4.",
       "Sections: 6x^2 and 8x. Write them as a sum in descending order.",
     ],
+    wrongFeedback:
+      "Distribute 2x to both terms: 2x · 3x = 6x^2 and 2x · 4 = 8x. Result: 6x^2 + 8x - every term inside gets multiplied, not just the first.",
   },
   {
     n: 5, type: "short",
@@ -76,6 +85,8 @@ export const G9U03L3_ITEMS: PracticeItem[] = [
       "Products: 4x · x^2; 4x · (-5x); 4x · 3. Watch the middle sign.",
       "Products: 4x^3; -20x^2; 12x. Assemble in descending order.",
     ],
+    wrongFeedback:
+      "Multiply each of the three terms by 4x: 4x^3, -20x^2, 12x. Result: 4x^3 - 20x^2 + 12x - the last term 3 · 4x = 12x keeps its x.",
   },
   {
     n: 6, type: "short",
@@ -86,22 +97,32 @@ export const G9U03L3_ITEMS: PracticeItem[] = [
       "Products one at a time: -3x · 2x^2; -3x · x; -3x · (-6).",
       "Products: -6x^3; -3x^2; +18x. Assemble in descending order.",
     ],
+    wrongFeedback:
+      "Distribute -3x term by term: -6x^3, -3x^2, and -3x · (-6) = +18x. The last product is positive - two negatives. Result: -6x^3 - 3x^2 + 18x.",
   },
   {
     n: 7, type: "short",
     question: "A garden bed is a rectangle with width 2x metres and length (x + 3) metres. Write its area as a polynomial in x.",
     answer: "2x^2 + 6x", accept: ["2x^2 + 6x (square metres)", "2x^2 + 6x m^2"],
+    visual: {
+      kind: "polygons",
+      shapes: [{ preset: "rectangle", w: 6, h: 4, sideLabels: ["2x m", "x + 3 m", "2x m", "x + 3 m"], label: "garden bed — area in m²" }],
+      caption:
+        "The garden bed: width 2x metres, length x + 3 metres, opposite sides equal as the labels show. The drawing is not to scale — the labels carry the measures. Its area is width × length: expand 2x(x + 3) to write the area as a polynomial.",
+    },
     hints: [
       "Area = width x length: the product is 2x(x + 3) - a monomial x binomial expansion.",
       "Two sections: 2x · x and 2x · 3.",
       "Sections: 2x^2 and 6x. Write the area as their sum, in square metres.",
     ],
+    wrongFeedback:
+      "Area = width · length = 2x(x + 3) = 2x^2 + 6x. Distribute the 2x to both terms inside the bracket.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Owen expands -2x(x - 4) and gets -2x^2 - 8x. Find his mistake and give the correct expansion.",
-    answer: "Owen multiplied -2x by -4 and kept the product negative. Negative x negative is positive: -2x · (-4) = +8x. Correct expansion: -2x^2 + 8x.",
+    answer: "-2x^2 + 8x",
     accept: ["-2x^2 + 8x"],
     hints: [
       "Owen's first product is right. Interrogate only the second: what is -2x · (-4), sign first?",
@@ -109,7 +130,7 @@ export const G9U03L3_ITEMS: PracticeItem[] = [
       "Sections: -2x^2 (from -2x · x) and +8x. State Owen's sign error and assemble the corrected pair.",
     ],
     wrongFeedback:
-      "Negative times negative is positive: -x · (-x) = +x^2. Make the sign decision for each product separately, out loud.",
+      "Negative times negative is positive: -2x · (-4) = +8x, not -8x. Make the sign decision for each product separately, out loud - Owen's first product was right; only the second sign flipped.",
   },
   {
     n: 9, type: "mc",
@@ -120,17 +141,21 @@ export const G9U03L3_ITEMS: PracticeItem[] = [
       "6(x^2 - 2) expands to 6x^2 - 12 - the second term lost its x. 6x(x - 12) expands to 6x^2 - 72x - too big.",
       "Expand the remaining two: one gives 6x^2 - 12x; the other gives 6x^2 - 18x. The match is the answer. (This is factoring, L5, running in reverse.)",
     ],
+    wrongFeedback:
+      "Test by expanding: 6x(x - 2) = 6x^2 - 12x ✓. The other options change a sign or a coefficient when expanded - expansion is the check.",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "A monomial multiplied by (x^2 - 3x + 2) gives 5x^3 - 15x^2 + 10x. (a) What is the monomial? (b) Verify your answer by expanding it against (x^2 - 3x + 2).",
-    answer: "(a) 5x. (b) 5x(x^2 - 3x + 2) = 5x^3 - 15x^2 + 10x - the given product is recovered.",
+      "A monomial multiplied by (x^2 - 3x + 2) gives 5x^3 - 15x^2 + 10x. (a) What is the monomial?",
+    answer: "5x",
     accept: ["5x"],
     hints: [
       "Compare the first terms: the monomial times x^2 produced 5x^3. What single term does that?",
       "A term with coefficient 5 and one power of x: 5 · x^2 = 5x^2 is too small; the monomial must supply one x itself.",
       "Candidate: 5x. Verify against the other two terms: 5x · (-3x) = -15x^2 and 5x · 2 = 10x. State the monomial and write out the full verification expansion.",
     ],
+    wrongFeedback:
+      "Compare first terms: the monomial times x^2 must give 5x^3, so the monomial supplies a 5 and one x: 5x. Check the rest: 5x · (-3x) = -15x^2 and 5x · 2 = 10x - both match.",
   },
 ];

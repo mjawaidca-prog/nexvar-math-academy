@@ -7,8 +7,8 @@ import type { PracticeItem } from "../u04";
 export const U10_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "A coin was tossed 40 times. Tails came up 22 times. What is the frequency of tails?",
-    answer: "22",
+    question: "A coin was tossed 40 times: tails came up 22 times and heads came up 18 times. a) What is the frequency of heads? b) What is the relative frequency of tails, in simplest form?",
+    answer: "(a) 18 (b) 11/20", accept: ["18; 11/20", "(a) 18 (b) 22/40 = 11/20"],
     hints: ["", "", ""],
   },
   {
@@ -57,7 +57,7 @@ export const U10_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - conversion chain",
     question: "An outcome occurred 14 times in 20 trials. Write its relative frequency as a fraction in simplest form, as a decimal, and as a percent.",
-    answer: "7/10 = 0.7 = 70%", accept: ["14/20 = 7/10 = 0.7 = 70%", "0.7 and 70%", "7/10, 0.7, 70%"],
+    answer: "7/10 = 0.7 = 70%", accept: ["14/20 = 7/10 = 0.7 = 70%", "7/10, 0.7, 70%"],
     hints: ["", "", ""],
   },
   {
@@ -69,7 +69,7 @@ export const U10_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short",
     question: "A spinner labelled North, East, and West was spun 60 times: North 15 times, East 25 times, West 20 times. a) Find the relative frequency of East, in simplest form. b) Show that the three relative frequencies add to 1.",
-    answer: "5/12", accept: ["25/60", "5/12; they add to 1", "5/12 (1/4 + 5/12 + 1/3 = 1)"],
+    answer: "5/12; they add to 1", accept: ["25/60", "5/12; they add to 1", "5/12 (1/4 + 5/12 + 1/3 = 1)"],
     hints: ["", "", ""],
   },
 ];

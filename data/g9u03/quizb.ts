@@ -50,9 +50,9 @@ export const G9U03_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Ana factors x^2 + 7x + 10 as (x + 5)(x + 7). Expand her answer to check it, find her mistake, and give the correct factorization.",
-    answer: "Ana's expansion: (x + 5)(x + 7) = x^2 + 12x + 35, which is not x^2 + 7x + 10. Her pair multiplies to 35, not 10 - she used the x-coefficient 7 as one of her constants instead of finding a pair for the constant 10. The pair must multiply to 10 AND add to 7: 2 and 5. Correct factorization: (x + 2)(x + 5).",
-    accept: ["(x + 2)(x + 5)", "(x + 5)(x + 2)"],
+      "A student expands (x + 4)^2 and writes x^2 + 16. Find the mistake and give the correct expansion.",
+    answer: "x^2 + 8x + 16",
+    accept: ["x^2 + 8x + 16", "The student squared each term separately and deleted the middle term. (x + 4)^2 = (x + 4)(x + 4) has four cells: x^2, 4x, 4x, 16. Correct expansion: x^2 + 8x + 16."],
     hints: ["", "", ""],
   },
   {
@@ -63,9 +63,9 @@ export const G9U03_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
-    question: "Factor x^2 - 6x + 8 completely, and justify your factorization by expanding it.",
-    answer: "(x - 2)(x - 4). Justification by expansion: (x - 2)(x - 4) = x^2 - 4x - 2x + 8 = x^2 - 6x + 8 - the original is recovered.",
-    accept: ["(x - 2)(x - 4)", "(x - 4)(x - 2)"],
+    question: "Factor x^2 - 6x + 8 completely.",
+    answer: "(x - 2)(x - 4)",
+    accept: ["(x - 4)(x - 2)", "(x - 2)(x - 4)"],
     hints: ["", "", ""],
   },
 ];

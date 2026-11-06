@@ -25,7 +25,7 @@ export const G9U01_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 4, type: "short",
-    question: "Is {1, 3, 9} ⊆ {1, 3, 5, 7}? Justify your answer.",
+    question: "Is {1, 3, 9} ⊆ {1, 3, 5, 7}?",
     answer: "No", accept: ["No - 9 ∈ {1, 3, 9} but 9 ∉ {1, 3, 5, 7}; one failing element defeats ⊆"],
     hints: ["", "", ""],
   },
@@ -50,21 +50,21 @@ export const G9U01_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Aisha says: \"-8 is irrational because it is negative, and negative numbers can't be written as fractions.\" Find Aisha's mistake and classify -8 correctly.",
-    answer: "Integer (rational, real)", accept: ["Mistake: negatives CAN be fractions: -8 = -8/1, a ratio of two integers. -8 is an integer (rational, real) - not irrational", "-8 is an integer"],
+      "Mia says: \"√45 is rational because 45 is a whole number.\" Find Mia's mistake and give the correct classification of √45.",
+    answer: "Irrational", accept: ["Mistake: Mia classified by the number under the root; what matters is whether the root itself has an exact value. 45 is not a perfect square, so √45 is irrational", "√45 is irrational"],
     hints: ["", "", ""],
   },
   {
     n: 9, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "A parts kit uses pin lengths P = {x | x ∈ N, x ≤ 6} (in mm). (a) List P. (b) Is P ⊆ Z? Justify.",
-    answer: "(a) P = {1, 2, 3, 4, 5, 6} (b) Yes", accept: ["(a) {1, 2, 3, 4, 5, 6} (b) Yes - every natural number is an integer (N ⊆ Z)", "{1, 2, 3, 4, 5, 6}; yes"],
+      "A parts kit uses pin lengths P = {x | x ∈ N, x ≤ 6} (in mm). List P, and state how many elements it has.",
+    answer: "P = {1, 2, 3, 4, 5, 6}; 6 elements", accept: ["{1, 2, 3, 4, 5, 6}, 6", "P = {1, 2, 3, 4, 5, 6} - 6 elements"],
     hints: ["", "", ""],
   },
   {
     n: 10, type: "short",
     question: "Write the set of odd natural numbers less than 12 in set-builder notation, and list its elements.",
-    answer: "{x | x ∈ N, x < 12, x is odd} = {1, 3, 5, 7, 9, 11}", accept: ["{1, 3, 5, 7, 9, 11}"],
+    answer: "{x | x ∈ N, x < 12, x is odd} = {1, 3, 5, 7, 9, 11}",
     hints: ["", "", ""],
   },
 ];

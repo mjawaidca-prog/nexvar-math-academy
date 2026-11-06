@@ -8,8 +8,8 @@ import type { PracticeItem } from "../u04";
 export const G7U05_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "A matchstick pattern uses 4 sticks for Figure 1, 7 for Figure 2, 10 for Figure 3. How many sticks does Figure 5 use?",
-    answer: "16 sticks", accept: ["16"],
+    question: "A matchstick pattern uses 6 sticks for Figure 1, 11 for Figure 2, 16 for Figure 3. How many sticks does Figure 5 use?",
+    answer: "26 sticks", accept: ["26"],
     hints: ["", "", ""],
   },
   {
@@ -38,9 +38,9 @@ export const G7U05_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 6, type: "short",
-    question: "Relation P is p = 6n - 1. Relation Q is q = 5 + 6(n - 1). Show their values at n = 3 and state whether the relations are equivalent.",
-    answer: "Both give 17 at n = 3; the relations are equivalent",
-    accept: ["17; yes, equivalent", "Both 17 - equivalent", "Both give 17 and yes"],
+    question: "Relation P is p = 6n - 1. Relation Q is q = 5 + 6(n - 1). Show their values at n = 3 and at n = 4, and state whether the relations are equivalent.",
+    answer: "Both give 17 at n = 3 and 23 at n = 4; the relations are equivalent",
+    accept: ["17 and 23; yes, equivalent", "Both 17 and 23 - equivalent"],
     hints: ["", "", ""],
   },
   {
@@ -58,8 +58,8 @@ export const G7U05_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 9, type: "short", gate: true, gateLabel: "Gate - conclusion from a graph",
     question: "Two walkers' distance graphs are straight lines from (0, 0). After 3 hours, Walker 1's line is at 12 km and Walker 2's line is at 15 km. Draw a conclusion: which walker is faster, and what is each walker's speed?",
-    answer: "Walker 2 is faster: Walker 1 is 4 km/h, Walker 2 is 5 km/h",
-    accept: ["Walker 2; 4 km/h and 5 km/h", "Walker 2 is faster - 5 km/h vs 4 km/h"],
+    answer: "Walker 2; 4 km/h and 5 km/h",
+    accept: ["Walker 2 is faster: Walker 1 is 4 km/h, Walker 2 is 5 km/h", "Walker 2 is faster - 5 km/h vs 4 km/h"],
     hints: ["", "", ""],
   },
   {

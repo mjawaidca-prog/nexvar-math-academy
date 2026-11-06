@@ -51,7 +51,7 @@ export const G9U05_QUIZB_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Sofia claims triangle XYZ is similar to triangle ABC by \"SAS similarity,\" using: XY/AB = 2, YZ/BC = 2, and angle X = angle A. Explain why her claim fails.",
-    answer: "The claim fails - the equal angle is not the included angle", accept: ["SAS similarity requires the equal angle to be the INCLUDED angle of the two proportional sides. Sofia's proportional sides XY and YZ meet at Y, but her equal angle is at X - not included. (Likewise AB and BC meet at B, while her angle is at A.) The data is SSA-type and fixes neither shape nor size: the claim is unjustified"],
+    answer: "The claim fails - the equal angle is not the included angle", accept: ["The angle is not included, so it is SSA-type, not SAS", "The claim fails - the equal angle is not the included angle"],
     hints: ["", "", ""],
   },
   {
@@ -63,8 +63,8 @@ export const G9U05_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "Triangle XYZ has XY = 10, YZ = 14, ZX = 8, and angle Y = 63 degrees. Triangle ABC has AB = 14, BC = 8, CA = 10, and angle A = 63 degrees. Determine the correspondence, write the congruence statement, verify all three pairs of corresponding sides, and state which angle of triangle ABC equals angle Y.",
-    answer: "Triangle XYZ is congruent to triangle CAB; angle A equals angle Y", accept: ["Correspondence: X touches XY = 10 and ZX = 8, so X matches C (C touches CA = 10 and BC = 8). Y touches XY = 10 and YZ = 14, so Y matches A (CA = 10 and AB = 14). Z matches B. Statement: triangle XYZ is congruent to triangle CAB. Verification: XY = CA = 10; YZ = AB = 14; ZX = BC = 8. The angle equal to angle Y (63 degrees) is angle A", "XYZ ≅ CAB"],
+      "Triangle XYZ has XY = 10, YZ = 14, ZX = 8, and angle Y = 63 degrees. Triangle ABC has AB = 14, BC = 8, CA = 10, and angle A = 63 degrees. Determine the correspondence, write the congruence statement, and state which angle of triangle ABC equals angle Y.",
+    answer: "XYZ ≅ CAB; angle A equals angle Y", accept: ["XYZ ≅ CAB; angle A", "XYZ ≅ CAB; angle A equals angle Y"],
     hints: ["", "", ""],
   },
 ];

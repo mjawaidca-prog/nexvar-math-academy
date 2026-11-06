@@ -19,6 +19,7 @@ export const G5U08L2_TEACHING = {
     choices: [
       "Because the parentheses force the addition to happen before the multiplication, so a different pair of numbers gets multiplied",
       "Because expressions with parentheses are always bigger",
+      "Because multiplication is always done before addition, and parentheses cannot change that",
     ],
     answer: "Because the parentheses force the addition to happen before the multiplication, so a different pair of numbers gets multiplied",
   },
@@ -78,15 +79,15 @@ export const G5U08L2_ITEMS: PracticeItem[] = [
   },
   {
     n: 5, type: "mc",
-    question: "What is the value of (2 + 5) x 3?",
-    choices: ["12", "21", "17", "11"], answer: "21",
+    question: "What is the value of (3 + 4) x 2?",
+    choices: ["10", "14", "11", "24"], answer: "14",
     hints: [
       "Do the parentheses change which operation happens first?",
-      "C is the value WITHOUT the group (2 + 15). The group must be worth 7 - multiply 7 by 3.",
-      "Compute (2 + 5), then x 3. That result is the answer choice.",
+      "C is the value WITHOUT the group (3 + 8). The group must be worth 7 - multiply 7 by 2.",
+      "Compute (3 + 4), then x 2. That result is the answer choice.",
     ],
     wrongFeedback:
-      "C) 17 is 2 + 5 x 3 - that ignores the parentheses. Group first: 7 x 3 = 21.",
+      "C) 11 is 3 + 4 x 2 - that ignores the parentheses. Group first: 7 x 2 = 14.",
   },
   {
     n: 6, type: "mc",

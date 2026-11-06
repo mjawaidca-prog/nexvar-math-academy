@@ -13,8 +13,8 @@ export const G9U02_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 2, type: "short",
-    question: "Write 3³ × 3² as a single power, then evaluate it.",
-    answer: "3⁵ = 243", accept: ["3^5 = 243"],
+    question: "Write 5² × 5³ as a single power, then evaluate it.",
+    answer: "5⁵ = 3,125", accept: ["5^5 = 3125", "5⁵ = 3125", "5^5 = 3,125"],
     hints: ["", "", ""],
   },
   {
@@ -50,8 +50,8 @@ export const G9U02_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Ben writes 6⁰ = 0, saying: \"A zero exponent makes the answer zero.\" Find Ben's mistake and give the correct value of 6⁰.",
-    answer: "6⁰ = 1", accept: ["1", "Mistake: a zero exponent makes the value 1, not 0: 6³ ÷ 6³ = 6⁰ = 216/216 = 1"],
+      "Ben writes 3² × 3⁴ = 9⁶, saying: \"Multiply the bases and add the exponents.\" Find Ben's mistake and evaluate 3² × 3⁴ correctly.",
+    answer: "729", accept: ["Mistake: the base does NOT change in the product law - only the exponents add: 3² × 3⁴ = 3⁶ = 729", "3⁶ = 729", "3^6 = 729"],
     hints: ["", "", ""],
   },
   {

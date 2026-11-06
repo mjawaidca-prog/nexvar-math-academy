@@ -50,8 +50,8 @@ export const G5U11_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Ava finds the area of a rectangle that is 11 cm long and 3 cm wide. She writes: \"Area = 11 + 3 = 14 cm2.\" Find Ava's mistake and write the correct area.",
-    answer: "33 cm2", accept: ["Ava ADDED the sides instead of multiplying them. Area counts unit squares in rows: A = 11 x 3 = 33 cm2.", "33 cm²", "33"],
+      "Noah measures a rectangle that is 14 cm long and 7 cm wide. He writes: \"Perimeter = 14 + 7 = 21 cm.\" Find Noah's mistake and write the correct perimeter.",
+    answer: "42 cm", accept: ["Noah added only one length and one width - half the walk. Correct: P = 14 + 7 + 14 + 7 = 42 cm.", "42"],
     hints: ["", "", ""],
   },
   {

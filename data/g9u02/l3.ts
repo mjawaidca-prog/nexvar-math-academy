@@ -8,7 +8,7 @@ export const G9U02L3_VOCAB = [
   { term: "Power of 10", def: "10 raised to an integer exponent: 10⁴, 10⁰, 10⁻³. The exponent counts place-value steps from 1." },
   { term: "Place value", def: "the value of a digit's position: in 5,203 the 2 sits in the hundreds place, worth 2 × 10²." },
   { term: "Standard form", def: "an ordinary decimal number as usually written: 100,000 or 0.001 (as opposed to the power-of-10 form 10⁵ or 10⁻³)." },
-  { term: "Magnitude", def: "the size scale of a number, named by its power of 10: 8,500 has the magnitude of thousands (between 10³ and 10⁴)." },
+  { term: "Magnitude", def: "the size scale of a number, named by its power of 10: 6,200 has the magnitude of thousands (between 10³ and 10⁴)." },
 ];
 
 export const G9U02L3_TEACHING = {
@@ -19,6 +19,7 @@ export const G9U02L3_TEACHING = {
     choices: [
       "Because the negative exponent signals a reciprocal: 10⁻³ = 1/10³ = 1/1000 = 0.001 - a small positive decimal",
       "Because you move the negative sign in front",
+      "Because a negative exponent moves the decimal point right instead of left",
     ],
     answer: "Because the negative exponent signals a reciprocal: 10⁻³ = 1/10³ = 1/1000 = 0.001 - a small positive decimal",
   },
@@ -78,15 +79,15 @@ export const G9U02L3_ITEMS: PracticeItem[] = [
   },
   {
     n: 5, type: "short",
-    question: "One millimetre is 10⁻³ of a metre. Express 10⁻³ m as a decimal number of metres.",
-    answer: "0.001 m", accept: ["0.001"],
+    question: "A human hair is about 10⁻⁴ m thick. Express 10⁻⁴ m as a decimal number of metres.",
+    answer: "0.0001 m", accept: ["0.0001"],
     hints: [
-      "Where does 10⁻³ sit on the ladder - above or below 1?",
-      "10⁻³ = 1/1000.",
-      "One thousandth of a metre is 0.001 m.",
+      "Where does 10⁻⁴ sit on the ladder - above or below 1?",
+      "10⁻⁴ = 1/10,000.",
+      "One ten-thousandth of a metre is 0.0001 m.",
     ],
     wrongFeedback:
-      "Use the ladder: 10⁻³ = 1/1000 = 0.001. 'Milli-' means thousandth - the two must agree.",
+      "Use the ladder: 10⁻⁴ = 1/10,000 = 0.0001. A hair's width is about a tenth of a millimetre - the two must agree.",
   },
   {
     n: 6, type: "short",
@@ -115,33 +116,41 @@ export const G9U02L3_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Dev says: \"10⁻² = -100, because the exponent is negative so the answer is negative, and 10² = 100.\" Find Dev's two mistakes and give the correct value.",
-    answer: "Mistake 1: a negative exponent means reciprocal, not a negative result. Mistake 2: the value is the reciprocal of 100, not 100 itself. 10⁻² = 1/100 = 0.01", accept: ["10⁻² = 0.01", "10^-2 = 0.01"],
+      "Dev says: \"10⁻⁵ = -100,000, because the exponent is negative so the answer is negative, and 10⁵ = 100,000.\" Find Dev's two mistakes and give the correct value.",
+    answer: "10⁻⁵ = 0.00001", accept: ["10^-5 = 0.00001", "10⁻⁵ = 1/100,000 = 0.00001", "Mistake 1: a negative exponent means reciprocal, not a negative result. Mistake 2: the value is the reciprocal of 100,000, not 100,000 itself. 10⁻⁵ = 1/100,000 = 0.00001"],
     hints: [
-      "Check Dev against the ladder: what is the rung just below 10⁰?",
-      "Rungs: 100, 10, 1, 0.1, 0.01 - no negatives appear.",
-      "10⁻² = 1/10² = 0.01; two separate slips (sign, and size) to name.",
+      "Check Dev against the ladder: what is the rung five steps below 10⁰?",
+      "Rungs: 1, 0.1, 0.01, 0.001, 0.0001, 0.00001 - no negatives appear.",
+      "10⁻⁵ = 1/10⁵ = 0.00001; two separate slips (sign, and size) to name.",
     ],
     wrongFeedback:
-      "Dev got 10² right and then attached a minus sign to it. The negative exponent instructs you to FLIP: 1/10². Powers of a positive base are always positive - check the ladder.",
+      "Dev got 10⁵ right and then attached a minus sign to it. The negative exponent instructs you to FLIP: 1/10⁵. Powers of a positive base are always positive - check the ladder.",
   },
   {
     n: 9, type: "short",
-    question: "Between which two consecutive powers of 10 does 8,500 lie?",
-    answer: "Between 10³ (= 1,000) and 10⁴ (= 10,000)", accept: ["10³ and 10⁴", "10^3 and 10^4", "Between 10^3 and 10^4"],
+    question: "Between which two consecutive powers of 10 does 47,500 lie?",
+    answer: "Between 10⁴ (= 10,000) and 10⁵ (= 100,000)", accept: ["10⁴ and 10⁵", "10^4 and 10^5", "Between 10^4 and 10^5"],
     hints: [
-      "Which power of 10 is just below 8,500? Just above?",
-      "8,500 sits in the thousands: between 1,000 and 10,000.",
-      "Those are 10³ and 10⁴.",
+      "Which power of 10 is just below 47,500? Just above?",
+      "47,500 sits in the ten-thousands: between 10,000 and 100,000.",
+      "Those are 10⁴ and 10⁵.",
     ],
     wrongFeedback:
-      "Find the powers bracketing the number: 1,000 ≤ 8,500 < 10,000. The exponent of the lower bracket is the count of digits minus one (4 digits -> 10³).",
+      "Find the powers bracketing the number: 10,000 ≤ 47,500 < 100,000. The exponent of the lower bracket is the count of digits minus one (5 digits -> 10⁴).",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "Write 5,203 in expanded form using powers of 10.",
     answer: "5 × 10³ + 2 × 10² + 0 × 10¹ + 3 × 10⁰", accept: ["5 x 10^3 + 2 x 10^2 + 0 x 10^1 + 3 x 10^0", "5 × 10³ + 2 × 10² + 3 × 10⁰"],
+    visual: {
+      kind: "placeValue",
+      variant: "values",
+      number: "5,203",
+      showExpanded: true,
+      caption:
+        "5,203 in the place-value chart: 5 in the thousands place, 2 in the hundreds, 0 in the tens, 3 in the ones — the expanded strip shows what each digit is worth. Your job is to name each place as a power of 10 and write the four terms.",
+    },
     hints: [
       "Name each digit's place, left to right.",
       "5 -> thousands (10³), 2 -> hundreds (10²), 0 -> tens (10¹), 3 -> ones (10⁰).",

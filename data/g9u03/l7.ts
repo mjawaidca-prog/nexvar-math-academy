@@ -19,6 +19,7 @@ export const G9U03L7_TEACHING = {
     choices: [
       "Product-sum only applies to a trinomial whose x^2 coefficient is 1. Removing the GCF of 3 first produced exactly that form inside the bracket",
       "Because 3 is a prime number",
+      "Because product-sum works on any trinomial once the terms are in descending order",
     ],
     answer: "Product-sum only applies to a trinomial whose x^2 coefficient is 1. Removing the GCF of 3 first produced exactly that form inside the bracket",
   },
@@ -37,6 +38,8 @@ export const G9U03L7_ITEMS: PracticeItem[] = [
       "Groups: (3x^2, 2x^2), (-x, 5x), (4, -6).",
       "Group sums: 5x^2; 4x; -2. Assemble in descending order.",
     ],
+    wrongFeedback:
+      "Combine like terms: 3x^2 + 2x^2 = 5x^2; -x + 5x = 4x; 4 - 6 = -2: 5x^2 + 4x - 2.",
   },
   {
     n: 2, type: "short",
@@ -47,6 +50,8 @@ export const G9U03L7_ITEMS: PracticeItem[] = [
       "Flipped: -2x^2 + x - 4. Note -(-x) = +x.",
       "Group sums: 4x^2; 3x + x = 4x; -1 - 4 = -5. Assemble.",
     ],
+    wrongFeedback:
+      "Flip the subtracted bracket first: -(2x^2 - x + 4) = -2x^2 + x - 4. Then 6x^2 - 2x^2 = 4x^2, 3x + x = 4x, -1 - 4 = -5: 4x^2 + 4x - 5.",
   },
   {
     n: 3, type: "short",
@@ -57,6 +62,8 @@ export const G9U03L7_ITEMS: PracticeItem[] = [
       "Products: -2x·3x^2; -2x·(-x); -2x·5. The middle one is negative x negative.",
       "Products: -6x^3; +2x^2; -10x. Assemble in descending order.",
     ],
+    wrongFeedback:
+      "Distribute -2x to all three terms: -6x^3, +2x^2 (negative · negative), -10x: -6x^3 + 2x^2 - 10x.",
   },
   {
     n: 4, type: "mc",
@@ -67,6 +74,8 @@ export const G9U03L7_ITEMS: PracticeItem[] = [
       "Cells: x^2, -6x, +6x, -36. The x-cells are opposites.",
       "The x-cells cancel to 0 and the constant is -36. Find the option with no x-term and constant -36 (this is the difference-of-squares pattern inside an expansion).",
     ],
+    wrongFeedback:
+      "This is a difference of squares in reverse: (x + 6)(x - 6) = x^2 - 36 - the middle terms +6x and -6x cancel.",
   },
   {
     n: 5, type: "short",
@@ -77,6 +86,8 @@ export const G9U03L7_ITEMS: PracticeItem[] = [
       "Cells: 2x·x; 2x·(-5); 3·x; 3·(-5).",
       "Cells: 2x^2; -10x; 3x; -15. The x-cells combine to -7x. Assemble.",
     ],
+    wrongFeedback:
+      "Cells: 2x^2, -10x, 3x, -15. The x-cells combine to -7x (not -13x - watch the signs): 2x^2 - 7x - 15.",
   },
   {
     n: 6, type: "short",
@@ -87,6 +98,8 @@ export const G9U03L7_ITEMS: PracticeItem[] = [
       "GCF is 5x. Divide each term by it.",
       "Quotients: 2x and 3. Write the product - then glance at the bracket: nothing more can come out.",
     ],
+    wrongFeedback:
+      "GCF(10, 15) = 5 with one shared x: 5x(2x + 3). Dividing 10x^2 by 5x gives 2x, and 15x by 5x gives 3.",
   },
   {
     n: 7, type: "short",
@@ -97,36 +110,42 @@ export const G9U03L7_ITEMS: PracticeItem[] = [
       "Pairs for 20: (1, 20), (2, 10), (4, 5). With opposite signs, which pair differs by exactly 1?",
       "5 and 4: make the 5 negative, the 4 positive: sum -5 + 4 = -1. Write the two binomials.",
     ],
+    wrongFeedback:
+      "Product -20, sum -1: opposite signs, larger constant negative - -5 and +4: (x - 5)(x + 4). Expand to check: x^2 - x - 20 ✓.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Noah expands (x - 2)(x^2 + 3x + 1) and gets x^3 + x^2 + 7x - 2. Expand carefully yourself, find his error, and give the correct expansion.",
-    answer: "The correct expansion is x^3 + x^2 - 5x - 2. Noah's x-group is wrong: the six cells are x^3, 3x^2, x, -2x^2, -6x, -2. The x-cells are x and -2 · 3x = -6x, which combine to -5x. Noah effectively added +6x instead of -6x - he dropped the negative sign on the -2 row's middle product.",
+    answer: "x^3 + x^2 - 5x - 2",
     accept: ["x^3 + x^2 - 5x - 2"],
     hints: [
       "Don't trust Noah's grouping - rebuild all six cells yourself, row by row: the x-row, then the -2-row.",
       "x-row: x^3, 3x^2, x. -2-row: -2x^2, -6x, -2. Compare your cells with Noah's result degree by degree: x^3 matches, x^2 group 3 - 2 = 1 matches, constant -2 matches - only the x-group disagrees.",
       "x-group: 1x + (-6x) = -5x, not +7x. State the dropped-sign error and assemble the corrected expansion.",
     ],
+    wrongFeedback:
+      "Rebuild all six cells: x-row x^3, 3x^2, x; -2-row -2x^2, -6x, -2. The x-group is x - 6x = -5x - Noah dropped the negative sign on the -2 row's middle product.",
   },
   {
     n: 9, type: "short",
     question: "The area of a rectangular banner is x^2 + 11x + 30 square units. (a) Factor the area to find expressions for the banner's length and width. (b) If x = 4, find the actual area, and confirm it using your factored form.",
     answer: "(a) (x + 5) and (x + 6) units. (b) Area = 4^2 + 11·4 + 30 = 16 + 44 + 30 = 90 square units; factored check: (4 + 5)(4 + 6) = 9 · 10 = 90.",
-    accept: ["(a) (x + 5)(x + 6) (b) 90 square units"],
+    accept: ["(a) (x + 5)(x + 6) (b) 90 square units", "(x + 5)(x + 6); area 90"],
     hints: [
       "Part (a) is product-sum on the area: product 30, sum 11. Part (b) evaluates BOTH forms at x = 4 - they must agree.",
       "Pairs of 30: (1, 30), (2, 15), (3, 10), (5, 6). The last pair sums to 11.",
       "Sides: the binomials with constants 5 and 6. At x = 4 they become 9 and 10; 9 · 10 = 90, matching the direct evaluation 16 + 44 + 30. Assemble both parts.",
     ],
+    wrongFeedback:
+      "Part (a): pairs of 30 adding to 11 are 5 and 6, so the sides are (x + 5) and (x + 6). Part (b): substitute x = 4 into the original: 16 + 44 + 30 = 90 square units.",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "(a) By expanding, determine whether (x + 3)(x - 7) and x^2 - 4x - 21 are equivalent. (b) A classmate claims the factored form of x^2 - 4x - 21 is (x - 3)(x + 7). Refute or accept the claim, with evidence.",
-    answer: "(a) Equivalent: (x + 3)(x - 7) = x^2 - 7x + 3x - 21 = x^2 - 4x - 21. (b) Refuted: (x - 3)(x + 7) expands to x^2 + 7x - 3x - 21 = x^2 + 4x - 21, which is not x^2 - 4x - 21. The classmate's constants multiply to -21 but sum to +4, not -4. The correct factored form is (x + 3)(x - 7), as part (a) proved.",
-    accept: ["(a) Equivalent (b) Refuted - correct form (x + 3)(x - 7)"],
+    answer: "(a) Equivalent (b) Refuted - correct form (x + 3)(x - 7)",
+    accept: ["(a) Equivalent (b) Refuted - correct form (x + 3)(x - 7)", "(a) Yes (b) No - it is (x + 3)(x - 7)"],
     hints: [
       "Both parts are settled the same way: expand the claim and compare, term by term, with the target.",
       "Part (a) cells: x^2, -7x, 3x, -21. Part (b) cells: x^2, 7x, -3x, -21. The two expansions differ only in the x-group's sign - that is the whole story.",

@@ -1,5 +1,6 @@
 // Lesson U05 L1 - transcribed from curriculum/content/U05-L1-ratios-comparing-two-quantities.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const U05L1_GOAL =
   "I can write a ratio to compare two quantities - part to part and part to whole - and I know the order of the numbers matters, because each number stands for a named quantity.";
@@ -13,7 +14,7 @@ export const U05L1_VOCAB = [
 
 export const U05L1_TEACHING = {
   workedExample:
-    "A fruit bowl holds 4 apples and 6 oranges. Step 1: Name what is being compared, in order: apples first, oranges second. Step 2: The ratio of apples to oranges is 4 : 6. Step 3: Swap the order and the meaning changes: oranges to apples is 6 : 4 - a different ratio. On the double number line, one line is marked 0, 4 (apples) and the other 0, 6 (oranges) - same starting point, different counts, so the comparison is visible. A ratio is not two loose numbers: each term stands for a named quantity, in a named order.",
+    "A fruit bowl holds 4 apples and 6 oranges. Step 1: Name what is being compared, in order: apples first, oranges second. Step 2: The ratio of apples to oranges is 4 : 6. Step 3: Swap the order and the meaning changes: oranges to apples is 6 : 4 - a different ratio. A ratio is not two loose numbers: each term stands for a named quantity, in a named order.",
   selfExplanation: {
     prompt: "In the ratio 4 : 6 for this fruit bowl, what does the 4 stand for?",
     choices: [
@@ -25,18 +26,34 @@ export const U05L1_TEACHING = {
   paired: "A class has 5 boys and 7 girls. Write the ratio of boys to girls -> 5 : 7",
   faded:
     "\"There are 2 cats and 9 dogs. The ratio of cats to dogs is ___ : ___\" -> 2 : 9",
+  visuals: {
+    workedExample: {
+      kind: "doubleLine",
+      top: { label: "apples", max: 8, marks: [{ value: 0, text: "0" }, { value: 4, text: "4" }] },
+      bottom: { label: "oranges", max: 8, marks: [{ value: 0, text: "0" }, { value: 6, text: "6" }] },
+      caption: "One line counts apples, the other oranges. Both start at 0 — the order you name them in is the ratio: apples to oranges is 4 : 6.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "doubleLine",
+      top: { label: "boys", max: 8, marks: [{ value: 0, text: "0" }, { value: 5, text: "5" }] },
+      bottom: { label: "girls", max: 8, marks: [{ value: 0, text: "0" }, { value: 7, text: "7" }] },
+      caption: "Boys first, girls second: 5 : 7.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const U05L1_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "A box holds 7 pens and 3 pencils. Write the ratio of pens to pencils.",
-    answer: "7 : 3", accept: ["7:3"],
+    question: "A box holds 7 pens and 3 pencils. One pen is taken out. Write the ratio of pens to pencils now.",
+    answer: "6 : 3", accept: ["6:3"],
     hints: [
-      "Which quantity is named first in the question?",
-      "Count from the ratio table: pens 7, pencils 3 - write the named-first count first.",
-      "Pens are named first and there are 7; pencils second, 3. Pens to pencils = 7 : 3.",
+      "Which count changed when the pen was taken out?",
+      "Pens are named first: there were 7, and 1 was taken out. Pencils are unchanged.",
+      "Pens now 6, pencils 3: 6 : 3.",
     ],
+    wrongFeedback:
+      "Only the pen count changed: 7 - 1 = 6 pens, while the pencils stayed at 3. Pens to pencils = 6 : 3. An answer of 7 : 3 has kept the count from before the pen was taken out.",
   },
   {
     n: 2, type: "short",
@@ -47,6 +64,8 @@ export const U05L1_ITEMS: PracticeItem[] = [
       "Pencils are named first this time; find the pencil count in the table.",
       "Pencils first (3), pens second (7): 3 : 7. Order changes the ratio.",
     ],
+    wrongFeedback:
+      "The counts did not change - the order did. Pencils are named first this time, so the pencil count leads: 3 : 7. A ratio's first term is always the quantity named first.",
   },
   {
     n: 3, type: "mc",
@@ -69,6 +88,8 @@ export const U05L1_ITEMS: PracticeItem[] = [
       "The whole is all 15 flowers; the part is 6 tulips.",
       "Tulips to all flowers = 6 : 15.",
     ],
+    wrongFeedback:
+      "The second term of a part-to-whole ratio is the WHOLE group. Here the whole is all 15 flowers, so tulips to all flowers = 6 : 15. A second term of 9 has counted only the other flowers - a part, not the whole.",
   },
   {
     n: 5, type: "short",
@@ -79,6 +100,8 @@ export const U05L1_ITEMS: PracticeItem[] = [
       "Milk = 3 cups, flour = 2 cups.",
       "Milk first: 3 : 2.",
     ],
+    wrongFeedback:
+      "The question names milk first, even though the recipe lists flour first. Milk = 3 cups and flour = 2 cups, so milk to flour = 3 : 2. Take the order from the question, not from the list.",
   },
   {
     n: 6, type: "mc",
@@ -94,13 +117,15 @@ export const U05L1_ITEMS: PracticeItem[] = [
   },
   {
     n: 7, type: "short",
-    question: "On a shelf there are 6 square books and 4 round clocks. Write the ratio of square books to round clocks.",
+    question: "On a shelf there are 6 books and 4 clocks. Write the ratio of books to clocks.",
     answer: "6 : 4", accept: ["6:4"],
     hints: [
       "Name the first quantity and count it.",
       "Books 6, clocks 4, in the order named.",
       "6 : 4.",
     ],
+    wrongFeedback:
+      "Books are named first: 6 books, then 4 clocks, so the ratio is 6 : 4. The first term of a ratio is the count of the quantity named first.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
@@ -124,16 +149,26 @@ export const U05L1_ITEMS: PracticeItem[] = [
       "Whole = 4 + 6 = 10 counters; green = 6.",
       "Green to all = 6 : 10.",
     ],
+    wrongFeedback:
+      "Build the whole before you write the ratio: 4 + 6 = 10 counters in the bag. Green to all = 6 : 10. A second term of 4 or 6 has used a part where the whole belongs.",
+    visual: {
+      kind: "doubleLine",
+      top: { label: "green counters", max: 10, marks: [{ value: 0, text: "0" }, { value: 6, text: "6" }] },
+      bottom: { label: "all counters", max: 10, marks: [{ value: 0, text: "0" }, { value: 10, text: "10" }] },
+      caption: "Part on top, whole underneath: 6 of the 10 counters are green — 6 : 10.",
+    } satisfies VisualSpec,
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - part-to-part and part-to-whole",
     question:
-      "A parking lot has 12 cars and 8 trucks. Write (a) the ratio of cars to trucks, and (b) the ratio of trucks to all vehicles.",
-    answer: "(a) 12 : 8, (b) 8 : 20", accept: ["12 : 8 and 8 : 20", "(a) 12:8, (b) 8:20", "12:8, 8:20"],
+      "A parking lot has 12 cars and 8 trucks. Write (a) the ratio of cars to trucks, and (b) the ratio of trucks to all vehicles. Write your two ratios in order: cars to trucks first, then trucks to all vehicles.",
+    answer: "(a) 12 : 8, (b) 8 : 20", accept: ["12 : 8 and 8 : 20", "(a) 12:8, (b) 8:20", "12:8, 8:20", "12 : 8, 8 : 20"],
     hints: [
       "For (b), what is the whole, and how do you find it?",
       "Whole = 12 + 8 = 20 vehicles; trucks = 8.",
       "(a) Cars first, then trucks: 12 : 8. (b) Trucks to the whole 20: 8 : 20.",
     ],
+    wrongFeedback:
+      "Keep the two comparisons separate. (a) Cars to trucks is part to part: 12 : 8. (b) Trucks to ALL vehicles needs the whole first: 12 + 8 = 20, so 8 : 20. An answer of 8 : 12 in (b) has used another part where the whole belongs.",
   },
 ];

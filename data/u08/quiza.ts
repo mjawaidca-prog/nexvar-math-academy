@@ -57,8 +57,8 @@ export const U08_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 9, type: "short", gate: true, gateLabel: "Gate - prism volume",
-    question: "Find the volume of a right rectangular prism 9 cm long, 4 cm wide, and 5 cm high.",
-    answer: "180 cm3", accept: ["180 cm³", "180", "180 cubic cm"],
+    question: "Find the volume of a right rectangular prism 7 cm long, 4 cm wide, and 6 cm high.",
+    answer: "168 cm3", accept: ["168 cm³", "168", "168 cubic cm"],
     hints: ["", "", ""],
   },
   {

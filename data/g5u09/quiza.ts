@@ -7,8 +7,8 @@ import type { PracticeItem } from "../u04";
 export const G5U09_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "mc",
-    question: "How many lines of symmetry does a regular hexagon have?",
-    choices: ["3", "6", "2", "12"], answer: "6",
+    question: "How many lines of symmetry does a regular decagon (10 equal sides, 10 equal angles) have?",
+    choices: ["5", "10", "20", "6"], answer: "10",
     hints: ["", "", ""],
   },
   {

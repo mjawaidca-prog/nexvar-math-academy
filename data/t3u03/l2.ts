@@ -1,5 +1,6 @@
 // Lesson T3U03 L2 - transcribed from curriculum/content/T3U03-linear-measurement.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const T3U03L2_GOAL =
   "I can measure and calculate inside and outside diameters of pipes and tubes with a caliper, and I can find the midpoint of any length - decimals or fractions - and explain the strategy I used.";
@@ -19,12 +20,29 @@ export const T3U03L2_TEACHING = {
     choices: [
       "The diameter line crosses a wall on each side of the pipe",
       "Once for the inside and once for the outside",
+      "Because the caliper jaws measure the wall twice, once at each jaw",
     ],
     answer: "The diameter line crosses a wall on each side of the pipe",
   },
   paired: "A pipe has OD 5.0 cm and wall thickness 0.2 cm. Find the ID. -> 4.6 cm (5.0 - 2 x 0.2 = 5.0 - 0.4)",
   faded:
     "\"A copper tube has OD 2.2 cm and wall 0.15 cm. ID = 2.2 - 2 x ___ = 2.2 - 0.30 = ___ cm.\" -> 0.15; 1.90 cm",
+  visuals: {
+    workedExample: {
+      kind: "circle",
+      diameter: {
+        label: "OD = 8.4 cm"
+      },
+      caption: "The pipe's cross-section, with its outside diameter labelled: OD = 8.4 cm. A diameter line crosses wall, open space, wall — the 0.3 cm wall is crossed twice — so the inside diameter is 8.4 − 2 × 0.3 = 7.8 cm."
+    } satisfies VisualSpec,
+    paired: {
+      kind: "circle",
+      diameter: {
+        label: "OD = 5.0 cm"
+      },
+      caption: "This pipe's outside diameter is 5.0 cm, and its wall is 0.2 cm thick, crossed twice on any diameter line. Inside diameter: 5.0 − 2 × 0.2 = 4.6 cm."
+    } satisfies VisualSpec,
+  },
 };
 
 export const T3U03L2_ITEMS: PracticeItem[] = [
@@ -39,6 +57,13 @@ export const T3U03L2_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "The diameter line crosses TWO walls - one on each side. Subtract 0.4 twice: 10.2 - 0.8.",
+    visual: {
+      kind: "circle",
+      diameter: {
+        label: "OD = 10.2 cm"
+      },
+      caption: "The pipe's cross-section: outside diameter 10.2 cm. The wall, 0.4 cm thick, sits on both ends of the diameter line — the inside diameter, which is not labelled, is what remains between the two walls."
+    },
   },
   {
     n: 2, type: "short",
@@ -51,6 +76,13 @@ export const T3U03L2_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Going from ID to OD you ADD the walls back - both of them: 1.9 + 0.25 + 0.25.",
+    visual: {
+      kind: "circle",
+      diameter: {
+        label: "ID = 1.9 cm"
+      },
+      caption: "This circle is the hose's open inside: inside diameter 1.9 cm. The wall, 0.25 cm thick, goes back on at both ends of the line to rebuild the outside diameter — which is not labelled, because it is yours to find."
+    },
   },
   {
     n: 3, type: "mc",
@@ -75,6 +107,19 @@ export const T3U03L2_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Check by doubling: 7.2 x 2 = 14.4, not 15.4. Halving 15.4: half of 15 is 7.5, half of 0.4 is 0.2 - total 7.7.",
+    visual: {
+      kind: "numberLine",
+      min: -2,
+      max: 18,
+      step: 2,
+      start: 0,
+      bracket: {
+        from: 0,
+        to: 15.4,
+        label: "15.4 cm"
+      },
+      caption: "The dowel as a line, 15.4 centimetres from end to end. The midpoint is not marked — mark it yourself: the measurement from one end to the exact middle is what the question asks for."
+    },
   },
   {
     n: 5, type: "short",
@@ -87,6 +132,19 @@ export const T3U03L2_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "That halves only the 6 and drops the 1/2. Halve both parts: half of 6 is 3, half of 1/2 is 1/4.",
+    visual: {
+      kind: "numberLine",
+      min: -2,
+      max: 9,
+      step: 1,
+      start: 0,
+      bracket: {
+        from: 0,
+        to: 6.5,
+        label: "6 1/2 ft"
+      },
+      caption: "The shelf board as a line, 6 1/2 feet from end to end. The centre is not marked — the bracket's measurement from one end is yours to find. Halve the whole feet and the half foot separately."
+    },
   },
   {
     n: 6, type: "short",
@@ -111,13 +169,20 @@ export const T3U03L2_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "That is the full diameter - edge to edge. The centre is the MIDPOINT of that line: halve it.",
+    visual: {
+      kind: "circle",
+      diameter: {
+        label: "d = 1.44 m"
+      },
+      caption: "The table top, with its diameter labelled: 1.44 m, edge to edge through the centre. The centrepiece sits at the centre of this line — its distance from the edge, half the diameter, is not labelled."
+    },
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Priya closes a caliper around a pipe: it reads 7.6 cm. She reports, \"The inside diameter is 7.6 cm - the wall is only 0.3 cm, so it doesn't matter.\" Find her error and the correct inside diameter.",
-    answer: "She reported the OD as the ID. The wall counts twice: ID = 7.6 - 2 x 0.3 = 7.0 cm.",
-    accept: ["7.0 cm", "7 cm"],
+    answer: "7.0 cm",
+    accept: ["7.0 cm", "7 cm", "She reported the OD as the ID. The wall counts twice: ID = 7.6 - 2 x 0.3 = 7.0 cm."],
     hints: [
       "What did the caliper measure - and what did Priya claim it measured?",
       "Two different diameters are in play; the wall separates them, twice over.",
@@ -125,6 +190,13 @@ export const T3U03L2_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "'Thin' is not 'zero' - and 0.3 cm is the standard wall on real pipe; fittings are sized to tenths. Two walls: subtract 0.6 in total.",
+    visual: {
+      kind: "circle",
+      diameter: {
+        label: "OD = 7.6 cm"
+      },
+      caption: "What the caliper actually measured: the cross-section's outside diameter, 7.6 cm. Priya reported this number as the inside diameter — but the 0.3 cm wall crosses the line twice between the outside and the open inside."
+    },
   },
   {
     n: 9, type: "short",
@@ -137,11 +209,30 @@ export const T3U03L2_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Fitting is a comparison of the ROD's outside against the PIPE's inside: 4.4 > 4.2. The rod is 0.2 cm too wide.",
+    visual: {
+      kind: "numberLine",
+      min: 0,
+      max: 7,
+      step: 1,
+      points: [
+        {
+          value: 4.2,
+          label: "pipe ID = 4.2 cm",
+          tone: "a"
+        },
+        {
+          value: 4.4,
+          label: "rod OD = 4.4 cm",
+          tone: "b"
+        }
+      ],
+      caption: "The fit, as two points on one line: the pipe's inside space is 4.2 cm (tone a) and the rod's outside is 4.4 cm (tone b). A fit needs the rod's point to sit at or left of the pipe's point — compare the two positions and say whether the rod fits."
+    },
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "A board 9 3/4 in long must be cut into two equal pieces. State the midpoint measurement, and describe one strategy for finding it without a calculator.",
+      "A board 9 3/4 in long must be cut into two equal pieces. State the midpoint measurement.",
     answer: "4 7/8 in",
     accept: ["4 7/8 in - halve the parts: half of 9 is 4 1/2, half of 3/4 is 3/8, total 4 7/8", "4 7/8"],
     hints: [
@@ -151,5 +242,18 @@ export const T3U03L2_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "You halved the whole-number part twice-counted: 9 / 2 is 4 1/2, not 4, and the 3/4 still needs halving (3/8). 4 1/2 + 3/8 = 4 7/8. Check: double it - does it rebuild 9 3/4?",
+    visual: {
+      kind: "numberLine",
+      min: -2,
+      max: 12,
+      step: 1,
+      start: 0,
+      bracket: {
+        from: 0,
+        to: 9.75,
+        label: "9 3/4 in"
+      },
+      caption: "The board as a line, 9 3/4 inches from end to end. The midpoint is not marked — state its measurement, and describe a no-calculator strategy (halving the parts, or folding a string) that finds the same point."
+    },
   },
 ];

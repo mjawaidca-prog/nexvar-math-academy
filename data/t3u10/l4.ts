@@ -1,5 +1,6 @@
 // Lesson T3U10 L4 - transcribed from curriculum/content/T3U10-income.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const T3U10L4_GOAL =
   "I can take any pay situation from this unit - wage, salary, contract, commission, piecework, overtime, extras, deductions - choose the right model without being told which it is, and carry a paycheque all the way from schedule to net pay.";
@@ -18,12 +19,28 @@ export const T3U10L4_TEACHING = {
     choices: [
       "Every deduction line claims to follow a rule (rate x gross, or a stated flat amount), and each claim can be tested",
       "Payslips are usually wrong",
+      "Because the net pay line is always calculated correctly",
     ],
     answer: "Every deduction line claims to follow a rule (rate x gross, or a stated flat amount), and each claim can be tested",
   },
   paired: "Test this line: gross $720, EI at a given rate of 2% shown as $14.40. -> 0.02 x 720 = $14.40 -> the line is correct",
   faded:
     "\"Gross $720; tax at a given 10% = $72; CPP at a given 5% = $___; net with only these two deductions = 720 - (72 + ___) = $___\" -> 36; 36; 612",
+  visuals: {
+    workedExample: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 900],
+      axisLabels: { y: "Amount ($)" },
+      bars: [{ label: "Gross pay", value: 880, tone: "a" }, { label: "CPP — as shown", value: 40 }, { label: "EI — as shown", value: 17.6 }, { label: "Income tax — as shown", value: 88 }, { label: "Net pay — as shown", value: 734.4 }],
+      caption: "The payslip exactly as printed: gross pay $880, with CPP shown as $40, EI shown as $17.60 and income tax shown as $88, leaving net pay shown as $734.40. Checking each line against its given rate exposes the slip: 5% of $880 is $44, not $40, so the correct net pay is $730.40.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "ratioTable",
+      rowLabels: ["Gross pay ($)", "EI deduction ($)"],
+      columns: [{ top: "100", bottom: "2" }, { top: "720", bottom: "14.40" }],
+      caption: "Testing the payslip line: at the given rate of 2%, every $100 of gross pay loses $2 to EI. On $720 of gross pay the deduction is $14.40 — the line on the slip is correct.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const T3U10L4_ITEMS: PracticeItem[] = [
@@ -49,7 +66,7 @@ export const T3U10L4_ITEMS: PracticeItem[] = [
       "Set up 5.75 + 6.5 and add.",
     ],
     wrongFeedback:
-      "45 min = 0.75 h and 30 min = 0.5 h. A total of 12.75 h or 11.75 h means one shift's minutes were copied, not converted.",
+      "45 min = 0.75 h and 30 min = 0.5 h. A total of 11.75 h means both shifts' minutes were copied, not converted (5.45 + 6.30); 11.95 h or 12.05 h means one shift was copied.",
   },
   {
     n: 3, type: "short",
@@ -60,6 +77,13 @@ export const T3U10L4_ITEMS: PracticeItem[] = [
       "Salary model: yearly / periods, with 26 periods.",
       "Set up 46,800 / 26 and compute it.",
     ],
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Instalments", "Pay ($)"],
+      columns: [{ top: "1", bottom: "?" }, { top: "26", bottom: "46,800" }],
+      highlightCol: 0,
+      caption: "A $46,800 yearly salary split into 26 equal biweekly instalments. The highlighted column asks the pay in each single instalment.",
+    },
     wrongFeedback:
       "Biweekly = 26 payments. Dividing by 12 prices monthly pay; dividing by 24 assumes exactly two payments every month.",
   },
@@ -84,6 +108,13 @@ export const T3U10L4_ITEMS: PracticeItem[] = [
       "Rows: base 420; commission 0.05 x 7,400.",
       "Compute the commission row, then add the base.",
     ],
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Sales ($)", "Commission ($)"],
+      columns: [{ top: "100", bottom: "5" }, { top: "7,400", bottom: "?" }],
+      highlightCol: 1,
+      caption: "The commission rate: every $100 of sales earns $5 — that is what 5% means. The highlighted column asks the commission on $7,400 of sales; the gross pay then adds the given base wage of $420.",
+    },
     wrongFeedback:
       "$370 is the commission alone. Base wage + commission - both rows belong in the gross.",
   },
@@ -102,7 +133,7 @@ export const T3U10L4_ITEMS: PracticeItem[] = [
   {
     n: 7, type: "short",
     question: "State one advantage and one disadvantage of earning income by COMMISSION instead of by hourly wage.",
-    answer: "Advantage: earnings can grow with sales, so a strong seller can out-earn a fixed wage, and effort is rewarded directly. Disadvantage: income is unpredictable - a slow month can pay far less than a wage, with no guaranteed minimum from sales alone.",
+    answer: "Advantage: earnings can grow with sales, so a strong seller can out-earn a fixed wage, and effort is rewarded directly. Disadvantage: income is unpredictable - a slow month can pay far less than a wage, with no guaranteed minimum from sales alone.", accept: ["Can earn more, but pay is not guaranteed"],
     hints: [
       "Think of a month with almost no sales: what happens to each pay type?",
       "Commission rises and falls with sales; a wage depends on hours.",
@@ -113,28 +144,23 @@ export const T3U10L4_ITEMS: PracticeItem[] = [
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
-    question:
-      "A payslip shows: gross pay $880; CPP at a given rate of 5% shown as $40; EI at a given rate of 2% shown as $17.60; income tax at a given rate of 10% shown as $88; net pay shown as $734.40. Find the error and give the correct net pay.",
-    answer: "Correct net pay $730.40 - the CPP line should be $44, not $40", accept: ["The CPP line is wrong: 5% of 880 is $44, not $40. Correct deductions: 44 + 17.60 + 88 = $149.60. Correct net pay: 880 - 149.60 = $730.40.", "$730.40"],
-    hints: [
-      "Don't trust any line - test each percent line against the gross first.",
-      "Recompute: 0.05 x 880, 0.02 x 880, 0.10 x 880. One disagrees with the stub.",
-      "Rebuild: correct the faulty line, total the deductions, subtract from 880.",
-    ],
+    question: "A payslip shows: gross pay $950; CPP at a given rate of 5% shown as $40; EI at a given rate of 2% shown as $19.00; income tax at a given rate of 10% shown as $95; net pay shown as $796. Find the error and give the correct net pay.",
+    answer: "Correct net pay $788.50 - the CPP line should be $47.50, not $40", accept: ["The CPP line is wrong: 5% of 950 is $47.50, not $40. Correct deductions: 47.50 + 19.00 + 95 = $161.50. Correct net pay: 950 - 161.50 = $788.50.", "$788.50"],
+    hints: ["Don't trust any line - test each percent line against the gross first.", "Recompute: 0.05 x 950, 0.02 x 950, 0.10 x 950. One disagrees with the stub.", "Rebuild: correct the faulty line, total the deductions, subtract from 950."],
     wrongFeedback:
-      "The gate requires the faulty LINE named and the stub rebuilt. The printed net is consistent with the wrong CPP - checking only the final subtraction would miss the error entirely.",
+      "Check every line against its own rule: CPP at 5% of $950 is $47.50, not the $40 printed (the EI and tax lines check out). Correct deductions: 47.50 + 19.00 + 95 = $161.50; correct net pay: $950 - $161.50 = $788.50. The printed net was consistent with the wrong CPP line, which is why checking only the final subtraction misses it.",
   },
   {
     n: 9, type: "short",
-    question: "A worker earns $21/h and works 36 hours per week. Using a spreadsheet model (gross = rate x hours), she tests a raise to $22.50/h. How much MORE gross pay per week would the raise give her?",
-    answer: "$54 more per week", accept: ["$54", "Current 21 x 36 = 756; with raise 22.50 x 36 = 810; 810 - 756 = $54 more per week"],
+    question: "A worker earns $18/h and works 32 hours per week. Using a spreadsheet model (gross = rate x hours), she tests a raise to $19.50/h. How much MORE gross pay per week would the raise give her?",
+    answer: "$48 more per week", accept: ["$48", "Current 18 x 32 = 576; with raise 19.50 x 32 = 624; 624 - 576 = $48 more per week"],
     hints: [
       "The question wants a DIFFERENCE between two worlds. Build both.",
-      "Spreadsheet rows: 21 x 36 and 22.50 x 36.",
+      "Spreadsheet rows: 18 x 32 and 19.50 x 32.",
       "Compute both grosses, then subtract the smaller from the larger.",
     ],
     wrongFeedback:
-      "Compute BOTH weeks and subtract - the question asks for the GAIN, not the new gross. 810 alone answers a question that wasn't asked.",
+      "Compute BOTH weeks and subtract - the question asks for the GAIN, not the new gross. 624 alone answers a question that wasn't asked.",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",

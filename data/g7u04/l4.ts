@@ -1,5 +1,6 @@
 // Lesson G7U04 L4 - transcribed from curriculum/content/G7U04-L4-integer-clinic.md
 import type { PracticeItem } from "../u04";
+import type { G7U04LessonData } from "./index";
 
 export const G7U04L4_GOAL =
   "I can handle the problem types that hide integer operations: find a missing start, missing addend, or missing change using inverse operations; compare two integer expressions; and find the (always positive) distance between two positions.";
@@ -7,11 +8,11 @@ export const G7U04L4_GOAL =
 export const G7U04L4_VOCAB = [
   { term: "Unknown", def: "the missing value in a problem, written as a box or a letter, that the calculation must find." },
   { term: "Inverse operation", def: "the operation that undoes another: adding 14 undoes subtracting 14. Used to work backwards from a result." },
-  { term: "Difference", def: "the result of a subtraction; as a distance between two positions it is never negative." },
+  { term: "Difference", def: "the result of a subtraction, a - b — a signed number. When a problem asks for the distance between two positions, it wants the positive size of that difference, so a distance is never negative." },
   { term: "Net change", def: "the total combined change." },
 ];
 
-export const G7U04L4_TEACHING = {
+export const G7U04L4_TEACHING: G7U04LessonData["teaching"] = {
   workedExample:
     "After a drop of 14 degrees, the temperature is -9°C. What was the temperature before the drop? Step 1: Write what happened: (start) - 14 = -9. The start is the unknown. Step 2: Work backwards on the line: the drop moved LEFT 14. Undo it - move RIGHT 14 from the result: -9 + 14 = 5. Step 3: Check by running it forwards: 5 - 14 = -9. The start was 5°C. Counters confirm the check: 5 positives take away 14 - add 14 zero pairs, remove 14 positives - 9 negatives remain: -9. Say it plainly: to undo a move, make the opposite move from the result.",
   selfExplanation: {
@@ -19,13 +20,28 @@ export const G7U04L4_TEACHING = {
     choices: [
       "Adding is the inverse of subtracting - it reverses the move on the number line",
       "Answers to backwards problems are always positive",
+      "Because the drop of 14 is negative, so undoing it must be negative too",
     ],
     answer: "Adding is the inverse of subtracting - it reverses the move on the number line",
   },
   paired:
     "A balance fell to -$21 after a $35 withdrawal. What was the balance before? -> -21 + 35 = $14 (check: 14 - 35 = -21)",
   faded:
-    "\"x + (-17) = -6, so x = -6 + ___ = ___\" -> 17; 11",
+    "\"x + (-17) = -6. The + (-17) move dragged x DOWN by 17. Undo it: add ___ (the opposite of -17) to the result: x = -6 + 17 = ___. Check: 11 + (-17) = -6 ✓.\" -> +17; 11",
+  visuals: {
+    workedExample: {
+      kind: "numberLine", min: -12, max: 8,
+      points: [{ value: 5, label: "start: ?", tone: "attention" }, { value: -9, label: "after the drop: −9" }],
+      jumps: [{ from: 5, to: -9, label: "drop of 14", dashed: true }],
+      caption: "The drop moved LEFT 14 to reach −9. Undo it — move RIGHT 14 from −9 — and the start was 5°C.",
+    },
+    paired: {
+      kind: "numberLine", min: -25, max: 15,
+      points: [{ value: 14, label: "before: $14", tone: "result" }, { value: -21, label: "after: −$21" }],
+      jumps: [{ from: 14, to: -21, label: "withdrawal of $35", dashed: true }],
+      caption: "Undo the withdrawal: −21 + 35 = $14 before.",
+    },
+  },
 };
 
 export const G7U04L4_ITEMS: PracticeItem[] = [
@@ -38,6 +54,8 @@ export const G7U04L4_ITEMS: PracticeItem[] = [
       "On the line, stand at -15 and find the jump that lands on -4.",
       "-15 + 11 = -4, so the missing addend is 11.",
     ],
+    wrongFeedback:
+      "Work backwards from the result: stand at -15 and ask which jump lands on -4. The landing point is 11 units to the right of the start, so a positive 11 was added: -15 + 11 = -4.",
   },
   {
     n: 2, type: "short",
@@ -49,7 +67,7 @@ export const G7U04L4_ITEMS: PracticeItem[] = [
       "-30 + 18 = -12. Check: -12 - 18 = -30.",
     ],
     wrongFeedback:
-      "You know the END and the move - so run the line backwards. Undo a drop of 14 by moving right 14 from the result.",
+      "You know the END and the move - so run the line backwards. Undo a drop of 18 by moving right 18 from the result. -30 + 18 = -12. Check forwards: -12 - 18 = -30. ✓",
   },
   {
     n: 3, type: "mc",
@@ -72,6 +90,8 @@ export const G7U04L4_ITEMS: PracticeItem[] = [
       "Line: from 4, undo a rise of 23 by moving left 23.",
       "4 - 23 = -19°C. Check: -19 + 23 = 4.",
     ],
+    wrongFeedback:
+      "The start is the unknown here, so work backwards from the end. Undo a rise of 23 by moving left 23 from 4, so the overnight low was 4 - 23 = -19°C.",
   },
   {
     n: 5, type: "short",
@@ -82,6 +102,14 @@ export const G7U04L4_ITEMS: PracticeItem[] = [
       "Bracket the segment from -36 to -14 on the line and count the units.",
       "-14 - (-36) = -14 + 36 = 22 units.",
     ],
+    wrongFeedback:
+      "Count the gap in hops, not the signs: from -36 up to -14 is 22 hops along the line. As a subtraction that is higher minus lower, -14 - (-36) = -14 + 36, so the distance is 22.",
+    visual: {
+      kind: "numberLine", min: -40, max: -10, step: 5,
+      points: [{ value: -36, label: "−36" }, { value: -14, label: "−14" }],
+      bracket: { from: -36, to: -14, label: "distance: 22" },
+      caption: "From −36 to −14 is 22 units — distance is never negative.",
+    },
   },
   {
     n: 6, type: "mc",
@@ -92,6 +120,8 @@ export const G7U04L4_ITEMS: PracticeItem[] = [
       "-45 + 28: cancel 28 zero pairs, 17 negatives remain; then add 10 on the line.",
       "-45 + 28 = -17; -17 + 10 = -7.",
     ],
+    wrongFeedback:
+      "The tempting -63 subtracts 28 instead of rewriting the subtraction. First -45 - (-28) = -45 + 28 = -17, then add 10 on the line, so -45 - (-28) + 10 = -7.",
   },
   {
     n: 7, type: "short",
@@ -102,6 +132,8 @@ export const G7U04L4_ITEMS: PracticeItem[] = [
       "Positives: +7. Negatives: -12 + (-3) = -15. Combine the two groups on the line.",
       "-12 + 7 - 3 = -8 cm.",
     ],
+    wrongFeedback:
+      "Net change combines all three moves, signs included: positives total +7 and negatives total -12 + (-3) = -15. Combining the groups, -15 + 7 leaves 8 on the negative side, so the net change is -8 cm.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
@@ -114,7 +146,7 @@ export const G7U04L4_ITEMS: PracticeItem[] = [
       "From -20 to -6 is 14 units, so the distance is 14.",
     ],
     wrongFeedback:
-      "A distance is a count of units between two points, and counts are never negative. -14 describes the direction of travel from -6 to -20, not the size of the gap.",
+      "A distance is a count of units between two points, and counts are never negative. -14 describes the direction of travel from -6 to -20, not the size of the gap. From -20 to -6 is 14 units, so the distance is 14.",
   },
   {
     n: 9, type: "short",
@@ -125,6 +157,14 @@ export const G7U04L4_ITEMS: PracticeItem[] = [
       "On the line, bracket the segment from -33 up to -12 and count it.",
       "-12 - (-33) = -12 + 33 = 21 m.",
     ],
+    wrongFeedback:
+      "The change is end minus start, not the two positions added together. Count the gap in hops from -33 up to -12 - or write -12 - (-33) = -12 + 33 - so she rose 21 m.",
+    visual: {
+      kind: "numberLine", min: -35, max: -10, step: 5,
+      points: [{ value: -33, label: "start: −33 m" }, { value: -12, label: "now: −12 m" }],
+      bracket: { from: -33, to: -12, label: "rose 21 m" },
+      caption: "She rose from −33 m to −12 m: 21 m.",
+    },
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - combined context, two accounts compared",
@@ -136,5 +176,7 @@ export const G7U04L4_ITEMS: PracticeItem[] = [
       "Line work: A: -10 -> 35 -> 7. B: 5 -> -14 -> -2. Now bracket the gap between the two end points.",
       "A: -10 + 45 - 28 = 7. B: 5 - 19 + 12 = -2. Difference: 7 - (-2) = 9, so Account A ends $9 higher.",
     ],
+    wrongFeedback:
+      "Finish each account before comparing anything: A runs -10 + 45 - 28 = 7, and B runs 5 - 19 + 12 = -2. The gap between 7 and -2 is 7 - (-2) = 9, so Account A ends higher, by $9.",
   },
 ];

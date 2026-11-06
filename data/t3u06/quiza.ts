@@ -51,7 +51,7 @@ export const T3U06_QUIZA_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "A student writes: \"A square and a rectangle are always similar because all their angles are 90°.\" Find the error, and give a measured counterexample.",
-    answer: "Not always similar - angles matching is only one of the two conditions", accept: ["Angles matching is only one of the two conditions - the sides must also be in one ratio. Counterexample: a 2 cm x 2 cm square and a 2 cm x 6 cm rectangle: corresponding ratios 2/2 = 1 and 2/6 = 1/3 disagree, so they are not similar despite eight 90° angles.", "Angles-only error; e.g., 2x2 square vs 2x6 rectangle are not similar"],
+    answer: "Angles-only error - a 2 cm x 2 cm square and a 2 cm x 6 cm rectangle are not similar (2/2 = 1 but 2/6 = 1/3)", accept: ["Angles matching is only one of the two conditions - the sides must also be in one ratio. Counterexample: a 2 cm x 2 cm square and a 2 cm x 6 cm rectangle: corresponding ratios 2/2 = 1 and 2/6 = 1/3 disagree, so they are not similar despite eight 90° angles.", "Not always similar - angles matching is only one of the two conditions"],
     hints: ["", "", ""],
   },
   {
@@ -64,7 +64,7 @@ export const T3U06_QUIZA_ITEMS: PracticeItem[] = [
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "Two rectangular plots are similar. The smaller is 5 m by 7.5 m. The larger has a long side of 22.5 m. (a) Find the larger plot's short side. (b) A third plot measures 10 m by 15 m. Is it similar to the smaller plot? Show both ratios.",
-    answer: "(a) 15 m (b) Yes", accept: ["(a) 15 m (SF = 22.5/7.5 = 3; 5 x 3) (b) Yes - 5/10 = 0.5 and 7.5/15 = 0.5; ratios agree", "(a) 15 m (b) Yes, ratios agree"],
+    answer: "(a) 15 m (b) Yes - ratios agree (5/10 = 7.5/15 = 0.5)", accept: ["(a) 15 m (SF = 22.5/7.5 = 3; 5 x 3) (b) Yes - 5/10 = 0.5 and 7.5/15 = 0.5; ratios agree"],
     hints: ["", "", ""],
   },
 ];

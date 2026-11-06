@@ -43,8 +43,8 @@ export const U05_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 7, type: "mc",
-    question: "Which statement is a true proportion?",
-    choices: ["2/3 = 4/9", "5/6 = 10/12", "3/8 = 6/24", "4/5 = 12/20"], answer: "5/6 = 10/12",
+    question: "A bag holds 4 red counters and 6 blue counters. The ratio of red counters to all the counters in the bag is:",
+    choices: ["4 : 6", "4 : 10", "6 : 10", "10 : 4"], answer: "4 : 10",
     hints: ["", "", ""],
   },
   {
@@ -54,15 +54,15 @@ export const U05_QUIZA_ITEMS: PracticeItem[] = [
     hints: ["", "", ""],
   },
   {
-    n: 9, type: "short", gate: true, gateLabel: "Gate - percent of a number",
-    question: "Find 28% of 50.",
-    answer: "14", accept: ["14"],
+    n: 9, type: "short",
+    question: "Cyclist A rides 84 km in 3 hours. Cyclist B rides 100 km in 4 hours. Who is faster?",
+    answer: "Cyclist A", accept: ["A", "Cyclist A (28 km/h vs 25 km/h)"],
     hints: ["", "", ""],
   },
   {
-    n: 10, type: "short",
-    question: "Cyclist A rides 84 km in 3 hours. Cyclist B rides 100 km in 4 hours. Who is faster?",
-    answer: "Cyclist A", accept: ["A", "Cyclist A (28 km/h vs 25 km/h)"],
+    n: 10, type: "short", gate: true, gateLabel: "Gate - percent of a number",
+    question: "Find 28% of 50.",
+    answer: "14", accept: ["14"],
     hints: ["", "", ""],
   },
 ];

@@ -8,17 +8,19 @@ export const G9U02L1_VOCAB = [
   { term: "Base", def: "the number or variable being repeatedly multiplied: in (-3)⁴ the base is -3; in -3⁴ the base is 3 and the negative sign is applied afterwards." },
   { term: "Exponent (power)", def: "the small raised number counting the repeated factors: 2⁵ = 2×2×2×2×2." },
   { term: "Product of powers law", def: "a^m × a^n = a^(m+n): same base, multiply -> ADD the exponents." },
-  { term: "Power of a power law", def: "(a^m)^n = a^(mn): a power raised to a power -> MULTIPLY the exponents. (The quotient of powers law, a^m ÷ a^n = a^(m-n), is introduced in Chunk B.)" },
+  { term: "Power of a power law", def: "(a^m)^n = a^(mn): a power raised to a power -> MULTIPLY the exponents." },
+  { term: "Quotient of powers law", def: "a^m ÷ a^n = a^(m-n): same base, divide -> SUBTRACT the exponents, because dividing cancels that many factors." },
 ];
 
 export const G9U02L1_TEACHING = {
   workedExample:
-    "Simplify 2³ × 2² by expansion. Step 1: Expand each power: 2³ = 2×2×2 and 2² = 2×2. Step 2: Join them: (2×2×2) × (2×2) - that is five 2s multiplied: 2⁵. Step 3: Count: 3 factors + 2 factors = 5 factors. So 2³ × 2² = 2^(3+2) = 2⁵ = 32. Say it plainly: multiplying powers with the SAME base adds the exponents, because you are just joining two strings of the same factor. Then the parentheses investigation: the base of (-2)⁴ is -2 (the parentheses include the sign), so (-2)⁴ = (-2)(-2)(-2)(-2) = 16. In -2⁴ the base is 2 and the minus is applied last: -2⁴ = -(2×2×2×2) = -16. Same digits, different base, different answer.",
+    "Simplify 2³ × 2² by expansion. Step 1: Expand each power: 2³ = 2×2×2 and 2² = 2×2. Step 2: Join them: (2×2×2) × (2×2) - that is five 2s multiplied: 2⁵. Step 3: Count: 3 factors + 2 factors = 5 factors. So 2³ × 2² = 2^(3+2) = 2⁵ = 32. Say it plainly: multiplying powers with the SAME base adds the exponents, because you are just joining two strings of the same factor. Then the parentheses investigation: the base of (-2)⁴ is -2 (the parentheses include the sign), so (-2)⁴ = (-2)(-2)(-2)(-2) = 16. In -2⁴ the base is 2 and the minus is applied last: -2⁴ = -(2×2×2×2) = -16. Same digits, different base, different answer. Then the division check: 2⁵ ÷ 2² by expansion is (2×2×2×2×2) ÷ (2×2) — two 2s cancel, three survive: 2³. Dividing powers with the SAME base subtracts the exponents, because you are cancelling factors from the string.",
   selfExplanation: {
     prompt: "Why does 2³ × 2² = 2⁵ and not 2⁶?",
     choices: [
       "Because the factors join: 3 twos and 2 twos make 5 twos - exponents ADD when the base is multiplied",
       "Because 3 × 2 = 6",
+      "Because multiplying powers always multiplies everything, bases and exponents alike",
     ],
     answer: "Because the factors join: 3 twos and 2 twos make 5 twos - exponents ADD when the base is multiplied",
   },
@@ -30,15 +32,15 @@ export const G9U02L1_TEACHING = {
 export const G9U02L1_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "Write 2³ × 2² as a single power, then evaluate it.",
-    answer: "2⁵ = 32", accept: ["2^5 = 32", "32"],
+    question: "Write 3² × 3⁴ as a single power, then evaluate it.",
+    answer: "3⁶ = 729", accept: ["3^6 = 729"],
     hints: [
-      "How many 2s are in each power's expansion?",
-      "(2×2×2) joined with (2×2) - count the string.",
-      "Five 2s: 2⁵, and 2⁵ = 32.",
+      "How many 3s are in each power's expansion?",
+      "(3×3) joined with (3×3×3×3) - count the string.",
+      "Six 3s: 3⁶, and 3⁶ = 729.",
     ],
     wrongFeedback:
-      "Expand if unsure: (2×2×2)(2×2) is five 2s, not six. Multiplying powers ADDS exponents - multiplying them (3 × 2) is the power-of-a-power move.",
+      "Expand if unsure: (3×3)(3×3×3×3) is six 3s, not eight. Multiplying powers ADDS exponents - multiplying them (2 × 4) is the power-of-a-power move.",
   },
   {
     n: 2, type: "short",
@@ -67,7 +69,7 @@ export const G9U02L1_ITEMS: PracticeItem[] = [
   {
     n: 4, type: "short",
     question: "Simplify 7⁵ ÷ 7³ and evaluate.",
-    answer: "7² = 49", accept: ["7^2 = 49", "49"],
+    answer: "7² = 49", accept: ["7^2 = 49"],
     hints: [
       "Expand 7⁵ and cancel 7³ worth of factors.",
       "Five 7s, cancel three, two survive.",
@@ -78,27 +80,27 @@ export const G9U02L1_ITEMS: PracticeItem[] = [
   },
   {
     n: 5, type: "short",
-    question: "A bacterium population grows by a factor of 2³ in the morning and by a factor of 2² in the afternoon. Write the total growth factor as a single power and evaluate it.",
-    answer: "2³ × 2² = 2⁵ = 32", accept: ["2^5 = 32", "32 - the population is multiplied by 32 overall"],
+    question: "A bacterium population grows by a factor of 2² in the morning and by a factor of 2⁴ in the afternoon. Write the total growth factor as a single power and evaluate it.",
+    answer: "2² × 2⁴ = 2⁶ = 64", accept: ["2^6 = 64", "64 - the population is multiplied by 64 overall"],
     hints: [
       "Morning growth × afternoon growth - which operation joins growth factors?",
-      "2³ × 2² with the same base.",
-      "Add exponents: 2⁵ = 32 times the starting population.",
+      "2² × 2⁴ with the same base.",
+      "Add exponents: 2⁶ = 64 times the starting population.",
     ],
     wrongFeedback:
-      "Successive growth factors MULTIPLY. Same base 2, so the product law applies: add the exponents, then evaluate 2⁵.",
+      "Successive growth factors MULTIPLY. Same base 2, so the product law applies: add the exponents, then evaluate 2⁶.",
   },
   {
     n: 6, type: "short",
-    question: "Evaluate (-2)⁴ and -2⁴.",
-    answer: "(-2)⁴ = 16; -2⁴ = -16", accept: ["(-2)^4 = 16; -2^4 = -16", "16; -16"],
+    question: "Evaluate (-3)⁴ and -3⁴.",
+    answer: "(-3)⁴ = 81; -3⁴ = -81", accept: ["(-3)^4 = 81; -3^4 = -81", "81; -81"],
     hints: [
       "In each expression, what is the base - read the parentheses.",
-      "(-2)⁴ has four (-2) factors (two negatives pair to positive, twice); -2⁴ has four 2s with a minus held outside.",
-      "4 × 4 = 16 for the pairs; the second answer is -16.",
+      "(-3)⁴ has four (-3) factors (two negatives pair to positive, twice); -3⁴ has four 3s with a minus held outside.",
+      "9 × 9 = 81 for the pairs; the second answer is -81.",
     ],
     wrongFeedback:
-      "In (-2)⁴ the base is -2: four negative factors multiply to a positive. In -2⁴ the base is 2 and the negative applies to the finished power: -(16).",
+      "In (-3)⁴ the base is -3: four negative factors multiply to a positive. In -3⁴ the base is 3 and the negative applies to the finished power: -(81).",
   },
   {
     n: 7, type: "mc",
@@ -116,7 +118,7 @@ export const G9U02L1_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Sam simplifies 2³ × 2⁴ as 2¹², saying: \"When you multiply powers, you multiply the exponents.\" Find Sam's mistake and simplify correctly.",
-    answer: "Mistake: multiplying exponents belongs to a power of a power. For a product with the same base, ADD: 2³ × 2⁴ = 2⁷ = 128", accept: ["2⁷ = 128", "2^7 = 128"],
+    answer: "2⁷ = 128", accept: ["2^7 = 128", "Mistake: multiplying exponents belongs to a power of a power. For a product with the same base, ADD: 2³ × 2⁴ = 2⁷ = 128"],
     hints: [
       "Check Sam's way with plain numbers: what are 2³ and 2⁴ worth?",
       "8 × 16 = 128 - is 128 equal to 2¹² = 4,096?",

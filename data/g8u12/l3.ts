@@ -19,6 +19,7 @@ export const G8U12L3_TEACHING = {
     choices: [
       "The A tile was drawn first and kept out, so it cannot be drawn again",
       "Pairs with matching letters are never allowed in probability",
+      "Because the sample space only allows pairs of different outcomes",
     ],
     answer: "The A tile was drawn first and kept out, so it cannot be drawn again",
   },
@@ -43,10 +44,10 @@ export const G8U12L3_ITEMS: PracticeItem[] = [
   },
   {
     n: 2, type: "short",
-    question: "Tiles A, B, E, D are drawn two at a time without replacement (the L3 model). Find P(A first, then E).",
+    question: "Tiles A, B, C, E are drawn two at a time without replacement. Find P(A first, then E).",
     answer: "1/12", accept: ["1/12 (12 ordered outcomes; (A,E) is 1 of them)"],
     hints: [
-      "Find the size of the sample space first (from this lesson's model of the same tiles).",
+      "Find the size of the sample space first: 4 tiles, then how many remain for the second draw?",
       "The event is one specific ordered pair: A first, E second. How many outcomes match BOTH conditions?",
       "1 favourable outcome out of the 12 in the list - write it as a fraction.",
     ],
@@ -139,7 +140,7 @@ export const G8U12L3_ITEMS: PracticeItem[] = [
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
-    question: "A small deck has 5 cards: two kings (K1, K2) and three queens (Q1, Q2, Q3). Two cards are drawn without replacement. Model the sample space and find P(the two cards are one king and one queen, in any order). Show your counting.",
+    question: "A small deck has 5 cards: two kings (K1, K2) and three queens (Q1, Q2, Q3). Two cards are drawn without replacement. Find P(the two cards are one king and one queen, in any order).",
     answer: "3/5", accept: ["3/5. Total ordered outcomes: 5 x 4 = 20. King-then-queen: 2 x 3 = 6 outcomes. Queen-then-king: 3 x 2 = 6 outcomes. Favourable = 6 + 6 = 12. P = 12/20 = 3/5.", "12/20"],
     hints: [
       "Total first: 5 cards, second draw has 4 remaining - total ordered outcomes?",

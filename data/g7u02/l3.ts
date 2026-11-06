@@ -18,7 +18,8 @@ export const G7U02L3_TEACHING = {
     prompt: "Placing the quotient's point before dividing helps because...",
     choices: [
       "It guarantees every quotient digit lands in the same place value as the dividend digit it came from",
-      "It is a lucky ritual",
+      "Because the dividend's point is easier to see than the quotient's",
+      "Because the quotient's digits have to be written from right to left",
     ],
     answer: "It guarantees every quotient digit lands in the same place value as the dividend digit it came from",
   },
@@ -30,33 +31,39 @@ export const G7U02L3_TEACHING = {
 export const G7U02L3_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "8.4 / 2 = ___",
-    answer: "4.2",
+    question: "8.8 / 2 = ___",
+    answer: "4.4",
     hints: [
-      "Estimate: half of 8.4 is a bit more than...?",
+      "Estimate: half of 8.8 is a bit more than...?",
       "Put the quotient's point above the dividend's, then divide place by place: ones, then tenths.",
-      "8 / 2 = 4 ones; 4 tenths / 2 = 2 tenths -> 4.2. Check: 4.2 x 2 = 8.4.",
+      "8 / 2 = 4 ones; 8 tenths / 2 = 4 tenths -> 4.4. Check: 4.4 x 2 = 8.8.",
     ],
+    wrongFeedback:
+      "Place the quotient's point above the dividend's first, then divide place by place: 8 ones / 2 = 4 ones and 8 tenths / 2 = 4 tenths. The quotient is 4.4 - and the check agrees: 4.4 x 2 = 8.8.",
   },
   {
     n: 2, type: "short",
-    question: "7.65 / 3 = ___",
-    answer: "2.55",
+    question: "8.55 / 3 = ___",
+    answer: "2.85",
     hints: [
-      "Estimate: 7.65 / 3 is between 2 and 3 - nearer which?",
-      "Point up first. 7 / 3 = 2 r1; carry the 1 one as 10 tenths: 16 tenths / 3 = 5 r1; 15 hundredths / 3 = 5.",
-      "2.55. Check: 2.55 x 3 = 7.65.",
+      "Estimate: 8.55 / 3 is between 2 and 3 - nearer which end?",
+      "Point up first. 8 / 3 = 2 r2; carry the 2 ones as 20 tenths: 25 tenths / 3 = 8 r1; 15 hundredths / 3 = 5.",
+      "2.85. Check: 2.85 x 3 = 8.55.",
     ],
+    wrongFeedback:
+      "Point up first, then divide down the places, carrying remainders into the next place: 8 / 3 = 2 r2; 25 tenths / 3 = 8 r1; 15 hundredths / 3 = 5. The quotient is 2.85 - check: 2.85 x 3 = 8.55.",
   },
   {
     n: 3, type: "mc",
-    question: "9.6 / 4 =",
-    choices: ["2.4", "24", "0.24", "4.2"], answer: "2.4",
+    question: "12.6 / 3 =",
+    choices: ["4.2", "42", "0.42", "3.4"], answer: "4.2",
     hints: [
-      "Estimate first: 9.6 / 4 is a bit more than 8 / 4 = 2. Which options does that kill?",
-      "Only one option sits between 2 and 3. Confirm with the check: 2.4 x 4 = 9.6.",
-      "2.4. (24 forgot the point; 0.24 added a place; 4.2 belongs to a different problem.)",
+      "Estimate first: 12.6 / 3 is a bit more than 12 / 3 = 4. Which options does that kill?",
+      "Only one option sits between 4 and 5. Confirm with the check: 4.2 x 3 = 12.6.",
+      "4.2. (42 forgot the point; 0.42 added a place; 3.4 reverses the digits.)",
     ],
+    wrongFeedback:
+      "Estimate first: 12.6 / 3 must be a little more than 12 / 3 = 4, which kills 42 and 0.42 immediately. Divide place by place - 12 / 3 = 4, 6 tenths / 3 = 2 tenths - for 4.2. Check: 4.2 x 3 = 12.6.",
   },
   {
     n: 4, type: "short",
@@ -79,6 +86,8 @@ export const G7U02L3_ITEMS: PracticeItem[] = [
       "Point up: 22 / 5 = 4 r2; 25 tenths / 5 = 5.",
       "4.5 L. Check: 4.5 x 5 = 22.5.",
     ],
+    wrongFeedback:
+      "Equal shares mean division, with the point placed before you start: 22 / 5 = 4 r2, then the remainder joins the tenths - 25 tenths / 5 = 5. Each jug gets 4.5 L; check: 4.5 x 5 = 22.5.",
   },
   {
     n: 6, type: "short",
@@ -89,11 +98,13 @@ export const G7U02L3_ITEMS: PracticeItem[] = [
       "Point up: 0 ones; 9 tenths / 8 = 1 r1; 16 hundredths / 8 = 2.",
       "0.12. Check: 0.12 x 8 = 0.96.",
     ],
+    wrongFeedback:
+      "The dividend is under 1, so expect a quotient near 0.1, not near 1: point up, then 9 tenths / 8 = 1 r1 and 16 hundredths / 8 = 2. The quotient is 0.12 - check: 0.12 x 8 = 0.96.",
   },
   {
     n: 7, type: "short",
     question: "47.8 / 12 has a 2-digit divisor, so it is a technology problem. (a) Give an estimate by rounding. (b) A classmate's calculator shows 39.83 - without calculating, explain why that must be wrong.",
-    answer: "(a) About 4 (b) 39.83 is about ten times too big - the real value is about 3.98", accept: ["(a) 4 (b) The true quotient must be near 4 - a bit less, since 47.8 < 48; 39.83 is a misplaced decimal point", "About 4; 39.83 is wrong"],
+    answer: "(a) About 4 (b) 39.83 is about ten times too big - the real value is about 3.98", accept: ["(a) 4 (b) The true quotient must be near 4 - a bit less, since 47.8 < 48; 39.83 is a misplaced decimal point"],
     hints: [
       "Round the dividend to a friendly multiple of 12.",
       "48 / 12 = 4 sets the scale. Compare 39.83 with that scale - how many times bigger is it?",
@@ -101,6 +112,25 @@ export const G7U02L3_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "The calculator computes; YOU referee. For 47.8 / 12 the estimate says \"about 4\", so 39.83 is a misplaced point, not an answer. Technology problems test your estimate, not your trust.",
+    visual: {
+      kind: "numberLine",
+      min: 0,
+      max: 50,
+      step: 10,
+      points: [
+        {
+          value: 4,
+          label: "estimate ≈ 4",
+          tone: "a"
+        },
+        {
+          value: 39.83,
+          label: "calculator: 39.83",
+          tone: "attention"
+        }
+      ],
+      caption: "The estimate and the calculator claim plotted together: rounding gives 48 ÷ 12 = 4, so the true quotient lives beside the 4 — the claim at 39.83 sits about ten times too far right. The calculator computes; you referee."
+    },
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
@@ -124,6 +154,8 @@ export const G7U02L3_ITEMS: PracticeItem[] = [
       "Point up: 37 / 5 = 7 r2; 25 tenths / 5 = 5; hundredths 0 / 5 = 0.",
       "$7.50. Check: 7.5 x 5 = 37.5.",
     ],
+    wrongFeedback:
+      "An equal split is a division: $37.50 / 5, point up first. 37 / 5 = 7 r2, then 25 tenths / 5 = 5 and the hundredths are 0 - each friend pays $7.50. Check: 7.5 x 5 = 37.5.",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
@@ -135,5 +167,7 @@ export const G7U02L3_ITEMS: PracticeItem[] = [
       "Point up: 13 / 6 = 2 r1; 15 tenths / 6 = 2 r3; 30 hundredths / 6 = 5.",
       "2.25. Check: 2.25 x 6 = 13.5.",
     ],
+    wrongFeedback:
+      "Place the decimal point in the quotient FIRST - directly above the point in 13.5 - then divide place by place and check with multiplication: your quotient times 6 must give back 13.5.",
   },
 ];

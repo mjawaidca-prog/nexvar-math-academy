@@ -14,12 +14,12 @@ export const G8U07_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 2, type: "short",
     question: "A length of 26 cm is scaled by k = 1/2. What is the image length?",
-    answer: "13 cm",
+    answer: "13 cm", accept: ["13"],
     hints: ["", "", ""],
   },
   {
     n: 3, type: "short",
-    question: "Rectangles measure 9 cm x 6 cm and 15 cm x 10 cm. Are they similar? Justify with ratios, and if they are, give the scale factor (second / first).",
+    question: "Rectangles measure 9 cm x 6 cm and 15 cm x 10 cm. Are they similar? If they are, give the scale factor (second / first).",
     answer: "Yes - similar, k = 5/3", accept: ["Yes. Longer:shorter ratios: 9 / 6 = 1.5 and 15 / 10 = 1.5 - equal, so similar. Scale factor (second / first) = 15 / 9 = 5/3 (check: 10 / 6 = 5/3)."],
     hints: ["", "", ""],
   },
@@ -38,26 +38,26 @@ export const G8U07_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 6, type: "short",
     question: "Dilate the point (4, -7) about the origin with k = 3. Write the image.",
-    answer: "(12, -21)",
+    answer: "(12, -21)", accept: ["(12,-21)"],
     hints: ["", "", ""],
   },
   {
     n: 7, type: "short",
     question: "Triangle (0, 1), (2, 3), (5, 1) is dilated about the origin with k = 2. List the three image vertices in the same order.",
-    answer: "(0, 2), (4, 6), (10, 2)",
+    answer: "(0, 2), (4, 6), (10, 2)", accept: ["(0,2), (4,6), (10,2)"],
     hints: ["", "", ""],
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "For an original of 16 cm and an image of 12 cm, Ben computes k = 16 / 12 = 4/3 and calls the change an enlargement. Find Ben's mistake, give the correct scale factor, and name the change correctly.",
-    answer: "k = 3/4 - a reduction", accept: ["Ben divided original / image. The definition is k = image / original = 12 / 16 = 3/4 = 0.75 < 1, so the change is a REDUCTION, not an enlargement.", "k = 0.75, a reduction"],
+      "Priya dilates the point (4, 2) about the origin with k = 3 by writing (4 + 3, 2 + 3) = (7, 5). Find Priya's mistake and give the correct image.",
+    answer: "(12, 6) - Priya added the scale factor instead of multiplying", accept: ["Priya ADDED the scale factor. A dilation about the origin MULTIPLIES each coordinate by k: (4 x 3, 2 x 3) = (12, 6). Her (7, 5) is a translation.", "(12, 6)"],
     hints: ["", "", ""],
   },
   {
     n: 9, type: "short",
     question: "A blueprint has scale factor 1/25 (blueprint / real). A door is 3.2 cm wide on the blueprint. How wide is the real door?",
-    answer: "80 cm", accept: ["0.8 m", "3.2 x 25 = 80 cm"],
+    answer: "80 cm", accept: ["80", "80 cm", "0.8 m", "3.2 x 25 = 80 cm"],
     hints: ["", "", ""],
   },
   {

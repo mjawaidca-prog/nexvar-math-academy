@@ -2,6 +2,7 @@
 // Data transcribed from curriculum/content/G7U01-L1..L8 and G7U01-QUIZ-A-and-B.md
 
 import type { Lesson, PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 import { G7U01L1_GOAL, G7U01L1_ITEMS, G7U01L1_TEACHING, G7U01L1_VOCAB } from "./l1";
 import { G7U01L2_GOAL, G7U01L2_ITEMS, G7U01L2_TEACHING, G7U01L2_VOCAB } from "./l2";
 import { G7U01L3_GOAL, G7U01L3_ITEMS, G7U01L3_TEACHING, G7U01L3_VOCAB } from "./l3";
@@ -40,6 +41,10 @@ export interface G7U01LessonData {
     selfExplanation: { prompt: string; choices: string[]; answer: string };
     paired: string;
     faded: string;
+    visuals?: {
+      workedExample?: VisualSpec;
+      paired?: VisualSpec;
+    };
   };
   items: PracticeItem[];
 }

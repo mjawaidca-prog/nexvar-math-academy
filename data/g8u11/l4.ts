@@ -1,5 +1,6 @@
 // Lesson G8U11 L4 - transcribed from curriculum/content/G8U11-distribution-shape.md
 import type { PracticeItem } from "../u04";
+import type { G8U11LessonData } from "./index";
 
 export const G8U11L4_GOAL =
   "I can analyze a circle graph to solve problems: turn a sector's angle or percent back into a count when I know the whole, find a missing category, and compare two representations of the same data - knowing that a percent only becomes a count through its own whole, so the same percent in two graphs can stand for different counts.";
@@ -10,7 +11,7 @@ export const G8U11L4_VOCAB = [
   { term: "Estimate", def: "to read an approximate value from a graph when exact numbers are not labelled, using benchmarks like 25% (a quarter of the circle, 90°)." },
 ];
 
-export const G8U11L4_TEACHING = {
+export const G8U11L4_TEACHING: G8U11LessonData["teaching"] = {
   workedExample:
     "A circle graph shows how the 600 students of a school get to school. Sectors: Walk 30% (108°), Bus 45% (162°), Car 15% (54°), Bike 10% (36°). Step 1: A percent becomes a count only through the WHOLE: count = percent x whole. Step 2: Walk: 30% of 600 = 180. Bus: 45% of 600 = 270. Car: 15% of 600 = 90. Bike: 10% of 600 = 60. Step 3: Check: 180 + 270 + 90 + 60 = 600 - the counts rebuild the whole. Step 4: Working from an ANGLE instead: percent = angle / 360°. A sector of 162° is 162/360 = 45% - then proceed as above. Say it plainly: a circle graph by itself speaks in SHARES. Counts live one step away, through the whole - and if you don't know the whole, counts cannot be recovered at all.",
   selfExplanation: {
@@ -18,6 +19,7 @@ export const G8U11L4_TEACHING = {
     choices: [
       "The graph gives shares of a whole; turning a share into a count requires knowing the size of the whole",
       "Circle graphs are not allowed to show walking",
+      "Because the graph's percents only work for the class that made the graph",
     ],
     answer: "The graph gives shares of a whole; turning a share into a count requires knowing the size of the whole",
   },
@@ -25,6 +27,23 @@ export const G8U11L4_TEACHING = {
     "A circle graph of 300 students: Bus 40%, Walk 35%, Car 25%. Find how many students each sector stands for. -> Bus 120, Walk 105, Car 75 (sum 300)",
   faded:
     "\"A sector has a central angle of 108°. Its percent is 108 / 360 = ___%. Out of 500 students, that sector stands for ___ students.\" -> 30%; 150",
+  visuals: {
+    workedExample: {
+      kind: "circle",
+      sectors: [
+        { angle: 108, label: "Walk 30%" },
+        { angle: 162, label: "Bus 45%" },
+        { angle: 54, label: "Car 15%" },
+        { angle: 36, label: "Bike 10%" },
+      ],
+      caption: "The school's circle graph: Walk 30%, Bus 45%, Car 15%, Bike 10%. By itself the graph speaks only in SHARES — counts live one step away, through the whole: count = percent × 600. That step gives Walk 180, Bus 270, Car 90, Bike 60, and the counts check: they rebuild 600.",
+    },
+    paired: {
+      kind: "circle",
+      sectors: [{ angle: 144, label: "Bus 40%" }, { angle: 126, label: "Walk 35%" }, { angle: 90, label: "Car 25%" }],
+      caption: "A circle graph of 300 students: Bus 40%, Walk 35%, Car 25%. Turn each share into a count through the whole (300): Bus 120, Walk 105, Car 75 — and check that the counts rebuild the whole.",
+    },
+  },
 };
 
 export const G8U11L4_ITEMS: PracticeItem[] = [
@@ -115,7 +134,7 @@ export const G8U11L4_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question: "Priya says: \"The 'Walk' sector is 25% in Class A's circle graph and 25% in Class B's circle graph, so both classes have the same number of walkers.\" Class A has 20 students and Class B has 60 students. Find Priya's mistake and give the two correct counts.",
-    answer: "Class A: 5 walkers; Class B: 15 walkers", accept: ["Same percent, different wholes. Class A: 25% of 20 = 5 walkers. Class B: 25% of 60 = 15 walkers. The counts are not equal."],
+    answer: "Class A: 5 walkers; Class B: 15 walkers", accept: ["Same percent, different wholes. Class A: 25% of 20 = 5 walkers. Class B: 25% of 60 = 15 walkers. The counts are not equal.", "5; 15"],
     hints: [
       "Priya compared two percents. What does a percent need before it can count students?",
       "Compute both: 25% of 20 students, and 25% of 60 students. A quarter of each whole.",
@@ -139,7 +158,7 @@ export const G8U11L4_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "A circle graph shows how the 450 students of a school get to school. The central angles are: Bus 144°, Walk 108°, Car 72°, Bike 36°. (a) Find each category's percent. (b) Find each category's count of students. (c) How many more students walk than bike?",
-    answer: "(a) Bus 40%, Walk 30%, Car 20%, Bike 10%. (b) Bus 180, Walk 135, Car 90, Bike 45. (c) 90 more students", accept: ["(a) Bus 40%, Walk 30%, Car 20%, Bike 10%. (b) Bus 180, Walk 135, Car 90, Bike 45 (sum 450). (c) 135 - 45 = 90 more students."],
+    answer: "(a) Bus 40%, Walk 30%, Car 20%, Bike 10%. (b) Bus 180, Walk 135, Car 90, Bike 45. (c) 90 more students", accept: ["(a) Bus 40%, Walk 30%, Car 20%, Bike 10%. (b) Bus 180, Walk 135, Car 90, Bike 45 (sum 450). (c) 135 - 45 = 90 more students.", "40%, 30%, 20%, 10%; 180, 135, 90, 45; 90"],
     hints: [
       "Work category by category with the reverse chain: angle / 360° = percent, then percent x 450 = count.",
       "Bus: 144 / 360 = 40%; 40% of 450 = 180. Repeat for Walk (108°), Car (72°), Bike (36°).",
@@ -147,5 +166,15 @@ export const G8U11L4_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Run the chain in reverse, category by category: angle / 360° gives the percent; percent x 450 gives the count. Check as you go: the angles given sum to 360°, so the percents must sum to 100% and the counts to 450. Part (c) uses two of your counts, not the angles.",
+    visual: {
+      kind: "circle",
+      sectors: [
+        { angle: 144, label: "Bus 144°" },
+        { angle: 108, label: "Walk 108°" },
+        { angle: 72, label: "Car 72°" },
+        { angle: 36, label: "Bike 36°" },
+      ],
+      caption: "The school's circle graph, labelled with ANGLES only — 450 students in the whole. Run the chain backwards, category by category: angle / 360° gives the percent, then percent × 450 gives the count. Check as you go: percents to 100, counts to 450. Part (c) compares two of your counts, not the angles.",
+    },
   },
 ];

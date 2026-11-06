@@ -19,6 +19,7 @@ export const U07L1_TEACHING = {
     choices: [
       "Folding along a line makes the two halves match exactly",
       "It looks the same from far away",
+      "It has two pairs of equal sides",
     ],
     answer: "Folding along a line makes the two halves match exactly",
   },
@@ -39,6 +40,8 @@ export const U07L1_ITEMS: PracticeItem[] = [
       "Picture the fold: does any edge stick out past the other half?",
       "The halves match exactly, so the fold line is a line of symmetry - Yes.",
     ],
+    wrongFeedback:
+      "The fold test is the whole test: the halves match exactly with nothing sticking out, so the heart has reflection symmetry - Yes.",
   },
   {
     n: 2, type: "mc",
@@ -49,13 +52,15 @@ export const U07L1_ITEMS: PracticeItem[] = [
       "On the dot grid, every one of those folds makes the halves match - count them.",
       "Vertical 1 + horizontal 1 + diagonals 2 = 4.",
     ],
+    wrongFeedback:
+      "Count the folds that work: vertical, horizontal, and both diagonals - 4. (A rectangle manages only 2; its diagonals fail.)",
   },
   {
     n: 3, type: "short",
     question:
       "A rectangle is folded along a diagonal line, corner to corner. Do the two halves match exactly? Answer Yes or No, and say why in a few words.",
     answer: "No - the corners stick out past the edges, so a diagonal is not a line of symmetry of a rectangle.",
-    accept: ["No", "No, the halves do not match"],
+    accept: ["No, the halves do not match"],
     hints: [
       "A rectangle is longer than it is wide - what happens to the long edge when you fold corner to corner?",
       "Picture the fold: the top edge lands past the side edge.",
@@ -73,6 +78,8 @@ export const U07L1_ITEMS: PracticeItem[] = [
       "A folds vertically, H folds both ways, O folds both ways; F matches no fold.",
       "F has no line of symmetry - the third choice.",
     ],
+    wrongFeedback:
+      "Fold each letter both ways: A, H and O each match at least one fold; F matches none - F has no line of symmetry.",
   },
   {
     n: 5, type: "short",
@@ -84,6 +91,8 @@ export const U07L1_ITEMS: PracticeItem[] = [
       "The two folds were at right angles: one vertical, one horizontal.",
       "Each fold line is a line of symmetry, so at least 2.",
     ],
+    wrongFeedback:
+      "Every fold that makes the paper match itself becomes a line of symmetry when unfolded: two folds, at least 2 lines.",
   },
   {
     n: 6, type: "short",
@@ -97,6 +106,18 @@ export const U07L1_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "A vertical mirror flips left and right only. The point stays in the same row; only its column moves, to the same distance on the other side of the line.",
+    visual: {
+      kind: "graph",
+      xRange: [0, 10],
+      yRange: [0, 10],
+      lines: [
+        { p1: [5, 0], p2: [5, 10], tone: "ink", label: "mirror line x = 5" },
+      ],
+      points: [
+        { at: [2, 7], label: "A (2, 7)", tone: "a" },
+      ],
+      caption: "Point A at (2, 7) and the vertical mirror line x = 5. A sits 3 columns to the left of the line and stays in row 7 — its mirror image sits the same distance on the other side, in the same row.",
+    },
   },
   {
     n: 7, type: "short",
@@ -108,6 +129,20 @@ export const U07L1_ITEMS: PracticeItem[] = [
       "B is 4 - 1 = 3 rows below the line, so B' is 3 rows above it: 4 + 3 = 7. The column stays 6.",
       "B' = (6, 7).",
     ],
+    wrongFeedback:
+      "A horizontal mirror flips up-down only: B is 3 below the line y = 4, so B' is 3 above it - (6, 7). The column never moves.",
+    visual: {
+      kind: "graph",
+      xRange: [0, 10],
+      yRange: [0, 10],
+      lines: [
+        { p1: [0, 4], p2: [10, 4], tone: "ink", label: "mirror line y = 4" },
+      ],
+      points: [
+        { at: [6, 1], label: "B (6, 1)", tone: "a" },
+      ],
+      caption: "Point B at (6, 1) and the horizontal mirror line y = 4. B sits 3 rows BELOW the line and stays in column 6 — a horizontal mirror flips a point up-down, so the image sits 3 rows above the line in the same column.",
+    },
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
@@ -123,6 +158,23 @@ export const U07L1_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Having pairs of equal sides is not the test. The test is the fold: if the halves do not land exactly on each other, there is no symmetry across that line - like the slanted parallelogram.",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "parallelogram",
+          points: [
+            [3, 7],
+            [8, 7],
+            [6, 9],
+            [1, 9],
+          ],
+          sideLabels: ["5 units", null, "5 units", null],
+          label: "parallelogram (1, 1), (6, 1), (8, 3), (3, 3)",
+        },
+      ],
+      caption: "Jay's parallelogram, drawn from its vertices: the top and bottom sides are 5 units, but the left and right sides SLANT — both lean the same way. Run the mirror test on the shape as drawn: a vertical fold would need the left half to land exactly on the right half.",
+    },
   },
   {
     n: 9, type: "short",
@@ -135,6 +187,21 @@ export const U07L1_ITEMS: PracticeItem[] = [
       "(4, 8) is 2 left of the line -> 2 right: (8, 8). (2, 5) is 4 left -> 4 right: (10, 5). Rows never change across a vertical mirror.",
       "Mirror points: (8, 8) and (10, 5).",
     ],
+    wrongFeedback:
+      "Work point by point from the line x = 6: (4, 8) is 2 left, so its image is 2 right - (8, 8); (2, 5) is 4 left, so (10, 5). Rows never change across a vertical mirror.",
+    visual: {
+      kind: "graph",
+      xRange: [0, 12],
+      yRange: [0, 10],
+      lines: [
+        { p1: [6, 0], p2: [6, 10], tone: "ink", label: "mirror line x = 6" },
+      ],
+      points: [
+        { at: [4, 8], label: "(4, 8)", tone: "a" },
+        { at: [2, 5], label: "(2, 5)", tone: "a" },
+      ],
+      caption: "One half of the tile pattern: the points (4, 8) and (2, 5) on the left of the mirror line x = 6. Each mirror point sits the same distance to the RIGHT of the line, in the same row: count each point's distance from the line first.",
+    },
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - counting lines",

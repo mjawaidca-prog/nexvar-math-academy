@@ -19,8 +19,8 @@ export const G7U03_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 3, type: "short",
-    question: "Subtract: 7/8 - 1/2 = ___",
-    answer: "3/8",
+    question: "Subtract: 9/10 - 2/5 = ___",
+    answer: "1/2",
     hints: ["", "", ""],
   },
   {
@@ -37,13 +37,13 @@ export const G7U03_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 6, type: "mc",
-    question: "Subtract: 5/6 - 3/10 = ___",
-    choices: ["2/4", "8/15", "4/15", "17/30"], answer: "8/15",
+    question: "Subtract: 7/12 - 1/3 = ___",
+    choices: ["1/4", "5/12", "1/3", "2/9"], answer: "1/4",
     hints: ["", "", ""],
   },
   {
     n: 7, type: "short",
-    question: "Subtract: 5/6 - 1/4 = ___",
+    question: "Subtract: 3/4 - 1/6 = ___",
     answer: "7/12",
     hints: ["", "", ""],
   },

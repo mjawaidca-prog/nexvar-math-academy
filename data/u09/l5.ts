@@ -1,5 +1,6 @@
 // Lesson U09 L5 - transcribed from curriculum/content/U09-L5-solving-with-functions.md
 import type { PracticeItem } from "../u04";
+import type { U09LessonData } from "./index";
 
 export const U09L5_GOAL =
   "I can solve with a function in both directions: use the equation to find an output, and work backwards with inverse operations to find the input - including a two-operation equation with a starting number, undoing the steps in reverse order.";
@@ -11,7 +12,7 @@ export const U09L5_VOCAB = [
   { term: "Check by substituting", def: "after solving, put your answer back into the equation and make sure both sides match." },
 ];
 
-export const U09L5_TEACHING = {
+export const U09L5_TEACHING: U09LessonData["teaching"] = {
   workedExample:
     "A van travels 16 km each hour: d = 16t. Question: how long does a 96 km trip take? Step 1: You know the dependent value (d = 96) and want the independent value (t). Step 2: Forward, the equation multiplies t by 16. To undo multiplication, use the inverse operation: divide. t = 96 / 16 = 6 hours. Step 3: Check by substituting: 16 x 6 = 96. The table agrees: the row with output 96 has input 6, and the point (6, 96) sits on the graph.",
   selfExplanation: {
@@ -19,12 +20,34 @@ export const U09L5_TEACHING = {
     choices: [
       "Division is always the first step in solving",
       "Division is the inverse of multiplication - it undoes the x16",
+      "Division is the inverse of addition - it undoes the +16",
     ],
     answer: "Division is the inverse of multiplication - it undoes the x16",
   },
   paired: "C = 7n (cost of n tickets at $7). If C = 63, find n. -> n = 63 / 7 = 9 tickets",
   faded:
     "\"m = 9b and m = 45. b = 45 / 9 = ___.\" -> 5",
+  visuals: {
+    workedExample: {
+      kind: "ratioTable",
+      rowLabels: ["Time t (h)", "Distance d (km)"],
+      columns: [
+        { top: "1", bottom: "16" },
+        { top: "?", bottom: "96" },
+      ],
+      highlightCol: 1,
+      caption: "d = 16t run backwards, as a table: the highlighted column is the one to complete — its distance, 96 km, is known and its time is the unknown. Undo the × 16 by dividing: t = 96 ÷ 16 = 6 hours. Check by substituting: 16 × 6 = 96.",
+    },
+    paired: {
+      kind: "ratioTable",
+      rowLabels: ["Tickets (n)", "Cost C ($)"],
+      columns: [
+        { top: "1", bottom: "7" },
+        { top: "?", bottom: "63" },
+      ],
+      caption: "C = 7n with C = 63: the number of tickets is the unknown in the second column. Undo the × 7 by dividing: n = 63 ÷ 7 = 9 tickets.",
+    },
+  },
 };
 
 export const U09L5_ITEMS: PracticeItem[] = [
@@ -37,6 +60,17 @@ export const U09L5_ITEMS: PracticeItem[] = [
       "Forward the equation multiplies by 14, so undo with division: t = 84 / 14.",
       "84 / 14 = 6 hours. Check: 14 x 6 = 84.",
     ],
+    wrongFeedback:
+      "Work backwards with the inverse: t = 84 / 14 = 6 hours. Check: 14 x 6 = 84.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Time t (h)", "Distance d (km)"],
+      columns: [
+        { top: "1", bottom: "14" },
+        { top: "?", bottom: "84" },
+      ],
+      caption: "d = 14t with the output known: the trip covered 84 km, and the time is the unknown at the top of the second column. Work backwards from 84.",
+    },
   },
   {
     n: 2, type: "short",
@@ -47,6 +81,17 @@ export const U09L5_ITEMS: PracticeItem[] = [
       "You know B = 56 and need s. Undo the x8 by dividing: s = 56 / 8.",
       "s = 7 shelves.",
     ],
+    wrongFeedback:
+      "You know the books and need the shelves: undo the x8 - s = 56 / 8 = 7 shelves.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Shelves (s)", "Books (B)"],
+      columns: [
+        { top: "1", bottom: "8" },
+        { top: "?", bottom: "56" },
+      ],
+      caption: "B = 8s: one shelf holds 8 books. There are 56 books to shelve, so the number of shelves is the unknown at the top of the second column.",
+    },
   },
   {
     n: 3, type: "mc",
@@ -58,6 +103,17 @@ export const U09L5_ITEMS: PracticeItem[] = [
       "Divide the output by 5: 45 / 5. (One choice is the trap: multiplying again instead of undoing.)",
       "n = 9.",
     ],
+    wrongFeedback:
+      "Undo the x5 by dividing: n = 45 / 5 = 9. (225 multiplies again - the forward direction.)",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["n", "Cost C"],
+      columns: [
+        { top: "1", bottom: "5" },
+        { top: "?", bottom: "45" },
+      ],
+      caption: "C = 5n with C = 45: n is the unknown at the top of the second column. One of the choices multiplies again instead of undoing — undoing is the backwards direction.",
+    },
   },
   {
     n: 4, type: "short",
@@ -68,6 +124,18 @@ export const U09L5_ITEMS: PracticeItem[] = [
       "Multiply first: 3 x 12 = 36, then add the starting fee of 4.",
       "C = 36 + 4 = $40.",
     ],
+    wrongFeedback:
+      "Forward direction, multiply first: 3 x 12 = 36, then add the starting fee of 4 - C = $40.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Distance k (km)", "Fare C ($)"],
+      columns: [
+        { top: "0", bottom: "4" },
+        { top: "12", bottom: "?" },
+      ],
+      highlightCol: 1,
+      caption: "C = 3k + 4 as a table: at k = 0 the fare is already $4 — the starting fee, charged before the taxi moves. The fare for the 12 km ride is marked ?.",
+    },
   },
   {
     n: 5, type: "short",
@@ -78,6 +146,18 @@ export const U09L5_ITEMS: PracticeItem[] = [
       "Substitute w = 8: multiply 2 x 8 first, then add the starting height 5.",
       "h = 16 + 5 = 21 cm.",
     ],
+    wrongFeedback:
+      "Substitute w = 8: multiply first (2 x 8 = 16), then add the starting height 5 - 21 cm.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Weeks (w)", "Height h (cm)"],
+      columns: [
+        { top: "0", bottom: "5" },
+        { top: "8", bottom: "?" },
+      ],
+      highlightCol: 1,
+      caption: "h = 2w + 5 as a table: at week 0 the plant is already 5 cm tall — the starting height. The height after 8 weeks is marked ?.",
+    },
   },
   {
     n: 6, type: "short",
@@ -88,6 +168,17 @@ export const U09L5_ITEMS: PracticeItem[] = [
       "Undo the +5: 29 - 5 = 24. Then undo the x2: 24 / 2.",
       "w = 12 weeks. Check: 2 x 12 + 5 = 29.",
     ],
+    wrongFeedback:
+      "Undo in reverse order: subtract the starting height first (29 - 5 = 24), then divide by 2 - w = 12 weeks. Check: 2 x 12 + 5 = 29.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Weeks (w)", "Height h (cm)"],
+      columns: [
+        { top: "0", bottom: "5" },
+        { top: "?", bottom: "29" },
+      ],
+      caption: "The same plant, solved backwards: the height, 29 cm, is known and the weeks are the unknown. Going backwards, undo the + 5 first — it was the last operation done going forward — then undo the × 2.",
+    },
   },
   {
     n: 7, type: "mc",
@@ -99,6 +190,8 @@ export const U09L5_ITEMS: PracticeItem[] = [
       "The inverse of multiplying by 4 is dividing by 4.",
       "x = 28 / 4 = 7, using the dividing step.",
     ],
+    wrongFeedback:
+      "The inverse of multiplying by 4 is dividing by 4.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
@@ -111,6 +204,15 @@ export const U09L5_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "You multiplied again - that takes you further forward, not back. Solving backwards means undoing: division undoes multiplication. Always check by substituting your answer back in.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["n", "Cost C"],
+      columns: [
+        { top: "1", bottom: "6" },
+        { top: "?", bottom: "42" },
+      ],
+      caption: "C = 6n with C = 42: n is the unknown at the top of the second column. Ana multiplied 42 by 6 — that travels further forward, away from 42. Solving backwards undoes the × 6.",
+    },
   },
   {
     n: 9, type: "short",
@@ -121,6 +223,21 @@ export const U09L5_ITEMS: PracticeItem[] = [
       "Outputs start at 5 for input 1 and grow by 4; as an equation: output = 4 x input + 1. Check on input 3: 4 x 3 + 1 = 13.",
       "For input 10: 4 x 10 + 1 = 41.",
     ],
+    wrongFeedback:
+      "Find the rule first: outputs grow by 4 from 5 - output = 4 x input + 1; at input 10: 41.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Input", "Output"],
+      columns: [
+        { top: "1", bottom: "5" },
+        { top: "2", bottom: "9" },
+        { top: "3", bottom: "13" },
+        { top: "4", bottom: "17" },
+        { top: "10", bottom: "?" },
+      ],
+      highlightCol: 4,
+      caption: "The function's table, extended to input 10. The outputs grow by the same amount each step, starting from the first column — find that pattern first, then the output for input 10, marked ?.",
+    },
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - solve backwards with two operations",
@@ -132,6 +249,15 @@ export const U09L5_ITEMS: PracticeItem[] = [
       "m = 10 minutes. Check: 5 x 10 + 10 = 60.",
     ],
     wrongFeedback:
-      "Going forward, the starting fee was added last, so going backward it must be undone first. Undo the steps in reverse order: subtract the fee, then divide.",
+      "Going forward, the starting amount was added last, so going backward it must be undone first. Undo the steps in reverse order: subtract the starting amount, then divide.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Minutes (m)", "Litres L"],
+      columns: [
+        { top: "0", bottom: "10" },
+        { top: "?", bottom: "60" },
+      ],
+      caption: "L = 5m + 10 as a table: at minute 0 the tank already holds 10 litres — the starting amount. The gauge now shows 60 litres, and the minutes are the unknown. Undo the steps in reverse order: the + 10 was added last going forward, so it comes off first.",
+    },
   },
 ];

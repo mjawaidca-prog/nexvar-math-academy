@@ -51,20 +51,20 @@ export const T3U03_QUIZA_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Sam adds 2 3/8 in + 1 1/2 in and writes 3 4/10 in. Find Sam's error and write the correct sum.",
-    answer: "Sam added numerators and denominators straight across (3 + 1 over 8 + 2 = 4/10) instead of renaming to a common denominator. Correct: 2 3/8 + 1 4/8 = 3 7/8 in.",
-    accept: ["3 7/8 in", "3 7/8"],
+    answer: "3 7/8 in",
+    accept: ["3 7/8 in", "3 7/8", "Sam added numerators and denominators straight across (3 + 1 over 8 + 2 = 4/10) instead of renaming to a common denominator. Correct: 2 3/8 + 1 4/8 = 3 7/8 in."],
     hints: ["", "", ""],
   },
   {
     n: 9, type: "short",
-    question: "(A1) A rectangle has perimeter 54 m and length 15 m. Find its width. Show the isolation steps and verify by substitution.",
+    question: "(A1) A rectangle has perimeter 54 m and length 15 m. Find its width.",
     answer: "12 m", accept: ["12 m - 54 = 2(15 + w) so 15 + w = 27, then w = 12; verify: 2(15 + 12) = 54", "12"],
     hints: ["", "", ""],
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "(A1) A circle has circumference 62.8 cm. Find its diameter. Show the isolation and verify by substitution.",
+      "(A1) A circle has circumference 62.8 cm. Find its diameter.",
     answer: "20 cm", accept: ["20 cm - d = 62.8 / 3.14 = 20; verify: 3.14 x 20 = 62.8", "20"],
     hints: ["", "", ""],
   },

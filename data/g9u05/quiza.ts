@@ -7,8 +7,8 @@ import type { PracticeItem } from "../u04";
 export const G9U05_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "Triangle ABC has sides 9, 12, 15. Triangle DEF has sides 15, 9, 12. Are the triangles congruent? Name the criterion.",
-    answer: "Yes - SSS", accept: ["Yes - SSS: the side sets {9, 12, 15} and {15, 9, 12} are identical", "Yes, by SSS"],
+    question: "Triangle ABC has sides 6, 9, 11. Triangle DEF has sides 11, 6, 9. Are the triangles congruent? Name the criterion.",
+    answer: "Yes - SSS", accept: ["Yes - SSS: the side sets {6, 9, 11} and {11, 6, 9} are identical", "Yes, by SSS"],
     hints: ["", "", ""],
   },
   {
@@ -51,19 +51,19 @@ export const G9U05_QUIZA_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Ravi claims triangle ABC is congruent to triangle DEF by SAS, using: AB = DE = 8, BC = EF = 12, and angle A = angle D = 50 degrees. Explain why his SAS claim fails.",
-    answer: "The claim fails - the equal angle is not the included angle", accept: ["SAS requires the equal angle to be the INCLUDED angle of the two equal sides. Ravi's sides AB and BC meet at B, but his equal angle is at A - not included. (Likewise DE and EF meet at E, while his angle is at D.) The data is SSA-type, which can build two different triangles, so no criterion applies and the claim fails"],
+    answer: "The claim fails - the equal angle is not the included angle", accept: ["The angle is not included, so it is SSA, not SAS", "The claim fails - the equal angle is not the included angle"],
     hints: ["", "", ""],
   },
   {
     n: 9, type: "short",
-    question: "A right triangle is right-angled at A, with hypotenuse BC = 20 and AB = 12. The altitude from A meets BC at D. Find BD.",
-    answer: "BD = 7.2", accept: ["7.2", "BD = 7.2 (AB/BC = BD/AB: 12/20 = BD/12, so BD = 144/20 = 7.2)"],
+    question: "A right triangle is right-angled at A, with hypotenuse BC = 15 and AB = 9. The altitude from A meets BC at D. Find BD.",
+    answer: "BD = 5.4", accept: ["5.4", "BD = 5.4 (AB/BC = BD/AB: 9/15 = BD/9, so BD = 81/15 = 5.4)"],
     hints: ["", "", ""],
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "Triangle ABC has AB = 7, BC = 9, CA = 11, and angle A = 40 degrees. Triangle DEF has DE = 9, EF = 11, FD = 7, and angle F = 40 degrees. Determine the correspondence, write the congruence statement, and verify all three pairs of corresponding sides plus the given angle pair.",
+      "Triangle ABC has AB = 7, BC = 9, CA = 11, and angle A = 40 degrees. Triangle DEF has DE = 9, EF = 11, FD = 7, and angle F = 40 degrees. Determine the correspondence, write the congruence statement.",
     answer: "Triangle ABC is congruent to triangle FDE", accept: ["Correspondence: A touches sides AB = 7 and CA = 11, so A matches F (F touches FD = 7 and EF = 11). B touches AB = 7 and BC = 9, so B matches D (FD = 7 and DE = 9). C matches E. Statement: triangle ABC is congruent to triangle FDE. Verification: AB = FD = 7; BC = DE = 9; CA = EF = 11; angle A = angle F = 40 degrees", "ABC ≅ FDE"],
     hints: ["", "", ""],
   },

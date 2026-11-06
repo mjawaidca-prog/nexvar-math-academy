@@ -1,5 +1,6 @@
 // Lesson U05 L3 - transcribed from curriculum/content/U05-L3-proportions-stating-equivalence.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const U05L3_GOAL =
   "I can state a proportion - two equal ratios written as fractions, a/b = c/d - and find a missing term by spotting the scale factor between the two ratios.";
@@ -12,32 +13,75 @@ export const U05L3_VOCAB = [
 
 export const U05L3_TEACHING = {
   workedExample:
-    "3 pens cost $6. A pack of 6 of the same pens costs $12. Step 1: Write each deal as a ratio in fraction form, keeping the same order (pens over dollars): 3/6 and 6/12. Step 2: The deals are the same value - 6/12 scales down to 3/6 - so state the equivalence: 3/6 = 6/12. That statement is a proportion. Step 3: Read it in words: '3 pens for $6 is the same rate as 6 pens for $12.' On the double number line, pens 0, 3, 6 align with dollars 0, 6, 12 - the pairs line up because the ratios are equal. A proportion is a sentence that says 'this ratio equals that ratio,' and the order of quantities must match on both sides.",
+    "3 pens cost $6. A pack of 6 of the same pens costs $12. Step 1: Write each deal as a ratio in fraction form, keeping the same order (pens over dollars): 3/6 and 6/12. Step 2: The deals are the same value - 6/12 scales down to 3/6 - so state the equivalence: 3/6 = 6/12. That statement is a proportion. Step 3: Read it in words: '3 pens for $6 is the same rate as 6 pens for $12.' A proportion is a sentence that says 'this ratio equals that ratio,' and the order of quantities must match on both sides.",
   selfExplanation: {
     prompt: "A proportion is a statement that...",
     choices: [
       "Two ratios are equal",
       "One ratio is bigger than another",
+      "Two ratios that use the same numbers",
     ],
     answer: "Two ratios are equal",
   },
   paired: "5 apples cost $10; 10 of the same apples cost $20. Write the proportion (apples over dollars) -> 5/10 = 10/20",
   faded:
     "\"4/5 = ___/15\" -> 12",
+  visuals: {
+    workedExample: {
+      kind: "doubleLine",
+      top: {
+        label: "pens", max: 6,
+        marks: [
+          { value: 0, text: "0" },
+          { value: 3, text: "3" },
+          { value: 6, text: "6" },
+        ],
+      },
+      bottom: {
+        label: "dollars", max: 12,
+        marks: [
+          { value: 0, text: "0" },
+          { value: 6, text: "6" },
+          { value: 12, text: "12" },
+        ],
+      },
+      caption: "3 pens align with $6, and 6 pens align with $12: the pairs line up because 3/6 = 6/12. That statement is a proportion.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "doubleLine",
+      top: {
+        label: "apples", max: 10,
+        marks: [
+          { value: 0, text: "0" },
+          { value: 5, text: "5" },
+          { value: 10, text: "10" },
+        ],
+      },
+      bottom: {
+        label: "dollars", max: 20,
+        marks: [
+          { value: 0, text: "0" },
+          { value: 10, text: "10" },
+          { value: 20, text: "20" },
+        ],
+      },
+      caption: "5/10 = 10/20 — same rate, aligned marks.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const U05L3_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
     question: "Write a proportion for this situation, using fractions: a printer prints 4 pages in 8 seconds, and 6 pages in 12 seconds.",
-    answer: "4/8 = 6/12", accept: ["4/8=6/12", "8/4 = 12/6", "8/4=12/6"],
+    answer: "4/8 = 6/12", accept: ["4/8=6/12"],
     hints: [
       "Which two quantities go in each ratio, and in which order?",
       "First ratio: 4 pages over 8 seconds; second: 6 pages over 12 seconds - set them equal if they describe the same rate.",
       "4/8 = 6/12 - both scale to 1/2, so the statement is true.",
     ],
     wrongFeedback:
-      "Your left side is pages over seconds but your right side is seconds over pages. A proportion only works when both sides name the quantities in the same order.",
+      "Check the order on both sides: each fraction must be pages over seconds, the order named in the lesson. First deal: 4 pages over 8 seconds. Second deal: 6 pages over 12 seconds. Set them equal: 4/8 = 6/12.",
   },
   {
     n: 2, type: "short",
@@ -48,6 +92,8 @@ export const U05L3_ITEMS: PracticeItem[] = [
       "Use that factor on the numerator - see it on the double number line: 3, 6, 9 aligned with 2, 4, 6.",
       "3 x 3 = 9, so 2 x 3 = 6: n = 6.",
     ],
+    wrongFeedback:
+      "The denominators set the factor: 3 -> 9 is x 3, so the numerator takes x 3 too: 2 x 3 = 6. n = 6. A numerator scaled by a different factor breaks the equality.",
   },
   {
     n: 3, type: "mc",
@@ -70,6 +116,8 @@ export const U05L3_ITEMS: PracticeItem[] = [
       "Apply x 3 to the denominator - the ratio table for 5 : 8 reads 5:8, 10:16, 15:24.",
       "8 x 3 = 24, so n = 24.",
     ],
+    wrongFeedback:
+      "Compare the numerators this time: 5 -> 15 is x 3, so the denominator takes x 3 as well: 8 x 3 = 24. n = 24.",
   },
   {
     n: 5, type: "short",
@@ -80,6 +128,8 @@ export const U05L3_ITEMS: PracticeItem[] = [
       "First deal: 3 over 9. Second deal: 6 over 18. Are the ratios equal?",
       "6/18 scales down to 3/9, so 3/9 = 6/18 states the equivalence.",
     ],
+    wrongFeedback:
+      "Keep the named order on both sides - kilograms over dollars: 3/9 = 6/18. Flipping the order on one side only states a different comparison, even with the same numbers.",
   },
   {
     n: 6, type: "short",
@@ -90,6 +140,8 @@ export const U05L3_ITEMS: PracticeItem[] = [
       "The numerator must scale by the same factor - follow it on the double number line.",
       "3 x 3 = 9, so n = 9.",
     ],
+    wrongFeedback:
+      "The denominators give the factor: 4 -> 12 is x 3, so the numerator scales by 3 as well: 3 x 3 = 9. n = 9.",
   },
   {
     n: 7, type: "mc",
@@ -100,6 +152,8 @@ export const U05L3_ITEMS: PracticeItem[] = [
       "Apply x 3 to the denominator 9.",
       "9 x 3 = 27, so n = 27. (18 comes from scaling the denominator by only x 2 while the numerator was scaled by x 3 - the two-different-factors error.)",
     ],
+    wrongFeedback:
+      "One factor must serve both terms: 4 -> 12 is x 3, so the denominator takes x 3 too: 9 x 3 = 27. n = 27. Scaling the denominator by a smaller factor breaks the proportion.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
@@ -112,7 +166,7 @@ export const U05L3_ITEMS: PracticeItem[] = [
       "Scale the denominator by 3 as well: 5 x 3 = 15, giving 2/5 = 6/15.",
     ],
     wrongFeedback:
-      "A proportion scales both terms by the SAME factor. You used x 3 on one term and x 2 on the other, so the ratios are no longer equal - 6/10 is 3/5, not 2/5.",
+      "A proportion scales both terms by the SAME factor. Check the answer 6/10: it scales down to 3/5, not 2/5, so the two sides are not equal. Scale the denominator by 3 as well: 2/5 = 6/15.",
   },
   {
     n: 9, type: "short",
@@ -123,15 +177,39 @@ export const U05L3_ITEMS: PracticeItem[] = [
       "Flour: 5 -> 15 is x 3 on the ratio table - use the same factor on cocoa.",
       "2 x 3 = 6 cups of cocoa.",
     ],
+    wrongFeedback:
+      "Flour sets the factor: 5 -> 15 is x 3, so cocoa scales by 3 as well: 2 x 3 = 6 cups of cocoa. Both sides of the proportion use the same factor.",
+    visual: {
+      kind: "doubleLine",
+      top: {
+        label: "cocoa (cups)", max: 6,
+        marks: [
+          { value: 0, text: "0" },
+          { value: 2, text: "2" },
+          { value: 6, text: "?" },
+        ],
+      },
+      bottom: {
+        label: "flour (cups)", max: 15,
+        marks: [
+          { value: 0, text: "0" },
+          { value: 5, text: "5" },
+          { value: 15, text: "15" },
+        ],
+      },
+      caption: "Flour 5 → 15 is a scale of 3. The cocoa mark that aligns with 15 takes the same scale.",
+    } satisfies VisualSpec,
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - missing term, larger scale",
-    question: "Solve: 6/8 = n/24.",
-    answer: "n = 18", accept: ["n=18", "18"],
+    question: "Solve: 6/8 = n/32.",
+    answer: "n = 24", accept: ["n=24", "24"],
     hints: [
-      "Compare denominators: 8 -> 24 is what factor?",
-      "Apply it to the numerator - or scale 6/8 down to 3/4 first, then up to twenty-fourths.",
-      "8 x 3 = 24 and 6 x 3 = 18, so n = 18.",
+      "Compare the denominators: 8 -> 32 is what factor?",
+      "8 x 4 = 32, so use x 4 on the numerator - or simplify 6/8 to 3/4 first, then scale 4 -> 32 by x 8: 3 x 8 = 24 either way.",
+      "6 x 4 = 24, so n = 24.",
     ],
+    wrongFeedback:
+      "Compare the denominators first: 8 -> 32 is x 4, so the numerator scales by 4 as well: 6 x 4 = 24. (Simplify first and it agrees: 6/8 = 3/4, and 3 x 8 = 24.) A numerator scaled by a different factor than its denominator breaks the proportion.",
   },
 ];

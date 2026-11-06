@@ -1,5 +1,6 @@
 // Lesson T3U04 L1 - transcribed from curriculum/content/T3U04-area-surface-area.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const T3U04L1_GOAL =
   "I can name a referent for common area units (cm², m², in², ft², yd²), choose the right unit for a job, and estimate the area of regular and irregular shapes by counting squares on a grid - full squares whole, partial squares paired.";
@@ -22,6 +23,22 @@ export const T3U04L1_TEACHING = {
   paired: "Estimate the area of a door using a referent. -> ≈ 2 m² (a door is about 2 m tall and 1 m wide; accept 1.5-2.2 m² with the reasoning stated).",
   faded:
     "\"A floor tile measures 1 ft by 1 ft, so its area is ___ ft². In inches the same tile is 12 in by 12 in, so its area is ___ in².\" -> 1; 144",
+  visuals: {
+    paired: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "rectangle",
+          w: 1,
+          h: 2,
+          sideLabels: ["≈ 1 m", "≈ 2 m", "≈ 1 m", "≈ 2 m"],
+          label: "a door",
+          areaLabel: "≈ 2 m²"
+        }
+      ],
+      caption: "The paired estimate, drawn: a door is about 1 m wide and about 2 m tall, so its area is about 2 m². (Any estimate from 1.5 to 2.2 m², with the reasoning stated, is accepted."
+    } satisfies VisualSpec,
+  },
 };
 
 export const T3U04L1_ITEMS: PracticeItem[] = [
@@ -39,7 +56,7 @@ export const T3U04L1_ITEMS: PracticeItem[] = [
   },
   {
     n: 2, type: "short",
-    question: "State the best unit for the job: the area of a tablet screen. Choose from cm², m², km² - and say why in a few words.",
+    question: "State the best unit for the job: the area of a tablet screen. Choose from cm², m², km².",
     answer: "cm2", accept: ["cm²", "cm2 - the screen is centimetres across; the count lands in the hundreds"],
     hints: [
       "How big is a tablet screen, roughly - centimetres across or metres across?",
@@ -66,12 +83,12 @@ export const T3U04L1_ITEMS: PracticeItem[] = [
     question: "A footprint outline on an imperial grid (each square 1 in²) covers 9 full squares and 4 partial squares (about half each). Estimate the area of the footprint.",
     answer: "≈ 11 in2", accept: ["About 11 in2", "11 in²", "10 in2", "12 in2"],
     hints: [
-      "Same method as the leaf - what changes here?",
+      "Same method as the grid shape in the last item - what changes here?",
       "Only the tile's unit changes (in²); partials still pair.",
       "Set it up: 9 + (4 / 2) = ? in².",
     ],
     wrongFeedback:
-      "Same trap as the leaf: partials pair up. 4 halves ≈ 2 full squares.",
+      "Same trap as the last item: partials pair up. 4 halves ≈ 2 full squares.",
   },
   {
     n: 5, type: "mc",
@@ -84,6 +101,18 @@ export const T3U04L1_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "That is the classic trap, named in the curriculum itself: '3 square feet' is an area of 3 ft², but 'a 3-foot square' is a SHAPE, 3 ft by 3 ft - its area is 9 ft².",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "square",
+          sideLabels: ["3 ft", "3 ft", "3 ft", "3 ft"],
+          label: "the rug: a 3-foot square",
+          areaLabel: "?"
+        }
+      ],
+      caption: "The rug's shape: a square, 3 ft on every side. Its area — the ? — is side times side. Compute it, then match it to a choice; 'a 3-foot square' names this shape, not an area of 3 ft²."
+    },
   },
   {
     n: 6, type: "short",
@@ -95,7 +124,21 @@ export const T3U04L1_ITEMS: PracticeItem[] = [
       "Set it up: 5 x 3 = ? m².",
     ],
     wrongFeedback:
-      "That is the EXACT area - good number, wrong label. An estimate rounds first, then multiplies: 5 x 3. Estimation and exact calculation are different tools (4.2 vs 4.5).",
+      "Do not multiply the unrounded sides first: round 4.8 to 5 and 3.1 to 3, then 5 x 3 = 15 m2. (The exact product, 4.8 x 3.1 = 14.88 m2, is a different job - exact calculation, not estimation.)",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "rectangle",
+          w: 4.8,
+          h: 3.1,
+          sideLabels: ["4.8 m", "3.1 m", "4.8 m", "3.1 m"],
+          label: "the garden",
+          areaLabel: "?"
+        }
+      ],
+      caption: "The garden, with its true sides labelled: 4.8 m by 3.1 m. The estimate — the ? — rounds each side to the nearest whole metre first, then multiplies."
+    },
   },
   {
     n: 7, type: "short",
@@ -113,8 +156,8 @@ export const T3U04L1_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "\"A tile is a 2-foot square. Its area is 2 square feet.\" Find the error and state the correct area.",
-    answer: "The side length was reported AS the area. A 2-foot square is 2 ft x 2 ft = 4 ft2.",
-    accept: ["4 ft2", "4 ft²"],
+    answer: "4 ft2",
+    accept: ["4 ft2", "4 ft²", "The side length was reported AS the area. A 2-foot square is 2 ft x 2 ft = 4 ft2."],
     hints: [
       "What does '2-foot square' actually give you - an area, or a side length?",
       "If 2 ft is the SIDE, the area still has to be computed: side x side.",
@@ -122,6 +165,18 @@ export const T3U04L1_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Area is length TIMES width - a square multiplies its side by itself. '2-foot square' names the side; 'square feet' names the product. They are never the same number (except for the 1 x 1 tile).",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "square",
+          sideLabels: ["2 ft", "2 ft", "2 ft", "2 ft"],
+          label: "the tile: a 2-foot square",
+          areaLabel: "?"
+        }
+      ],
+      caption: "The tile's shape: a square, 2 ft on every side. 'A 2-foot square' gives the side length — the area, the ?, still has to be computed as side times side. The claim being judged called the side length itself the area."
+    },
   },
   {
     n: 9, type: "short",
@@ -134,11 +189,25 @@ export const T3U04L1_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "An area estimate must show its chain: estimated length x estimated width. A bare 63 could be a guess; 9 m (paced) x 7 m (paced) is an estimate.",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "rectangle",
+          w: 9,
+          h: 7,
+          sideLabels: ["≈ 9 m", "≈ 7 m", "≈ 9 m", "≈ 7 m"],
+          label: "the classroom floor, paced off",
+          areaLabel: "?"
+        }
+      ],
+      caption: "The classroom floor, with its paced-off sides labelled: about 9 m by about 7 m. The estimated area — the ? — is estimated length times estimated width; an estimate shows its chain."
+    },
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "An irregular patio outline on a metre grid covers 26 full squares and 12 partial squares. Using the pair-the-partials method, estimate the patio's area, and state the method in one sentence.",
+      "An irregular patio outline on a metre grid covers 26 full squares and 12 partial squares. Using the pair-the-partials method, estimate the patio's area.",
     answer: "≈ 32 m2",
     accept: ["About 32 m2 (26 + 12 / 2 = 26 + 6; full squares count whole, partials pair into whole squares)", "32 m²", "30 m2", "34 m2"],
     hints: [

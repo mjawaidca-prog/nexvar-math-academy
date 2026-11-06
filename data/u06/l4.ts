@@ -19,6 +19,7 @@ export const U06L4_TEACHING = {
     choices: [
       "Commutative property",
       "Distributive property",
+      "Associative property",
     ],
     answer: "Commutative property",
   },
@@ -37,6 +38,8 @@ export const U06L4_ITEMS: PracticeItem[] = [
       "Tree redrawn: (36 + 64) is the low branch - what is it worth?",
       "(36 + 64) + 25 = 100 + 25 = 125.",
     ],
+    wrongFeedback:
+      "Pair the friendly numbers first: 36 + 64 = 100, then + 25 = 125. Rearranging never changes the sum - it just makes it easy.",
   },
   {
     n: 2, type: "short",
@@ -47,6 +50,8 @@ export const U06L4_ITEMS: PracticeItem[] = [
       "Swap (commutative) so 2 sits beside 5, group them (associative): (2 x 5) x 17.",
       "10 x 17 = 170.",
     ],
+    wrongFeedback:
+      "Swap and group the friendly pair: (2 x 5) x 17 = 10 x 17 = 170.",
   },
   {
     n: 3, type: "mc",
@@ -57,6 +62,8 @@ export const U06L4_ITEMS: PracticeItem[] = [
       "One choice is swapping (commutative); one is regrouping (associative); one is combining like terms.",
       "Only 4 x (10 + 2) = 40 + 8 spreads the 4 over both 10 and 2.",
     ],
+    wrongFeedback:
+      "Look for the factor outside brackets spreading over a sum: only 4 x (10 + 2) = 40 + 8 does that. Swapping is commutative; regrouping is associative; 7x + 2x is combining like terms.",
   },
   {
     n: 4, type: "short",
@@ -67,6 +74,8 @@ export const U06L4_ITEMS: PracticeItem[] = [
       "Land it on x (6x), then on 3 (6 x 3).",
       "6(x + 3) = 6x + 18.",
     ],
+    wrongFeedback:
+      "The 6 lands on both terms inside: 6 x x = 6x and 6 x 3 = 18 - 6x + 18.",
   },
   {
     n: 5, type: "short",
@@ -77,6 +86,12 @@ export const U06L4_ITEMS: PracticeItem[] = [
       "Brackets: (9 + 4) per friend, times 5 friends; or distribute: 5 x 9 + 5 x 4.",
       "5 x 13 = 65, and check: 45 + 20 = 65.",
     ],
+    wrongFeedback:
+      "Group one friend's spending first: 5 x (9 + 4) = 5 x 13 = $65. (Check by distributing: 45 + 20 = 65.)",
+    visual: {
+      kind: "array", layout: "grid", rows: 5, cols: 13, splitCol: 9,
+      caption: "5 friends, each row one friend: 9 cells for the $9 ticket, then 4 cells past the gold divider for the $4 snack. One row is one friend's (9 + 4); count all 5 rows — or count the two blocks, tickets and snacks, and add.",
+    },
   },
   {
     n: 6, type: "short",
@@ -87,6 +102,8 @@ export const U06L4_ITEMS: PracticeItem[] = [
       "8 x y and 8 x 2.",
       "8(y + 2) = 8y + 16.",
     ],
+    wrongFeedback:
+      "The 8 lands on both terms: 8 x y = 8y and 8 x 2 = 16 - 8y + 16.",
   },
   {
     n: 7, type: "mc",
@@ -122,6 +139,12 @@ export const U06L4_ITEMS: PracticeItem[] = [
       "Distribute: 6 lands on 10, and 6 lands on 2.",
       "60 + 12 = 72 plants.",
     ],
+    wrongFeedback:
+      "Show both products, as the distributive property asks: 6 x 10 = 60 and 6 x 2 = 12 - 72 plants in total.",
+    visual: {
+      kind: "array", layout: "grid", rows: 6, cols: 12, splitCol: 10,
+      caption: "6 rows, one for each planted row: 10 tomato plants, then 2 pepper plants past the gold divider. Distributing counts the blocks apart: all the tomato cells, then all the pepper cells.",
+    },
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - expand and combine",
@@ -132,5 +155,7 @@ export const U06L4_ITEMS: PracticeItem[] = [
       "3 x 2x = 6x (coefficients multiply); 3 x 4 = 12.",
       "3(2x + 4) = 6x + 12 - and the two piles (x-terms, constants) are already separate, so nothing further combines.",
     ],
+    wrongFeedback:
+      "The 3 outside visits BOTH terms inside: 3 x 2x = 6x and 3 x 4 = 12. The x-pile and the constant pile are already separate, so 6x + 12 is finished.",
   },
 ];

@@ -2,6 +2,7 @@
 // Data transcribed from curriculum/content/G8U08-pythagoras-angles.md
 
 import type { Lesson, PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 import { G8U08L1_GOAL, G8U08L1_ITEMS, G8U08L1_TEACHING, G8U08L1_VOCAB } from "./l1";
 import { G8U08L2_GOAL, G8U08L2_ITEMS, G8U08L2_TEACHING, G8U08L2_VOCAB } from "./l2";
 import { G8U08L3_GOAL, G8U08L3_ITEMS, G8U08L3_TEACHING, G8U08L3_VOCAB } from "./l3";
@@ -32,6 +33,11 @@ export interface G8U08LessonData {
     selfExplanation: { prompt: string; choices: string[]; answer: string };
     paired: string;
     faded: string;
+    visuals?: {
+      workedExample?: VisualSpec;
+      paired?: VisualSpec;
+      faded?: VisualSpec;
+    };
   };
   items: PracticeItem[];
 }

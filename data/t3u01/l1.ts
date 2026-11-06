@@ -1,5 +1,6 @@
 // Lesson T3U01 L1 - transcribed from curriculum/content/T3U01-si-measurement.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const T3U01L1_GOAL =
   "I can explain why the SI system was built on base ten, name the six prefixes from milli to kilo with their values, and match each prefix to its power of ten.";
@@ -19,12 +20,47 @@ export const T3U01L1_TEACHING = {
     choices: [
       "Every SI unit is a power of ten times the base unit, so converting is just multiplying or dividing by 10, 100, 1000...",
       "SI units are newer",
+      "Because SI prefixes all mean the same amount, so no conversion is needed",
     ],
     answer: "Every SI unit is a power of ten times the base unit, so converting is just multiplying or dividing by 10, 100, 1000...",
   },
   paired: "A pharmacist measures a dose in milligrams, a truck's load in kilograms, and a patient's height in centimetres. What one fact about SI makes all three measurements easy to compare? -> All three are powers of ten of a base unit, so the same x10 ladder converts any of them.",
   faded:
     "\"The gram family on the ladder: 1 kilogram = ___ grams, and 1 gram = ___ milligrams.\" -> 1000; 1000",
+  visuals: {
+    workedExample: {
+      kind: "doubleLine",
+      top: {
+        label: "Kilometres (km)",
+        max: 1,
+        marks: [
+          {
+            value: 0,
+            text: "0"
+          },
+          {
+            value: 1,
+            text: "1"
+          }
+        ]
+      },
+      bottom: {
+        label: "Metres (m)",
+        max: 1000,
+        marks: [
+          {
+            value: 0,
+            text: "0"
+          },
+          {
+            value: 1000,
+            text: "1000"
+          }
+        ]
+      },
+      caption: "One ladder link, drawn as two aligned scales: 1 kilometre lines up with 1000 metres. The same tens continue down the ladder — 1 metre is 100 centimetres, and 1 centimetre is 10 millimetres."
+    } satisfies VisualSpec,
+  },
 };
 
 export const T3U01L1_ITEMS: PracticeItem[] = [
@@ -69,7 +105,7 @@ export const T3U01L1_ITEMS: PracticeItem[] = [
     question:
       "A hospital pharmacy measures liquid medicine in millilitres and a patient's mass in kilograms, while a road crew measures a highway job in kilometres. All three are using the same system. Explain, in one or two sentences, what makes it possible for one system to serve all three jobs.",
     answer: "SI scales one base unit by powers of ten with prefixes, so the same ladder (milli to kilo) fits tiny doses, body mass and highway distances - only the prefix changes.",
-    accept: ["One base unit per family, scaled by powers of ten through prefixes, so one ladder serves all sizes"],
+    accept: ["One base unit per family, scaled by powers of ten through prefixes, so one ladder serves all sizes", "One base unit, scaled by powers of ten"],
     hints: [
       "What do millilitres, kilograms and kilometres have in common structurally?",
       "Each is a base unit (litre, gram, metre) scaled by a prefix that is a power of ten.",
@@ -107,26 +143,60 @@ export const T3U01L1_ITEMS: PracticeItem[] = [
     n: 7, type: "short",
     question:
       "A nurse and a truck driver both measure with SI all day. (a) Name an SI unit the nurse might use for a patient's height. (b) Name an SI unit the truck driver might use for the mass of a full load.",
-    answer: "Centimetres; kilograms", accept: ["(a) Centimetres (or metres). (b) Kilograms (or tonnes)", "Metres; tonnes", "Centimetres (or metres); kilograms (or tonnes for a full truck)"],
+    answer: "Centimetres; kilograms", accept: ["(a) Centimetres (or metres). (b) Kilograms", "Metres; kilograms", "Centimetres (or metres); kilograms"],
     hints: [
       "Sort the two jobs by what is being measured: length vs mass.",
       "Length family is built on the metre; mass family is built on the gram.",
       "Pick a rung of each ladder that fits the size: person-height on the metre ladder, truck-load on the gram ladder near the top.",
     ],
     wrongFeedback:
-      "Height is a length, so it takes a metre-family unit: centimetres or metres. Load mass takes a gram-family unit: kilograms, or tonnes for a whole truck.",
+      "Height is a length, so it takes a metre-family unit: centimetres or metres. Load mass takes a gram-family unit: kilograms.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Priya says: \"Centi means 100, so a centimetre must be 100 metres long - that's why there are so many of them in a metre.\" Find Priya's mistake and state the correct relationship between a centimetre and a metre.",
-    answer: "Centi means one hundredth - 1 cm = 0.01 m; the prefix that multiplies by 100 is hecto",
-    accept: ["Priya's mistake: she used the size of the count as the size of the unit. Centi means one hundredth - each centimetre is 0.01 m - and that is exactly why 100 of them fit into one metre. The prefix that multiplies by 100 is hecto, not centi.", "1 cm = 0.01 m"],
+    answer: "1 cm = 0.01 m",
+    accept: ["1 cm = 0.01 m", "Centi means one hundredth - 1 cm = 0.01 m; the prefix that multiplies by 100 is hecto", "Priya's mistake: she used the size of the count as the size of the unit. Centi means one hundredth - each centimetre is 0.01 m - and that is exactly why 100 of them fit into one metre. The prefix that multiplies by 100 is hecto, not centi."],
     hints: [
       "If one centimetre really were 100 m, how many centimetres would fit in a metre? Does \"so many of them fit\" still make sense?",
       "On the ladder, centi sits BELOW the base unit. Prefixes below make the unit smaller: 1 / 10 / 10.",
       "State centi's value as a decimal of a metre, and check: that value x 100 = 1 m.",
     ],
+    wrongFeedback:
+      "Centi sits BELOW the base unit: centi means one hundredth, so 1 cm = 0.01 m - that is why 100 centimetres fit in a metre. The prefix that multiplies by 100 is hecto.",
+    visual: {
+      kind: "doubleLine",
+      top: {
+        label: "Metres (m)",
+        max: 1,
+        marks: [
+          {
+            value: 0,
+            text: "0"
+          },
+          {
+            value: 1,
+            text: "1"
+          }
+        ]
+      },
+      bottom: {
+        label: "Centimetres (cm)",
+        max: 100,
+        marks: [
+          {
+            value: 0,
+            text: "0"
+          },
+          {
+            value: 100,
+            text: "100"
+          }
+        ]
+      },
+      caption: "The two scales lined up: 1 metre is the same length as 100 centimetres — that is why so many centimetres fit into one metre. Use the alignment to judge Priya's claim: is one centimetre a big piece of a metre, or a small one?"
+    },
   },
   {
     n: 9, type: "short",
@@ -144,7 +214,7 @@ export const T3U01L1_ITEMS: PracticeItem[] = [
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "(a) How many millimetres are there in 1 metre? (b) A lab measures out 2500 mL of water. Using the prefix meaning (milli = one thousandth), how many litres is that?",
-    answer: "1000 mm; 2.5 L", accept: ["(a) 1000 mm. (b) 2.5 L"],
+    answer: "(a) 1000 mm (b) 2.5 L", accept: ["1000 mm; 2.5 L", "(a) 1000 mm. (b) 2.5 L"],
     hints: [
       "For (a), count the ladder steps from metre down to milli. For (b), find how many millilitres the prefix says are in one litre.",
       "(a) Three steps down, each worth a factor of 10: 10 x 10 x 10. (b) 2500 measured in thousands: how many full thousands, and what is left over?",
@@ -152,5 +222,21 @@ export const T3U01L1_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "For (a): milli is three steps below the base unit, so one metre holds 10 x 10 x 10 = 1000 millimetres. For (b): 1000 mL make 1 L, so 2500 mL is 2500 / 1000 = 2.5 L - the point moves three places.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Millilitres (mL)", "Litres (L)"],
+      columns: [
+        {
+          top: "1000",
+          bottom: "1"
+        },
+        {
+          top: "2500",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "For part (b): the table's first column is the prefix meaning from the question — milli is one thousandth, so 1000 millilitres make 1 litre. The pot holds 2500 millilitres; the ? is how many litres that is. (Part (a), millimetres in a metre, uses the same ladder.)"
+    },
   },
 ];

@@ -1,5 +1,6 @@
 // Lesson G8U05 L3 - transcribed from curriculum/content/G8U05-linear-equations.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G8U05L3_GOAL =
   "I can solve equations containing parentheses - by expanding with the distributive property or by dividing both sides first - including cases with a negative or fractional multiplier outside the brackets, and verify every solution by substitution.";
@@ -19,12 +20,29 @@ export const G8U05L3_TEACHING = {
     choices: [
       "Because the multiplier outside applies to every term inside the package - 3 x 2 = 6 is part of the expansion",
       "Because 6 is a nicer number than 2",
+      "Because the 2 is part of x's value, so it is multiplied as part of x",
     ],
     answer: "Because the multiplier outside applies to every term inside the package - 3 x 2 = 6 is part of the expansion",
   },
   paired: "Solve 4(x - 1) = 20 -> x = 6 (expand: 4x - 4 = 20, so 4x = 24; or package-first: x - 1 = 5. Check: 4(6 - 1) = 20)",
   faded:
     "\"2(x + 7) = 22: expand to 2x + 14 = 22, then 2x = 8, so x = ___\" -> 4",
+  visuals: {
+    workedExample: {
+      kind: "balance",
+      left: { groups: [{ boxes: 3, boxLabel: "x" }, { count: 6 }], label: "3x + 6" },
+      right: { groups: [{ count: 21 }], label: "21" },
+      caption:
+        "Route 1's landing: the package unwrapped — 3 stamped onto BOTH terms inside gives 3x + 6 = 21 on the pans. From here it is a two-step balance: x = 5, and the original package agrees: 3(5 + 2) = 21. Route 2 shrinks the package first (x + 2 = 7) and lands at the same 5.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "balance",
+      left: { groups: [{ boxes: 4, boxLabel: "x" }, { count: 4, crossed: 4, tone: "b" }], label: "4x − 4" },
+      right: { groups: [{ count: 20 }], label: "20" },
+      caption:
+        "The expanded form on the pans: 4(x − 1) becomes 4x − 4 — the crossed counters are the −4 the 4 stamped onto the −1 inside. The box value is 6 either way: check 4(6 − 1) = 20.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G8U05L3_ITEMS: PracticeItem[] = [
@@ -37,6 +55,7 @@ export const G8U05L3_ITEMS: PracticeItem[] = [
       "x and 3: the products are 4 times x and 4 times 3.",
       "4x + 12.",
     ],
+    wrongFeedback: "The 4 multiplies EVERY term inside the package: 4 x x and 4 x 3. The expansion is 4x + 12, not 4x + 3.",
   },
   {
     n: 2, type: "short",
@@ -47,6 +66,7 @@ export const G8U05L3_ITEMS: PracticeItem[] = [
       "Expanding: 2x + 10 = 18, so 2x = 8. (Package-first: x + 5 = 9.)",
       "x = 4. Verify: 2(4 + 5) = 18.",
     ],
+    wrongFeedback: "Expand fully first: 2x + 10 = 18, so 2x = 8 and x = 4. Check: 2(4 + 5) = 18.",
   },
   {
     n: 3, type: "mc",
@@ -57,6 +77,7 @@ export const G8U05L3_ITEMS: PracticeItem[] = [
       "3x - 6 = 15, so 3x = 21.",
       "x = 7. Verify: 3(7 - 2) = 3 x 5 = 15.",
     ],
+    wrongFeedback: "Expand before solving: 3x - 6 = 15, so 3x = 21 and x = 7. Check: 3(7 - 2) = 15.",
   },
   {
     n: 4, type: "short",
@@ -67,6 +88,7 @@ export const G8U05L3_ITEMS: PracticeItem[] = [
       "10x - 5 = 35. Add 5 to both sides: 10x = 40.",
       "x = 4. Verify: 5(2(4) - 1) = 5 x 7 = 35.",
     ],
+    wrongFeedback: "Both products matter: 5 x 2x = 10x and 5 x (-1) = -5. Then 10x - 5 = 35 gives 10x = 40, so x = 4. Check: 5(2(4) - 1) = 35.",
   },
   {
     n: 5, type: "short",
@@ -77,6 +99,7 @@ export const G8U05L3_ITEMS: PracticeItem[] = [
       "4(n + 3) = 44. Package-first: divide both sides by 4, so n + 3 = 11.",
       "n = 8 dollars. Verify: 4(8 + 3) = 4 x 11 = 44.",
     ],
+    wrongFeedback: "Model the pack: 4(n + 3) = 44. Divide both sides by 4 first: n + 3 = 11, so n = $8. Check: 4(8 + 3) = 44.",
   },
   {
     n: 6, type: "short",
@@ -87,6 +110,7 @@ export const G8U05L3_ITEMS: PracticeItem[] = [
       "x + 9 = 18.",
       "x = 9. Verify: (1/3)(9 + 9) = (1/3)(18) = 6.",
     ],
+    wrongFeedback: "Clear the fraction first: multiply both sides by 3 to get x + 9 = 18, so x = 9. Check: (1/3)(18) = 6.",
   },
   {
     n: 7, type: "short",
@@ -97,6 +121,7 @@ export const G8U05L3_ITEMS: PracticeItem[] = [
       "-2x - 2 = 10, so -2x = 12.",
       "x = -6. Verify: -2(-6 + 1) = -2 x (-5) = 10.",
     ],
+    wrongFeedback: "The negative multiplier stamps both terms: -2x - 2 = 10, so -2x = 12 and x = -6. Check: -2(-6 + 1) = -2 x (-5) = 10.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
@@ -108,6 +133,7 @@ export const G8U05L3_ITEMS: PracticeItem[] = [
       "3(5 - 4) = 3, but 3(5) - 4 = 11 - not equal, so the expansion is wrong before any solving begins. The multiplier stamps every term: 3 x (-4) = -12.",
       "3x - 12 = 18, so 3x = 30 and x = 10. Verify: 3(6) = 18.",
     ],
+    wrongFeedback: "The outside multiplier stamps every term inside the package - Mia stamped only the x and left the -4 untouched. Expand fully: 3x - 12 = 18, so 3x = 30 and x = 10. Her 22/3 fails the check; 3(10 - 4) = 18.",
   },
   {
     n: 9, type: "short",
@@ -118,16 +144,18 @@ export const G8U05L3_ITEMS: PracticeItem[] = [
       "6x + 2 = 20, so 6x = 18.",
       "x = 3. Verify: 2(3(3) + 1) = 2 x 10 = 20.",
     ],
+    wrongFeedback: "Expand both products: 2 x 3x = 6x and 2 x 1 = 2, so 6x + 2 = 20, 6x = 18, and x = 3. Check: 2(3(3) + 1) = 20.",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "Solve (2/3)(x - 3) = 8 and verify your solution by substitution.",
+      "Solve (2/3)(x - 3) = 8. It is given that substituting x = 15 gives (2/3)(15 - 3) = 8 on the left and 8 on the right.",
     answer: "x = 15", accept: ["x = 15. Multiply both sides by 3: 2(x - 3) = 24; divide both sides by 2: x - 3 = 12; add 3: x = 15. Verification: (2/3)(15 - 3) = (2/3)(12) = 24/3 = 8."],
     hints: [
       "Clear the fraction first: multiply both sides by the denominator 3.",
       "2(x - 3) = 24. Now package-first: divide by 2, so x - 3 = 12.",
       "x = 15. Verify in the ORIGINAL: (2/3)(12) = 8.",
     ],
+    wrongFeedback: "Clear the fraction before you unwrap the package: multiply both sides by 3 to get 2(x - 3) = 24, then divide by 2: x - 3 = 12, so x = 15. Verify in the original: (2/3)(12) = 8.",
   },
 ];

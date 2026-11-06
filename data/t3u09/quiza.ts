@@ -32,7 +32,7 @@ export const T3U09_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 5, type: "short",
     question: "Sam needs 500 mL of whipping cream for a recipe this weekend. A 1 L carton costs $4.40; a 500 mL carton costs $2.60. The 1 L carton has the lower unit price, but Sam will use only 500 mL and the rest will spoil. Which carton is the smarter buy, and why?",
-    answer: "The 500 mL carton", accept: ["The 500 mL carton. Unit prices favour the 1 L carton ($4.40 / 10 = $0.44 per 100 mL vs $2.60 / 5 = $0.52 per 100 mL), but the unused 500 mL spoils, so the cream Sam actually uses costs $4.40 from the big carton versus $2.60 from the small one.", "The 500 mL carton - the cream Sam actually uses costs $2.60, versus $4.40 from the big carton with 500 mL spoiled"],
+    answer: "The 500 mL carton - the cream Sam actually uses costs $2.60, versus $4.40 from the big carton with 500 mL spoiled", accept: ["The 500 mL carton. Unit prices favour the 1 L carton ($4.40 / 10 = $0.44 per 100 mL vs $2.60 / 5 = $0.52 per 100 mL), but the unused 500 mL spoils, so the cream Sam actually uses costs $4.40 from the big carton versus $2.60 from the small one.", "The 500 mL carton - the cream Sam actually uses costs $2.60, versus $4.40 from the big carton with 500 mL spoiled"],
     hints: ["", "", ""],
   },
   {

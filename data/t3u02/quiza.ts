@@ -8,7 +8,7 @@ import type { PracticeItem } from "../u04";
 export const T3U02_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "mc",
-    question: "How many inches are there in 1 yard?",
+    question: "How many inches are there in 3 feet?",
     choices: ["12", "24", "36", "48"], answer: "36",
     hints: ["", "", ""],
   },
@@ -20,8 +20,8 @@ export const T3U02_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 3, type: "short",
-    question: "Convert 5 ft to inches.",
-    answer: "60 in",
+    question: "Convert 11 ft to inches.",
+    answer: "132 in",
     hints: ["", "", ""],
   },
   {

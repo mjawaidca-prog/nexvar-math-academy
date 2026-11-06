@@ -44,14 +44,14 @@ export const G5U08_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 7, type: "short",
     question:
-      "Sara had some points in a game. She lost 9 points and now has 26 points. Write an equation for the points p she started with, and solve it. Verify your solution.",
+      "Sara had some points in a game. She lost 9 points and now has 26 points. Write an equation for the points p she started with, and solve it. A verification substitutes the answer back into the equation to test it.",
     answer: "p = 35", accept: ["p - 9 = 26, so p = 35 points. Verification: 35 - 9 = 26.", "35 points", "35"],
     hints: ["", "", ""],
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "To solve n - 7 = 15, Dan subtracts 7 from both sides and gets n = 8. Find Dan's error, solve the equation correctly, and verify.",
+      "To solve n - 7 = 15, Dan subtracts 7 from both sides and gets n = 8. Find Dan's error and solve the equation correctly. A verification substitutes the answer back into n - 7 = 15 to test it.",
     answer: "n = 22", accept: ["Dan used the same operation instead of the inverse - subtracting 7 deepened the -7. Correct: add 7 to both sides: n = 22. Verification: 22 - 7 = 15. (Dan's 8 fails: 8 - 7 = 1, not 15.)", "22"],
     hints: ["", "", ""],
   },
@@ -63,7 +63,7 @@ export const G5U08_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
-    question: "Solve 3n + 7 = 28 and verify your solution by substitution.",
+    question: "Solve 3n + 7 = 28. A verification substitutes the answer back into 3n + 7 = 28 to test it.",
     answer: "n = 7", accept: ["n = 7. Verification: 3(7) + 7 = 21 + 7 = 28.", "7"],
     hints: ["", "", ""],
   },

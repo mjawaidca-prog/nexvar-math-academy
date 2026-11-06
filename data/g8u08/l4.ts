@@ -1,8 +1,9 @@
 // Lesson G8U08 L4 - transcribed from curriculum/content/G8U08-pythagoras-angles.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G8U08L4_GOAL =
-  "I can prove whether three lengths can form a triangle at all (triangle inequality theorem), and I can choose and chain the right theorems - inequality, Pythagoras, converse, angle sum, isosceles - to analyze a triangle problem completely.";
+  "I can test whether three lengths can form a triangle, and choose the right theorem to analyse a triangle problem.";
 
 export const G8U08L4_VOCAB = [
   { term: "Triangle inequality theorem", def: "the sum of any two side lengths of a triangle is greater than the third side length: a + b > c, a + c > b, b + c > a. In practice only one check can fail: the two SHORTEST sides against the longest. Picture: two short sticks laid end to end along a longer stick - if they cannot reach past its end, no triangle closes." },
@@ -14,7 +15,7 @@ export const G8U08L4_TEACHING = {
   selfExplanation: {
     prompt: "Sides 5, 5, 10 cannot form a triangle because...",
     choices: [
-      "10 is too big a number for a triangle",
+      "5 + 5 = 10 only just fails - with sides this close, a triangle would form but be very flat",
       "5 + 5 = 10, and the theorem requires the sum to be GREATER than the third side - the two short sides would lie exactly along the long one, flat",
     ],
     answer: "5 + 5 = 10, and the theorem requires the sum to be GREATER than the third side - the two short sides would lie exactly along the long one, flat",
@@ -22,6 +23,14 @@ export const G8U08L4_TEACHING = {
   paired: "Sides 2 cm, 3 cm, 6 cm: 2 + 3 = 5 < 6 -> cannot form a triangle",
   faded:
     "\"Sides 5 cm, 5 cm, 10 cm: two shortest sum to ___; the theorem requires ___ than 10; so the sides ___ form a triangle.\" -> 10; greater; cannot",
+  visuals: {
+    workedExample: {
+      kind: "triangle",
+      sides: [5, 8, 4],
+      sideLabels: ["5 cm", "8 cm", "4 cm"],
+      caption: "The two shortest, 4 + 5 = 9, beat the longest, 8 — so the three lengths do close into a triangle. Equal would not be enough.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G8U08L4_ITEMS: PracticeItem[] = [
@@ -100,7 +109,7 @@ export const G8U08L4_ITEMS: PracticeItem[] = [
   {
     n: 7, type: "short",
     question: "A triangle has sides 6 cm, 7 cm and 10 cm. (a) Is it a triangle? (b) Is it right-angled? Justify both answers.",
-    answer: "(a) Yes: 6 + 7 = 13 > 10. (b) No: 6^2 + 7^2 = 85, not equal to 100 = 10^2",
+    answer: "(a) Yes: 6 + 7 = 13 > 10 (b) No: 6^2 + 7^2 = 85, not 100", accept: ["(a) Yes (b) No", "(a) Yes: 13 > 10 (b) No: 85 is not 100"],
     hints: [
       "Two questions, two theorems. Part (a) is about lengths; part (b) is about squares.",
       "(a) 6 + 7 vs 10. (b) 36 + 49 vs 100.",
@@ -113,7 +122,7 @@ export const G8U08L4_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Omar's problem: \"Can sides of 9 cm, 4 cm and 5 cm form a triangle?\" Omar writes: \"4 + 9 = 13 > 5 and 5 + 9 = 14 > 4, so yes, they form a triangle.\" Find Omar's mistake and give the correct verdict.",
-    answer: "Omar never tested the two shortest sides against the longest: 4 + 5 = 9 is not greater than 9, so the sides CANNOT form a triangle", accept: ["Omar never tested the pair that can fail: the two SHORTEST sides against the longest. 4 + 5 = 9, which is not greater than 9 - so the sides CANNOT form a triangle. (His two checks both include the longest side and can never fail.)"],
+    answer: "Omar never tested the two shortest sides against the longest: 4 + 5 = 9 is not greater than 9, so the sides CANNOT form a triangle", accept: ["Omar never tested the pair that can fail: the two SHORTEST sides against the longest. 4 + 5 = 9, which is not greater than 9 - so the sides CANNOT form a triangle. (His two checks both include the longest side and can never fail.)", "No - 4 + 5 = 9 is not greater than 9"],
     hints: [
       "Omar's two checks both passed. Ask: could either of them EVER fail, for any three lengths?",
       "A pair containing the longest side always sums past the leftover side. The check with content in it is missing from his work - which pair is it?",
@@ -138,7 +147,14 @@ export const G8U08L4_ITEMS: PracticeItem[] = [
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "A triangular brace has sides 6 m, 8 m and 10 m. (a) Show that the three sides form a triangle. (b) Show that the triangle is right-angled. (c) State the measure of the angle opposite the 10 m side.",
-    answer: "(a) 6 + 8 = 14 > 10, so the sides form a triangle (b) 6^2 + 8^2 = 100 = 10^2, so it is right-angled (c) 90 degrees", accept: ["(a) 6 + 8 = 14 > 10, so by the triangle inequality theorem the sides form a triangle. (b) 6^2 + 8^2 = 36 + 64 = 100 = 10^2, so by the converse of the Pythagorean theorem it is right-angled. (c) 90 degrees - the right angle is opposite the longest side (the hypotenuse)."],
+    answer: "(a) Yes: 6 + 8 = 14 > 10 (b) Yes: 6^2 + 8^2 = 100 = 10^2 (c) 90 degrees", accept: ["(a) 6 + 8 = 14 > 10, so by the triangle inequality theorem the sides form a triangle. (b) 6^2 + 8^2 = 36 + 64 = 100 = 10^2, so by the converse of the Pythagorean theorem it is right-angled. (c) 90 degrees - the right angle is opposite the longest side (the hypotenuse).", "(a) forms a triangle (b) right-angled (c) 90 degrees", "14 > 10 and 100 = 100; right-angled, 90 degrees"],
+    visual: {
+      kind: "triangle",
+      sides: [6, 10, 8],
+      rightAngleAt: 0,
+      sideLabels: ["6 m", "10 m", "8 m"],
+      caption: "6 + 8 > 10, so it is a triangle; 6² + 8² = 10², so it is right-angled — the 90° sits opposite the 10 m side.",
+    },
     hints: [
       "Work in theorem order: existence first (lengths), then the right angle (squares), then locate the right angle.",
       "(a) 6 + 8 vs 10. (b) 36 + 64 vs 100. (c) The right angle faces the side that was c.",

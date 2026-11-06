@@ -14,12 +14,12 @@ export const G8U07_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 2, type: "short",
     question: "A length of 7.5 cm is scaled by k = 3. What is the image length?",
-    answer: "22.5 cm",
+    answer: "22.5 cm", accept: ["22.5"],
     hints: ["", "", ""],
   },
   {
     n: 3, type: "short",
-    question: "Rectangles measure 5 cm x 12 cm and 10 cm x 22 cm. Are they similar? Justify with ratios.",
+    question: "Rectangles measure 5 cm x 12 cm and 10 cm x 22 cm. Are they similar?",
     answer: "No - not similar", accept: ["No. The width ratio is 10 / 5 = 2, but the other pair gives 22 / 12 (approx 1.83), not equal to 2 - the multipliers disagree, so the rectangles are not similar.", "Not similar"],
     hints: ["", "", ""],
   },
@@ -38,13 +38,13 @@ export const G8U07_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 6, type: "short",
     question: "Dilate the point (-3, 5) about the origin with k = 2. Write the image.",
-    answer: "(-6, 10)",
+    answer: "(-6, 10)", accept: ["(-6,10)"],
     hints: ["", "", ""],
   },
   {
     n: 7, type: "short",
     question: "Triangle (1, 2), (3, 1), (2, 4) is dilated about the origin with k = 2. List the three image vertices in the same order.",
-    answer: "(2, 4), (6, 2), (4, 8)",
+    answer: "(2, 4), (6, 2), (4, 8)", accept: ["(2,4), (6,2), (4,8)"],
     hints: ["", "", ""],
   },
   {
@@ -57,7 +57,7 @@ export const G8U07_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 9, type: "short",
     question: "A map uses the scale 1 cm : 5 km. A river measures 6.4 cm on the map. How long is the river in reality?",
-    answer: "32 km", accept: ["6.4 x 5 = 32 km"],
+    answer: "32 km", accept: ["32", "6.4 x 5 = 32 km"],
     hints: ["", "", ""],
   },
   {

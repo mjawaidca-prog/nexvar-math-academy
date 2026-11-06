@@ -44,8 +44,8 @@ export const T3U02_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 7, type: "short",
-    question: "Convert 41°F to Celsius. (°C = (5/9) x (°F - 32).)",
-    answer: "5°C", accept: ["5 C", "5"],
+    question: "Convert 59°F to Celsius. (°C = (5/9) x (°F - 32).)",
+    answer: "15°C", accept: ["15 C", "15"],
     hints: ["", "", ""],
   },
   {

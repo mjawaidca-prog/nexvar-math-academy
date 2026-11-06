@@ -50,15 +50,15 @@ export const G8U03_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "A straight line on a graph passes through (0, 4) and (3, 13). Mia says: \"It's a straight line, so it's proportional, with k = 3.\" Correct her.",
-    answer: "Not proportional - the line misses the origin (at x = 0, y = 4 ≠ 0)", accept: ["A proportional graph must be a straight line AND pass through the origin. Mia's line misses the origin: at x = 0, y = 4 ≠ 0. Its quotients are not constant (at (3, 13), 13/3 ≈ 4.33 ≠ 3); the relationship is y = 3x + 4 - the 3 is a rate of change riding on a fixed starting value of 4, not a constant of proportionality."],
+      "Checking the pairs (3, 21), (6, 42), (4, 29), Mia says: \"The quotients are 7, 7, and about 7, so it's proportional - rounding is fine here.\" Correct her.",
+    answer: "Not proportional - 29/4 = 7.25, which is NOT 7", accept: ["29/4 = 7.25, which is NOT 7 - \"about 7\" is not 7. Proportionality requires the quotient to be EXACTLY constant; the third pair breaks it, so the relationship is not proportional and has no k. Rounding a quotient to make it fit manufactures a constant that isn't there."],
     hints: ["", "", ""],
   },
   {
     n: 9, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "Classify the relationship (x, y) = (2, 7), (4, 14), (6, 21), (8, 30) as directly proportional, inversely proportional, or neither. Give evidence.",
-    answer: "Neither", accept: ["Neither. Quotients: 7/2 = 3.5, 14/4 = 3.5, 21/6 = 3.5, but 30/8 = 3.75 ≠ 3.5 - the last pair breaks direct proportionality. Products: 14, 56, 126, 240 - not constant either, so it is not inverse."],
+      "Classify the relationship (a, b) = (4, 10), (5, 8), (8, 5) as directly proportional, inversely proportional, or neither. Give k if one exists, with evidence.",
+    answer: "Inversely proportional, k = ab = 40", accept: ["Inversely proportional, k = ab = 40 - products 4 × 10 = 5 × 8 = 8 × 5 = 40 are constant, while the quotients (10/4 = 2.5, 8/5 = 1.6, 5/8 = 0.625) are not."],
     hints: ["", "", ""],
   },
   {

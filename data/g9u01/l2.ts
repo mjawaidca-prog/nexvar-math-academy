@@ -19,6 +19,7 @@ export const G9U01L2_TEACHING = {
     choices: [
       "Because {0} contains one element - the number 0 - while ∅ contains nothing at all",
       "Because 0 is not a real number",
+      "Because 0 means nothing, so a set containing it contains nothing",
     ],
     answer: "Because {0} contains one element - the number 0 - while ∅ contains nothing at all",
   },
@@ -66,7 +67,7 @@ export const G9U01L2_ITEMS: PracticeItem[] = [
   },
   {
     n: 4, type: "short",
-    question: "Is {1, 2} ⊆ {0, 1, 2, 3}? Justify your answer.",
+    question: "Is {1, 2} ⊆ {0, 1, 2, 3}?",
     answer: "Yes", accept: ["Yes - every element of {1, 2} (both 1 and 2) is an element of {0, 1, 2, 3}"],
     hints: [
       "The subset test: pick up each element of {1, 2} and look for it in {0, 1, 2, 3}.",
@@ -116,7 +117,7 @@ export const G9U01L2_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Mina writes {x | x ∈ Z, x > 5} = {5, 6, 7, ...}. Find Mina's mistake and write the correct listing.",
-    answer: "Mistake: x > 5 is strict - 5 does not satisfy it. Correct: {6, 7, 8, ...}", accept: ["{6, 7, 8, ...}", "5 is excluded; the set starts at 6"],
+    answer: "{6, 7, 8, ...}", accept: ["5 is excluded; the set starts at 6", "{6, 7, 8, ...}"],
     hints: [
       "Test the boundary: does x = 5 satisfy x > 5?",
       "'>' is strict; the first integer that satisfies it is 6.",
@@ -141,7 +142,7 @@ export const G9U01L2_ITEMS: PracticeItem[] = [
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "Let D = {x | x ∈ N, x is a multiple of 3, x < 20}. (a) List D. (b) Is 12 ∈ D? (c) Is {3, 6} ⊆ D?",
-    answer: "(a) D = {3, 6, 9, 12, 15, 18} (b) Yes (c) Yes", accept: ["D = {3, 6, 9, 12, 15, 18}; yes; yes", "(a) {3, 6, 9, 12, 15, 18} (b) Yes (c) Yes - both 3 and 6 are elements of D"],
+    answer: "(a) {3, 6, 9, 12, 15, 18} (b) Yes (c) Yes", accept: ["D = {3, 6, 9, 12, 15, 18}; yes; yes", "(a) {3, 6, 9, 12, 15, 18} (b) Yes (c) Yes - both 3 and 6 are elements of D"],
     hints: [
       "Build D one condition at a time: naturals -> multiples of 3 -> below 20.",
       "Multiples of 3 run 3, 6, 9, 12, 15, 18, 21... - cut the list where x < 20 bites.",

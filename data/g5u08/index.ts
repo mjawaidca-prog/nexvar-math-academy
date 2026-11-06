@@ -2,6 +2,7 @@
 // Data transcribed from curriculum/content/G5U08-expressions-equations.md
 
 import type { Lesson, PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 import { G5U08L1_GOAL, G5U08L1_ITEMS, G5U08L1_TEACHING, G5U08L1_VOCAB } from "./l1";
 import { G5U08L2_GOAL, G5U08L2_ITEMS, G5U08L2_TEACHING, G5U08L2_VOCAB } from "./l2";
 import { G5U08L3_GOAL, G5U08L3_ITEMS, G5U08L3_TEACHING, G5U08L3_VOCAB } from "./l3";
@@ -34,6 +35,10 @@ export interface G5U08LessonData {
     selfExplanation: { prompt: string; choices: string[]; answer: string };
     paired: string;
     faded: string;
+    visuals?: {
+      workedExample?: VisualSpec;
+      paired?: VisualSpec;
+    };
   };
   items: PracticeItem[];
 }

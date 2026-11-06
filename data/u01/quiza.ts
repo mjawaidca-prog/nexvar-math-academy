@@ -22,8 +22,8 @@ export const U01_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 4, type: "short",
-    question: "Add: 34,586 + 27,439 = ___",
-    answer: "62,025", accept: ["62025"],
+    question: "Add: -14 + (-6) + 9 = ___",
+    answer: "-11",
     hints: ["", "", ""],
   },
   {
@@ -40,24 +40,24 @@ export const U01_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 7, type: "mc",
-    question: "Which is the best estimate for 8,934 + 1,128?",
-    choices: ["9,000", "10,000", "11,000", "8,000"], answer: "10,000",
+    question: "Which expression has the same value as -3 - 8?",
+    choices: ["-3 + 8", "-3 + (-8)", "3 + (-8)", "-3 - (-8)"], answer: "-3 + (-8)",
     hints: ["", "", ""],
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - integer sum",
-    question: "-16 + 7 = ___",
+    n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    question: "Rae computes -16 + 7 = -23, saying: \"I added 16 and 7 and kept the negative sign.\" Explain Rae's mistake in one sentence and give the correct sum.",
     answer: "-9",
     hints: ["", "", ""],
   },
   {
-    n: 9, type: "short", gate: true, gateLabel: "Gate - difference-as-sum",
+    n: 9, type: "short",
     question: "Rewrite -4 - (-9) as a sum, then solve it.",
     answer: "-4 + 9 = 5", accept: ["5", "-4 + 9"],
     hints: ["", "", ""],
   },
   {
-    n: 10, type: "short",
+    n: 10, type: "short", gate: true, gateLabel: "Gate - two-step money problem",
     question: "Liam had $120. He bought a game for $46.95 and a book for $18.50. How much money does he have left?",
     answer: "$54.55", accept: ["54.55"],
     hints: ["", "", ""],

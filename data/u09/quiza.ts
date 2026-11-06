@@ -7,8 +7,8 @@ import type { PracticeItem } from "../u04";
 export const U09_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "A sunflower's height depends on the number of weeks since it was planted. Which quantity is the independent variable?",
-    answer: "The number of weeks since it was planted", accept: ["the number of weeks since it was planted", "Weeks since planting", "the weeks since planting"],
+    question: "A taxi's total fare depends on the kilometres driven. Which quantity is the independent variable?",
+    answer: "The number of kilometres driven", accept: ["the number of kilometres driven", "Kilometres driven", "the kilometres driven"],
     hints: ["", "", ""],
   },
   {

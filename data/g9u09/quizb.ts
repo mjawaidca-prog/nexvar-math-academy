@@ -7,14 +7,14 @@ import type { PracticeItem } from "../u04";
 export const G9U09_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "One roll of a die. Let A = odd numbers and B = numbers less than 4. List A ∩ B and A ∪ B.",
-    answer: "A ∩ B = {1, 3}; A ∪ B = {1, 2, 3, 5}", accept: ["{1, 3}; {1, 2, 3, 5}"],
+    question: "One roll of a die. Let A = odd numbers and B = numbers greater than 4. List A ∩ B and A ∪ B.",
+    answer: "A ∩ B = {5}; A ∪ B = {1, 3, 5, 6}", accept: ["{5}; {1, 3, 5, 6}"],
     hints: ["", "", ""],
   },
   {
     n: 2, type: "short",
-    question: "One roll of a die. Let A = multiples of 3 and B = even numbers. Are A and B mutually exclusive? Justify your answer.",
-    answer: "No", accept: ["No - A = {3, 6} and B = {2, 4, 6}; the outcome 6 belongs to both, so A ∩ B = {6} ≠ ∅ - they can occur together"],
+    question: "One roll of a die. Let A = prime numbers and B = multiples of 3. Are A and B mutually exclusive? Justify your answer.",
+    answer: "No - 3 is in both A and B", accept: ["No - A = {2, 3, 5} and B = {3, 6}; the outcome 3 belongs to both, so A ∩ B = {3} ≠ ∅ - they can occur together", "No - 3 is in both A and B"],
     hints: ["", "", ""],
   },
   {
@@ -51,7 +51,7 @@ export const G9U09_QUIZB_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "A spinner has 10 equal sections numbered 1 to 10. Let A = multiples of 2 and B = multiples of 5. Eli writes: \"P(A or B) = P(A) + P(B) = 5/10 + 2/10 = 7/10.\" Find his error and give the correct probability.",
-    answer: "3/5", accept: ["Eli added without repairing a double count. The section 10 is a multiple of both 2 and 5, so A ∩ B = {10} and P(A ∩ B) = 1/10 was counted twice. Correct: P(A ∪ B) = 5/10 + 2/10 - 1/10 = 6/10 = 3/5.", "6/10 = 3/5", "6/10"],
+    answer: "3/5", accept: ["Eli added without repairing a double count. The section 10 is a multiple of both 2 and 5, so A ∩ B = {10} and P(A ∩ B) = 1/10 was counted twice. Correct: P(A ∪ B) = 5/10 + 2/10 - 1/10 = 6/10 = 3/5.", "6/10 = 3/5"],
     hints: ["", "", ""],
   },
   {
@@ -64,7 +64,7 @@ export const G9U09_QUIZB_ITEMS: PracticeItem[] = [
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "Given P(A) = 2/5, P(B) = 1/2 and P(A ∩ B) = 1/5: (a) find P(A ∪ B); (b) find P(neither A nor B); (c) are A and B mutually exclusive? How do you know?",
-    answer: "(a) 7/10 (b) 3/10 (c) No", accept: ["(a) 7/10. (b) 3/10. (c) No: P(A ∩ B) = 1/5 ≠ 0, so the events can occur together."],
+    answer: "(a) 7/10 (b) 3/10 (c) No - P(A ∩ B) = 1/5 ≠ 0", accept: ["7/10; 3/10; No", "(a) 7/10 (b) 3/10 (c) No - P(A ∩ B) = 1/5 ≠ 0"],
     hints: ["", "", ""],
   },
 ];

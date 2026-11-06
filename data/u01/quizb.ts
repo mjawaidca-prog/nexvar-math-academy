@@ -22,8 +22,8 @@ export const U01_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 4, type: "short",
-    question: "Add: 45,728 + 19,586 = ___",
-    answer: "65,314", accept: ["65314"],
+    question: "Add: -18 + (-5) + 12 = ___",
+    answer: "-11",
     hints: ["", "", ""],
   },
   {
@@ -40,24 +40,24 @@ export const U01_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 7, type: "mc",
-    question: "Which is the best estimate for 12,480 - 5,326?",
-    choices: ["18,000", "6,000", "7,000", "17,000"], answer: "7,000",
+    question: "Which expression has the same value as -6 - 4?",
+    choices: ["-6 + 4", "6 + (-4)", "-6 + (-4)", "-6 - (-4)"], answer: "-6 + (-4)",
     hints: ["", "", ""],
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - integer sum",
-    question: "-13 + 8 = ___",
+    n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    question: "Noor computes -13 + 8 = -21, saying: \"13 and 8 make 21, and the bigger number is negative.\" Explain the mistake and give the correct sum.",
     answer: "-5",
     hints: ["", "", ""],
   },
   {
-    n: 9, type: "short", gate: true, gateLabel: "Gate - difference-as-sum",
+    n: 9, type: "short",
     question: "Rewrite -11 - (-5) as a sum, then solve it.",
     answer: "-11 + 5 = -6", accept: ["-6", "-11 + 5"],
     hints: ["", "", ""],
   },
   {
-    n: 10, type: "short",
+    n: 10, type: "short", gate: true, gateLabel: "Gate - two-step problem",
     question: "A baker made 2,450 rolls. He sold 1,275 in the morning and 860 in the afternoon. How many rolls are left?",
     answer: "315 rolls", accept: ["315"],
     hints: ["", "", ""],

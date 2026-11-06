@@ -1,5 +1,6 @@
 // Seed data for Unit U04 Fractions — transcribed from
 // curriculum/UNIT-LESSON-MAP-v0.2.md and curriculum/content/U04-F1-sharing-fairly-v2.md
+import type { VisualSpec } from "./visuals";
 
 export interface Lesson {
   id: string;
@@ -43,6 +44,7 @@ export interface PracticeItem {
   gate?: boolean;
   gateLabel?: string;
   wrongFeedback?: string;
+  visual?: VisualSpec; // practice items only — quiz files must never set this (panel spec §1.3)
 }
 
 export const F1_ITEMS: PracticeItem[] = [
@@ -198,9 +200,9 @@ export const QUIZ_A: QuizItem[] = [
   { n: 1, outcome: "N5", question: "7 pizzas are shared equally by 9 friends. How much pizza does each friend get?", answer: "7/9", accept: ["7/9 of a pizza"] },
   { n: 2, outcome: "N5", question: "Which fraction is the same as 5 ÷ 12?", choices: ["12/5", "5/12", "12 ÷ 5", "1/12"], answer: "5/12" },
   { n: 3, outcome: "N6", question: "Add: 2/5 + 1/3 = ___", answer: "11/15" },
-  { n: 4, outcome: "N6", question: "Subtract: 7/8 − 1/2 = ___", answer: "3/8" },
+  { n: 4, outcome: "N5", question: "Write 3/5 as a decimal.", answer: "0.6" },
   { n: 5, outcome: "N6", question: "A water tank was 11/12 full. Then 1/4 of the tank of water was used. How full is the tank now?", answer: "2/3", accept: ["8/12", "2/3 full"] },
-  { n: 6, outcome: "N7", question: "Multiply: 4 × 3/7 = ___", answer: "12/7", accept: ["1 5/7"] },
+  { n: 6, outcome: "N7", question: "Multiply: 4 × 3/7 = ___. Then write 12/16 in lowest terms. (Answer like: 1 5/7 and 3/4)", answer: "12/7 and 3/4", accept: ["1 5/7 and 3/4", "12/7, 3/4", "1 5/7, 3/4"] },
   { n: 7, outcome: "N7", question: "2/3 of 18 =", choices: ["6", "12", "27", "9"], answer: "12" },
   { n: 8, outcome: "N6", gate: true, question: "Add the mixed numbers: 1 2/3 + 2 3/4 = ___", answer: "4 5/12", accept: ["53/12"] },
   { n: 9, outcome: "N5", gate: true, question: "6 students share 5 metres of rope equally. How many metres of rope does each student get?", answer: "5/6", accept: ["5/6 of a metre"] },

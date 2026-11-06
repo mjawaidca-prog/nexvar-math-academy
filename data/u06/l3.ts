@@ -19,6 +19,7 @@ export const U06L3_TEACHING = {
     choices: [
       "We add the coefficients and keep the same variable",
       "We add the coefficients and drop the variable",
+      "We multiply the coefficients and keep the variable",
     ],
     answer: "We add the coefficients and keep the same variable",
   },
@@ -37,6 +38,8 @@ export const U06L3_ITEMS: PracticeItem[] = [
       "Arrows: 5 x-arrows + 8 x-arrows, counted end to end.",
       "5 + 8 = 13, variable unchanged: 13x.",
     ],
+    wrongFeedback:
+      "Same variable, so the coefficients add and x stays x: 5 + 8 = 13 - 13x.",
   },
   {
     n: 2, type: "short",
@@ -47,6 +50,8 @@ export const U06L3_ITEMS: PracticeItem[] = [
       "12 y-arrows with 5 removed.",
       "12 - 5 = 7: 7y.",
     ],
+    wrongFeedback:
+      "Like terms combine by coefficient: 12 - 5 = 7, variable unchanged - 7y.",
   },
   {
     n: 3, type: "mc",
@@ -69,6 +74,8 @@ export const U06L3_ITEMS: PracticeItem[] = [
       "n-pile: 7n + 2n; constant: 6.",
       "9n + 6.",
     ],
+    wrongFeedback:
+      "Two piles: the n-terms combine (7n + 2n = 9n) and the constant 6 stays on its own pile - 9n + 6.",
   },
   {
     n: 5, type: "short",
@@ -79,6 +86,8 @@ export const U06L3_ITEMS: PracticeItem[] = [
       "Monday 3x arrows, Tuesday 5x arrows - same variable, one pile.",
       "3x + 5x = 8x.",
     ],
+    wrongFeedback:
+      "Both days are x-terms, one pile: 3x + 5x = 8x eggs.",
   },
   {
     n: 6, type: "short",
@@ -89,6 +98,8 @@ export const U06L3_ITEMS: PracticeItem[] = [
       "t-pile: 15t - 9t; the constant 2 has no t and waits.",
       "6t + 2.",
     ],
+    wrongFeedback:
+      "The t-terms combine (15t - 9t = 6t); the constant 2 has no t and stays - 6t + 2.",
   },
   {
     n: 7, type: "mc",
@@ -124,6 +135,8 @@ export const U06L3_ITEMS: PracticeItem[] = [
       "Three piles? No - all three terms share the variable x: one pile of arrows.",
       "1 + 1 + 3 = 5 arrows: 5x cm.",
     ],
+    wrongFeedback:
+      "All three pieces share the variable x - remember a lone x is 1x: 1x + 1x + 3x = 5x cm.",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - full simplify",
@@ -134,5 +147,7 @@ export const U06L3_ITEMS: PracticeItem[] = [
       "k-pile: 9k - 4k. Constant pile: 7 - 2. Simplify each on its own.",
       "5k + 5.",
     ],
+    wrongFeedback:
+      "Simplify pile by pile: the k-pile gives 9k - 4k = 5k; the constant pile gives 7 - 2 = 5. Different piles never merge: 5k + 5.",
   },
 ];

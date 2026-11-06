@@ -57,7 +57,7 @@ export const G5U13_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 9, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "An ice cream seller will stock more of the most popular flavour. One day's sales: Vanilla 14, Chocolate 10, Mint 6, Berry 10. He says, \"Vanilla is the mode, so I'll stock more vanilla.\" Is he correct? Justify your answer using the frequencies.",
+      "An ice cream seller will stock more of the most popular flavour. One day's sales: Vanilla 14, Chocolate 10, Mint 6, Berry 10. He says, \"Vanilla is the mode, so I'll stock more vanilla.\" Is he correct?",
     answer: "Correct", accept: ["Yes - Vanilla's frequency, 14, is the highest and no other flavour ties it, so Vanilla is the single mode", "Correct - Vanilla (14) is the single mode"],
     hints: ["", "", ""],
   },

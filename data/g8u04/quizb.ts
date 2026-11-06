@@ -44,7 +44,7 @@ export const G8U04_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 7, type: "short",
     question: "Is 8√x + 1 a polynomial? Justify your answer. (Recall: √x means x raised to the power 1/2.)",
-    answer: "No - √x is x^(1/2), and 1/2 is not a natural number", accept: ["No - √x is x^(1/2), and 1/2 is not a natural number, so the expression fails the definition of a polynomial."],
+    answer: "No - √x is x^(1/2), and 1/2 is not a whole number", accept: ["No - √x is x^(1/2), and 1/2 is not a whole number, so the expression fails the definition of a polynomial."],
     hints: ["", "", ""],
   },
   {
@@ -57,14 +57,14 @@ export const G8U04_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 9, type: "short",
     question: "Simplify 3x³ - 8x³ + 6x³.",
-    answer: "x³", accept: ["x^3", "1x³"],
+    answer: "x³", accept: ["x^3"],
     hints: ["", "", ""],
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "Simplify -x² + 6x² - 2x², and verify your result by evaluating both the original expression and your answer at x = 3.",
-    answer: "3x² (verification at x = 3: both give 27)", accept: ["3x². Verification at x = 3 (x² = 9): original = -9 + 54 - 18 = 27; answer = 3(9) = 27.", "3x^2"],
+    answer: "3x² (verification at x = 3: both give 27)", accept: ["3x². Verification at x = 3 (x² = 9): original = -9 + 54 - 18 = 27; answer = 3(9) = 27."],
     hints: ["", "", ""],
   },
 ];

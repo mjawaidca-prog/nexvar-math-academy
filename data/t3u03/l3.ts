@@ -1,5 +1,6 @@
 // Lesson T3U03 L3 - transcribed from curriculum/content/T3U03-linear-measurement.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const T3U03L3_GOAL =
   "I can solve perimeter, circumference, and shipping (length + width + height) problems, choose the right operation before I compute (3.6), and rearrange the perimeter and circumference formulas to find a missing dimension (A1).";
@@ -18,12 +19,41 @@ export const T3U03L3_TEACHING = {
     choices: [
       "Add all four wall lengths",
       "Multiply 5 x 3.5 to get the floor area",
+      "Multiply the two longest walls and divide by two",
     ],
     answer: "Add all four wall lengths",
   },
   paired: "A deck is 4.8 m by 3.6 m. Railing goes on all four sides. How much railing? -> 16.8 m (2 x (4.8 + 3.6) = 2 x 8.4)",
   faded:
     "\"Picture frame, 45 cm by 30 cm: P = 2(45 + ___) = 2 x 75 = ___ cm.\" -> 30; 150 cm",
+  visuals: {
+    workedExample: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "rectangle",
+          w: 6.5,
+          h: 4,
+          sideLabels: ["6.5 m", "4 m", "6.5 m", "4 m"],
+          label: "the garden"
+        }
+      ],
+      caption: "The garden, with its sides labelled: 6.5 m and 4 m, each appearing twice. Fencing runs around all four sides: P = 2 × (6.5 + 4) = 21 m of fencing."
+    } satisfies VisualSpec,
+    paired: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "rectangle",
+          w: 4.8,
+          h: 3.6,
+          sideLabels: ["4.8 m", "3.6 m", "4.8 m", "3.6 m"],
+          label: "the deck"
+        }
+      ],
+      caption: "The deck, with its sides labelled: 4.8 m by 3.6 m. Railing on all four sides: 2 × (4.8 + 3.6) = 16.8 m."
+    } satisfies VisualSpec,
+  },
 };
 
 export const T3U03L3_ITEMS: PracticeItem[] = [
@@ -38,6 +68,19 @@ export const T3U03L3_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "You added ONE length and ONE width - half the trip around. A rectangle has two of each: double the sum.",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "rectangle",
+          w: 8.2,
+          h: 5.5,
+          sideLabels: ["8.2 m", "5.5 m", "8.2 m", "5.5 m"],
+          label: "the rectangle"
+        }
+      ],
+      caption: "The rectangle, with its sides labelled: length 8.2 m, width 5.5 m, each appearing twice. The perimeter — the full trip around — is not labelled."
+    },
   },
   {
     n: 2, type: "short",
@@ -50,6 +93,13 @@ export const T3U03L3_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "You used π x r. With a radius, the formula is 2πr - the 2 is part of it. (Or double the radius to d = 20 and use πd.)",
+    visual: {
+      kind: "circle",
+      radius: {
+        label: "r = 10 cm"
+      },
+      caption: "The circle, with its radius labelled: r = 10 cm, centre to rim. The circumference — the distance around — is not labelled; with a radius given, the formula is C = 2πr."
+    },
   },
   {
     n: 3, type: "short",
@@ -86,6 +136,17 @@ export const T3U03L3_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "That is ONE side. A square has four equal sides: 4 x 3 3/4. (In fractions: 4 x 15/4 = 15.)",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "square",
+          sideLabels: ["3 3/4 ft", "3 3/4 ft", "3 3/4 ft", "3 3/4 ft"],
+          label: "one side of the tile pattern measures 3 3/4 ft"
+        }
+      ],
+      caption: "The square tile pattern: every side measures 3 3/4 ft. The edging goes around all four equal sides — its total length is not labelled."
+    },
   },
   {
     n: 6, type: "short",
@@ -98,6 +159,19 @@ export const T3U03L3_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "That fences all four sides - but the barn IS one long side. Fence only the three open sides: one length and two widths.",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "rectangle",
+          w: 12.5,
+          h: 9,
+          sideLabels: ["12.5 m", "9 m", "12.5 m", "9 m"],
+          label: "the pen — one long side is the barn wall"
+        }
+      ],
+      caption: "The pen, with its sides labelled: 12.5 m long and 9 m wide. One long side is the barn wall and needs no fencing — the fencing for the other three sides is not labelled."
+    },
   },
   {
     n: 7, type: "short",
@@ -110,24 +184,38 @@ export const T3U03L3_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "You halved first and used πr. With the diameter given, C = πd uses it directly - halving halves your answer.",
+    visual: {
+      kind: "circle",
+      diameter: {
+        label: "d = 45 cm"
+      },
+      caption: "The pipe's cross-section, with its diameter labelled: d = 45 cm. The tape wraps once around it — the tape's length, the circumference, is not labelled."
+    },
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Tom needs ribbon around a round cake pan of diameter 24 cm. He computes 3.14 x 12 = 37.68 cm and cuts that much ribbon. Find his error and the correct length.",
-    answer: "He halved the diameter to 12 and then used the πd formula, which needs the full diameter. C = 3.14 x 24 = 75.36 cm. His ribbon is exactly half the needed length.",
-    accept: ["75.36 cm"],
+    answer: "75.36 cm",
+    accept: ["75.36 cm", "75.36", "He halved the diameter to 12 and then used the πd formula, which needs the full diameter. C = 3.14 x 24 = 75.36 cm. His ribbon is exactly half the needed length."],
     hints: [
       "Tom's first move was halving 24 to 12. Which formula was he about to use - and does that formula want a 12 or a 24?",
       "πd wants the diameter itself; 2πr wants the radius AND the 2. Tom mixed the two forms.",
       "Recompute with the diameter whole: 3.14 x 24 = ? cm, and compare with Tom's 37.68 - what fraction of the need is it?",
     ],
     wrongFeedback:
-      "The number alone is not the analysis: name the move that went wrong - radius substituted into the diameter formula - or the same error returns on the retake.",
+      "Tom used the radius in the diameter formula: he halved 24 to 12, then multiplied by π anyway. Circumference uses the full diameter: C = 3.14 x 24 = 75.36 cm - his ribbon is exactly half the needed length.",
+    visual: {
+      kind: "circle",
+      diameter: {
+        label: "d = 24 cm"
+      },
+      caption: "The cake pan, with its diameter labelled whole: d = 24 cm. Tom halved this to 12 before computing — the ribbon length that fits around the full pan is not labelled."
+    },
   },
   {
     n: 9, type: "short",
-    question: "(A1) A rectangle has perimeter 36 cm and width 7 cm. Find its length. Show the isolation steps and verify by substitution.",
+    question: "(A1) A rectangle has perimeter 36 cm and width 7 cm. Find its length.",
     answer: "11 cm", accept: ["11 cm - 36 = 2(l + 7) so l + 7 = 18, then l = 11; verify: 2(11 + 7) = 36", "11"],
     hints: [
       "Write the perimeter formula with l unknown and everything else filled in. What is multiplied by 2?",
@@ -136,11 +224,24 @@ export const T3U03L3_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Check: 36 = 2(l + 7) means l + 7 is HALF of 36, which is 18 - the 2 multiplies the whole bracket. Undo the x 2 first, then the + 7.",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "rectangle",
+          w: 2,
+          h: 1,
+          sideLabels: ["?", "7 cm", "?", "7 cm"],
+          label: "perimeter 36 cm"
+        }
+      ],
+      caption: "The rectangle from the question: its perimeter is 36 cm and its width is 7 cm, labelled on both short sides. The length — both long sides, marked ? — is yours to isolate. (The drawing is schematic; the labels carry the numbers.)"
+    },
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "(A1) A pulley's circumference is 94.2 cm. Find its diameter. Show the isolation and verify by substitution.",
+      "(A1) A pulley's circumference is 94.2 cm. Find its diameter.",
     answer: "30 cm", accept: ["30 cm - 94.2 = 3.14 x d so d = 94.2 / 3.14 = 30; verify: 3.14 x 30 = 94.2", "30"],
     hints: [
       "Write C = πd with the numbers in. What operation is attached to d, and what undoes it?",
@@ -149,5 +250,10 @@ export const T3U03L3_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "You MULTIPLIED by π. To isolate d, undo the multiplication: divide the circumference by 3.14. Dividing makes the diameter smaller than the circumference - as it must be.",
+    visual: {
+      kind: "circle",
+      circumferenceLabel: "C = 94.2 cm",
+      caption: "The pulley, with its circumference labelled: C = 94.2 cm, the full trip around. The diameter is not drawn — isolate it from C = πd, then verify by substitution."
+    },
   },
 ];

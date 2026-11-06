@@ -19,6 +19,7 @@ export const U06L2_TEACHING = {
     choices: [
       "Multiply 5 by 3",
       "Use 5 as a factor 3 times: 5 x 5 x 5",
+      "Add 5 and 3",
     ],
     answer: "Use 5 as a factor 3 times: 5 x 5 x 5",
   },
@@ -37,6 +38,12 @@ export const U06L2_ITEMS: PracticeItem[] = [
       "Expand on the tree branch: 6 x 6.",
       "6 x 6 = 36.",
     ],
+    wrongFeedback:
+      "The exponent counts copies of the base as a factor: 6^2 is 6 x 6 = 36 - not 6 x 2.",
+    visual: {
+      kind: "array", layout: "grid", rows: 6, cols: 6,
+      caption: "6 squared drawn as a square: 6 rows of 6. The exponent 2 counts the side twice — across 6 and down 6 — so count all the cells.",
+    },
   },
   {
     n: 2, type: "short",
@@ -47,6 +54,8 @@ export const U06L2_ITEMS: PracticeItem[] = [
       "Unpack 3^3 as 3 x 3 x 3 on its branch.",
       "27 + 1 = 28.",
     ],
+    wrongFeedback:
+      "Unpack the power first: 3^3 = 3 x 3 x 3 = 27, then + 1 gives 28.",
   },
   {
     n: 3, type: "mc",
@@ -81,6 +90,12 @@ export const U06L2_ITEMS: PracticeItem[] = [
       "Draw the square: 9 rows of 9 - the power counts the side twice.",
       "9 x 9 = 81 m^2.",
     ],
+    wrongFeedback:
+      "9^2 means the side used twice as a factor: 9 x 9 = 81 m^2 - not 9 x 2.",
+    visual: {
+      kind: "array", layout: "grid", rows: 9, cols: 9,
+      caption: "The garden drawn as its square: 9 rows of 9 one-metre squares. The power 9^2 counts the side twice, so the area is the count of all the small squares.",
+    },
   },
   {
     n: 6, type: "short",
@@ -91,6 +106,8 @@ export const U06L2_ITEMS: PracticeItem[] = [
       "4^2 unpacks to 16 on its branch; then the x joins 2 and 16.",
       "2 x 16 = 32.",
     ],
+    wrongFeedback:
+      "Powers before multiplication: 4^2 = 16 first, then 2 x 16 = 32.",
   },
   {
     n: 7, type: "mc",
@@ -126,6 +143,8 @@ export const U06L2_ITEMS: PracticeItem[] = [
       "5^2 = 25; then 25 x 3 = 75 on the branch that joins 100.",
       "100 - 75 = 25.",
     ],
+    wrongFeedback:
+      "Rank first: 5^2 = 25, then 25 x 3 = 75, then 100 - 75 = 25. Reading left to right changes the question.",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - full order with power",
@@ -136,5 +155,7 @@ export const U06L2_ITEMS: PracticeItem[] = [
       "Tree: (3 + 2) = 5 first; the power branch 5^2 = 25; then x 2; the - 4 sits at the top.",
       "25 x 2 = 50; 50 - 4 = 46.",
     ],
+    wrongFeedback:
+      "Four stages, in rank order: parentheses (3 + 2 = 5), the power (5² = 25), the multiplication (25 x 2 = 50), the subtraction (50 - 4 = 46).",
   },
 ];

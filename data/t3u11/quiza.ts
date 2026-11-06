@@ -33,8 +33,8 @@ export const T3U11_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 5, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "Can exactly 6 pentominoes tile a 7 x 4 board with no gaps or overlaps? Answer yes or no, and show the counting check that decides it.",
-    answer: "No - the board has 28 unit squares, but 6 pentominoes cover 30 unit squares, and 30 is not equal to 28",
-    accept: ["No. The board has 7 x 4 = 28 unit squares; 6 pentominoes cover 6 x 5 = 30 unit squares. 30 is not 28, so no arrangement can tile it exactly.", "No, 30 is not equal to 28"],
+    answer: "No - 30 is not equal to 28",
+    accept: ["No, 30 is not equal to 28", "No. The board has 7 x 4 = 28 unit squares; 6 pentominoes cover 6 x 5 = 30 unit squares. 30 is not 28, so no arrangement can tile it exactly."],
     hints: ["", "", ""],
   },
   {
@@ -52,9 +52,9 @@ export const T3U11_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 8, type: "short",
-    question: "A Hanoi \"solution\" for 2 discs reads: \"1) Large -> Target. 2) Small -> onto Large. Solved in 2 moves!\" Find the error.",
-    answer: "Large cannot move first - Small starts on top of it, and only the top disc of a peg can move; the real minimum for 2 discs is 3 moves",
-    accept: ["The Large disc cannot move first - the Small disc starts ON TOP of it, and only the top disc of a peg can move. The claimed first move is illegal, so the \"solution\" fails at move 1 (the real minimum for 2 discs is 3).", "The first move is illegal: only the top disc can move"],
+    question: "A Hanoi \"solution\" for 2 discs reads: \"1) Small -> Middle. 2) Large -> onto Small on Middle. Solved in 2 moves!\" Find the error.",
+    answer: "Move 2 is illegal - Large would land on Small, and a larger disc may never sit on a smaller one; the real minimum is 3 moves",
+    accept: ["Move 2 is illegal: Large lands on the Small disc, and a larger disc may never sit on a smaller one. The claimed solution is invalid from move 2.", "Large cannot land on Small; move 2 is illegal", "The first move is legal, but the second breaks the size rule"],
     hints: ["", "", ""],
   },
   {
@@ -67,8 +67,8 @@ export const T3U11_QUIZA_ITEMS: PracticeItem[] = [
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "The goal: solve the 2-disc Hanoi onto the TARGET peg (discs: Small, Large; pegs: Start, Middle, Target). A claimed solution reads: \"1) Small: Start -> Target. 2) Large: Start -> Middle. 3) Small: Target -> Middle. Solved!\" (a) Is every move legal? (b) Is the puzzle solved as specified?",
-    answer: "(a) Yes - every move is legal (b) No - the finished tower stands on the MIDDLE peg, not the Target peg",
-    accept: ["(a) Yes - move 1 places Small on an empty peg; move 2 places Large on an empty peg; move 3 lands Small on Large, smaller on larger. (b) No - the finished tower stands on the MIDDLE peg, not the Target peg, so the claim \"solved\" fails against the stated goal.", "(a) Yes (b) No - tower is on Middle, not Target"],
+    answer: "(a) Yes (b) No - tower is on Middle, not Target",
+    accept: ["(a) Yes (b) No - tower is on Middle, not Target", "(a) Yes - every move is legal (b) No - the finished tower stands on the MIDDLE peg, not the Target peg", "(a) Yes - move 1 places Small on an empty peg; move 2 places Large on an empty peg; move 3 lands Small on Large, smaller on larger. (b) No - the finished tower stands on the MIDDLE peg, not the Target peg, so the claim \"solved\" fails against the stated goal."],
     hints: ["", "", ""],
   },
 ];

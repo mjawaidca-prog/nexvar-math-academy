@@ -1,5 +1,6 @@
 // Lesson G7U02 L2 - transcribed from curriculum/content/G7U02-L2-multiplying-decimals.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G7U02L2_GOAL =
   "I can multiply decimals by whole numbers and by 1- or 2-digit decimals, placing the decimal point by counting decimal places - and I can use estimation to prove my point is in the right place.";
@@ -19,24 +20,51 @@ export const G7U02L2_TEACHING = {
     choices: [
       "The only decimal factor, 3.4, has 1 decimal place, and decimal places carry into the product",
       "The answer just looks better that way",
+      "Because decimal places in the product are just a convention",
     ],
     answer: "The only decimal factor, 3.4, has 1 decimal place, and decimal places carry into the product",
   },
   paired: "12.6 x 3 -> 126 x 3 = 378, 1 decimal place -> 37.8",
   faded:
     "\"4.25 x 8: 425 x 8 = 3,400; decimal places = 2, so the product is ___\" -> 34.00 (= 34)",
+  visuals: {
+    workedExample: {
+      kind: "placeValue",
+      variant: "algorithm",
+      algorithm: {
+        op: "mul",
+        top: "3.4",
+        bottom: "6",
+        result: "20.4"
+      },
+      caption: "Multiply as whole numbers first — 34 × 6 = 204 — then place the point: 3.4 has 1 decimal place, so the product has 1: 20.4. The estimate (about 3 × 6 = 18) referees: 2.04 and 204 both fail it."
+    } satisfies VisualSpec,
+    paired: {
+      kind: "placeValue",
+      variant: "algorithm",
+      algorithm: {
+        op: "mul",
+        top: "12.6",
+        bottom: "3",
+        result: "37.8"
+      },
+      caption: "126 × 3 = 378 as whole numbers; 12.6 has 1 decimal place, so the product is 37.8 — just under the estimate of about 13 × 3 = 39, as it should be."
+    } satisfies VisualSpec,
+  },
 };
 
 export const G7U02L2_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "3.4 x 6 = ___",
-    answer: "20.4",
+    question: "4.6 x 5 = ___",
+    answer: "23",
     hints: [
       "Estimate first - near 2, 20 or 200?",
-      "Multiply as whole numbers: 34 x 6 = 204. Now count 3.4's decimal places.",
-      "1 decimal place -> 20.4, matching the estimate of about 18-20.",
+      "Multiply as whole numbers: 46 x 5 = 230. Now count 4.6's decimal places.",
+      "1 decimal place -> 23.0 = 23, matching the estimate of about 20-25.",
     ],
+    wrongFeedback:
+      "Multiply as whole numbers first: 46 x 5 = 230. Then count the decimal places in the factors - 4.6 has 1 - so the product takes 1 decimal place: 23.0 = 23. The estimate (about 5 x 5 = 25) confirms the point's home.",
   },
   {
     n: 2, type: "short",
@@ -47,6 +75,8 @@ export const G7U02L2_ITEMS: PracticeItem[] = [
       "On the hundred grid the overlap is 7 x 8 = 56 hundredths cells.",
       "7 x 8 = 56 with 1 + 1 = 2 decimal places -> 0.56.",
     ],
+    wrongFeedback:
+      "Both factors are less than 1, so the product must come out smaller than either of them. Multiply whole: 7 x 8 = 56, then place the points: 1 + 1 = 2 decimal places gives 0.56.",
   },
   {
     n: 3, type: "mc",
@@ -57,16 +87,20 @@ export const G7U02L2_ITEMS: PracticeItem[] = [
       "25 x 4 = 100, with 1 decimal place to place.",
       "100 with 1 decimal place = 10.0 = 10. Only that option also matches the estimate.",
     ],
+    wrongFeedback:
+      "Let the estimate referee before you compute: 2.5 x 4 must land between 2 x 4 = 8 and 3 x 4 = 12, which kills 1.0, 100 and 6.5. Exactly: 25 x 4 = 100 with 1 decimal place is 10.0 = 10.",
   },
   {
     n: 4, type: "short",
-    question: "12.6 x 3 = ___",
-    answer: "37.8",
+    question: "13.4 x 2 = ___",
+    answer: "26.8",
     hints: [
-      "Estimate: 13 x 3 is about 39 - your answer should be just under.",
-      "126 x 3 = 378; count the decimal places in 12.6.",
-      "1 decimal place -> 37.8.",
+      "Estimate: 13 x 2 is about 26 - your answer should be just over.",
+      "134 x 2 = 268; count the decimal places in 13.4.",
+      "1 decimal place -> 26.8.",
     ],
+    wrongFeedback:
+      "Multiply as whole numbers: 134 x 2 = 268. Then count places in the decimal factor - 13.4 has 1 - so the product takes 1 decimal place: 26.8. The estimate (about 13 x 2 = 26) agrees.",
   },
   {
     n: 5, type: "short",
@@ -77,16 +111,20 @@ export const G7U02L2_ITEMS: PracticeItem[] = [
       "235 x 7 = 1,645; the factor 2.35 has 2 decimal places.",
       "16.45 kg. Estimate: 2 x 7 = 14 to 2.5 x 7 = 17.5 - checks out.",
     ],
+    wrongFeedback:
+      "Seven copies of the same mass means multiply: 235 x 7 = 1,645. The factor 2.35 carries 2 decimal places into the product, so the total is 16.45 kg - and the estimate (between 2 x 7 = 14 and 2.5 x 7 = 17.5) confirms the point.",
   },
   {
     n: 6, type: "short",
-    question: "4.25 x 8 = ___",
-    answer: "34", accept: ["34.00", "34.0"],
+    question: "3.15 x 6 = ___",
+    answer: "18.9", accept: ["18.90"],
     hints: [
-      "Estimate: 4 x 8 = 32, so expect a little above 32.",
-      "425 x 8 = 3,400; count decimal places (2).",
-      "34.00 = 34.",
+      "Estimate: 3 x 6 = 18, so expect a little above 18.",
+      "315 x 6 = 1,890; count decimal places (2).",
+      "18.90 = 18.9.",
     ],
+    wrongFeedback:
+      "Multiply as whole numbers: 315 x 6 = 1,890. The factor 3.15 has 2 decimal places, so the product takes 2: 18.90 = 18.9. Stopping at 189 - or reporting 189.0 - misplaces the point the estimate (about 3 x 6 = 18) warned about.",
   },
   {
     n: 7, type: "short",
@@ -97,6 +135,8 @@ export const G7U02L2_ITEMS: PracticeItem[] = [
       "63 x 24: 63 x 20 = 1,260, 63 x 4 = 252, total 1,512.",
       "Places: 1 + 1 = 2 -> 15.12. Estimate: 6 x 2.5 = 15 - checks out.",
     ],
+    wrongFeedback:
+      "BOTH factors donate decimal places here: 1 + 1 = 2. Multiply whole (63 x 24 = 1,512), then place 2 decimal places: 15.12. Counting only one factor's places is the classic slip - the estimate (about 6 x 2.5 = 15) catches it.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
@@ -120,6 +160,8 @@ export const G7U02L2_ITEMS: PracticeItem[] = [
       "84 x 55 = 4,620 - or split it: 8.4 x 5 = 42 and 8.4 x 0.5 = 4.2.",
       "Places: 8.4 (1 place) x 5.5 (1 place) = 2 places -> 46.20. The split method agrees: 42 + 4.2 = 46.2.",
     ],
+    wrongFeedback:
+      "Cost is rate x metres: 8.40 x 5.5. Multiply whole (84 x 55 = 4,620) and place 1 + 1 = 2 decimal places: $46.20. The split check agrees - 8.4 x 5 = 42 plus 8.4 x 0.5 = 4.2 makes 46.2.",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
@@ -131,5 +173,7 @@ export const G7U02L2_ITEMS: PracticeItem[] = [
       "45 x 60 = 2,700; the factor 0.45 has 2 decimal places.",
       "2,700 with 2 decimal places -> 27.00 = 27 (also: 45 x 60 hundredths = 2,700 hundredths = 27).",
     ],
+    wrongFeedback:
+      "Estimate first: 0.45 x 60 is about half of 60, near 30 - so 2.7 and 270 are both dead. 45 x 60 = 2,700 with the 2 decimal places from 0.45 gives 27.00 = 27.",
   },
 ];

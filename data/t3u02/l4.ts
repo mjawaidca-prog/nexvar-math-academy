@@ -1,5 +1,6 @@
 // Lesson T3U02 L4 - transcribed from curriculum/content/T3U02-imperial-measurement.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const T3U02L4_GOAL =
   "I can convert imperial measurements into SI with the provided factors - including °F to °C with the reverse formula - and give quick, honest approximations in both directions when an exact answer is not needed.";
@@ -19,26 +20,75 @@ export const T3U02L4_TEACHING = {
     choices: [
       "The 32 is Fahrenheit's zero-shift: you have to remove the shift at Fahrenheit's scale before rescaling the degrees to Celsius size",
       "Subtraction is always done before multiplication in mathematics",
+      "Because 32 is the multiplier that converts Fahrenheit degrees to Celsius size",
     ],
     answer: "The 32 is Fahrenheit's zero-shift: you have to remove the shift at Fahrenheit's scale before rescaling the degrees to Celsius size",
   },
   paired: "Convert 8 in to centimetres (1 in = 2.54 cm) -> 8 x 2.54 = 20.32 cm",
   faded:
     "\"Convert 41°F to Celsius: °C = (5/9) x (41 - 32) = (5/9) x ___ = ___ °C.\" -> 9; 5",
+  visuals: {
+    workedExample: {
+      kind: "ratioTable",
+      rowLabels: ["Inches (in)", "Centimetres (cm)"],
+      columns: [
+        {
+          top: "1",
+          bottom: "2.54"
+        },
+        {
+          top: "10",
+          bottom: "25.4"
+        }
+      ],
+      caption: "Example 1 in table form: each inch contributes 2.54 centimetres, so the 10-inch wrench is 25.4 centimetres. The worked example's other conversions have the same shape: 60 mph × 1.6093 is about 96.6 km/h, and 77°F becomes 25°C by the reverse temperature formula."
+    } satisfies VisualSpec,
+    paired: {
+      kind: "ratioTable",
+      rowLabels: ["Inches (in)", "Centimetres (cm)"],
+      columns: [
+        {
+          top: "1",
+          bottom: "2.54"
+        },
+        {
+          top: "8",
+          bottom: "20.32"
+        }
+      ],
+      caption: "The paired conversion: 8 inches at 2.54 centimetres per inch is 20.32 centimetres."
+    } satisfies VisualSpec,
+  },
 };
 
 export const T3U02L4_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "Convert 8 in to centimetres. (1 in = 2.54 cm.)",
-    answer: "20.32 cm",
+    question: "Convert 6 in to centimetres. (1 in = 2.54 cm.)",
+    answer: "15.24 cm",
     hints: [
-      "Centimetres are smaller than inches, so the centimetre count will be bigger or smaller than 8?",
+      "Centimetres are smaller than inches, so the centimetre count will be bigger or smaller than 6?",
       "The factor is a building rate: centimetres per inch. Build the total.",
-      "Multiply 8 by 2.54 - line up the decimal: 8 x 2.5 = 20, plus 8 x 0.04.",
+      "Multiply 6 by 2.54 - line up the decimal: 6 x 2.5 = 15, plus 6 x 0.04.",
     ],
     wrongFeedback:
-      "Each inch contributes 2.54 cm: 8 x 2.54 = 20.32 cm. Dividing would shrink the count - but centimetres are the smaller unit, so the count must grow.",
+      "Each inch contributes 2.54 cm: 6 x 2.54 = 15.24 cm. Dividing would shrink the count - but centimetres are the smaller unit, so the count must grow.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Inches (in)", "Centimetres (cm)"],
+      columns: [
+        {
+          top: "1",
+          bottom: "2.54"
+        },
+        {
+          top: "6",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "The given factor: each inch contributes 2.54 centimetres. The ? is 6 inches in centimetres."
+    },
   },
   {
     n: 2, type: "short",
@@ -51,6 +101,22 @@ export const T3U02L4_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "3 x 0.9144 = 2.7432 ≈ 2.74 m. A yard is a little SHORTER than a metre, so 3 yards must be a little less than 3 metres - a result above 3 means the operation flipped.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Yards (yd)", "Metres (m)"],
+      columns: [
+        {
+          top: "1",
+          bottom: "0.9144"
+        },
+        {
+          top: "3",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "The given factor: 1 yard is about 0.9144 metres. The ? is 3 yards in metres, to the nearest hundredth — a little less than 3, because a yard is a little shorter than a metre."
+    },
   },
   {
     n: 3, type: "mc",
@@ -88,6 +154,22 @@ export const T3U02L4_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "65 x 1.6093 = 104.6045 ≈ 104.6 km/h. Kilometres are the shorter unit, so the number grows - dividing would tell her to drive 40 km/h on a highway.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Miles (mi)", "Kilometres (km)"],
+      columns: [
+        {
+          top: "1",
+          bottom: "1.6093"
+        },
+        {
+          top: "65",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "The speed limit, in her dashboard's unit: each mile contributes about 1.6093 kilometres, and the limit is 65 mph. The ? is the limit in km/h, to the nearest tenth."
+    },
   },
   {
     n: 6, type: "short",
@@ -100,6 +182,22 @@ export const T3U02L4_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "55 / 2.5 = 22 in. With the anchor you divide centimetres by the per-inch value - same shape as the exact conversion, friendlier number.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Centimetres (cm)", "Inches (in)"],
+      columns: [
+        {
+          top: "≈ 2.5",
+          bottom: "1"
+        },
+        {
+          top: "55",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "The anchor, used for an estimate: about 2.5 centimetres group into 1 inch. The suitcase is 55 centimetres tall; the ? is its estimated height in inches."
+    },
   },
   {
     n: 7, type: "short",
@@ -112,6 +210,22 @@ export const T3U02L4_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "10 x 1/4 = 2.5 US gal. The exact conversion is 2.64 - the anchor is close enough to choose which can to buy.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Litres (L)", "US gallons (gal)"],
+      columns: [
+        {
+          top: "1",
+          bottom: "1/4"
+        },
+        {
+          top: "10",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "The anchor: each litre is about 1/4 of a US gallon. The jerry can holds 10 litres; the ? is its estimated capacity in US gallons."
+    },
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
@@ -124,6 +238,8 @@ export const T3U02L4_ITEMS: PracticeItem[] = [
       "Look at the formula's brackets: what do they make you compute before the fraction touches anything?",
       "Subtract 32 from 50, then rescale: divide by 9, multiply by 5.",
     ],
+    wrongFeedback:
+      "The brackets force the shift off FIRST: °C = (5/9) x (°F - 32). (5/9) x (50 - 32) = (5/9) x 18 = 10°C. Multiplying before subtracting rescales the shift as well as the degrees.",
   },
   {
     n: 9, type: "short",
@@ -137,13 +253,29 @@ export const T3U02L4_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "12 x 29.5735 = 354.882 ≈ 355 mL. Handy check: that's just over the 250 mL metric cup - about a cup and a half, which matches 12 fl oz being 1 1/2 US cups.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Fluid ounces (fl oz)", "Millilitres (mL)"],
+      columns: [
+        {
+          top: "1",
+          bottom: "29.5735"
+        },
+        {
+          top: "12",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "The recipe amount, in the cook's unit: each fluid ounce contributes about 29.5735 millilitres, and the recipe calls for 12 fluid ounces. The ? is that amount in millilitres, to the nearest millilitre."
+    },
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "A checked-bag limit is 46 kg. A traveller's bag weighs 100 lb. (a) Estimate the mass in kilograms with the anchor 1 kg ≈ 2.2 lb. (b) Convert exactly (1 kg ≈ 2.2046 lb; nearest tenth) and state whether the bag is under the limit - and whether the estimate was on the safe side.",
-    answer: "(a) ≈ 45.5 kg. (b) ≈ 45.4 kg - under the limit; the estimate read slightly high, so it erred on the safe side",
-    accept: ["(a) 45.5 kg (b) 45.4 kg, under the 46 kg limit; estimate erred high = safe side", "45.5 kg; 45.4 kg; under the limit; safe side"],
+    answer: "(a) ≈ 45.5 kg (b) ≈ 45.4 kg - under the limit; the estimate erred high, the safe side",
+    accept: ["45.5 kg; 45.4 kg; under the limit; safe side", "(a) 45.5 kg (b) 45.4 kg, under the 46 kg limit; estimate erred high = safe side"],
     hints: [
       "For both parts: kilograms are bigger units than pounds, so the count shrinks - which operation, with which factor in each part?",
       "(a) Divide 100 by the anchor 2.2. (b) Divide 100 by the exact 2.2046 and round to the nearest tenth.",
@@ -151,5 +283,21 @@ export const T3U02L4_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Both directions divide here (kilograms are the bigger unit): estimate 100 / 2.2 = 45.45... ≈ 45.5 kg; exact 100 / 2.2046 = 45.359... ≈ 45.4 kg. The anchor 2.2 understates the pounds per kilogram, which overstates the kilogram result - safe for a limit.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Pounds (lb)", "Kilograms (kg)"],
+      columns: [
+        {
+          top: "≈ 2.2046",
+          bottom: "1"
+        },
+        {
+          top: "100",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "For part (b), the exact conversion: about 2.2046 pounds group into 1 kilogram, and the bag weighs 100 pounds. The ? is its mass in kilograms, to the nearest tenth — compare it with the 46 kg limit and with part (a)'s anchor estimate."
+    },
   },
 ];

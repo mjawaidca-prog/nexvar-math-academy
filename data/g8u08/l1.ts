@@ -1,8 +1,9 @@
 // Lesson G8U08 L1 - transcribed from curriculum/content/G8U08-pythagoras-angles.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G8U08L1_GOAL =
-  "I can state the Pythagorean theorem, identify the hypotenuse in any described right triangle, and find the hypotenuse when I know both legs - exactly when the answer is a perfect square root, and to the nearest tenth when it is not.";
+  "I can find the hypotenuse of a right triangle using a^2 + b^2 = c^2.";
 
 export const G8U08L1_VOCAB = [
   { term: "Hypotenuse", def: "the longest side of a right triangle; it is always the side directly opposite (across from) the right angle - the slanted side that never touches the right-angle corner." },
@@ -25,25 +26,43 @@ export const G8U08L1_TEACHING = {
   paired: "Legs 6 cm and 8 cm -> c^2 = 36 + 64 = 100 -> c = sqrt(100) = 10 cm",
   faded:
     "\"Legs 1.5 m and 2 m: c^2 = 2.25 + ___ = ___; c = ___ m\" -> 4; 6.25; 2.5 m (sqrt(6.25) = 2.5, since 2.5 x 2.5 = 6.25)",
+  visuals: {
+    workedExample: {
+      kind: "triangle",
+      legs: [3, 4],
+      sideLabels: ["3 cm", "5 cm", "4 cm"],
+      showSquares: true,
+      squareLabels: ["9", "25", "16"],
+      caption: "Square the legs: 9 + 16 = 25. The hypotenuse's square is 25, so the hypotenuse is √25 = 5 cm.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "triangle",
+      legs: [6, 8],
+      sideLabels: ["6 cm", "10 cm", "8 cm"],
+      showSquares: true,
+      squareLabels: ["36", "100", "64"],
+      caption: "36 + 64 = 100 — and √100 = 10 cm.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G8U08L1_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "A right triangle's two legs measure 4 cm and 3 cm. Find the hypotenuse.",
-    answer: "5 cm",
+    question: "A right triangle has legs 6 cm and 2.5 cm. Find the hypotenuse.",
+    answer: "6.5 cm",
     hints: [
       "Which side are you asked for - a leg, or the side opposite the right angle?",
-      "Square each leg and picture the two squares joining into one big square: 4^2 + 3^2.",
-      "16 + 9 = 25 is c^2. What number multiplied by itself gives 25?",
+      "Square each leg and add: 6^2 + 2.5^2.",
+      "36 + 6.25 = 42.25 is c^2. What number multiplied by itself gives 42.25? (6.5 x 6.5 - check it.)",
     ],
     wrongFeedback:
-      "You need all three moves: square each leg (16 and 9), add (25), then take the square root. If you answered 25, you stopped at c^2.",
+      "You need all three moves: square each leg (36 and 6.25), add (42.25), then take the square root: sqrt(42.25) = 6.5. If you answered 42.25, you stopped at c^2.",
   },
   {
     n: 2, type: "short",
     question: "A right triangle has legs 5 m and 5 m. Give the hypotenuse as an exact value and to the nearest tenth.",
-    answer: "sqrt(50) m, approx 7.1 m", accept: ["√50 m ≈ 7.1 m", "sqrt(50) m ≈ 7.1 m", "7.1 m"],
+    answer: "sqrt(50) m, approx 7.1 m", accept: ["√50 m ≈ 7.1 m", "sqrt(50) m ≈ 7.1 m", "sqrt(50), 7.1"],
     hints: [
       "Set up c^2 from the two legs first.",
       "25 + 25 = 50: is 50 a perfect square? Between which two perfect squares does it sit?",
@@ -56,6 +75,14 @@ export const G8U08L1_ITEMS: PracticeItem[] = [
     n: 3, type: "mc",
     question: "A right triangle has its right angle at vertex B. Its sides are AB = 4 cm, BC = 3 cm, AC = 5 cm. Which side is the hypotenuse?",
     choices: ["AB", "BC", "AC", "The shortest side"], answer: "AC",
+    visual: {
+      kind: "triangle",
+      sides: [4, 3, 5],
+      vertexLabels: ["A", "B", "C"],
+      rightAngleAt: 1,
+      sideLabels: ["AB = 4 cm", "BC = 3 cm", "AC = 5 cm"],
+      caption: "The right angle sits at B, so the side opposite it — AC, the side that never touches B — is the hypotenuse.",
+    },
     hints: [
       "The hypotenuse never touches the right-angle vertex. Which vertex holds the right angle?",
       "List the sides that touch B: AB and BC are the legs. The remaining side faces B across the triangle.",
@@ -117,6 +144,14 @@ export const G8U08L1_ITEMS: PracticeItem[] = [
     question:
       "Nia's problem: \"Find the hypotenuse of a right triangle with legs 3 cm and 4 cm.\" Nia writes: a^2 + b^2 = 9 + 16 = 25, so the hypotenuse is 25 cm. Find Nia's mistake and write the correct hypotenuse.",
     answer: "5 cm - Nia found c^2, not c: she never took the square root", accept: ["Nia found c^2, not c: she never took the square root. c = sqrt(25) = 5 cm.", "5 cm"],
+    visual: {
+      kind: "triangle",
+      legs: [3, 4],
+      sideLabels: ["3 cm", "?", "4 cm"],
+      showSquares: true,
+      squareLabels: ["9", "25", "16"],
+      caption: "25 is the area of the square on the hypotenuse — it is c², not c. Nia still owes the square root: c = 5 cm.",
+    },
     hints: [
       "Nia's number 25 - is it a length, or an area? What are its units in the theorem?",
       "25 is c^2. The hypotenuse is c. What operation turns c^2 into c?",
@@ -141,7 +176,7 @@ export const G8U08L1_ITEMS: PracticeItem[] = [
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "A right triangle has legs 9 cm and 5 cm. Give the hypotenuse as an exact value and as an approximation to the nearest tenth.",
-    answer: "sqrt(106) cm, approx 10.3 cm", accept: ["√106 cm ≈ 10.3 cm", "sqrt(106) cm ≈ 10.3 cm", "10.3 cm"],
+    answer: "sqrt(106) cm, approx 10.3 cm", accept: ["√106 cm ≈ 10.3 cm", "sqrt(106) cm ≈ 10.3 cm", "sqrt(106), 10.3"],
     hints: [
       "Both legs are known; which quantity does the theorem give you first?",
       "c^2 = 81 + 25 = 106. Is 106 a perfect square (check 10^2 = 100, 11^2 = 121)?",

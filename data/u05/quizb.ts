@@ -43,8 +43,8 @@ export const U05_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 7, type: "mc",
-    question: "Which statement is a true proportion?",
-    choices: ["3/4 = 9/16", "2/9 = 4/18", "5/7 = 15/28", "6/10 = 9/12"], answer: "2/9 = 4/18",
+    question: "A shelter has 7 cats and 4 dogs. The ratio of dogs to all the animals at the shelter is:",
+    choices: ["4 : 7", "7 : 11", "4 : 11", "11 : 4"], answer: "4 : 11",
     hints: ["", "", ""],
   },
   {
@@ -54,15 +54,15 @@ export const U05_QUIZB_ITEMS: PracticeItem[] = [
     hints: ["", "", ""],
   },
   {
-    n: 9, type: "short", gate: true, gateLabel: "Gate - percent of a number",
-    question: "Find 36% of 75.",
-    answer: "27", accept: ["27"],
+    n: 9, type: "short",
+    question: "Van A travels 195 km in 3 hours. Van B travels 140 km in 2 hours. Which van is faster?",
+    answer: "Van B", accept: ["B", "Van B (70 km/h vs 65 km/h)"],
     hints: ["", "", ""],
   },
   {
-    n: 10, type: "short",
-    question: "Van A travels 195 km in 3 hours. Van B travels 140 km in 2 hours. Which van is faster?",
-    answer: "Van B", accept: ["B", "Van B (70 km/h vs 65 km/h)"],
+    n: 10, type: "short", gate: true, gateLabel: "Gate - percent of a number",
+    question: "Find 24% of 50.",
+    answer: "12", accept: ["12"],
     hints: ["", "", ""],
   },
 ];

@@ -59,19 +59,20 @@ export const U07_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - symmetry identification",
     question:
-      "How many lines of symmetry does a square have? (Count every fold that works, including the diagonals.)",
-    answer: "4", accept: ["4 lines of symmetry", "4 lines"],
+      "How many lines of symmetry does a regular hexagon have, and through what angle does its smallest rotation map it onto itself?",
+    answer: "6 lines of symmetry; smallest turn 60°",
+    accept: ["6; 60°", "6 lines, 60°", "6 lines of symmetry and a smallest turn of 60°"],
     hints: ["", "", ""],
   },
   {
     n: 9, type: "short", gate: true, gateLabel: "Gate - transformation coordinates",
     question:
-      "A rectangle has vertices (1, 1), (3, 1), (3, 4) and (1, 4). It is reflected over the x-axis. List all four image vertices.",
-    answer: "(1, -1); (3, -1); (3, -4); (1, -4)",
+      "A rectangle has vertices (1, 1), (3, 1), (3, 4) and (1, 4). It is translated by (x + 3, y + 2). List all four image vertices.",
+    answer: "(4, 3); (6, 3); (6, 6); (4, 6)",
     accept: [
-      "(1, -1), (3, -1), (3, -4), (1, -4)",
-      "(1,-1); (3,-1); (3,-4); (1,-4)",
-      "(1,-1), (3,-1), (3,-4), (1,-4)",
+      "(4, 3), (6, 3), (6, 6), (4, 6)",
+      "(4,3); (6,3); (6,6); (4,6)",
+      "(4,3), (6,3), (6,6), (4,6)",
     ],
     hints: ["", "", ""],
   },

@@ -1,5 +1,6 @@
 // Lesson U01 L3 — transcribed from curriculum/content/U01-L3-comparing-and-ordering.md
 import type { PracticeItem } from "../u04";
+import type { U01LessonData } from "./index";
 
 export const U01L3_GOAL =
   "I can compare any two positive or negative numbers and put a set of them in order, using the number line: further right means greater, and for two negatives, the one closer to zero is greater.";
@@ -10,19 +11,37 @@ export const U01L3_VOCAB = [
   { term: "Order", def: "listing numbers from least to greatest (smallest first) or greatest to least. On the line, least to greatest is left to right." },
 ];
 
-export const U01L3_TEACHING = {
+export const U01L3_TEACHING: U01LessonData["teaching"] = {
   workedExample:
-    "Compare -3 and 2; compare -5 and 0. Step 1: Plot both numbers. On the line, the number further RIGHT is greater. Step 2: 2 sits to the right of -3, so 2 > -3. Rule that never fails: every positive number is greater than every negative number. Step 3: 0 sits to the right of -5, so 0 > -5. Zero is greater than every negative and less than every positive. Model both ways, side by side: the number line with the two points and a \"greater\" arrow, AND zero-pair counters under the line positions to show -3 and -5 on the owing side. Position decides. Right beats left, always.",
+    "Compare -3 and 2; compare -5 and 0. Step 1: Plot both numbers. On the line, the number further RIGHT is greater. Step 2: 2 sits to the right of -3, so 2 > -3. Rule that never fails: every positive number is greater than every negative number. Step 3: 0 sits to the right of -5, so 0 > -5. Zero is greater than every negative and less than every positive. Position decides. Right beats left, always.",
   selfExplanation: {
     prompt: "Why is -1 greater than -100?",
     choices: [
-      "It isn't - 100 is a bigger number",
       "-1 sits further right on the number line, closer to zero",
+      "It isn't - 100 is a bigger number",
+      "Because -1 has a smaller minus sign",
     ],
     answer: "-1 sits further right on the number line, closer to zero",
   },
   paired: "Compare: -7 ___ 1 -> -7 < 1",
   faded: "\"-4 is to the ___ of 0, so -4 ___ 0.\" -> left; <",
+  visuals: {
+    workedExample: {
+      kind: "numberLine", min: -6, max: 3,
+      points: [
+        { value: -3, label: "−3" },
+        { value: 2, label: "2" },
+        { value: -5, label: "−5", labelSide: "below" },
+        { value: 0, label: "0", labelSide: "below" },
+      ],
+      caption: "Further right is greater: 2 > −3, and 0 > −5. Every positive beats every negative.",
+    },
+    paired: {
+      kind: "numberLine", min: -8, max: 2,
+      points: [{ value: -7, label: "−7" }, { value: 1, label: "1" }],
+      caption: "1 sits to the right of −7, so −7 < 1.",
+    },
+  },
 };
 
 export const U01L3_ITEMS: PracticeItem[] = [
@@ -35,6 +54,8 @@ export const U01L3_ITEMS: PracticeItem[] = [
       "Plot both: -5 far left, 3 right of zero.",
       "Right beats left: -5 < 3.",
     ],
+    wrongFeedback:
+      "Comparing 5 and 3 without the signs makes -5 look greater. On the line -5 sits far left of zero and 3 sits right of zero, and further right is greater, so -5 < 3.",
   },
   {
     n: 2, type: "short",
@@ -45,6 +66,8 @@ export const U01L3_ITEMS: PracticeItem[] = [
       "On the line, -1 is to the right of -6.",
       "Closer to zero means further right, so -1 > -6.",
     ],
+    wrongFeedback:
+      "Comparing 1 and 6 as positive numbers flips this pair: -6 is further from zero on the left, so it sits further left. -1 is closer to zero and further right, so -1 > -6.",
   },
   {
     n: 3, type: "mc",
@@ -67,6 +90,13 @@ export const U01L3_ITEMS: PracticeItem[] = [
       "Plot all four: -7 furthest left, then -4, then 0, then 2.",
       "Least to greatest reads left to right: -7, -4, 0, 2.",
     ],
+    wrongFeedback:
+      "Ordering the negatives as -4 before -7 follows their magnitudes instead of their positions. On the line -7 is furthest left, then -4, then 0, then 2, so least to greatest is -7, -4, 0, 2.",
+    visual: {
+      kind: "numberLine", min: -8, max: 3,
+      points: [{ value: -7, label: "−7" }, { value: -4, label: "−4" }, { value: 0, label: "0" }, { value: 2, label: "2" }],
+      caption: "Read the line left to right: −7, −4, 0, 2.",
+    },
   },
   {
     n: 5, type: "short",
@@ -77,6 +107,17 @@ export const U01L3_ITEMS: PracticeItem[] = [
       "Magnitudes on the thermometer: 13, 8, 3 below zero.",
       "Furthest below zero is coldest: -13, then -8, then -3.",
     ],
+    wrongFeedback:
+      "Putting -3 first treats the smallest distance below zero as the coldest. Coldest means furthest below zero: -13 is 13 below zero, then -8, then -3, so the order is Edmonton (-13°C), Calgary (-8°C), Banff (-3°C).",
+    visual: {
+      kind: "numberLine", min: -15, max: 0, step: 5,
+      points: [
+        { value: -13, label: "Edmonton: −13°C" },
+        { value: -8, label: "Calgary: −8°C" },
+        { value: -3, label: "Banff: −3°C" },
+      ],
+      caption: "Coldest is furthest left: Edmonton, then Calgary, then Banff.",
+    },
   },
   {
     n: 6, type: "mc",
@@ -87,6 +128,8 @@ export const U01L3_ITEMS: PracticeItem[] = [
       "-4 is closer to zero, so it sits further right.",
       "Further right is greater: -4 > -9.",
     ],
+    wrongFeedback:
+      "The statement -9 > -4 compares the magnitudes 9 and 4 and ignores position. On the line -9 is further left and -4 is closer to zero and further right, so the true statement is -4 > -9.",
   },
   {
     n: 7, type: "short",
@@ -97,6 +140,14 @@ export const U01L3_ITEMS: PracticeItem[] = [
       "Mark -6 and -2 and look at the positions in the middle.",
       "-5, -4, and -3 all sit between them.",
     ],
+    wrongFeedback:
+      "Picking by magnitude alone can land outside the segment, past -6 on the left or past -2 on the right. Between means sitting between the two points on the line, so -5, -4, and -3 fit - for example, -4.",
+    visual: {
+      kind: "numberLine", min: -7, max: -1,
+      points: [{ value: -6, label: "−6" }, { value: -2, label: "−2" }],
+      bracket: { from: -6, to: -2, label: "between: ?" },
+      caption: "The answer must land inside the bracket, between −6 and −2 on the line.",
+    },
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
@@ -120,6 +171,13 @@ export const U01L3_ITEMS: PracticeItem[] = [
       "Line the balances up: -9 is furthest on the owing side; -1 is closest to $0.",
       "Ben's -$9 is the biggest debt; Cy's -$1 is the smallest.",
     ],
+    wrongFeedback:
+      "Reading the balances from smallest to largest reverses owing: -$1 is the greatest balance but the smallest debt, only $1 below $0. The balance furthest below $0 is -$9, so Ben owes the most ($9) and Cy owes the least ($1).",
+    visual: {
+      kind: "numberLine", min: -10, max: 0,
+      points: [{ value: -9, label: "Ben: −$9" }, { value: -4, label: "Ana: −$4" }, { value: -1, label: "Cy: −$1" }],
+      caption: "The three balances on the owing side of $0: the balance furthest from $0 is the biggest debt, and the balance closest to $0 is the smallest debt.",
+    },
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - full ordering",
@@ -130,5 +188,7 @@ export const U01L3_ITEMS: PracticeItem[] = [
       "For the negatives, which is closer to zero? That one comes first in greatest-to-least order.",
       "Positives 5, 3; then 0; then -2 (closer to zero), then -11.",
     ],
+    wrongFeedback:
+      "Placing -11 before -2 in greatest-to-least order follows magnitude instead of position: -11 is further left, so it is smaller. After 5, 3, and 0, the negatives run -2 (closer to zero) then -11, giving 5, 3, 0, -2, -11.",
   },
 ];

@@ -19,6 +19,7 @@ export const G8U12L4_TEACHING = {
     choices: [
       "The first name was not replaced, so the second draw had only 4 possible outcomes",
       "Hats always have smaller sample spaces than bags",
+      "Because draws from a hat are always dependent, whatever the rules",
     ],
     answer: "The first name was not replaced, so the second draw had only 4 possible outcomes",
   },
@@ -64,6 +65,11 @@ export const G8U12L4_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Braces, and exactly the possible sections - every section that can come up, and no others.",
+    visual: {
+      kind: "circle",
+      sectors: [{ angle: 90, label: "1" }, { angle: 90, label: "2" }, { angle: 90, label: "3" }, { angle: 90, label: "4" }],
+      caption: "The spinner itself: four equal sections, numbered 1 to 4. The sample space for one spin names exactly what can come up — braces, every section once, nothing else: write S = { … }.",
+    },
   },
   {
     n: 4, type: "short",
@@ -76,6 +82,15 @@ export const G8U12L4_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "\"At least one\" means one head OR two. Count the outcomes that contain any H: HH, HT, TH - that is 3 of the 4 outcomes. Only TT fails the event.",
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rows: 2,
+      cols: 2,
+      cell: "tile",
+      rowLabels: ["First coin: Heads", "First coin: Tails"],
+      caption: "The two-coin sample space as a table: rows are the first coin, columns the second coin in the same order (Heads, then Tails) — 4 cells. 'At least one head' means one head OR two: mark every cell containing an H — only one cell fails the event.",
+    },
   },
   {
     n: 5, type: "short",
@@ -100,6 +115,15 @@ export const G8U12L4_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "The model is the 6 x 6 table of pairs: 36 outcomes. Only (5,5) has section 5 twice. A is the probability for ONE spin - the experiment here is the pair of spins.",
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rows: 6,
+      cols: 6,
+      cell: "tile",
+      rowLabels: ["First spin 1", "First spin 2", "First spin 3", "First spin 4", "First spin 5", "First spin 6"],
+      caption: "The experiment is the PAIR of spins, so the model is the 6 × 6 pair table: rows are the first spin, columns the second spin in order — 36 cells. The event needs the one cell that is (5, 5) exactly. Match 1 favourable cell out of 36 to an option.",
+    },
   },
   {
     n: 7, type: "short",
@@ -111,19 +135,19 @@ export const G8U12L4_ITEMS: PracticeItem[] = [
       "With: 4/16 = 1/4. Without: 2/12 = 1/6. The larger fraction belongs to the setup where reds are never removed.",
     ],
     wrongFeedback:
-      "Build both models (this is L4's Chunk B bag). The difference lives in the second draw: with replacement it sees 2 reds of 4 marbles; without, it sees 1 red of 3. Replacement protects the second red draw.",
+      "Build both models (the bag in this question). The difference lives in the second draw: with replacement it sees 2 reds of 4 marbles; without, it sees 1 red of 3. Replacement protects the second red draw.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
-    question: "Lee says: \"Drawing two names from a hat without putting the first one back is INDEPENDENT - the hat has no memory, so the second draw is a fresh start.\" Find Lee's mistake.",
-    answer: "The draws are dependent", accept: ["Independence is not about memory - it is about whether the first event changes the second event's sample space. With the first name kept out, the second draw has fewer names available and different chances for every remaining name. The draws are DEPENDENT."],
+    question: "Lee says: \"Dealing two cards from a shuffled deck without putting the first card back is INDEPENDENT - the deck has no memory, so the second deal is a fresh start.\" Find Lee's mistake.",
+    answer: "The draws are dependent", accept: ["Independence is not about memory - it is about whether the first event changes the second event's sample space. With the first card kept out, the second deal has fewer cards available and different chances for every remaining card. The draws are DEPENDENT."],
     hints: [
       "State the definition Lee must be tested against: independent means the first event does NOT change the second event's sample space.",
-      "In Lee's hat, name one outcome that was possible on draw 1 but impossible on draw 2.",
-      "The drawn name itself is that outcome - the sample space changed, so the draws are dependent; \"memory\" was never the test.",
+      "In Lee's dealing, name one outcome that was possible on the first deal but impossible on the second.",
+      "The drawn card itself is that outcome - the sample space changed, so the draws are dependent; \"memory\" was never the test.",
     ],
     wrongFeedback:
-      "Test Lee's claim with the definition: after the first draw, can every original outcome still occur on the second draw? No - the drawn name is impossible now. A changed sample space means dependent, whatever the hat \"remembers.\"",
+      "Test Lee's claim with the definition: after the first deal, can every original outcome still occur on the second deal? No - the dealt card is impossible now. A changed sample space means dependent, whatever the deck \"remembers.\"",
   },
   {
     n: 9, type: "short",
@@ -139,8 +163,8 @@ export const G8U12L4_ITEMS: PracticeItem[] = [
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
-    question: "A bag holds 3 red and 2 blue marbles (labelled). Game 1: draw two marbles WITH replacement. Game 2: draw two marbles WITHOUT replacement. For each game, model the sample space and find P(red on both draws). Which game gives the better chance of double-red? Show your counting for both.",
-    answer: "Game 1: 9/25; Game 2: 3/10. Game 1 (with replacement) is better", accept: ["Game 1: total endpoints 5 x 5 = 25; red-red = 3 x 3 = 9; P = 9/25. Game 2: total outcomes 5 x 4 = 20; red-red = 3 x 2 = 6; P = 6/20 = 3/10. Game 1 (with replacement) is better: 9/25 = 0.36 > 3/10 = 0.30."],
+    question: "A bag holds 3 red and 2 blue marbles (labelled). Game 1: draw two marbles WITH replacement. Game 2: draw two marbles WITHOUT replacement. For each game, find P(red on both draws). Which game gives the better chance of double-red?",
+    answer: "Game 1: 9/25; Game 2: 3/10. Game 1 (with replacement) is better", accept: ["Game 1: total endpoints 5 x 5 = 25; red-red = 3 x 3 = 9; P = 9/25. Game 2: total outcomes 5 x 4 = 20; red-red = 3 x 2 = 6; P = 6/20 = 3/10. Game 1 (with replacement) is better: 9/25 = 0.36 > 3/10 = 0.30.", "9/25; 3/10; Game 1"],
     hints: [
       "Do Game 1 completely first: stages of 5 and 5 - total endpoints, then red-red endpoints (3 x 3).",
       "Now Game 2: stages of 5 then 4 - total outcomes, then red-red (3 x how many reds remain?).",

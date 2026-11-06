@@ -1,5 +1,6 @@
 // Lesson T3U10 L2 - transcribed from curriculum/content/T3U10-income.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const T3U10L2_GOAL =
   "I can calculate gross pay when hours are split into regular and overtime tiers (time and a half, double time), and when pay includes commission (single rate, or base wage plus commission), piecework, tips, bonuses or shift premiums.";
@@ -19,12 +20,29 @@ export const T3U10L2_TEACHING = {
     choices: [
       "The premium is a reward for the EXTRA time beyond the regular week",
       "Employers cannot afford to pay 1.5x for all hours",
+      "Because overtime hours are paid at the regular rate plus a flat bonus",
     ],
     answer: "The premium is a reward for the EXTRA time beyond the regular week",
   },
   paired: "A wage is $20/h with double time (2x) for hours past 40. A worker logs 43 hours. Gross? -> Regular 40 x 20 = 800; double-time rate 40; 3 x 40 = 120 -> $920",
   faded:
     "\"38 h at $16/h plus 2 h at time and a half ($24/h): gross = (38 x 16) + (2 x ___) = 608 + ___ = $___\" -> 24; 48; 656",
+  visuals: {
+    workedExample: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 800],
+      axisLabels: { y: "Pay ($)" },
+      bars: [{ label: "Regular pay — 40 h x $18", value: 720, tone: "a" }, { label: "Overtime pay — 4 h x $27", value: 108 }],
+      caption: "Noah's gross pay in two parts: $720 of regular pay for 40 hours at $18, and $108 of overtime pay for 4 hours at $27. Together they make $828.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 900],
+      axisLabels: { y: "Pay ($)" },
+      bars: [{ label: "Regular pay — 40 h x $20", value: 800, tone: "a" }, { label: "Double-time pay — 3 h x $40", value: 120 }],
+      caption: "The two parts of this gross pay: $800 of regular pay for 40 hours at $20, and $120 of double-time pay for 3 hours at $40. Together they make $920.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const T3U10L2_ITEMS: PracticeItem[] = [
@@ -73,6 +91,13 @@ export const T3U10L2_ITEMS: PracticeItem[] = [
       "Piecework model: gross = items x rate per item.",
       "Set up 64 x 3.25 and compute it.",
     ],
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Crates", "Pay ($)"],
+      columns: [{ top: "1", bottom: "3.25" }, { top: "64", bottom: "?" }],
+      highlightCol: 1,
+      caption: "The piecework rate: 1 crate packed earns $3.25. The highlighted column asks the gross pay for 64 crates.",
+    },
     wrongFeedback:
       "Piecework multiplies items x rate per item. 64 is the count of crates - it is the multiplier, not an amount of money.",
   },
@@ -85,6 +110,13 @@ export const T3U10L2_ITEMS: PracticeItem[] = [
       "Write 6% as a decimal and apply it to the sales.",
       "Set up 0.06 x 8,500 and compute it.",
     ],
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Sales ($)", "Commission ($)"],
+      columns: [{ top: "100", bottom: "6" }, { top: "8,500", bottom: "?" }],
+      highlightCol: 1,
+      caption: "The commission rate: every $100 of sales earns $6 of commission — that is what 6% means. The highlighted column asks the commission on $8,500 of sales.",
+    },
     wrongFeedback:
       "6% as a decimal is 0.06. Using 0.6 prices a 60% commission - move the percent two places, not one.",
   },
@@ -97,6 +129,13 @@ export const T3U10L2_ITEMS: PracticeItem[] = [
       "Commission row: 0.04 x sales. Base row: fixed $500.",
       "Compute the commission, then add 500.",
     ],
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Sales ($)", "Commission ($)"],
+      columns: [{ top: "100", bottom: "4" }, { top: "6,250", bottom: "?" }],
+      highlightCol: 1,
+      caption: "The commission rate: every $100 of sales earns $4 — that is what 4% means. The highlighted column asks this week's commission on $6,250 of sales; the gross pay then adds the given base wage of $500.",
+    },
     wrongFeedback:
       "$250 is the COMMISSION only. Gross pay = base wage + commission - the base $500 must be added before the answer is complete.",
   },
@@ -109,6 +148,13 @@ export const T3U10L2_ITEMS: PracticeItem[] = [
       "Wage row: 30 x 15.75. Extras row: + 118.",
       "Compute the wage part, then add the tips.",
     ],
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Hours", "Wage pay ($)"],
+      columns: [{ top: "1", bottom: "15.75" }, { top: "30", bottom: "?" }],
+      highlightCol: 1,
+      caption: "The server's wage rate: 1 hour earns $15.75. The highlighted column asks the wage pay for 30 hours; the gross pay then adds the given $118 of tips.",
+    },
     wrongFeedback:
       "Tips are ADDED to the wage pay. The wage part alone ($472.50) is not the gross when tips are part of the pay.",
   },
@@ -123,7 +169,7 @@ export const T3U10L2_ITEMS: PracticeItem[] = [
       "Set up 40 x 16 + 4 x 24, then subtract the stub's $704 to find the shortfall.",
     ],
     wrongFeedback:
-      "The gate requires the tier split AND the corrected total. The stub's multiplication is arithmetically fine - the error is the wrong RATE on the overtime tier.",
+      "Only the hours past 40 earn the premium: 40 x $16 = $640 regular, plus 4 overtime hours at 1.5 x $16 = $24, another $96. Correct gross: $736. The stub's multiplication was arithmetically fine - the RATE on the overtime tier was wrong.",
   },
   {
     n: 9, type: "short",
@@ -134,6 +180,13 @@ export const T3U10L2_ITEMS: PracticeItem[] = [
       "Rate row: base + premium, times hours. Bonus row: added once.",
       "Set up (22 + 2) x 30 + 150 and compute in that order.",
     ],
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Hours", "Pay at the combined rate ($)"],
+      columns: [{ top: "1", bottom: "24" }, { top: "30", bottom: "?" }],
+      highlightCol: 1,
+      caption: "Each night hour pays the $22 base wage plus the $2 shift premium — $24 in all, the rate in this table. The highlighted column asks the pay for 30 night hours; the gross then adds the given one-time bonus of $150.",
+    },
     wrongFeedback:
       "The premium is per HOUR - it joins the rate before multiplying by hours (22 + 2, then x 30). The bonus is a lump sum added once at the end, not per hour.",
   },
@@ -147,6 +200,13 @@ export const T3U10L2_ITEMS: PracticeItem[] = [
       "Rearrange: items = gross / rate.",
       "Set up 486 / 2.70 and compute it.",
     ],
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Items", "Gross pay ($)"],
+      columns: [{ top: "1", bottom: "2.70" }, { top: "?", bottom: "486" }],
+      highlightCol: 1,
+      caption: "The piecework rate: 1 item earns $2.70, and the week's gross pay is $486. The highlighted column asks how many items that pay represents — work the rate backwards.",
+    },
     wrongFeedback:
       "Rearrange the formula: items = gross pay / rate per item. Multiplying 486 x 2.70 treats the week's pay as if it were a count of items.",
   },

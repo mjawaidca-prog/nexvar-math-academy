@@ -13,8 +13,8 @@ export const G7U10_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 2, type: "short",
-    question: "A six-sided die is rolled. Find P(rolling an even number).",
-    answer: "1/2", accept: ["3/6", "50%", "0.5"],
+    question: "A six-sided die is rolled. Find P(rolling a number less than 3).",
+    answer: "1/3", accept: ["2/6"],
     hints: ["", "", ""],
   },
   {

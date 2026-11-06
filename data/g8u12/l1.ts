@@ -1,5 +1,6 @@
 // Lesson G8U12 L1 - transcribed from curriculum/content/G8U12-probability-events.md
 import type { PracticeItem } from "../u04";
+import type { G8U12LessonData } from "./index";
 
 export const G8U12L1_GOAL =
   "I can write the sample space of an experiment - including compound experiments with two events - using set notation, a systematic list, a table, or a tree, and I can tell whether two events are independent or dependent.";
@@ -11,7 +12,7 @@ export const G8U12L1_VOCAB = [
   { term: "Outcome", def: "one possible result of an experiment. In a compound event, one outcome is one complete pair (or triple), not one part of it." },
 ];
 
-export const G8U12L1_TEACHING = {
+export const G8U12L1_TEACHING: G8U12LessonData["teaching"] = {
   workedExample:
     "Write the sample space for rolling a six-sided die, using set notation. Step 1: List every possible outcome: 1, 2, 3, 4, 5, 6. Not the outcome you HOPE for, not the last outcome you saw - every outcome the die can produce. Step 2: Put the list in braces and name it: S = {1, 2, 3, 4, 5, 6}. Step 3: Sanity-check the set: 0 is not in S (a die has no 0 face); 7 is not in S. Every face is in, nothing else is in. Say it plainly: the sample space is a promise - \"these are ALL the things that can happen, and nothing else can.\" Set notation is just the tidy way to write that promise.",
   selfExplanation: {
@@ -19,6 +20,7 @@ export const G8U12L1_TEACHING = {
     choices: [
       "The sample space lists everything that CAN happen; 6 can happen, so it belongs in the set regardless of past rolls",
       "Because sets must always have an even number of elements",
+      "Because a sample space only lists outcomes that have already happened at least once",
     ],
     answer: "The sample space lists everything that CAN happen; 6 can happen, so it belongs in the set regardless of past rolls",
   },
@@ -26,6 +28,13 @@ export const G8U12L1_TEACHING = {
     "A spinner has 4 equal sections labelled A, B, C, D. Write its sample space in set notation. -> S = {A, B, C, D}",
   faded:
     "\"For flipping a coin, S = {H, ___.}\" -> T",
+  visuals: {
+    paired: {
+      kind: "circle",
+      sectors: [{ angle: 90, label: "A" }, { angle: 90, label: "B" }, { angle: 90, label: "C" }, { angle: 90, label: "D" }],
+      caption: "The spinner itself: four equal sections, A, B, C, D — a quarter of the circle each. Its sample space names exactly what the pointer can land on: S = {A, B, C, D}. Nothing else is in, and nothing that can happen is left out.",
+    },
+  },
 };
 
 export const G8U12L1_ITEMS: PracticeItem[] = [
@@ -40,6 +49,16 @@ export const G8U12L1_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Set notation needs braces and EVERY possible section - not just the section you want or the one it landed on last time. If a section can come up, it belongs in the set.",
+    visual: {
+      kind: "circle",
+      sectors: [
+        { angle: 90, label: "Red" },
+        { angle: 90, label: "Blue" },
+        { angle: 90, label: "Green" },
+        { angle: 90, label: "Yellow" },
+      ],
+      caption: "The spinner's four equal sections. Set notation is a promise about exactly these sections: braces, every section named once, no extras — write S = { … } from what can come up.",
+    },
   },
   {
     n: 2, type: "short",
@@ -76,6 +95,15 @@ export const G8U12L1_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Fix the coin first, then run through the spinner: heads pairs with A and with B; tails pairs with A and with B. Four pairs - if you have fewer, a pairing is missing.",
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rows: 2,
+      cols: 2,
+      cell: "tile",
+      rowLabels: ["Coin: Heads", "Coin: Tails"],
+      caption: "The sample space as a table — the area model: rows are the coin (Heads, Tails), columns are the spinner in order (A, then B), and each cell is one complete ordered pair. Four cells, four pairs: fix the coin, then run through the spinner.",
+    },
   },
   {
     n: 5, type: "short",
@@ -115,15 +143,15 @@ export const G8U12L1_ITEMS: PracticeItem[] = [
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
-    question: "Nia writes the sample space for rolling a die as S = {1, 2, 3, 4, 5}. She explains: \"6 doesn't belong - the die landed on 5 last time, and anyway 6 never comes up for me.\" Find Nia's mistake and write the correct sample space.",
-    answer: "S = {1, 2, 3, 4, 5, 6}", accept: ["The sample space lists all POSSIBLE outcomes, not past results or luck. 6 is a face of the die, so it belongs. Correct: S = {1, 2, 3, 4, 5, 6}."],
+    question: "Nia writes the sample space for rolling a die as S = {0, 1, 2, 3, 4, 5, 6}. She explains: \"I put 0 in because sometimes you basically roll nothing.\" Find Nia's mistake and write the correct sample space.",
+    answer: "S = {1, 2, 3, 4, 5, 6}", accept: ["A die has no 0 face - 0 can never come up, so it does not belong in the sample space. Correct: S = {1, 2, 3, 4, 5, 6}."],
     hints: [
-      "What does a sample space promise: what DID happen, or what CAN happen?",
-      "Hold each face up to the question \"can this come up on the next roll?\" - including 6.",
-      "6 can come up, so it belongs: the correct set is {1, 2, 3, 4, 5, ___}.",
+      "What does a sample space promise: what CAN happen, or what feels like it happens?",
+      "Hold each number in Nia's set up to the question \"can this face come up on the next roll?\" - including 0.",
+      "0 can never come up on a die: the correct set is {1, 2, 3, 4, 5, ___}.",
     ],
     wrongFeedback:
-      "Past rolls do not edit the set of possible rolls. Ask of each number: CAN this face come up? For 6 the answer is yes, so it goes in - what happened last time is irrelevant to what can happen.",
+      "A sample space lists exactly what CAN happen - no more, no less. A standard die has faces 1 to 6 only: rolling \"nothing\" is not an outcome, so 0 does not belong. Every real face stays in.",
   },
   {
     n: 9, type: "short",
@@ -136,11 +164,20 @@ export const G8U12L1_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Build the table systematically: first spin down the side, second spin across the top, one pair per cell - 3 rows of 3. Pairs like (1,3) and (3,1) are different cells (different order) and both belong.",
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rows: 3,
+      cols: 3,
+      cell: "tile",
+      rowLabels: ["First spin 1", "First spin 2", "First spin 3"],
+      caption: "The table the question asks for: rows are the first spin (1, 2, 3), columns are the second spin in the same order (1, 2, 3), one ordered pair per cell. Nine cells — and (1,3) and (3,1) are different cells: order matters.",
+    },
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "A coin is flipped and a six-sided die is rolled. Write the complete sample space in set notation as ordered pairs, and state how many outcomes it has.",
-    answer: "S = {(H,1), (H,2), (H,3), (H,4), (H,5), (H,6), (T,1), (T,2), (T,3), (T,4), (T,5), (T,6)} - 12 outcomes", accept: ["S = {(H,1), (H,2), (H,3), (H,4), (H,5), (H,6), (T,1), (T,2), (T,3), (T,4), (T,5), (T,6)}"],
+    answer: "S = {(H,1), (H,2), (H,3), (H,4), (H,5), (H,6), (T,1), (T,2), (T,3), (T,4), (T,5), (T,6)} - 12 outcomes", accept: ["S = {(H,1), (H,2), (H,3), (H,4), (H,5), (H,6), (T,1), (T,2), (T,3), (T,4), (T,5), (T,6)}", "12 outcomes"],
     hints: [
       "Start from the table: coin down the side, die across the top. How many cells does the table have?",
       "Row H: pair H with each die face 1-6. Row T: pair T with each die face 1-6. Write the pairs in braces as you go.",
@@ -148,5 +185,14 @@ export const G8U12L1_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Completeness is the whole point of a sample space. Fix the coin at H and pair it with all six die faces; then fix it at T and pair again. Count your list: the table has 2 rows x 6 cells, so anything other than 12 pairs means a cell was skipped or doubled.",
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rows: 2,
+      cols: 6,
+      cell: "tile",
+      rowLabels: ["Heads", "Tails"],
+      caption: "The table behind the set: rows are the coin (Heads, Tails), columns are the die faces in order (1, 2, 3, 4, 5, 6), one ordered pair per cell. Completeness is the whole point — count the cells before you write the set: 2 rows × 6 cells.",
+    },
   },
 ];

@@ -1,5 +1,6 @@
 // Lesson T3U10 L1 - transcribed from curriculum/content/T3U10-income.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const T3U10L1_GOAL =
   "I can read a time schedule and total the hours in decimal form, calculate gross pay for an hourly wage, convert a yearly salary into monthly, weekly and biweekly pay, and state what contract pay is and how it is scheduled.";
@@ -19,19 +20,36 @@ export const T3U10L1_TEACHING = {
     choices: [
       "15 minutes is one quarter of an hour, and a quarter is 0.25",
       "You always write the minutes after the decimal point",
+      "Because 15 minutes is 15 hundredths of an hour",
     ],
     answer: "15 minutes is one quarter of an hour, and a quarter is 0.25",
   },
   paired: "Total these shifts in decimal hours: 7 h 30 min and 8 h 45 min. -> 7.5 + 8.75 = 16.25 h",
   faded:
     "\"5 h 30 min + 4 h 15 min: decimals are 5.5 and ___; total = ___ h\" -> 4.25; 9.75",
+  visuals: {
+    workedExample: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 7],
+      axisLabels: { y: "Hours" },
+      bars: [{ label: "Mon", value: 4 }, { label: "Wed", value: 5.5 }, { label: "Fri", value: 6.25 }],
+      caption: "Amara's three shifts as decimal hours: Monday 4 hours, Wednesday 5.5 hours, and Friday 6.25 hours. Added together they make 15.75 hours.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 10],
+      axisLabels: { y: "Hours" },
+      bars: [{ label: "Shift 1", value: 7.5 }, { label: "Shift 2", value: 8.75 }],
+      caption: "The two shifts in decimal hours: 7.5 hours and 8.75 hours. Their total is 16.25 hours.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const T3U10L1_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "A schedule shows: Monday 4 h, Wednesday 5 h 30 min, Friday 6 h 15 min. What is the total time worked, in decimal hours?",
-    answer: "15.75 h", accept: ["15.75 hours", "15.75"],
+    question: "A schedule shows: Tuesday 3 h, Thursday 4 h 30 min, Saturday 5 h 45 min. What is the total time worked, in decimal hours?",
+    answer: "13.25 h", accept: ["13.25 hours", "13.25"],
     hints: [
       "Which shifts have minutes attached? Convert those first.",
       "Pay table: 5 h 30 min -> 5.50; 6 h 15 min -> 6.25.",
@@ -49,6 +67,13 @@ export const T3U10L1_ITEMS: PracticeItem[] = [
       "Fill the pay table row: rate $16.50, hours 24.",
       "Set up 16.50 x 24 and compute it.",
     ],
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Hours", "Pay ($)"],
+      columns: [{ top: "1", bottom: "16.50" }, { top: "24", bottom: "?" }],
+      highlightCol: 1,
+      caption: "Liam's wage rate: 1 hour earns $16.50. The highlighted column asks his gross pay for 24 hours at that rate.",
+    },
     wrongFeedback:
       "Wage pay multiplies rate x hours. Adding them (16.50 + 24) prices neither the hours nor the rate.",
   },
@@ -73,6 +98,13 @@ export const T3U10L1_ITEMS: PracticeItem[] = [
       "Salary model: yearly amount split into 12 equal parts.",
       "Set up 62,400 / 12 and compute it.",
     ],
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Instalments", "Pay ($)"],
+      columns: [{ top: "1", bottom: "?" }, { top: "12", bottom: "62,400" }],
+      highlightCol: 0,
+      caption: "A $62,400 yearly salary split into 12 equal monthly instalments. The highlighted column asks the pay in each single instalment.",
+    },
     wrongFeedback:
       "Monthly means 12 equal instalments in a year. Dividing by 52 would give the WEEKLY amount - check which period the question asks for.",
   },
@@ -85,6 +117,13 @@ export const T3U10L1_ITEMS: PracticeItem[] = [
       "Contract model: fixed total split into equal instalments.",
       "Set up 2,400 / 3 and compute it.",
     ],
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Instalments", "Amount ($)"],
+      columns: [{ top: "1", bottom: "?" }, { top: "3", bottom: "2,400" }],
+      highlightCol: 0,
+      caption: "The $2,400 fence contract split into 3 equal instalments. The highlighted column asks the amount of each single instalment.",
+    },
     wrongFeedback:
       "A contract total is split into equal instalments - divide the job price by the number of instalments. Hours do not enter a contract calculation.",
   },
@@ -109,6 +148,13 @@ export const T3U10L1_ITEMS: PracticeItem[] = [
       "Salary model with 26 instalments.",
       "Set up 57,200 / 26 and compute it.",
     ],
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Instalments", "Pay ($)"],
+      columns: [{ top: "1", bottom: "?" }, { top: "26", bottom: "57,200" }],
+      highlightCol: 0,
+      caption: "A $57,200 yearly salary split into 26 equal biweekly instalments. The highlighted column asks the pay in each single instalment.",
+    },
     wrongFeedback:
       "Biweekly means 26 payments a year, not 24 - 'twice a month' would be semi-monthly. Count the pay periods first.",
   },
@@ -123,7 +169,7 @@ export const T3U10L1_ITEMS: PracticeItem[] = [
       "Rewrite the shift as 5.5 h, set up 5.5 x 18, and compare with $95.40.",
     ],
     wrongFeedback:
-      "The gate requires the corrected decimal AND the corrected pay. Minutes divide by 60; the digit after the decimal point is not the minute count.",
+      "Minutes divide by 60: 30 minutes is 0.5 of an hour, not 0.3. The shift is 5.5 h, so the pay is 5.5 x $18 = $99.00. The digit after the decimal point is not the minute count.",
   },
   {
     n: 9, type: "short",
@@ -147,6 +193,13 @@ export const T3U10L1_ITEMS: PracticeItem[] = [
       "Rearrange the formula: the unknown is isolated by dividing both sides by the wage.",
       "Set up 612 / 17 and compute it.",
     ],
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Hours", "Gross pay ($)"],
+      columns: [{ top: "1", bottom: "17" }, { top: "?", bottom: "612" }],
+      highlightCol: 1,
+      caption: "Priya's wage rate: 1 hour earns $17, and her gross pay is $612. The highlighted column asks how many hours that pay represents — work the rate backwards.",
+    },
     wrongFeedback:
       "The formula must be rearranged: hours = gross pay / wage. Multiplying 612 x 17 treats the pay as if it were hours.",
   },

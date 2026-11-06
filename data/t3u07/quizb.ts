@@ -43,15 +43,14 @@ export const T3U07_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 7, type: "short",
-    question: "From the top of a 45 m cliff, a boat sits 60 m horizontally from the base. For the angle of depression θ from the cliff top, tan = 60/45. Given tan 53° ≈ 1.327, find θ.",
-    answer: "About 53°", accept: ["53°", "53"],
+    question: "From the top of a 45 m cliff, a boat sits 60 m horizontally from the base. For the angle of depression θ from the cliff top, tan θ = 45/60. Given tan 37° ≈ 0.754, find θ.",
+    answer: "About 37°", accept: ["37°", "37"],
     hints: ["", "", ""],
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
-    question:
-      "In a right triangle the opposite side is 5 m and the adjacent side is 12 m. A student writes: \"tan = 12/5 = 2.4.\" Find the error and the correct value of tan.",
-    answer: "5/12 (about 0.417)", accept: ["Tangent is opposite/adjacent - the student computed adjacent/opposite, the reciprocal. Correct: tan = 5/12 ≈ 0.417.", "5/12 ≈ 0.417"],
+    question: "To find the side OPPOSITE a 35° angle with hypotenuse 14 m, a student writes: \"opp = hyp x cos 35° = 14 x 0.819 = 11.47 m.\" Find the error and the correct length. sin 35° ≈ 0.574.",
+    answer: "About 8.0 m", accept: ["The student used COSINE, which pairs the hypotenuse with the ADJACENT side (11.47 m is the adjacent side). The opposite side pairs with sine: 14 x 0.574 = 8.036, about 8.0 m.", "Wrong ratio - should be sine: about 8.0 m"],
     hints: ["", "", ""],
   },
   {

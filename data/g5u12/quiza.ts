@@ -25,8 +25,8 @@ export const G5U12_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 4, type: "short",
-    question: "Write the pattern rule for the sequence 6, 12, 18, 24 in symbols, using n for the position.",
-    answer: "term = 6n", accept: ["6n"],
+    question: "Write the pattern rule for the sequence 10, 20, 30, 40 in symbols, using n for the position.",
+    answer: "term = 10n", accept: ["10n"],
     hints: ["", "", ""],
   },
   {
@@ -50,8 +50,8 @@ export const G5U12_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "For the sequence 5, 10, 15, 20, Sam writes the rule \"term = n + 5.\" Show Sam's rule failing at some position, and write the correct rule.",
-    answer: "term = 5n", accept: ["n + 5 at position 2 gives 7, but the term at position 2 is 10 - the rule fails (it fails at position 1 too: 6, not 5). The terms are multiples of 5, so the correct rule is term = 5n (check: 5 x 3 = 15).", "5n"],
+      "For the sequence 13, 26, 39, 52, Sam writes the rule \"term = n + 13.\" Show Sam's rule failing at some position, and write the correct rule.",
+    answer: "term = 13n", accept: ["n + 13 at position 2 gives 15, but the term at position 2 is 26 - the rule fails. The terms are multiples of 13, so the correct rule is term = 13n (check: 13 x 3 = 39).", "13n"],
     hints: ["", "", ""],
   },
   {

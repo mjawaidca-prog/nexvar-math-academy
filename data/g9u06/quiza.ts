@@ -65,8 +65,8 @@ export const G9U06_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Lena's problem: \"Two cubes of edge 3 cm are joined face-to-face. Find the surface area of the result.\" Lena writes: \"Each cube has surface area 54 cm2, so the answer is 54 + 54 = 108 cm2.\" Find Lena's mistake and write the correct surface area.",
-    answer: "90 cm2 - Lena counted the two joined faces as surface", accept: ["Lena counted the two joined faces as surface. The join (3 x 3 = 9 cm2) is hidden in BOTH cubes, so subtract it twice: 108 - 18 = 90 cm2", "90 cm2"],
+      "Lena's problem: \"Two cubes of edge 6 cm are joined face-to-face. Find the surface area of the result.\" Lena writes: \"Each cube has surface area 216 cm2, so the answer is 216 + 216 = 432 cm2.\" Find Lena's mistake and write the correct surface area.",
+    answer: "360 cm2 - Lena counted the two joined faces as surface", accept: ["Lena counted the two joined faces as surface. The join (6 x 6 = 36 cm2) is hidden in BOTH cubes, so subtract it twice: 432 - 72 = 360 cm2", "360 cm2"],
     hints: ["", "", ""],
   },
 ];

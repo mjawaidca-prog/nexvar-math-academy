@@ -1,11 +1,12 @@
 // Lesson G8U07 L1 - transcribed from curriculum/content/G8U07-similarity.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G8U07L1_GOAL =
-  "I can find the scale factor between two similar figures (image / original, same units), use it to find missing lengths, and decide whether two figures are similar by checking that every pair of corresponding lengths gives the same ratio.";
+  "I can find the scale factor between two similar figures and use it to find missing lengths.";
 
 export const G8U07L1_VOCAB = [
-  { term: "Similar", def: "same shape, possibly different size: one figure can be obtained from the other by a scale factor (the curriculum also allows a rotation). Every corresponding length is multiplied by the same number." },
+  { term: "Similar", def: "same shape, possibly different size. Every corresponding length is multiplied by the same number, and every corresponding angle is equal." },
   { term: "Scale factor (k)", def: "the multiplier from original to image: k = image length / corresponding original length, in the same units." },
   { term: "Corresponding lengths", def: "lengths in the same relative position on the two figures: the width of the original matches the width of the image, and so on." },
   { term: "Enlargement / reduction", def: "an enlargement has k > 1; a reduction has 0 < k < 1; k = 1 keeps the size (the figures are congruent)." },
@@ -18,13 +19,24 @@ export const G8U07L1_TEACHING = {
     prompt: "Both side pairs had to be checked because...",
     choices: [
       "Similarity means one multiplier for the whole figure, so a single pair could hide a stretch",
-      "The second check is just neatness",
+      "One matching pair is enough to prove two figures are similar",
     ],
     answer: "Similarity means one multiplier for the whole figure, so a single pair could hide a stretch",
   },
   paired: "An original segment is 8 cm; its image is 12 cm. Find k and name the change. -> k = 12 / 8 = 1.5 - an enlargement.",
   faded:
     "\"With k = 0.75, an original length of 20 cm becomes 20 x 0.75 = ______ cm.\" -> 15 cm (and k < 1, so it is a reduction).",
+  visuals: {
+    workedExample: {
+      kind: "polygons",
+      sharedScale: true,
+      shapes: [
+        { preset: "rectangle", w: 10, h: 15, sideLabels: ["10 cm", "15 cm", null, null], label: "original photo" },
+        { preset: "rectangle", w: 14, h: 21, sideLabels: ["14 cm", "21 cm", null, null], label: "enlargement" },
+      ],
+      caption: "Check BOTH pairs: 14 ÷ 10 = 1.4 and 21 ÷ 15 = 1.4. One multiplier for every corresponding length — that is what makes the figures similar.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G8U07L1_ITEMS: PracticeItem[] = [
@@ -38,7 +50,7 @@ export const G8U07L1_ITEMS: PracticeItem[] = [
       "k = 2.5 > 1 - enlargement.",
     ],
     wrongFeedback:
-      "The direction is image / original, always. Computing 6 / 15 = 0.4 answers the reverse question (original / image).",
+      "k is defined as image length / original length: 15 / 6 = 2.5. An answer of 0.4 has divided the other way - 6 / 15 answers the reverse question (original / image), not this one.",
   },
   {
     n: 2, type: "mc",
@@ -66,8 +78,17 @@ export const G8U07L1_ITEMS: PracticeItem[] = [
   },
   {
     n: 4, type: "short",
-    question: "Rectangles measure 6 cm x 10 cm and 9 cm x 15 cm. Decide whether they are similar, justify with ratios, and give the scale factor (second / first).",
+    question: "Rectangles measure 6 cm x 10 cm and 9 cm x 15 cm. Decide whether they are similar, and give the scale factor (second / first).",
     answer: "Similar - k = 1.5", accept: ["Similar - longer:shorter is 10/6 = 5/3 and 15/9 = 5/3; k = 9 / 6 = 1.5 (check: 15 / 10 = 1.5)", "Similar, k = 1.5"],
+    visual: {
+      kind: "polygons",
+      sharedScale: true,
+      shapes: [
+        { preset: "rectangle", w: 6, h: 10, sideLabels: ["6 cm", "10 cm", null, null] },
+        { preset: "rectangle", w: 9, h: 15, sideLabels: ["9 cm", "15 cm", null, null] },
+      ],
+      caption: "Two pairs to test: 9 ÷ 6 and 15 ÷ 10. Similar only if both give the same k.",
+    },
     hints: [
       "For rectangles, which single ratio decides similarity?",
       "Compute 10 / 6 and 15 / 9 as fractions.",
@@ -83,10 +104,10 @@ export const G8U07L1_ITEMS: PracticeItem[] = [
     hints: [
       "Is there a pair whose similarity is guaranteed by shape alone?",
       "Test the rectangle pairs with longer:shorter ratios: 3/2 vs 5/4, then 6/3 vs 5/2.",
-      "All squares are similar - the squares pair wins.",
+      "All squares are similar - and so are all circles, for the same reason: the shape is fixed, only the size can change. The squares pair wins.",
     ],
     wrongFeedback:
-      "Rectangles 2 x 3 and 4 x 5 fail the ratio test (3/2 = 1.5 but 5/4 = 1.25); 3 x 6 and 2 x 5 fail (6/3 = 2 but 5/2 = 2.5); 5 x 5 and 5 x 8 pair a square (ratio 1) with a non-square (ratio 1.6). All squares are similar.",
+      "Rectangles 2 x 3 and 4 x 5 fail the ratio test (3/2 = 1.5 but 5/4 = 1.25); 3 x 6 and 2 x 5 fail (6/3 = 2 but 5/2 = 2.5); 5 x 5 and 5 x 8 pair a square (ratio 1) with a non-square (ratio 1.6). All squares are similar. The same shape-alone guarantee holds for circles: any two circles are similar, because a circle's shape does not depend on its radius.",
   },
   {
     n: 6, type: "short",
@@ -104,6 +125,19 @@ export const G8U07L1_ITEMS: PracticeItem[] = [
     n: 7, type: "short",
     question: "Triangle P has sides 5 cm, 12 cm, 13 cm. Triangle Q has sides 10 cm, 24 cm, 26 cm. Find the scale factor from P to Q, and verify it against all three sides.",
     answer: "k = 2", accept: ["k = 2 - 10 / 5 = 2, 24 / 12 = 2, 26 / 13 = 2; all three pairs agree, so the triangles are similar with k = 2"],
+    visual: {
+      kind: "triangle",
+      sides: [12, 13, 5],
+      rightAngleAt: 0,
+      sideLabels: ["12 cm", "13 cm", "5 cm"],
+      label: "Triangle P",
+      second: {
+        sides: [24, 26, 10],
+        sideLabels: ["24 cm", "26 cm", "10 cm"],
+        label: "Triangle Q",
+      },
+      caption: "Side by side at true scale: Q is P stretched by the same factor on every side. Find it, then verify it three times.",
+    },
     hints: [
       "Divide each Q side by the corresponding P side.",
       "Do the three quotients match?",
@@ -142,6 +176,15 @@ export const G8U07L1_ITEMS: PracticeItem[] = [
     question:
       "Rectangle A measures 7 cm by 4 cm. Rectangle B measures 21 cm by 12 cm. (a) Show that A and B are similar and give the scale factor (B / A). (b) A length of 5.5 cm is marked on rectangle A. What length does it correspond to on rectangle B?",
     answer: "(a) Similar, k = 3 (b) 16.5 cm", accept: ["(a) 21 / 7 = 3 and 12 / 4 = 3 - one multiplier, so the rectangles are similar with k = 3. (b) 5.5 x 3 = 16.5 cm."],
+    visual: {
+      kind: "polygons",
+      sharedScale: true,
+      shapes: [
+        { preset: "rectangle", w: 7, h: 4, sideLabels: ["7 cm", "4 cm", null, null], label: "Rectangle A" },
+        { preset: "rectangle", w: 21, h: 12, sideLabels: ["21 cm", "12 cm", null, null], label: "Rectangle B" },
+      ],
+      caption: "21 ÷ 7 = 3 and 12 ÷ 4 = 3 — similar, with k = 3. A 5.5 cm length on A lands three times as long on B.",
+    },
     hints: [
       "Run both divisions for (a): 21 / 7 and 12 / 4.",
       "They agree on 3 - that is the licence to scale anything else.",

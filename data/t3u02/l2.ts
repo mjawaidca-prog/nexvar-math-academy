@@ -1,5 +1,6 @@
 // Lesson T3U02 L2 - transcribed from curriculum/content/T3U02-imperial-measurement.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const T3U02L2_GOAL =
   "I can explain how the American and British imperial systems split, state the litre value of both gallons, convert between litres and each gallon, and keep tons and tonnes straight.";
@@ -13,18 +14,51 @@ export const T3U02L2_VOCAB = [
 
 export const T3U02L2_TEACHING = {
   workedExample:
-    "Britain standardized its gallon in 1824 (the imperial gallon, based on 10 pounds of water). The young United States kept the OLDER, smaller gallon it had inherited - and the two systems have disagreed ever since. Canada used the imperial gallon until metrication in the 1970s, which is why older Canadian recipes, fuel economy figures and farm measures use the BIG gallon, while anything American uses the small one. The provided facts: 1 gal (US) ≈ 3.7854 L; 1 gal (imp) ≈ 4.5461 L; 1 gal (imp) ≈ 1.2 gal (US). Worked conversion: a 10 L jerry can in both systems. US: 10 / 3.7854 = 2.64 -> ≈ 2.64 gal (US). Imperial: 10 / 4.5461 = 2.20 -> ≈ 2.20 gal (imp). Same can, two counts - the bigger gallon gives the smaller count, every time. Reasonableness anchor: an imperial gallon is about 3/4 L more than a US gallon (4.5461 - 3.7854 ≈ 0.76 L).",
+    "Britain standardized its gallon in 1824 (the imperial gallon, based on 10 pounds of water). The young United States kept the OLDER, smaller gallon it had inherited - and the two systems have disagreed ever since. Canada used the imperial gallon until metrication in the 1970s, which is why older Canadian recipes, fuel economy figures and farm measures use the BIG gallon, while anything American uses the small one. The provided facts - these lines are added to the reference strip from L1: 1 gal (US) ≈ 3.7854 L; 1 gal (imp) ≈ 4.5461 L; 1 gal (imp) ≈ 1.2 gal (US). Worked conversion: a 10 L jerry can in both systems. US: 10 / 3.7854 = 2.64 -> ≈ 2.64 gal (US). Imperial: 10 / 4.5461 = 2.20 -> ≈ 2.20 gal (imp). Same can, two counts - the bigger gallon gives the smaller count, every time. Reasonableness anchor: an imperial gallon is about 3/4 L more than a US gallon (4.5461 - 3.7854 ≈ 0.76 L).",
   selfExplanation: {
     prompt: "The same 10 L can is 2.64 US gallons but only 2.20 imperial gallons because...",
     choices: [
       "The imperial gallon is a larger unit, so fewer of them fill the same volume",
       "Canadian litres are bigger than American litres",
+      "Because the US gallon is measured in litres and the imperial gallon in millilitres",
     ],
     answer: "The imperial gallon is a larger unit, so fewer of them fill the same volume",
   },
   paired: "Convert 20 L to imperial gallons -> 20 / 4.5461 = 4.399... -> ≈ 4.40 gal (imp)",
   faded:
     "\"Convert 20 L to US gallons: 20 / 3.7854 = ___ gal (US) (nearest hundredth).\" -> 5.28",
+  visuals: {
+    workedExample: {
+      kind: "ratioTable",
+      rowLabels: ["Litres (L)", "US gallons (gal)"],
+      columns: [
+        {
+          top: "3.7854",
+          bottom: "1"
+        },
+        {
+          top: "10",
+          bottom: "2.64"
+        }
+      ],
+      caption: "The jerry can in US gallons: 3.7854 litres per US gallon, and 10 litres, gives about 2.64 US gallons. In imperial gallons the same can is 10 divided by 4.5461, about 2.20 — the bigger gallon gives the smaller count."
+    } satisfies VisualSpec,
+    paired: {
+      kind: "ratioTable",
+      rowLabels: ["Litres (L)", "Imperial gallons (gal)"],
+      columns: [
+        {
+          top: "4.5461",
+          bottom: "1"
+        },
+        {
+          top: "20",
+          bottom: "4.40"
+        }
+      ],
+      caption: "The paired conversion: 4.5461 litres per imperial gallon, scaled to 20 litres, gives about 4.40 imperial gallons."
+    } satisfies VisualSpec,
+  },
 };
 
 export const T3U02L2_ITEMS: PracticeItem[] = [
@@ -39,6 +73,25 @@ export const T3U02L2_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "1 gal (imp) ≈ 4.5461 L beats 1 gal (US) ≈ 3.7854 L. The imperial gallon is about 20% larger.",
+    visual: {
+      kind: "numberLine",
+      min: 0,
+      max: 7,
+      step: 1,
+      points: [
+        {
+          value: 3.7854,
+          label: "1 gal (US) ≈ 3.7854 L",
+          tone: "a"
+        },
+        {
+          value: 4.5461,
+          label: "1 gal (imp) ≈ 4.5461 L",
+          tone: "b"
+        }
+      ],
+      caption: "Both gallons measured in litres, on one line: the US gallon sits at about 3.7854 litres (tone a) and the imperial gallon at about 4.5461 litres (tone b). The point further right is the larger unit — say which one it is."
+    },
   },
   {
     n: 2, type: "short",
@@ -54,27 +107,59 @@ export const T3U02L2_ITEMS: PracticeItem[] = [
   },
   {
     n: 3, type: "short",
-    question: "Convert 10 L to US gallons. (1 gal (US) ≈ 3.7854 L; nearest hundredth.)",
-    answer: "≈ 2.64 gal (US)", accept: ["2.64 gal (US)", "2.64"],
+    question: "Convert 15 L to US gallons. (1 gal (US) ≈ 3.7854 L; nearest hundredth.)",
+    answer: "≈ 3.96 gal (US)", accept: ["3.96 gal (US)", "3.96"],
     hints: [
       "The factor is litres PER gallon, so the operation that counts gallons is...?",
-      "Divide 10 by 3.7854.",
-      "Round to the nearest hundredth; the count should be between 2 and 3.",
+      "Divide 15 by 3.7854.",
+      "Round to the nearest hundredth; the count should be between 3 and 4.",
     ],
     wrongFeedback:
-      "Gallons = litres / litres-per-gallon: 10 / 3.7854 = 2.6417... ≈ 2.64. (Multiplying would claim the can holds 37.85 gallons.)",
+      "Gallons = litres / litres-per-gallon: 15 / 3.7854 = 3.9626... ≈ 3.96. (Multiplying would claim the can holds 56.8 gallons.)",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Litres (L)", "US gallons (gal)"],
+      columns: [
+        {
+          top: "3.7854",
+          bottom: "1"
+        },
+        {
+          top: "15",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "The given factor: 1 US gallon is about 3.7854 litres. The ? is 15 litres in US gallons, to the nearest hundredth."
+    },
   },
   {
     n: 4, type: "short",
-    question: "Convert 10 L to imperial gallons. (1 gal (imp) ≈ 4.5461 L; nearest hundredth.)",
-    answer: "≈ 2.20 gal (imp)", accept: ["2.20 gal (imp)", "2.20"],
+    question: "Convert 15 L to imperial gallons. (1 gal (imp) ≈ 4.5461 L; nearest hundredth.)",
+    answer: "≈ 3.30 gal (imp)", accept: ["3.30 gal (imp)", "3.30"],
     hints: [
       "Same setup as Q3, but swap in the imperial factor.",
-      "Divide 10 by 4.5461.",
-      "Your count must come out SMALLER than Q3's 2.64 - if it didn't, the factors got swapped.",
+      "Divide 15 by 4.5461.",
+      "Your count must come out SMALLER than Q3's 3.96 - if it didn't, the factors got swapped.",
     ],
     wrongFeedback:
-      "10 / 4.5461 = 2.1997... ≈ 2.20 gal (imp). Compare with Q3: same 10 L, smaller count - because this gallon is bigger.",
+      "15 / 4.5461 = 3.2995... ≈ 3.30 gal (imp). Compare with Q3: same 15 L, smaller count - because this gallon is bigger.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Litres (L)", "Imperial gallons (gal)"],
+      columns: [
+        {
+          top: "4.5461",
+          bottom: "1"
+        },
+        {
+          top: "15",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "The same 15 litres with the other factor: 1 imperial gallon is about 4.5461 litres. The ? must come out smaller than the US-gallon count, because this gallon is bigger."
+    },
   },
   {
     n: 5, type: "short",
@@ -88,6 +173,22 @@ export const T3U02L2_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "This direction multiplies - litres per gallon scaled by the gallon count: 12 x 3.7854 = 45.4248 ≈ 45.4 L.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["US gallons (gal)", "Litres (L)"],
+      columns: [
+        {
+          top: "1",
+          bottom: "3.7854"
+        },
+        {
+          top: "12",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "The tank, converted the building way: each of the 12 US gallons contributes 3.7854 litres. The ? is a full tank in litres, to the nearest tenth."
+    },
   },
   {
     n: 6, type: "mc",
@@ -126,6 +227,24 @@ export const T3U02L2_ITEMS: PracticeItem[] = [
       "Recompute with the imperial factor from the strip: 20 x 4.5461.",
       "Round to the nearest tenth, then subtract the site's 75.7 to feel the size of the mistake.",
     ],
+    wrongFeedback:
+      "The tank is IMPERIAL gallons, so the US factor 3.7854 does not apply. Use the imperial factor: 20 x 4.5461 = 90.922 ≈ 90.9 L. The US factor under-reports the tank by about 15 L.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Imperial gallons (gal)", "Litres (L)"],
+      columns: [
+        {
+          top: "1",
+          bottom: "4.5461"
+        },
+        {
+          top: "20",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "The tank's own factor: 1 imperial gallon is about 4.5461 litres, and the tank holds 20 imperial gallons. The ? is its capacity in litres. The website used the US factor, 3.7854 — that factor is not in this table."
+    },
   },
   {
     n: 9, type: "short",
@@ -139,13 +258,29 @@ export const T3U02L2_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "40 x 35.2391 = 1409.564 L -> about 1410 L. Bushels scale by multiplication - you have the count and the per-bushel volume.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Bushels (US)", "Litres (L)"],
+      columns: [
+        {
+          top: "1",
+          bottom: "35.2391"
+        },
+        {
+          top: "40",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "The delivery, scaled from the unit value: 1 US bushel is about 35.2391 litres, and the farmer delivered 40 bushels. The ? is the volume in litres, to the nearest ten litres."
+    },
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "(a) Convert 5 US gallons to litres (nearest tenth). (b) Convert 5 imperial gallons to litres (nearest tenth), and state how many more litres the imperial amount is.",
-    answer: "(a) ≈ 18.9 L. (b) ≈ 22.7 L - about 3.8 L more",
-    accept: ["(a) 18.9 L (b) 22.7 L; 3.8 L more", "18.9 L; 22.7 L; 3.8 L more"],
+    answer: "(a) ≈ 18.9 L (b) ≈ 22.7 L - about 3.8 L more",
+    accept: ["18.9 L; 22.7 L; 3.8 L more", "(a) 18.9 L (b) 22.7 L; 3.8 L more"],
     hints: [
       "Both parts multiply a 5-gallon count by a litres-per-gallon factor - but the factors differ. Pull both from the strip first.",
       "(a) 5 x 3.7854. (b) 5 x 4.5461. Round each to the nearest tenth.",
@@ -153,5 +288,21 @@ export const T3U02L2_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "(a) 5 x 3.7854 = 18.927 ≈ 18.9 L. (b) 5 x 4.5461 = 22.7305 ≈ 22.7 L. Difference: 22.7 - 18.9 = 3.8 L - five gallons a side, and the split is worth almost a full US gallon.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["US gallons (gal)", "Litres (L)"],
+      columns: [
+        {
+          top: "1",
+          bottom: "3.7854"
+        },
+        {
+          top: "5",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "For part (a): each of the 5 US gallons contributes 3.7854 litres; the ? is the total, to the nearest tenth. Part (b) repeats this shape with the imperial factor, 4.5461 — then compare the two totals."
+    },
   },
 ];

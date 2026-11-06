@@ -19,8 +19,8 @@ export const G7U09_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 3, type: "mc",
-    question: "The mode of 5, 2, 8, 2, 5, 2, 9 is:",
-    choices: ["5", "2", "8", "9"], answer: "2",
+    question: "A bus company records how many riders use each of its routes in a week. Which measure would tell the company which route carries the most riders?",
+    choices: ["Mean", "Median", "Mode", "Range"], answer: "Mode",
     hints: ["", "", ""],
   },
   {
@@ -54,13 +54,13 @@ export const G7U09_QUIZB_ITEMS: PracticeItem[] = [
     hints: ["", "", ""],
   },
   {
-    n: 9, type: "short", gate: true, gateLabel: "Gate - circle graph",
+    n: 9, type: "short",
     question: "In a survey of 50 students, 15 chose hockey as their favourite sport. For a circle graph of this survey, find the percent and the central angle for hockey.",
-    answer: "30%, angle 108°", accept: ["30%; 108°", "30%, 108", "108°"],
+    answer: "30%, angle 108°", accept: ["30%; 108°", "30%, 108"],
     hints: ["", "", ""],
   },
   {
-    n: 10, type: "short",
+    n: 10, type: "short", gate: true, gateLabel: "Gate - circle graph interpretation",
     question: "A circle graph shows the hobbies of 80 students: Games 35%, Books 25%, Art 40%. How many students chose Art?",
     answer: "32 students", accept: ["32"],
     hints: ["", "", ""],

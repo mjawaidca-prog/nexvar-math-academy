@@ -50,22 +50,20 @@ export const T3U10_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
-    question:
-      "Ravi worked 42 hours at $19/h. His pay stub shows all 42 hours at the regular rate: 42 x 19 = $798. Company policy pays time and a half for hours beyond 40. Find the error and give the correct gross pay.",
-    answer: "$817", accept: ["The 2 overtime hours were paid at the regular rate instead of time and a half (1.5 x 19 = $28.50). Correct: 40 x 19 = $760 regular + 2 x 28.50 = $57 overtime = $817 gross.", "$817 gross"],
+    question: "A time record shows a shift of 6 h 30 min entered as 6.3 hours. At a wage of $22/h, the pay is calculated as 6.3 x 22 = $138.60. Find the error and give the correct pay.",
+    answer: "$143 - the shift is 6.5 h, not 6.3 h", accept: ["30 minutes is 0.5 of an hour, not 0.3 - the shift is 6.5 h. Correct pay: 6.5 x 22 = $143.", "$143"],
     hints: ["", "", ""],
   },
   {
     n: 9, type: "short",
     question: "State one advantage and one disadvantage of SALARY compared with an hourly wage.",
-    answer: "Advantage: pay is predictable and the same each period, even in a short or slow week. Disadvantage: extra hours worked usually add nothing to the pay - a long week pays the same as a short one (overtime is typically not paid on salary).",
+    answer: "Advantage: pay is predictable and the same each period, even in a short or slow week. Disadvantage: extra hours worked usually add nothing to the pay - a long week pays the same as a short one (overtime is typically not paid on salary).", accept: ["Steady pay, but no overtime pay"],
     hints: ["", "", ""],
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
-    question:
-      "(A1) A piecework worker earned $559 at a rate of $3.25 per item. Using gross pay = rate per item x number of items, how many items did the worker complete?",
-    answer: "172 items", accept: ["172", "559 / 3.25 = 172 items"],
+    question: "(A1) After total deductions of $215 were subtracted, a worker's net pay was $885. Using net pay = gross pay - deductions, what was the gross pay?",
+    answer: "$1,100", accept: ["Gross = net + deductions = 885 + 215 = $1,100.", "1100"],
     hints: ["", "", ""],
   },
 ];

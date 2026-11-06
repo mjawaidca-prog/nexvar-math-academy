@@ -32,14 +32,9 @@ export const G7U08_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 5, type: "mc", gate: true, gateLabel: "Gate - construction knowledge",
-    question: "The FIRST step in constructing an angle bisector is:",
-    choices: [
-      "Draw arcs from two points on the sides of the angle",
-      "Draw an arc centred at the vertex that crosses both sides of the angle",
-      "Measure the angle with a protractor",
-      "Draw any ray from the vertex through the angle",
-    ],
-    answer: "Draw an arc centred at the vertex that crosses both sides of the angle",
+    question: "Point S lies on the perpendicular bisector of segment MN. The distance from S to M is 7 cm. The distance from S to N is:",
+    choices: ["7 cm", "3.5 cm", "14 cm", "It cannot be known"],
+    answer: "7 cm",
     hints: ["", "", ""],
   },
   {
@@ -59,23 +54,22 @@ export const G7U08_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short",
     question:
-      "Kay is constructing the perpendicular bisector of segment MN. She sets the compass to exactly half the length of MN; the arcs from M and from N touch at only one point, on the segment itself, and she cannot draw the bisector. Find Kay's mistake and state the fix.",
-    answer:
-      "Kay's opening was too small: exactly half makes the arcs touch at the midpoint instead of crossing. Fix: open the compass to MORE than half of MN (same opening from both endpoints) so the arcs cross above and below, then join the crossings.",
-    accept: ["Open the compass to more than half of MN", "Her opening was exactly half; it must be more than half"],
+      "Kay is constructing the perpendicular bisector of segment MN. She opens the compass wider than half of MN and draws arcs from M, but then closes the compass to a narrower opening before drawing the arcs from N. The crossings above and below MN are lopsided and her line does not cross MN at its midpoint. Find Kay's mistake and state the fix.",
+    answer: "Kay changed the compass opening between endpoints - the arcs from M and from N must use the SAME opening (more than half of MN), so the crossings sit centred over the midpoint",
+    accept: ["She changed the opening; both endpoints must use the same opening, more than half of MN", "Use the same opening for both endpoints"],
     hints: ["", "", ""],
   },
   {
     n: 9, type: "short", gate: true, gateLabel: "Gate - transformation coordinates",
     question:
-      "A rectangle has vertices (-1, 1), (2, 1), (2, 3), (-1, 3). Reflect it over the x-axis. List the four image vertices in the same order.",
-    answer: "(-1, -1); (2, -1); (2, -3); (-1, -3)",
-    accept: ["(-1, -1), (2, -1), (2, -3), (-1, -3)", "(-1,-1); (2,-1); (2,-3); (-1,-3)", "(-1,-1), (2,-1), (2,-3), (-1,-3)"],
+      "A triangle has vertices (2, 4), (6, 4), (2, 7). Rotate it 180° about the origin. List the three image vertices in the same order.",
+    answer: "(-2, -4); (-6, -4); (-2, -7)",
+    accept: ["(-2, -4), (-6, -4), (-2, -7)", "(-2,-4); (-6,-4); (-2,-7)", "(-2,-4), (-6,-4), (-2,-7)"],
     hints: ["", "", ""],
   },
   {
     n: 10, type: "short",
-    question: "A point moves from (-2, 5) to (2, 5). Describe the transformation fully.",
+    question: "Two points move under one transformation: (-2, 5) -> (2, 5) and (3, -1) -> (-3, -1). Describe the transformation fully.",
     answer: "A reflection over the y-axis",
     accept: ["Reflection over the y-axis", "Reflection in the y-axis"],
     hints: ["", "", ""],

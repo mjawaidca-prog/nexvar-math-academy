@@ -38,9 +38,9 @@ export const G7U05_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 6, type: "short",
-    question: "Relation M is m = 8n - 3. Relation K is k = 5 + 8(n - 1). Show their values at n = 3 and state whether the relations are equivalent.",
-    answer: "Both give 21 at n = 3; the relations are equivalent",
-    accept: ["21; yes, equivalent", "Both 21 - equivalent", "Both give 21 and yes"],
+    question: "Relation M is m = 8n - 3. Relation K is k = 5 + 8(n - 1). Show their values at n = 3 and at n = 4, and state whether the relations are equivalent.",
+    answer: "Both give 21 at n = 3 and 29 at n = 4; the relations are equivalent",
+    accept: ["21 and 29; yes, equivalent", "Both 21 and 29 - equivalent"],
     hints: ["", "", ""],
   },
   {
@@ -58,8 +58,8 @@ export const G7U05_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 9, type: "short", gate: true, gateLabel: "Gate - conclusion from a graph",
     question: "Two walkers' distance graphs are straight lines from (0, 0). After 4 hours, Walker 1's line is at 16 km and Walker 2's line is at 20 km. Draw a conclusion: which walker is faster, and what is each walker's speed?",
-    answer: "Walker 2 is faster: Walker 1 is 4 km/h, Walker 2 is 5 km/h",
-    accept: ["Walker 2; 4 km/h and 5 km/h", "Walker 2 is faster - 5 km/h vs 4 km/h"],
+    answer: "Walker 2; 4 km/h and 5 km/h",
+    accept: ["Walker 2 is faster: Walker 1 is 4 km/h, Walker 2 is 5 km/h", "Walker 2 is faster - 5 km/h vs 4 km/h"],
     hints: ["", "", ""],
   },
   {

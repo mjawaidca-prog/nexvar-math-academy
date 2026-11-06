@@ -19,6 +19,7 @@ export const G5U13L5_TEACHING = {
     choices: [
       "The choices given in the question are already the categories",
       "Fewer students bother to answer them",
+      "Because closed lists are shorter than open questions",
     ],
     answer: "The choices given in the question are already the categories",
   },
@@ -41,16 +42,21 @@ export const G5U13L5_ITEMS: PracticeItem[] = [
       "Look at what the answering student is given. In (a) the student can write anything at all - that is open-ended. In (b) the responses are listed in the question itself - that is the closed list.",
   },
   {
-    n: 2, type: "short",
-    question: "Write a closed-list question a teacher could use to find out how Grade 5 students get to school. Include at least four choices.",
-    answer: "Circle ONE: How do you usually get to school? Bus / Walk / Car / Bike", accept: ["Any clear closed-list question with at least 4 sensible, non-overlapping choices"],
+    n: 2, type: "mc",
+    question: "Which of these is a closed-list question for finding out how Grade 5 students get to school?",
+    choices: [
+      "How do you usually get to school?",
+      "Circle ONE: How do you usually get to school? Bus / Walk / Car / Bike",
+      "Tell us about your trip to school.",
+      "Why do you travel to school that way?",
+    ], answer: "Circle ONE: How do you usually get to school? Bus / Walk / Car / Bike",
     hints: [
-      "What two parts must a closed-list question have?",
-      "Start with the question itself (\"How do you usually get to school?\"), then add the instruction \"Circle ONE\" and a row of choices.",
-      "Your list needs at least four ways a Grade 5 student might really travel - check that no two choices overlap and none is a joke answer.",
+      "What must a closed-list question hand to the student?",
+      "Three choices leave the answer blank or ask for reasons. One choice prints the list.",
+      "Choose the option whose choices are printed in the question itself.",
     ],
     wrongFeedback:
-      "A closed-list question must hand the student the list. Rewrite it with \"Circle ONE\" and at least four choices a student could actually pick.",
+      "A closed-list question must hand the student the list. Only one choice prints \"Circle ONE\" and at least four pickable ways to travel.",
   },
   {
     n: 3, type: "mc",
@@ -67,7 +73,7 @@ export const G5U13L5_ITEMS: PracticeItem[] = [
   {
     n: 4, type: "short",
     question: "Ten students listed the snack they brought: yogurt, cheese, yogurt, apple, cheese, yogurt, crackers, apple, cheese, yogurt. Categorize the answers, give each category's frequency, and state the mode.",
-    answer: "Yogurt 4, Cheese 3, Apple 2, Crackers 1; mode Yogurt", accept: ["Yogurt (4) is the mode"],
+    answer: "Yogurt 4, Cheese 3, Apple 2, Crackers 1; mode Yogurt", accept: ["Yogurt 4, Cheese 3, Apple 2, Crackers 1; mode Yogurt"],
     hints: [
       "What are the categories here - who decides them?",
       "The snacks themselves name the categories. Tally in order, crossing off: yogurt appears at positions 1, 3, 6, 10.",
@@ -78,15 +84,15 @@ export const G5U13L5_ITEMS: PracticeItem[] = [
   },
   {
     n: 5, type: "short",
-    question: "A teacher asks an open-ended question - \"What should our class pet be?\" - and gets 30 different answers, almost all with a frequency of 1. (a) Explain why this survey does not give a clear answer. (b) Write a closed-list version of the question with four choices.",
-    answer: "(a) With 30 different answers and nearly every frequency 1, there is no useful mode - no choice stands out, so the data cannot pick a winner (b) Circle ONE class pet: Fish / Hamster / Gecko / Turtle", accept: ["(a) No useful mode (b) Any closed-list version with four choices"],
+    question: "A teacher asks an open-ended question - \"What should our class pet be?\" - and gets 30 different answers, almost all with a frequency of 1. Explain why this survey does not give a clear answer.",
+    answer: "No useful mode - almost every frequency is 1, so no choice stands out", accept: ["No useful mode", "There is no clear mode - nothing stands out"],
     hints: [
-      "For part (a): what does a decision need from data - and what does a frequency of 1, repeated 30 times, fail to give?",
+      "What does a decision need from data - and what does a frequency of 1, repeated 30 times, fail to give?",
       "A winner needs one category standing above the rest. With almost every answer unique, describe what has happened to the mode.",
-      "For part (b), reuse the Q2 pattern: the same question, plus \"Circle ONE\" and four pickable class pets.",
+      "Name the missing thing: a mode that stands out above the rest - is there one here?",
     ],
     wrongFeedback:
-      "For (a): the question was fine - the answers are the problem. Open-ended answers spread across so many categories that no category collects enough frequency to be a clear mode. A closed list gathers the votes into a few categories instead.",
+      "The question was fine - the answers are the problem. Open-ended answers spread across so many categories that no category collects enough frequency to be a clear mode.",
   },
   {
     n: 6, type: "mc",
@@ -103,7 +109,19 @@ export const G5U13L5_ITEMS: PracticeItem[] = [
   {
     n: 7, type: "short",
     question: "Book fair sales: Picture books 12, Chapter books 15, Comics 15, Activity books 6. The organizer says, \"Chapter books are the mode, so I'll order more chapter books only.\" Evaluate his claim and his plan.",
-    answer: "The claim is half right: Chapter books tie with Comics at 15 - there are two modes, so ordering more of both fits the data", accept: ["Two modes: Chapter books and Comics (15 each) - order more of both"],
+    answer: "The claim is half right: Chapter books tie with Comics at 15 - there are two modes, so ordering more of both fits the data", accept: ["Two modes: Chapter books and Comics (15 each) - order more of both", "Two modes - Chapter books and Comics tie"],
+    visual: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 16], yStep: 2,
+      axisLabels: { y: "sold" },
+      bars: [
+        { label: "Picture books", value: 12 },
+        { label: "Chapter books", value: 15 },
+        { label: "Comics", value: 15 },
+        { label: "Activity books", value: 6 },
+      ],
+      caption: "Book fair sales as bars. Check the top of the table before agreeing with the organizer: two bars share the top height, 15 — so his claim is half right, and his plan covers only one of the two modes.",
+    },
     hints: [
       "What must you check at the top of any table before agreeing with a mode claim?",
       "Write the four frequencies in order: 15, 15, 12, 6 - and keep the category names attached to the numbers.",
@@ -116,7 +134,18 @@ export const G5U13L5_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "A class surveyed \"What should our class grow?\" using the closed list: Tomatoes / Peppers / Flowers. Eight of the 22 students actually wanted Beans, but Beans was not a choice, so they picked something else. The results were: Tomatoes 9, Peppers 7, Flowers 6. The teacher concluded, \"Tomatoes is the mode and the class's true favourite.\" Find the problem with this survey, and explain why the conclusion cannot be trusted. How should the survey be fixed?",
-    answer: "The closed list left out Beans, a choice 8 of 22 students wanted, so those students' answers were forced into categories they did not mean. The frequencies no longer show real favourites, so \"Tomatoes is the true favourite\" is not trustworthy. Fix: add Beans (and/or an \"Other\" choice) to the list and survey again", accept: ["The list was missing Beans - add Beans (and/or \"Other\") and survey again"],
+    answer: "The closed list left out Beans, a choice 8 of 22 students wanted, so those students' answers were forced into categories they did not mean. The frequencies no longer show real favourites, so \"Tomatoes is the true favourite\" is not trustworthy. Fix: add Beans (and/or an \"Other\" choice) to the list and survey again", accept: ["The list was missing Beans - add Beans (and/or \"Other\") and survey again", "Beans was left out - the list needs Beans", "Add Beans or Other and survey again"],
+    visual: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 10],
+      axisLabels: { y: "students" },
+      bars: [
+        { label: "Tomatoes", value: 9 },
+        { label: "Peppers", value: 7 },
+        { label: "Flowers", value: 6 },
+      ],
+      caption: "The survey's results as bars: Tomatoes 9, Peppers 7, Flowers 6. Notice what is NOT in this picture — Beans has no bar, because Beans was never a choice. Eight students' real answers were forced into these three bars.",
+    },
     hints: [
       "The tallying in this survey was careful - so where did things go wrong: before, during, or after the counting?",
       "Eight students wanted something the list did not offer. Where did their answers end up, and what does that do to the three frequencies?",
@@ -128,7 +157,7 @@ export const G5U13L5_ITEMS: PracticeItem[] = [
   {
     n: 9, type: "short",
     question: "Eight students answered an open-ended question about the sport they play: soccer, hockey, soccer, swimming, hockey, soccer, basketball, hockey. (a) Categorize by sport and name the mode or modes. (b) Now categorize the SAME answers as \"team sports\" (soccer, hockey, basketball) and \"individual sports\" (swimming). Which category has the higher frequency?",
-    answer: "(a) Soccer 3, Hockey 3, Swimming 1, Basketball 1 - two modes: Soccer and Hockey (b) Team sports 7, Individual 1 - Team sports", accept: ["(a) Two modes: Soccer and Hockey (b) Team sports (7)"],
+    answer: "(a) Soccer 3, Hockey 3, Swimming 1, Basketball 1 - two modes: Soccer and Hockey (b) Team sports 7, Individual 1 - Team sports", accept: ["(a) Two modes: Soccer and Hockey (b) Team sports (7)", "Modes: Soccer and Hockey; team sports win"],
     hints: [
       "Part (b) uses the same eight answers - what changes, the data or the categories?",
       "For (a), tally by sport: two sports reach 3. For (b), start a new tally with only two boxes and sort every answer again.",
@@ -140,8 +169,20 @@ export const G5U13L5_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "The school will buy ONE new board game for the library. (a) Write a closed-list survey question with exactly four game choices. (b) The survey is given to 21 students. The results are shown as a dot plot: Chess has 6 dots, Checkers has 4 dots, Word Game has 5 dots, Card Game has 6 dots. State the mode or modes, and write a recommendation for the librarian that deals honestly with the result.",
-    answer: "(a) Circle ONE game the library should buy: Chess / Checkers / Word Game / Card Game (b) Two modes: Chess and Card Game (6 each). Name both modes and either pick one with a reason beyond the count or propose a tie-break vote between the two modes", accept: ["(b) Two modes: Chess and Card Game (6 each)"],
+      "The school will buy ONE new board game for the library. (a) Write a closed-list survey question with exactly four game choices. Use these four games as your choices: Chess, Checkers, Word Game, Card Game. (b) The survey is given to 21 students. The results are shown as a dot plot: Chess has 6 dots, Checkers has 4 dots, Word Game has 5 dots, Card Game has 6 dots. State the mode or modes, and write a recommendation for the librarian that deals honestly with the result.",
+    answer: "(a) Circle ONE game the library should buy: Chess / Checkers / Word Game / Card Game (b) Two modes: Chess and Card Game (6 each). Name both modes and either pick one with a reason beyond the count or propose a tie-break vote between the two modes", accept: ["(a) Circle ONE game the library should buy: Chess / Checkers / Word Game / Card Game (b) Two modes: Chess and Card Game (6 each) - name both, then pick one with a reason beyond the count or propose a tie-break vote", "(a) Closed-list question with Chess / Checkers / Word Game / Card Game (b) Chess and Card Game tie at 6 - two modes"],
+    visual: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 8],
+      axisLabels: { y: "students" },
+      bars: [
+        { label: "Chess", value: 6 },
+        { label: "Checkers", value: 4 },
+        { label: "Word Game", value: 5 },
+        { label: "Card Game", value: 6 },
+      ],
+      caption: "The board-game results as bars: Chess 6, Checkers 4, Word Game 5, Card Game 6 — 21 students, and the top height is shared. An honest recommendation names both games at the top before proposing how to break the tie.",
+    },
     hints: [
       "For part (a), reuse the closed-list pattern from Q2 - with exactly four choices this time.",
       "For part (b), turn the dot plot into frequencies first: count the dots above each game (6, 4, 5, 6) and check they total 21.",

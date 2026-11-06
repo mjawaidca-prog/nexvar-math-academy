@@ -1,5 +1,6 @@
 // Lesson G5U08 L3 - transcribed from curriculum/content/G5U08-expressions-equations.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G5U08L3_GOAL =
   "I can translate a sentence or a real situation into an equation with one or two operations - using coefficient form (4n) and fraction form (n/5) - with an equals sign that states the two sides have the same value.";
@@ -19,12 +20,29 @@ export const G5U08L3_TEACHING = {
     choices: [
       "Because the starting amount is the unknown number; 9 is taken FROM it. 9 - n would start from 9",
       "Because the bigger symbol always goes first",
+      "Because subtraction is written in the order the words are heard: nine first",
     ],
     answer: "Because the starting amount is the unknown number; 9 is taken FROM it. 9 - n would start from 9",
   },
   paired: "Write the equation: \"A number multiplied by 5 is 30\" -> 5n = 30",
   faded:
     "\"'A number minus 8 is 14' -> ___ = 14\" -> n - 8",
+  visuals: {
+    workedExample: {
+      kind: "balance",
+      left: { groups: [{ boxes: 1, boxLabel: "n" }, { count: 6 }], label: "a number plus 6" },
+      right: { groups: [{ count: 15 }], label: "15" },
+      caption:
+        "The left pan holds the expression built from the unknown — a covered box and 6 counters; the right pan holds the stated total, 15. The equation claims the pans balance: n + 6 = 15.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "balance",
+      left: { groups: [{ boxes: 5, boxLabel: "n" }], label: "a number multiplied by 5" },
+      right: { groups: [{ count: 30 }], label: "30" },
+      caption:
+        "Five covered boxes — 5 groups of the unknown — balance 30 counters: 5n = 30.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G5U08L3_ITEMS: PracticeItem[] = [
@@ -32,6 +50,13 @@ export const G5U08L3_ITEMS: PracticeItem[] = [
     n: 1, type: "short",
     question: "Write the equation: \"A number increased by 9 is 21.\" Use n for the number.",
     answer: "n + 9 = 21",
+    visual: {
+      kind: "balance",
+      left: { groups: [{ boxes: 1, boxLabel: "n" }, { count: 9 }], label: "a number increased by 9" },
+      right: { groups: [{ count: 21 }], label: "21" },
+      caption:
+        "Build the left pan from the sentence in order: the unknown first, then what the sentence does to it. The right pan is the sentence's total. Write the equation the pans show.",
+    },
     hints: [
       "What is unknown, and what happens to it in the sentence?",
       "Build the left side in sentence order: number, then the operation the sentence names.",
@@ -44,6 +69,13 @@ export const G5U08L3_ITEMS: PracticeItem[] = [
     n: 2, type: "short",
     question: "Write the equation: \"A number multiplied by 4 is 28.\" Use n.",
     answer: "4n = 28",
+    visual: {
+      kind: "balance",
+      left: { groups: [{ boxes: 4, boxLabel: "n" }], label: "a number multiplied by 4" },
+      right: { groups: [{ count: 28 }], label: "28" },
+      caption:
+        "The left pan is groups of the unknown — the box count is the coefficient, written in front of the letter with no sign. The right pan is the total.",
+    },
     hints: [
       "\"Multiplied by 4\" - how did L1 say to write a product with a variable?",
       "Coefficient form: the count of groups goes in front of the letter.",
@@ -68,6 +100,13 @@ export const G5U08L3_ITEMS: PracticeItem[] = [
     n: 4, type: "short",
     question: "Write the equation: \"Seven less than a number is 13.\" Use n.",
     answer: "n - 7 = 13",
+    visual: {
+      kind: "balance",
+      left: { groups: [{ boxes: 1, boxLabel: "n" }, { count: 7, crossed: 7 }], label: "seven less than a number" },
+      right: { groups: [{ count: 13 }], label: "13" },
+      caption:
+        "The left pan starts from the unknown box; the 7 counters are crossed — taken away FROM it. Starting from 7 instead would put the box's counters on the wrong pan.",
+    },
     hints: [
       "\"Less than a number\": which amount do we start with?",
       "The unknown is the starting amount; 7 is taken away from it. Picture n counters with 7 removed.",
@@ -80,6 +119,13 @@ export const G5U08L3_ITEMS: PracticeItem[] = [
     n: 5, type: "mc",
     question: "\"A number times 3, plus 5, equals 26\" is written:",
     choices: ["3n + 5 = 26", "3n - 5 = 26", "n/3 + 5 = 26", "5n + 3 = 26"], answer: "3n + 5 = 26",
+    visual: {
+      kind: "balance",
+      left: { groups: [{ boxes: 3, boxLabel: "n" }, { count: 5 }], label: "a number times 3, plus 5" },
+      right: { groups: [{ count: 26 }], label: "26" },
+      caption:
+        "Translate the sentence one piece at a time onto the pans: groups of the unknown first, then the added counters, balancing the total. Match the pans to one of the choices.",
+    },
     hints: [
       "Translate the sentence one piece at a time: \"times 3\" first.",
       "Then \"plus 5\" adds a constant term to the product. Only one option has both pieces in that order.",
@@ -104,6 +150,13 @@ export const G5U08L3_ITEMS: PracticeItem[] = [
     n: 7, type: "short",
     question: "After spending $8, Jen has $17 left. Write an equation for the money m Jen started with.",
     answer: "m - 8 = 17",
+    visual: {
+      kind: "balance",
+      left: { groups: [{ boxes: 1, boxLabel: "m" }, { count: 8, crossed: 8 }], label: "the money Jen started with, minus $8 spent" },
+      right: { groups: [{ count: 17 }], label: "$17 left" },
+      caption:
+        "Start, change, end on the pans: the unknown starting amount, the spent $8 crossed out, and the $17 that remains on the other pan.",
+    },
     hints: [
       "Start, change, end: what did Jen start with, what changed, what is left?",
       "The equation reads start - change = end. The start is the unknown m.",
@@ -129,6 +182,13 @@ export const G5U08L3_ITEMS: PracticeItem[] = [
     n: 9, type: "short",
     question: "Write the equation: \"Five more than twice a number is 19.\" Use n.",
     answer: "2n + 5 = 19",
+    visual: {
+      kind: "balance",
+      left: { groups: [{ boxes: 2, boxLabel: "n" }, { count: 5 }], label: "five more than twice a number" },
+      right: { groups: [{ count: 19 }], label: "19" },
+      caption:
+        "\"Twice\" builds the boxes first; \"five more\" adds the counters after. The pans hold the two terms in the sentence's own order.",
+    },
     hints: [
       "\"Twice\" first: how is that written? Then what does \"five more than\" add?",
       "Arrow chain: n -> (x2) -> (+5) -> 19. The equation is that chain with an equals sign.",
@@ -141,7 +201,14 @@ export const G5U08L3_ITEMS: PracticeItem[] = [
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "A taxi ride costs $3 to start plus $2 per kilometre. The total cost of a ride is $15. Write an equation for the number of kilometres k.",
-    answer: "2k + 3 = 15",
+    answer: "2k + 3 = 15", accept: ["3 + 2k = 15", "3 + 2k=15"],
+    visual: {
+      kind: "balance",
+      left: { groups: [{ boxes: 2, boxLabel: "k" }, { count: 3 }], label: "kilometres at $2 each, plus the $3 start charge" },
+      right: { groups: [{ count: 15 }], label: "$15 total cost" },
+      caption:
+        "The per-kilometre charge multiplies the unknown — it builds the boxes. The start charge is paid once — it is the loose counters. The total cost balances them.",
+    },
     hints: [
       "Which charge depends on the kilometres, and which is charged once?",
       "Per-kilometre charges multiply the variable; the one-time charge is the constant term; the total is the right side.",

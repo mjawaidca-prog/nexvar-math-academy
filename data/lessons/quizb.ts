@@ -25,8 +25,8 @@ export const QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 4, type: "short",
-    question: "Subtract: 9/10 − 2/5 = ___",
-    answer: "1/2", accept: ["5/10"],
+    question: "Write 4/5 as a decimal.",
+    answer: "0.8",
     hints: ["", "", ""],
   },
   {
@@ -37,8 +37,8 @@ export const QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 6, type: "short",
-    question: "Multiply: 3 × 4/9 = ___",
-    answer: "1 1/3", accept: ["4/3", "12/9"],
+    question: "Multiply: 3 × 4/9 = ___. Then write 18/24 in lowest terms. (Answer like: 1 1/3 and 3/4)",
+    answer: "1 1/3 and 3/4", accept: ["4/3 and 3/4", "1 1/3, 3/4", "4/3, 3/4"],
     hints: ["", "", ""],
   },
   {

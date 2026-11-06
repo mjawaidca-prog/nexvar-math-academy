@@ -2,7 +2,7 @@
 import type { PracticeItem } from "../u04";
 
 export const G8U07L4_GOAL =
-  "I can run the whole similarity toolkit without prompting: scale factor from lengths, the ratio test for similarity, areas via k^2 (and back via square roots), dilations about the origin, and scale in maps and blueprints - choosing the right tool for each problem.";
+  "I can choose the right similarity tool for a problem: scale factor, k^2 for areas, dilations, or map scales.";
 
 export const G8U07L4_VOCAB = [
   { term: "Scale drawing", def: "a drawing made with a scale factor: maps, blueprints, models and plans. Every length on it is the real length times the same k." },
@@ -16,7 +16,7 @@ export const G8U07L4_TEACHING = {
     prompt: "The area question needed 1600 where the length question needed 40 because...",
     choices: [
       "Area is built from two lengths, so the factor is applied twice: 40^2 = 1600",
-      "Areas are measured in bigger units",
+      "The real floor is measured in metres, and converting cm2 to m2 is what makes the number bigger",
     ],
     answer: "Area is built from two lengths, so the factor is applied twice: 40^2 = 1600",
   },
@@ -42,6 +42,15 @@ export const G8U07L4_ITEMS: PracticeItem[] = [
     n: 2, type: "mc",
     question: "Rectangles 8 x 14 and 12 x 21 are:",
     choices: ["Similar, with scale factor 1.5 (second / first)", "Similar, with scale factor 2/3", "Not similar", "Similar only if one is rotated"], answer: "Similar, with scale factor 1.5 (second / first)",
+    visual: {
+      kind: "polygons",
+      sharedScale: true,
+      shapes: [
+        { preset: "rectangle", w: 8, h: 14, sideLabels: ["8 cm", "14 cm", null, null] },
+        { preset: "rectangle", w: 12, h: 21, sideLabels: ["12 cm", "21 cm", null, null] },
+      ],
+      caption: "Test both pairs before you decide: 12 ÷ 8 and 21 ÷ 14.",
+    },
     hints: [
       "Longer:shorter for each rectangle.",
       "1.75 and 1.75 - equal, so similar. Find k from a matching pair.",
@@ -102,6 +111,17 @@ export const G8U07L4_ITEMS: PracticeItem[] = [
     n: 7, type: "short",
     question: "Triangle A(1, 1), B(4, 1), C(1, 3) is dilated about the origin with k = 3. List the three image vertices in the same order.",
     answer: "A'(3, 3), B'(12, 3), C'(3, 9)",
+    visual: {
+      kind: "graph",
+      xRange: [0, 13],
+      yRange: [0, 10],
+      polygons: [
+        { points: [[1, 1], [4, 1], [1, 3]], tone: "a" },
+        { points: [[3, 3], [12, 3], [3, 9]], tone: "b" },
+      ],
+      rays: [{ to: [3, 3] }, { to: [12, 3] }, { to: [3, 9] }],
+      caption: "Multiply, don't add: (4, 1) → (12, 3), never (7, 4).",
+    },
     hints: [
       "Rule: (x, y) -> (3x, 3y).",
       "A: (3, 3). B: (12, 3). C: (3, 9).",

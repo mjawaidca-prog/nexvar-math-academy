@@ -21,8 +21,8 @@ export const G9U06_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 3, type: "mc",
-    question: "The volume of a composite solid is found by:",
-    choices: ["adding the surface areas of its parts", "adding or subtracting the volumes of its parts", "adding the volumes, then subtracting twice the join area", "multiplying the volumes of its parts"], answer: "adding or subtracting the volumes of its parts",
+    question: "A cylindrical hole is drilled straight through a rectangular block. The volume that remains is found by:",
+    choices: ["adding the cylinder's volume to the block's volume", "subtracting the cylinder's volume from the block's volume", "multiplying the two volumes", "subtracting twice the hole's circular area from the block's volume"], answer: "subtracting the cylinder's volume from the block's volume",
     hints: ["", "", ""],
   },
   {
@@ -65,8 +65,8 @@ export const G9U06_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Noah's problem: \"Find the volume of a triangular prism whose triangular base has base 8 cm and height 5 cm, and whose length is 10 cm.\" Noah writes: V = 8 x 5 x 10 = 400 cm3. Find Noah's mistake and write the correct volume.",
-    answer: "200 cm3 - Noah forgot the base is a triangle (area is (1/2) x 8 x 5 = 20 cm2)", accept: ["Noah forgot that the base is a TRIANGLE: its area is (1/2) x 8 x 5 = 20 cm2, not 40. Correct: V = 20 x 10 = 200 cm3", "200 cm3"],
+      "Milo's problem: \"Two cubes of edge 4 cm are joined face-to-face. Find the surface area of the result.\" Milo writes: \"Each cube has surface area 96 cm2, so the answer is 96 + 96 = 192 cm2.\" Find Milo's mistake and write the correct surface area.",
+    answer: "160 cm2 - Milo counted the two joined faces as surface", accept: ["Milo counted the two joined faces as surface. The join (4 x 4 = 16 cm2) is hidden in BOTH cubes, so subtract it twice: 192 - 32 = 160 cm2", "160 cm2"],
     hints: ["", "", ""],
   },
 ];

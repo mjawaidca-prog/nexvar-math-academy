@@ -13,7 +13,7 @@ export const T3U04_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 2, type: "short",
-    question: "A shape on a centimetre grid covers 15 full squares and 6 partial squares (about half each). Estimate its area, and state your method in one sentence.",
+    question: "A shape on a centimetre grid covers 15 full squares and 6 partial squares (about half each). Estimate its area.",
     answer: "≈ 18 cm2", accept: ["About 18 cm2", "18 cm²", "17 cm2", "19 cm2"],
     hints: ["", "", ""],
   },
@@ -31,8 +31,8 @@ export const T3U04_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 5, type: "short",
-    question: "Convert 3 ft² to square inches.",
-    answer: "432 in2", accept: ["432 in²", "432"],
+    question: "Convert 7 ft² to square inches.",
+    answer: "1,008 in2", accept: ["1008 in2", "1,008 in²", "1008"],
     hints: ["", "", ""],
   },
   {
@@ -51,20 +51,20 @@ export const T3U04_QUIZA_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "\"Convert 2 m² to cm².\" Ari multiplies 2 x 100 = 200 and writes 200 cm². Find Ari's error and the correct conversion.",
-    answer: "Ari used the LINEAR factor 100 instead of the squared area factor 10,000. Correct: 2 x 10,000 = 20,000 cm2.",
-    accept: ["20,000 cm2", "20000 cm²"],
+    answer: "20,000 cm2",
+    accept: ["20,000 cm2", "20000 cm²", "Ari used the LINEAR factor 100 instead of the squared area factor 10,000. Correct: 2 x 10,000 = 20,000 cm2."],
     hints: ["", "", ""],
   },
   {
     n: 9, type: "short",
-    question: "(A1) A rectangle has area 72 m² and length 9 m. Find its width. Show the isolation steps and verify by substitution.",
+    question: "(A1) A rectangle has area 72 m² and length 9 m. Find its width.",
     answer: "8 m", accept: ["8 m - 72 = 9 x w so w = 72 / 9 = 8; verify: 9 x 8 = 72", "8"],
     hints: ["", "", ""],
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "Find the surface area of a cone with radius 7 cm and slant height 12 cm. Show both terms separately. (π ≈ 3.14)",
+      "Find the surface area of a cone with radius 7 cm and slant height 12 cm. (π ≈ 3.14)",
     answer: "417.62 cm2", accept: ["417.62 cm²", "417.62"],
     hints: ["", "", ""],
   },

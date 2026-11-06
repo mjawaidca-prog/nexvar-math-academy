@@ -18,6 +18,7 @@ export const U06L1_TEACHING = {
     choices: [
       "Do this part first",
       "This part can be skipped",
+      "They mark the part you do last",
     ],
     answer: "Do this part first",
   },
@@ -36,6 +37,8 @@ export const U06L1_ITEMS: PracticeItem[] = [
       "Draw the tree: (8 + 2) is the low branch - its value feeds the x.",
       "8 + 2 = 10; 10 x 4 = 40.",
     ],
+    wrongFeedback:
+      "Parentheses first: 8 + 2 = 10, then 10 x 4 = 40. Multiplying before the parentheses answers a different expression.",
   },
   {
     n: 2, type: "short",
@@ -46,6 +49,8 @@ export const U06L1_ITEMS: PracticeItem[] = [
       "The tree joins 4 and 2 with x first: cover the subtraction until that branch is done.",
       "4 x 2 = 8; 12 - 8 = 4.",
     ],
+    wrongFeedback:
+      "Multiplication binds tighter than subtraction: 4 x 2 = 8 first, then 12 - 8 = 4. Reading left to right changes the question.",
   },
   {
     n: 3, type: "mc",
@@ -68,16 +73,30 @@ export const U06L1_ITEMS: PracticeItem[] = [
       "The tree's low branch is 2 + 3 = 5.",
       "30 / 5 = 6.",
     ],
+    wrongFeedback:
+      "The divisor is grouped: 2 + 3 = 5 first, then 30 / 5 = 6. Dividing 30 by 2 first ignores the parentheses.",
   },
   {
     n: 5, type: "short",
     question: "Sam buys 3 bags. Each bag holds 5 apples and 2 oranges. How many pieces of fruit does Sam buy in all? Write the expression you use.",
-    answer: "21 pieces of fruit", accept: ["3 x (5 + 2) = 21", "21"],
+    answer: "21 pieces of fruit", accept: ["3 x (5 + 2) = 21"],
     hints: [
       "What must be counted first - the fruit in ONE bag, or all the bags?",
       "One bag: 5 + 2, grouped in parentheses; then x 3 bags on the tree.",
       "5 + 2 = 7; 3 x 7 = 21.",
     ],
+    wrongFeedback:
+      "Count one bag first: 5 + 2 = 7 pieces, grouped in parentheses - then 3 bags: 3 x (5 + 2) = 21 pieces of fruit in all.",
+    visual: {
+      kind: "array", layout: "groups",
+      clusters: [
+        { dots: [{ tone: "a", count: 5 }, { tone: "b", count: 2 }] },
+        { dots: [{ tone: "a", count: 5 }, { tone: "b", count: 2 }] },
+        { dots: [{ tone: "a", count: 5 }, { tone: "b", count: 2 }] },
+      ],
+      joiner: "+",
+      caption: "Three bags, drawn as three groups. Each group is one bag: 5 apples and 2 oranges. Count ONE bag first — that count is what the parentheses hold — then combine the 3 bags.",
+    },
   },
   {
     n: 6, type: "short",
@@ -88,6 +107,8 @@ export const U06L1_ITEMS: PracticeItem[] = [
       "Two strong branches first: 18 / 3 and 4 x 2; the + joins their values last.",
       "6 + 8 = 14.",
     ],
+    wrongFeedback:
+      "Do the strong operations first: 18 / 3 = 6 and 4 x 2 = 8; the + joins them last: 6 + 8 = 14.",
   },
   {
     n: 7, type: "mc",
@@ -98,6 +119,8 @@ export const U06L1_ITEMS: PracticeItem[] = [
       "Find the parentheses and do what is inside them.",
       "First step: 9 - 3 = 6.",
     ],
+    wrongFeedback:
+      "Parentheses outrank everything: the first step inside (9 - 3) x 2 + 5 is 9 - 3. Nothing outside the brackets is touched first.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
@@ -115,12 +138,19 @@ export const U06L1_ITEMS: PracticeItem[] = [
   {
     n: 9, type: "short",
     question: "A class earns 40 points on Monday and 20 points on Tuesday. The total is split equally among 5 teams. Write the expression with parentheses and evaluate it.",
-    answer: "12 points per team", accept: ["(40 + 20) / 5 = 12", "12"],
+    answer: "12 points per team", accept: ["(40 + 20) / 5 = 12"],
     hints: [
       "What must be totalled before anything can be split?",
       "The sum goes in parentheses on the tree's low branch; the / 5 sits on top.",
       "40 + 20 = 60; 60 / 5 = 12.",
     ],
+    wrongFeedback:
+      "Total first, split second: (40 + 20) / 5 - the sum sits in parentheses on the low branch, then 60 / 5 = 12 points per team.",
+    visual: {
+      kind: "array", layout: "grid", rows: 5, cols: 12,
+      rowLabels: ["Team 1", "Team 2", "Team 3", "Team 4", "Team 5"],
+      caption: "The total, 40 + 20 = 60 points, split into 5 equal rows — one row for each team. The split is fair, so count the points in one row: that is each team's share.",
+    },
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - full order",
@@ -131,5 +161,7 @@ export const U06L1_ITEMS: PracticeItem[] = [
       "Tree: (13 - 8) is the low branch = 5; then 5 x 5; the + 6 joins at the very top.",
       "13 - 8 = 5; 5 x 5 = 25; 25 + 6 = 31.",
     ],
+    wrongFeedback:
+      "Rank before you compute: parentheses first (13 - 8 = 5), then the multiplication (5 x 5 = 25), then the addition (25 + 6 = 31). Working left to right through mixed levels is the one move this unit bans.",
   },
 ];

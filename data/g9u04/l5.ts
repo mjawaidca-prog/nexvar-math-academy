@@ -19,6 +19,7 @@ export const G9U04L5_TEACHING = {
     choices: [
       "Isolating gives x² = 0, and 0's positive and negative roots are the same number",
       "The 7s cancel, so the equation is empty",
+      "Because the ± pair collapses only when the target is negative",
     ],
     answer: "Isolating gives x² = 0, and 0's positive and negative roots are the same number",
   },
@@ -32,11 +33,20 @@ export const G9U04L5_ITEMS: PracticeItem[] = [
     n: 1, type: "short",
     question: "Solve x² = 225.",
     answer: "x = ±15", accept: ["x = 15 or x = -15", "15 and -15"],
+    visual: {
+      kind: "numberLine",
+      min: -17, max: 17, step: 1,
+      points: [{ value: -15, label: "?", tone: "attention" }, { value: 15, label: "?", tone: "attention" }],
+      caption:
+        "The mirrored ? pair for x² = 225. Read the pair's distance from 0 off the axis — 225 is a perfect square — and give both signed solutions.",
+    },
     hints: [
       "Perfect square or exact-root case? Whose square is 225?",
       "15 x 15 = 225 - and squaring erases sign, so the mirror value works too.",
       "Attach both signs to the root of 225.",
     ],
+    wrongFeedback:
+      "225 = 15², and both signs work: x = ±15.",
   },
   {
     n: 2, type: "short",
@@ -47,6 +57,8 @@ export const G9U04L5_ITEMS: PracticeItem[] = [
       "The isolated target is negative, and L1's rule for negative targets is absolute.",
       "Subtract 40 from both sides, read the target's sign, and state the conclusion with its reason.",
     ],
+    wrongFeedback:
+      "Isolate: x² = -40. A square is never negative: no real solution.",
   },
   {
     n: 3, type: "short",
@@ -57,6 +69,8 @@ export const G9U04L5_ITEMS: PracticeItem[] = [
       "Add 11 to both sides; the target becomes a perfect square.",
       "Isolate fully, then attach both signs to its root.",
     ],
+    wrongFeedback:
+      "Isolate before rooting: x² = 25 + 11 = 36, so x = ±6. Rooting 25 and 11 separately is the trap.",
   },
   {
     n: 4, type: "mc",
@@ -67,6 +81,8 @@ export const G9U04L5_ITEMS: PracticeItem[] = [
       "Dividing 8 by -2 gives -4, and the symbol reverses: > becomes <. Test option A's boundary region mentally: does 0 satisfy -2x > 8?",
       "Compute the boundary with the division, then choose the option carrying the reversed symbol.",
     ],
+    wrongFeedback:
+      "Divide by -2 and reverse the symbol: x < -4. Dividing by a negative flips > to <.",
   },
   {
     n: 5, type: "short",
@@ -77,35 +93,47 @@ export const G9U04L5_ITEMS: PracticeItem[] = [
       "Add 8: 3x ≤ 18. Positive divisor - no reversal.",
       "Divide 18 by 3 and write the range with the unchanged symbol.",
     ],
+    wrongFeedback:
+      "Add 8: 3x ≤ 18; divide by the positive 3: x ≤ 6. No reversal - the divisor is positive.",
   },
   {
     n: 6, type: "short",
     question: "A square photo print has area 150 cm². Write an equation for its side length s and give the exact side length.",
     answer: "s² = 150, so s = √150 cm (about 12.2 cm); negative root rejected for a length",
     accept: ["s = √150 cm", "sqrt(150) cm", "√150"],
+    visual: {
+      kind: "polygons",
+      shapes: [{ preset: "square", sideLabels: ["?", "?", "?", "?"], areaLabel: "150 cm²" }],
+      caption:
+        "The square photo print: covering 150 cm², every side the same ? length, so s² = 150. 150 is not a perfect square (144 < 150 < 169), so the exact side keeps its root sign — the negative root is rejected for a length, and the decimal is an approximation only.",
+    },
     hints: [
       "The model is the same as every area item in the unit: side squared equals area.",
       "150 sits between 144 and 169 - not a perfect square - so the exact root stays in the answer.",
       "Write the equation, take the positive exact root, and mark the decimal as an approximation only.",
     ],
+    wrongFeedback:
+      "s² = 150, so s = √150 cm exactly (about 12.2 cm); the negative root is rejected for a length.",
   },
   {
     n: 7, type: "short",
     question: "Is -5 a solution of -2x - 1 ≤ 9? Show the test.",
     answer: "Yes: -2(-5) - 1 = 10 - 1 = 9, and 9 ≤ 9 (boundary value, included by ≤)",
-    accept: ["Yes", "Yes, 9 ≤ 9"],
+    accept: ["Yes, 9 ≤ 9"],
     hints: [
       "Substitute carefully - the coefficient is negative, so watch the double negative.",
       "-2 x -5 = +10; then the -1. The result lands exactly on the boundary - which raises the L3 question: does this symbol include it?",
       "Evaluate the left side fully, then judge the ≤ statement with equality allowed.",
     ],
+    wrongFeedback:
+      "Show the test: -2(-5) - 1 = 9, and 9 ≤ 9 is true - the boundary counts because ≤ includes equality. Yes, -5 is a solution; the verdict needs the substitution with it.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Noah solves x² + 9 = 25 by writing \"x + 3 = 5, so x = 2.\" Find his error, solve correctly, and show by substitution that his answer fails while yours works.",
-    answer: "Noah took the square root term-by-term: √(x² + 9) is not x + 3 - the root applies to the whole side only after x² is isolated. Correct: x² = 25 - 9 = 16, so x = ±4. Checks: Noah's 2: 2² + 9 = 13 ≠ 25. Correct 4: 16 + 9 = 25; -4: 16 + 9 = 25.",
-    accept: ["x = ±4", "x = 4 or x = -4"],
+    answer: "x = ±4",
+    accept: ["x = 4 or x = -4", "x = ±4"],
     hints: [
       "Test Noah's answer in the original before touching his method - what does it give?",
       "13 ≠ 25, so the method broke. Where? He rooted pieces of a sum. What must happen to the +9 before any root is legal?",
@@ -123,17 +151,21 @@ export const G9U04L5_ITEMS: PracticeItem[] = [
       "3 + g < 15. Isolate g with the addition property - no reversal anywhere in sight.",
       "Subtract 3 from 15 and state the answer in kilograms.",
     ],
+    wrongFeedback:
+      "Total must be LESS than 15: 3 + g < 15, so g < 12 kg. Strict symbol - 12 itself is not allowed.",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "Solve -5x + 4 ≥ -11. Write the solution set in set-builder notation, and verify using the boundary value and one non-member.",
-    answer: "-5x ≥ -15, so x ≤ 3 (reversal on dividing by -5). Set-builder: {x | x ≤ 3, x ∈ R}. Verification: boundary x = 3: -5(3) + 4 = -11 ≥ -11. Non-member x = 4: -5(4) + 4 = -16 ≥ -11 is false.",
-    accept: ["x ≤ 3; {x | x ≤ 3, x ∈ R}", "x ≤ 3"],
+      "Solve -5x + 4 ≥ -11. Write the solution set in set-builder notation.",
+    answer: "x ≤ 3; {x | x ≤ 3, x ∈ R}",
+    accept: ["x ≤ 3; {x | x ≤ 3, x ∈ R}"],
     hints: [
       "Reverse order again: the +4 comes off before the x(-5) is touched. What's the intermediate inequality?",
       "-5x ≥ -15. The divisor is negative - the symbol flips, and the boundary lands at a positive value.",
       "Subtract 4, divide -15 by -5 with the reversal, package the set in braces with family R, then run both test values through the ORIGINAL inequality.",
     ],
+    wrongFeedback:
+      "Subtract 4: -5x ≥ -15. Divide by -5 and reverse: x ≤ 3, i.e. {x | x ≤ 3, x ∈ R}. Verify in the original: boundary x = 3 gives -11 ≥ -11 ✓; non-member x = 4 gives -16 ≥ -11, false.",
   },
 ];

@@ -26,7 +26,7 @@ export const G9U07_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 4, type: "short",
     question: "A road trip's remaining distance is modelled by D(t) = 900 - 60t, where D is kilometres remaining after t hours. State the D-intercept and the t-intercept, and interpret each in context.",
-    answer: "D-intercept 900: the trip starts 900 km from the destination. t-intercept 15: the trip ends after 15 hours", accept: ["D-intercept: 900 km (distance remaining at t = 0); t-intercept: 15 h (distance remaining is 0)", "900; 15"],
+    answer: "D-intercept 900: the trip starts 900 km from the destination. t-intercept 15: the trip ends after 15 hours", accept: ["D-intercept: 900 km (distance remaining at t = 0); t-intercept: 15 h (distance remaining is 0)"],
     hints: ["", "", ""],
   },
   {
@@ -64,7 +64,7 @@ export const G9U07_QUIZA_ITEMS: PracticeItem[] = [
     n: 10, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "For the cleaning-service function C(h) = 30h + 80 (h hours, C dollars), Tom says: \"The slope is 80 and the starting charge is $30.\" Find Tom's mistake and state both values correctly.",
-    answer: "The slope is 30 dollars per hour; the starting charge is $80", accept: ["Tom swapped the two numbers. The slope is 30 (dollars per hour - the coefficient of h); the starting charge (value at h = 0) is $80.", "Slope 30; starting charge $80"],
+    answer: "Slope 30; starting charge $80", accept: ["Slope 30; starting charge $80", "Tom swapped the two numbers. The slope is 30 (dollars per hour - the coefficient of h); the starting charge (value at h = 0) is $80."],
     hints: ["", "", ""],
   },
 ];

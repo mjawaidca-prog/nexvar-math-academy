@@ -14,8 +14,8 @@ export const T3U08_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 2, type: "short",
-    question: "Lines m and n are parallel and angle 2 = 128°. Find angle 5.",
-    answer: "52°", accept: ["52"],
+    question: "Lines m and n are parallel and angle 2 = 116°. Find angle 5.",
+    answer: "64°", accept: ["64"],
     hints: ["", "", ""],
   },
   {
@@ -45,7 +45,7 @@ export const T3U08_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 7, type: "short",
     question: "Estimate the angle that opens about halfway between the 60° referent and the 90° referent.",
-    answer: "About 75°", accept: ["75°", "70°", "80°", "any estimate roughly 70°-80°"],
+    answer: "About 75°", accept: ["75°", "70°", "80°", "72°", "78°"],
     hints: ["", "", ""],
   },
   {

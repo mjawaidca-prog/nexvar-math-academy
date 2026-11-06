@@ -19,8 +19,8 @@ export const G5U08_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 3, type: "short",
-    question: "Evaluate 3 x (5 + 2).",
-    answer: "21", accept: ["21 (5 + 2 = 7; 3 x 7 = 21)"],
+    question: "Evaluate 4 x (6 + 3).",
+    answer: "36", accept: ["36 (6 + 3 = 9; 4 x 9 = 36)"],
     hints: ["", "", ""],
   },
   {
@@ -44,14 +44,14 @@ export const G5U08_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 7, type: "short",
     question:
-      "A florist packs roses into bunches of 8. She packs 56 roses in total. Write an equation for the number of bunches b, and solve it. Verify your solution.",
+      "A florist packs roses into bunches of 8. She packs 56 roses in total. Write an equation for the number of bunches b, and solve it. A verification substitutes the answer back into the equation to test it.",
     answer: "b = 7", accept: ["8b = 56, so b = 7 bunches. Verification: 8 x 7 = 56.", "7 bunches", "7"],
     hints: ["", "", ""],
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "To solve 5n = 45, Ana multiplies both sides by 5 and gets n = 225. Find Ana's error, solve the equation correctly, and verify.",
+      "To solve 5n = 45, Ana multiplies both sides by 5 and gets n = 225. Find Ana's error and solve the equation correctly. A verification substitutes the answer back into 5n = 45 to test it.",
     answer: "n = 9", accept: ["Ana used the same operation instead of the inverse - multiplying by 5 made the product bigger (and 225 fails: 5 x 225 = 1125, not 45). Correct: divide both sides by 5: n = 9. Verification: 5 x 9 = 45.", "9"],
     hints: ["", "", ""],
   },
@@ -63,7 +63,7 @@ export const G5U08_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
-    question: "Solve 4k - 5 = 27 and verify your solution by substitution.",
+    question: "Solve 4k - 5 = 27. A verification substitutes the answer back into 4k - 5 = 27 to test it.",
     answer: "k = 8", accept: ["k = 8. Verification: 4(8) - 5 = 32 - 5 = 27.", "8"],
     hints: ["", "", ""],
   },

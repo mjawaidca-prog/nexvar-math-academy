@@ -51,7 +51,7 @@ export const G8U01_QUIZA_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Kai evaluates 3/5 - 1/5 x 2 by subtracting first: (3/5 - 1/5) x 2 = 2/5 x 2 = 4/5. Find Kai's mistake and write the correct value.",
-    answer: "1/5", accept: ["Kai subtracted before multiplying - multiplication comes first (the brackets he inserted are not in the expression). Correct: 1/5 x 2 = 2/5, then 3/5 - 2/5 = 1/5."],
+    answer: "1/5 (multiplication before subtraction)", accept: ["Kai subtracted before multiplying - multiplication comes first (the brackets he inserted are not in the expression). Correct: 1/5 x 2 = 2/5, then 3/5 - 2/5 = 1/5."],
     hints: ["", "", ""],
   },
   {

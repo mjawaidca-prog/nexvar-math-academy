@@ -13,8 +13,8 @@ export const T3U03_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 2, type: "mc",
-    question: "Which is the best referent for estimating a length of 1 cm?",
-    choices: ["The width of a baby fingernail", "The height of a door", "The length of a shoe", "The length of a baseball bat"], answer: "The width of a baby fingernail",
+    question: "Which is the best referent for estimating a length of 1 yard?",
+    choices: ["A baseball bat", "An adult shoe", "The thickness of a dime", "The length of a paper clip"], answer: "A baseball bat",
     hints: ["", "", ""],
   },
   {
@@ -50,22 +50,22 @@ export const T3U03_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Lee computes 5 1/4 in - 3 3/4 in and writes 2 1/2 in. Find Lee's error and write the correct difference.",
-    answer: "Lee subtracted the numerators without regrouping (he effectively did 3/4 - 1/4 on the fraction parts and kept the whole-number difference of 2). The top fraction 1/4 cannot cover 3/4: regroup one whole - 5 1/4 = 4 5/4, then 4 5/4 - 3 3/4 = 1 2/4 = 1 1/2 in.",
-    accept: ["1 1/2 in", "1 1/2"],
+      "Noor adds 3 1/4 in + 2 2/3 in and writes 5 3/7 in. Find Noor's error and write the correct sum.",
+    answer: "5 11/12 in",
+    accept: ["5 11/12 in", "5 11/12", "Noor added numerators and denominators straight across (1 + 2 over 4 + 3 = 3/7) instead of renaming to a common denominator. Correct: 3 3/12 + 2 8/12 = 5 11/12 in."],
     hints: ["", "", ""],
   },
   {
     n: 9, type: "short",
-    question: "(A1) A rectangle has perimeter 68 cm and width 13 cm. Find its length. Show the isolation steps and verify by substitution.",
+    question: "(A1) A rectangle has perimeter 68 cm and width 13 cm. Find its length.",
     answer: "21 cm", accept: ["21 cm - 68 = 2(l + 13) so l + 13 = 34, then l = 21; verify: 2(21 + 13) = 68", "21"],
     hints: ["", "", ""],
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "(A1) A circle has circumference 125.6 cm. Find its radius. Show the isolation and verify by substitution.",
-    answer: "20 cm", accept: ["20 cm - r = 125.6 / (2 x 3.14) = 125.6 / 6.28 = 20; verify: 2 x 3.14 x 20 = 125.6", "20"],
+      "(A1) A circle has circumference 78.5 cm. Find its diameter.",
+    answer: "25 cm", accept: ["25 cm - d = 78.5 / 3.14 = 25; verify: 3.14 x 25 = 78.5", "25"],
     hints: ["", "", ""],
   },
 ];

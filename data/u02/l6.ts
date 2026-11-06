@@ -37,6 +37,8 @@ export const U02L6_ITEMS: PracticeItem[] = [
       "Tree: 36 → 6 × 6 → (2 × 3) × (2 × 3). Circle every 3.",
       "36 = 2 × 2 × 3 × 3 has 3 as a prime factor, so 36 is divisible by 3.",
     ],
+    wrongFeedback:
+      "Yes is earned by the factorization, not the guess: 36 = 2² × 3² contains the prime factor 3, so 3 divides 36 (36 ÷ 3 = 12).",
   },
   {
     n: 2, type: "short",
@@ -48,6 +50,8 @@ export const U02L6_ITEMS: PracticeItem[] = [
       "Factorize 50: 50 = 2 × 5 × 5. Try to circle two 2s inside it — how many are actually there?",
       "Only one 2 is available, so 4 does not fit inside 50: not divisible. (50 ÷ 4 = 12.5 confirms it.)",
     ],
+    wrongFeedback:
+      "Count the 2s on both sides: 4 = 2 × 2 needs two 2s, but 50 = 2 × 5² holds only one. No — 50 is not divisible by 4.",
   },
   {
     n: 3, type: "mc",
@@ -58,6 +62,8 @@ export const U02L6_ITEMS: PracticeItem[] = [
       "6 = 2 × 3 ✓ fits; 10 = 2 × 5 ✓ fits; 15 = 3 × 5 ✓ fits. 9 = 3 × 3 — count the 3s in 60: only one.",
       "9 needs two 3s; 60 has one → 60 is not divisible by 9.",
     ],
+    wrongFeedback:
+      "Test each choice's primes against 2² × 3 × 5: 6, 10 and 15 all fit. 9 = 3 × 3 needs two 3s and 60 has only one — so 9 is the one 60 is NOT divisible by.",
   },
   {
     n: 4, type: "mc",
@@ -68,6 +74,8 @@ export const U02L6_ITEMS: PracticeItem[] = [
       "3, 6 and 12 all contain a prime factor 3 — impossible here. 20 = 2 × 2 × 5: check the counts against 2³ × 5².",
       "20 needs two 2s (have three) and one 5 (have two) → fits.",
     ],
+    wrongFeedback:
+      "The number is built from 2s and 5s alone, so any divisor containing a 3 is impossible — that kills 3, 6 and 12. 20 = 2 × 2 × 5 fits the counts: it is divisible by 20.",
   },
   {
     n: 5, type: "short",
@@ -79,6 +87,8 @@ export const U02L6_ITEMS: PracticeItem[] = [
       "84 = 2 × 2 × 3 × 7. For 6, hunt for a 2 and a 3 inside. For 7, hunt for a 7.",
       "Both hunts succeed: 84 is divisible by 6 and by 7.",
     ],
+    wrongFeedback:
+      "Hold both divisors against 84 = 2² × 3 × 7: 6 = 2 × 3 fits, and 7 itself sits in the factorization. Yes and yes — 84 ÷ 6 = 14 and 84 ÷ 7 = 12.",
   },
   {
     n: 6, type: "short",
@@ -90,6 +100,8 @@ export const U02L6_ITEMS: PracticeItem[] = [
       "Ladder for 126: ÷ 2 = 63; ÷ 3 = 21; ÷ 3 = 7; ÷ 7 = 1. Now look for a 2 and a 3 among the rungs.",
       "Both are present → 6 fits inside 126 → the batch packs exactly, 21 bags.",
     ],
+    wrongFeedback:
+      "Factorize before you answer: 126 = 2 × 3² × 7, and 6 = 2 × 3 fits inside it. Yes — the batch packs exactly, into 21 bags.",
   },
   {
     n: 7, type: "short",
@@ -101,17 +113,21 @@ export const U02L6_ITEMS: PracticeItem[] = [
       "Hold the needs against 3 × 5 × 7: 15 needs 3 and 5 — both present. 10 needs 2 and 5 — spot the missing one.",
       "15 fits; 10 fails on the missing 2.",
     ],
+    wrongFeedback:
+      "Split the verdicts: 15 = 3 × 5 fits inside 3 × 5 × 7, so 105 is divisible by 15. But 10 = 2 × 5 needs a 2 that 105 does not have — not divisible by 10.",
   },
   {
     n: 8, type: "short",
     question: "180 = 2² × 3² × 5. Build three different divisors of 180 that are each bigger than 5, using only its prime factors. (There are many correct answers.)",
     answer: "6, 45, 12",
-    accept: ["6, 10, 12", "10, 15, 18", "6, 10, 15", "15, 30, 60", "12, 18, 20", "6, 45, 12"],
+    accept: ["6, 10, 12", "10, 15, 18", "6, 10, 15", "15, 30, 60", "12, 18, 20", "6, 45, 12", "9, 10, 15", "6, 10, 18", "9, 18, 30", "20, 30, 45"],
     hints: [
       "A divisor is any product you can build from some of 180's prime factors — none left over, none invented.",
       "Try pairs first: pick two primes from 2, 2, 3, 3, 5 and multiply. Then try a triple.",
       "E.g. 2 × 3 = 6, 3 × 3 × 5 = 45, 2 × 2 × 3 = 12 — all divide 180 exactly.",
     ],
+    wrongFeedback:
+      "Every divisor must be built only from 180's own primes — 2, 2, 3, 3, 5 — with none invented and each bigger than 5. One set that works: 6, 45, 12.",
   },
   {
     n: 9, type: "short", gate: true, gateLabel: "Gate — error analysis",
@@ -136,5 +152,7 @@ export const U02L6_ITEMS: PracticeItem[] = [
       "Hold each one's primes against 2⁴ × 3² — every needed prime, repeats included, must be available. Watch for a prime that 144 simply doesn't contain.",
       "12 = 2² × 3 ✓ (four 2s and two 3s available). 18 = 2 × 3² ✓. 20 = 2² × 5 ✗ — no 5 anywhere in 144.",
     ],
+    wrongFeedback:
+      "Factorize each row size and hold its primes against 2⁴ x 3². 12 = 2² x 3 fits; 18 = 2 x 3² fits; 20 = 2² x 5 needs a 5 that 144 does not have. Yes, yes, no.",
   },
 ];

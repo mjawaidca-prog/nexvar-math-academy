@@ -2,6 +2,7 @@
 // Data transcribed from curriculum/content/G5U11-area-perimeter.md
 
 import type { Lesson, PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 import { G5U11L1_GOAL, G5U11L1_ITEMS, G5U11L1_TEACHING, G5U11L1_VOCAB } from "./l1";
 import { G5U11L2_GOAL, G5U11L2_ITEMS, G5U11L2_TEACHING, G5U11L2_VOCAB } from "./l2";
 import { G5U11L3_GOAL, G5U11L3_ITEMS, G5U11L3_TEACHING, G5U11L3_VOCAB } from "./l3";
@@ -32,6 +33,10 @@ export interface G5U11LessonData {
     selfExplanation: { prompt: string; choices: string[]; answer: string };
     paired: string;
     faded: string;
+    visuals?: {
+      workedExample?: VisualSpec;
+      paired?: VisualSpec;
+    };
   };
   items: PracticeItem[];
 }

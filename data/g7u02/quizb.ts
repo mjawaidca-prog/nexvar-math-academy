@@ -7,8 +7,9 @@ import type { PracticeItem } from "../u04";
 export const G7U02_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "6.35 + 8.7 = ___",
-    answer: "15.05",
+    question:
+      "Tara computes 6.4 + 1.27 = 1.91. She says: \"I lined up the last digits - the 4 and the 7 - and added.\" Find Tara's mistake and give the correct sum.",
+    answer: "7.67", accept: ["Tara aligned the last digits instead of the decimal points, so she actually added 0.64 + 1.27. Aligning the points (and padding) gives 6.40 + 1.27 = 7.67.", "6.40 + 1.27 = 7.67"],
     hints: ["", "", ""],
   },
   {
@@ -50,8 +51,8 @@ export const G7U02_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Omar computes 5.6 + 3.48 = 4.04. He says: \"I lined up the last digits - the 6 and the 8 - and added.\" Find Omar's mistake and give the correct sum.",
-    answer: "9.08", accept: ["Omar aligned the last digits instead of the decimal points, so he actually added 0.56 + 3.48. Aligning the points (and padding) gives 5.60 + 3.48 = 9.08.", "5.60 + 3.48 = 9.08"],
+      "Omar computes 6.9 / 3 = 23. He says: \"6 / 3 = 2 and 9 / 3 = 3, so the answer is 23.\" Find Omar's mistake and give the correct quotient.",
+    answer: "2.3", accept: ["Omar's digits are right but the places are wrong: the 2 is 2 ONES and the 3 is 3 TENTHS, so the quotient is 2.3, not 23.", "6.9 / 3 = 2.3"],
     hints: ["", "", ""],
   },
   {

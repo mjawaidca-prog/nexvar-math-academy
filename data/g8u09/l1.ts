@@ -1,5 +1,6 @@
 // Lesson G8U09 L1 - transcribed from curriculum/content/G8U09-surface-area.md
 import type { PracticeItem } from "../u04";
+import type { G8U09LessonData } from "./index";
 
 export const G8U09L1_GOAL =
   "I can unfold a right prism into a net, name every face with its dimensions, and find the total surface area by adding the areas of all the faces - remembering that opposite faces of a prism are identical pairs.";
@@ -11,20 +12,33 @@ export const G8U09L1_VOCAB = [
   { term: "Right prism", def: "a polyhedron with two identical, parallel polygonal bases joined by rectangular side faces. A shoebox is a right rectangular prism; its \"length\" is the distance between the two bases." },
 ];
 
-export const G8U09L1_TEACHING = {
+export const G8U09L1_TEACHING: G8U09LessonData["teaching"] = {
   workedExample:
     "A cube has edge length 5 cm. Its net is six squares in a cross: one centre square, one attached to each of its four sides, and one more attached below the centre. Step 1: Every face of a cube is the same square: 5 x 5 = 25 cm2. Step 2: A cube has 6 faces - count them on the net: 6 squares, no overlaps, no gaps. Step 3: Surface area = 6 x 25 = 150 cm2. Say it plainly: surface area is a FACE CENSUS - list every face, compute each area, add them all.",
   selfExplanation: {
     prompt: "A straight row of six squares is NOT a net of a cube because...",
     choices: [
       "cubes need curved nets",
-      "folding a straight row wraps four squares around and the last two land on top of faces already covered - one face is doubled and one is missing",
+      "Folding a straight row wraps four squares around; the last two overlap covered faces, doubling one face and missing another",
+      "Because a cube net must contain exactly five squares",
     ],
-    answer: "folding a straight row wraps four squares around and the last two land on top of faces already covered - one face is doubled and one is missing",
+    answer: "Folding a straight row wraps four squares around; the last two overlap covered faces, doubling one face and missing another",
   },
   paired: "Cube with edge 3 cm -> each face 9 cm2 -> SA = 6 x 9 = 54 cm2",
   faded:
     "\"Cube, edge 6 cm: one face = 6 x 6 = ___ cm2; SA = 6 x ___ = ___ cm2\" -> 36; 36; 216 cm2",
+  visuals: {
+    workedExample: {
+      kind: "polygons",
+      shapes: [{ preset: "square", sideLabels: ["5 cm", "5 cm", "5 cm", "5 cm"], areaLabel: "25 cm²", label: "one face of the cube" }],
+      caption: "One face of the cube, drawn flat: a 5 cm by 5 cm square, area 25 cm². The net is six squares exactly like this one — no overlaps, no gaps — so the surface area is 6 × 25 = 150 cm².",
+    },
+    paired: {
+      kind: "polygons",
+      shapes: [{ preset: "square", sideLabels: ["3 cm", "3 cm", "3 cm", "3 cm"], areaLabel: "9 cm²", label: "one face of the cube" }],
+      caption: "Every face of this cube is this 3 cm square: 3 × 3 = 9 cm². Six identical faces: SA = 6 × 9 = 54 cm².",
+    },
+  },
 };
 
 export const G8U09L1_ITEMS: PracticeItem[] = [
@@ -39,6 +53,11 @@ export const G8U09L1_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Count the faces first: a cube has 6 identical square faces. One face is 4 x 4 = 16 cm2, and the total is 6 x 16. If you answered 16, you covered one face of six.",
+    visual: {
+      kind: "polygons",
+      shapes: [{ preset: "square", sideLabels: ["4 cm", "4 cm", "4 cm", "4 cm"], areaLabel: "?", label: "one face of the cube" }],
+      caption: "One face of the cube: a 4 cm square. Find its area — the ? — then multiply by the number of identical faces a cube has.",
+    },
   },
   {
     n: 2, type: "short",
@@ -51,6 +70,33 @@ export const G8U09L1_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Faces come in identical pairs: 2 x (3 x 5) + 2 x (3 x 2) + 2 x (5 x 2) = 30 + 12 + 20. If you added only 15 + 6 + 10 = 31, you covered half the box.",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "rectangle",
+          w: 5,
+          h: 3,
+          sideLabels: ["5 cm", "3 cm", "5 cm", "3 cm"],
+          label: "the 5 × 3 face — appears twice",
+        },
+        {
+          preset: "rectangle",
+          w: 3,
+          h: 2,
+          sideLabels: ["3 cm", "2 cm", "3 cm", "2 cm"],
+          label: "the 3 × 2 face — appears twice",
+        },
+        {
+          preset: "rectangle",
+          w: 5,
+          h: 2,
+          sideLabels: ["5 cm", "2 cm", "5 cm", "2 cm"],
+          label: "the 5 × 2 face — appears twice",
+        },
+      ],
+      caption: "The box's three different faces, drawn separately. Each one appears twice on the box — once on each side — so compute each area, double it, and add the three parts.",
+    },
   },
   {
     n: 3, type: "mc",
@@ -71,10 +117,36 @@ export const G8U09L1_ITEMS: PracticeItem[] = [
     hints: [
       "Census first: how many triangular faces, how many rectangular?",
       "Triangles: 1/2 x 6 x 4 each, two of them. Rectangles: each triangle side (6, 5, 5) times the length 10.",
-      "Add the five products: 24 + 60 + 50 + 50 - do the addition in pairs.",
+      "Add the four products: 24 + 60 + 50 + 50 - do the addition in pairs.",
     ],
     wrongFeedback:
       "Face census: 2 triangles at 1/2 x 6 x 4 = 12 each (24), plus 3 rectangles along the length: 6 x 10 = 60 and 5 x 10 = 50 twice. 24 + 60 + 50 + 50. Forgetting the second triangle is the classic miss.",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "isoscelesTriangle",
+          sideLabels: ["5 cm", "6 cm", "5 cm"],
+          dashedHeight: { label: "4 cm" },
+          label: "triangular base — there are 2",
+        },
+        {
+          preset: "rectangle",
+          w: 6,
+          h: 10,
+          sideLabels: ["10 cm", "6 cm", "10 cm", "6 cm"],
+          label: "rectangle on the 6 cm edge",
+        },
+        {
+          preset: "rectangle",
+          w: 5,
+          h: 10,
+          sideLabels: ["10 cm", "5 cm", "10 cm", "5 cm"],
+          label: "rectangle on a 5 cm edge — there are 2",
+        },
+      ],
+      caption: "The prism unfolded into its separate faces: two triangles (base 6 cm, dashed height 4 cm) and three rectangles, each as long as the prism (10 cm) and as wide as one triangle edge. Area every face, then add the census.",
+    },
   },
   {
     n: 5, type: "mc",
@@ -99,6 +171,33 @@ export const G8U09L1_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Paper = surface area: 2 x (10 x 8) + 2 x (10 x 4) + 2 x (8 x 4) = 160 + 80 + 64. Count all six faces - the bottom of the box gets wrapped too.",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "rectangle",
+          w: 10,
+          h: 8,
+          sideLabels: ["10 cm", "8 cm", "10 cm", "8 cm"],
+          label: "the 10 × 8 face — appears twice",
+        },
+        {
+          preset: "rectangle",
+          w: 10,
+          h: 4,
+          sideLabels: ["10 cm", "4 cm", "10 cm", "4 cm"],
+          label: "the 10 × 4 face — appears twice",
+        },
+        {
+          preset: "rectangle",
+          w: 8,
+          h: 4,
+          sideLabels: ["8 cm", "4 cm", "8 cm", "4 cm"],
+          label: "the 8 × 4 face — appears twice",
+        },
+      ],
+      caption: "Wrapping paper is a surface-area census: the gift box's three face pairs, drawn separately. Each pair is doubled — the bottom of the box gets wrapped too.",
+    },
   },
   {
     n: 7, type: "short",
@@ -111,6 +210,33 @@ export const G8U09L1_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "2 x (7 x 2) + 2 x (7 x 3) + 2 x (2 x 3) = 28 + 42 + 12. Match each dimension pair once, then double.",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "rectangle",
+          w: 7,
+          h: 2,
+          sideLabels: ["7 cm", "2 cm", "7 cm", "2 cm"],
+          label: "the 7 × 2 face — appears twice",
+        },
+        {
+          preset: "rectangle",
+          w: 7,
+          h: 3,
+          sideLabels: ["7 cm", "3 cm", "7 cm", "3 cm"],
+          label: "the 7 × 3 face — appears twice",
+        },
+        {
+          preset: "rectangle",
+          w: 3,
+          h: 2,
+          sideLabels: ["3 cm", "2 cm", "3 cm", "2 cm"],
+          label: "the 2 × 3 face — appears twice",
+        },
+      ],
+      caption: "The three face pairs of the 7 by 2 by 3 prism, drawn separately. Match each dimension pair once, find its area, then double — every face has an identical twin.",
+    },
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
@@ -124,18 +250,50 @@ export const G8U09L1_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Ben's three face areas are all correct - his census is not. A closed box has 6 faces, and he priced 3. Opposite faces are identical, so the fix is to double each of his products.",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "rectangle",
+          w: 4,
+          h: 3,
+          sideLabels: ["4 cm", "3 cm", "4 cm", "3 cm"],
+          label: "Ben's first face — it has a twin",
+        },
+        {
+          preset: "rectangle",
+          w: 4,
+          h: 5,
+          sideLabels: ["4 cm", "5 cm", "4 cm", "5 cm"],
+          label: "Ben's second face — it has a twin",
+        },
+        {
+          preset: "rectangle",
+          w: 5,
+          h: 3,
+          sideLabels: ["5 cm", "3 cm", "5 cm", "3 cm"],
+          label: "Ben's third face — it has a twin",
+        },
+      ],
+      caption: "The three faces Ben priced, drawn separately. His areas are right — but look at the labels: every one of these faces has an identical twin on the opposite side of the box, and his sum never counted the twins.",
+    },
   },
   {
     n: 9, type: "short",
-    question: "A net of a cube shows squares with side length 3 cm. Using the net, find the cube's surface area.",
-    answer: "54 cm2", accept: ["54 cm²", "54"],
+    question: "A net of a cube shows squares with side length 8 cm. Using the net, find the cube's surface area.",
+    answer: "384 cm2", accept: ["384 cm²", "384"],
     hints: [
       "A cube net contains how many squares, all the same size?",
-      "Each square: 3 x 3. The surface area is that area, six times over.",
-      "6 x 9 = ? Compute it.",
+      "Each square: 8 x 8. The surface area is that area, six times over.",
+      "6 x 64 = ? Compute it.",
     ],
     wrongFeedback:
-      "The net shows all 6 faces. Each square is 3 x 3 = 9 cm2; the census is 6 faces: 6 x 9.",
+      "The net shows all 6 faces. Each square is 8 x 8 = 64 cm2; the census is 6 faces: 6 x 64. If you got 320, one face is missing from your count.",
+    visual: {
+      kind: "polygons",
+      shapes: [{ preset: "square", sideLabels: ["8 cm", "8 cm", "8 cm", "8 cm"], areaLabel: "?", label: "one square of the net" }],
+      caption: "One square from the cube's net: 8 cm by 8 cm, area ?. The net holds six squares exactly like this one — the surface area is that area, six times over.",
+    },
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
@@ -144,9 +302,35 @@ export const G8U09L1_ITEMS: PracticeItem[] = [
     hints: [
       "Write the census before any numbers: 2 triangles + 3 rectangles. Which lengths pair with the prism length 7?",
       "Triangles: 1/2 x 10 x 12 each. Rectangles: 10 x 7, 13 x 7, 13 x 7.",
-      "Add the five products: 120 + 70 + 91 + 91.",
+      "Add the four products: 120 + 70 + 91 + 91.",
     ],
     wrongFeedback:
       "Full census: 2 triangles at 1/2 x 10 x 12 = 60 each (120); rectangles 10 x 7 = 70 and 13 x 7 = 91 twice (182). 120 + 70 + 91 + 91. If your total is 312, one triangle (60) went missing; if it is 281, a 91-rectangle did.",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "isoscelesTriangle",
+          sideLabels: ["13 cm", "10 cm", "13 cm"],
+          dashedHeight: { label: "12 cm" },
+          label: "triangular base — there are 2",
+        },
+        {
+          preset: "rectangle",
+          w: 10,
+          h: 7,
+          sideLabels: ["7 cm", "10 cm", "7 cm", "10 cm"],
+          label: "rectangle on the 10 cm edge",
+        },
+        {
+          preset: "rectangle",
+          w: 13,
+          h: 7,
+          sideLabels: ["7 cm", "13 cm", "7 cm", "13 cm"],
+          label: "rectangle on a 13 cm edge — there are 2",
+        },
+      ],
+      caption: "The full census, drawn as separate faces: two triangles (base 10 cm, dashed height 12 cm) and three rectangles, each 7 cm long — the prism's length — and as wide as one triangle edge (10, 13, 13). Five faces; miss one and the total is short.",
+    },
   },
 ];

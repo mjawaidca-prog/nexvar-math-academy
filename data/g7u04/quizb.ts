@@ -19,8 +19,8 @@ export const G7U04_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 3, type: "short",
-    question: "Add: -58 + 36 = ___",
-    answer: "-22",
+    question: "Find the missing addend: -25 + ___ = -9",
+    answer: "16", accept: ["+16"],
     hints: ["", "", ""],
   },
   {
@@ -48,19 +48,19 @@ export const G7U04_QUIZB_ITEMS: PracticeItem[] = [
     hints: ["", "", ""],
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - subtracting a negative from a negative",
-    question: "Subtract: -44 - (-72) = ___",
+    n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    question: "Mei computes -44 - (-72) = -116, saying: \"I added the distances because both numbers are negative.\" Explain her mistake and give the correct difference.",
     answer: "28", accept: ["+28"],
     hints: ["", "", ""],
   },
   {
-    n: 9, type: "short", gate: true, gateLabel: "Gate - combined multi-step context",
+    n: 9, type: "short",
     question: "A submarine is at -68 m. It rises 25 m, descends 14 m, then rises 40 m. What is its final position?",
     answer: "-17 m", accept: ["-17"],
     hints: ["", "", ""],
   },
   {
-    n: 10, type: "short",
+    n: 10, type: "short", gate: true, gateLabel: "Gate - distance between two positions",
     question: "Town A is at -7°C and Town B is at -19°C. How many degrees warmer is Town A than Town B?",
     answer: "12 degrees", accept: ["12"],
     hints: ["", "", ""],

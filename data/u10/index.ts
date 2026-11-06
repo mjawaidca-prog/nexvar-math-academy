@@ -2,6 +2,7 @@
 // Data transcribed from curriculum/content/U10-L1..L5 and U10-QUIZ-A-and-B.md
 
 import type { Lesson, PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 import { U10L1_GOAL, U10L1_ITEMS, U10L1_TEACHING, U10L1_VOCAB } from "./l1";
 import { U10L2_GOAL, U10L2_ITEMS, U10L2_TEACHING, U10L2_VOCAB } from "./l2";
 import { U10L3_GOAL, U10L3_ITEMS, U10L3_TEACHING, U10L3_VOCAB } from "./l3";
@@ -34,6 +35,11 @@ export interface U10LessonData {
     selfExplanation: { prompt: string; choices: string[]; answer: string };
     paired: string;
     faded: string;
+    visuals?: {
+      workedExample?: VisualSpec;
+      paired?: VisualSpec;
+      faded?: VisualSpec;
+    };
   };
   items: PracticeItem[];
 }

@@ -1,5 +1,6 @@
 // Lesson U09 L2 - transcribed from curriculum/content/U09-L2-tables-of-values-and-the-function-rule.md
 import type { PracticeItem } from "../u04";
+import type { U09LessonData } from "./index";
 
 export const U09L2_GOAL =
   "I can build a table of values when I am given a function rule in words, and I can find the rule in words when I am given a table - including rules that start at a number and add the same amount each step.";
@@ -11,7 +12,7 @@ export const U09L2_VOCAB = [
   { term: "Row / pair", def: "one line of the table: an input and its one matching output." },
 ];
 
-export const U09L2_TEACHING = {
+export const U09L2_TEACHING: U09LessonData["teaching"] = {
   workedExample:
     "Each box holds 4 muffins. The rule is: muffins = number of boxes x 4. Step 1: Choose inputs: boxes = 1, 2, 3, 4, 5. Step 2: Apply the rule to each input: 1 x 4 = 4, 2 x 4 = 8, 3 x 4 = 12, 4 x 4 = 16, 5 x 4 = 20. Step 3: The table of values is: Boxes 1, 2, 3, 4, 5 -> Muffins 4, 8, 12, 16, 20. Step 4: Check the pattern: the outputs grow by 4 each step - the same number the rule multiplies by. As points (boxes across, muffins up): (1, 4), (2, 8), (3, 12), (4, 16), (5, 20).",
   selfExplanation: {
@@ -19,12 +20,38 @@ export const U09L2_TEACHING = {
     choices: [
       "Each new input is 1 more, and 1 more box always adds 4 muffins",
       "The outputs are just counting by 4s by luck",
+      "Because 4 is the first output, so the outputs count by 4s",
     ],
     answer: "Each new input is 1 more, and 1 more box always adds 4 muffins",
   },
   paired: "Each shelf holds 5 books. Build the outputs for 1, 2, 3, 4 shelves. -> 5, 10, 15, 20 books (multiply by 5).",
   faded:
     "\"Rule: multiply by 7. For input 6, the output is 6 x 7 = ___.\" -> 42",
+  visuals: {
+    workedExample: {
+      kind: "ratioTable",
+      rowLabels: ["Boxes", "Muffins"],
+      columns: [
+        { top: "1", bottom: "4" },
+        { top: "2", bottom: "8" },
+        { top: "3", bottom: "12" },
+        { top: "4", bottom: "16" },
+        { top: "5", bottom: "20" },
+      ],
+      caption: "The table of values for 'muffins = boxes × 4': 1 box → 4, 2 → 8, 3 → 12, 4 → 16, 5 → 20. The outputs grow by 4 each step — the same number the rule multiplies by.",
+    },
+    paired: {
+      kind: "ratioTable",
+      rowLabels: ["Shelves", "Books"],
+      columns: [
+        { top: "1", bottom: "5" },
+        { top: "2", bottom: "10" },
+        { top: "3", bottom: "15" },
+        { top: "4", bottom: "20" },
+      ],
+      caption: "Each shelf holds 5 books: 1 shelf → 5, 2 → 10, 3 → 15, 4 → 20. Multiply by 5.",
+    },
+  },
 };
 
 export const U09L2_ITEMS: PracticeItem[] = [
@@ -37,6 +64,20 @@ export const U09L2_ITEMS: PracticeItem[] = [
       "In the table, each output is the input times the same number: 1 x 3, 2 x 3, 3 x 3, so 4 x 3.",
       "4 x 3 = 12.",
     ],
+    wrongFeedback:
+      "Apply the rule to the missing row: 4 packs x 3 = 12 stickers.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Packs", "Stickers"],
+      columns: [
+        { top: "1", bottom: "3" },
+        { top: "2", bottom: "6" },
+        { top: "3", bottom: "9" },
+        { top: "4", bottom: "?" },
+      ],
+      highlightCol: 3,
+      caption: "The table from the question, with the last output missing. Each output is its input times the same number — the missing output, marked ?, belongs to input 4.",
+    },
   },
   {
     n: 2, type: "short",
@@ -47,6 +88,19 @@ export const U09L2_ITEMS: PracticeItem[] = [
       "7 / 1 = 7, 14 / 2 = 7, 21 / 3 = 7. The same multiplier works for every row.",
       "Output = input x 7, so the rule is \"multiply by 7\".",
     ],
+    wrongFeedback:
+      "Every output is its input times the same number: 7, 14, 21, 28 are 1, 2, 3, 4 x 7 - multiply the input by 7.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Input", "Output"],
+      columns: [
+        { top: "1", bottom: "7" },
+        { top: "2", bottom: "14" },
+        { top: "3", bottom: "21" },
+        { top: "4", bottom: "28" },
+      ],
+      caption: "The table from the question. Read each column as a pair and compare the output with its input — the same relationship holds in every column, and that relationship is the rule.",
+    },
   },
   {
     n: 3, type: "mc",
@@ -65,6 +119,17 @@ export const U09L2_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "The outputs grow by 15, but the rule is not 'add 15 to the input' - test it: 3 + 15 = 18, not 45. Each output is the input times 15.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Day", "Pages read in total"],
+      columns: [
+        { top: "1", bottom: "15" },
+        { top: "2", bottom: "30" },
+        { top: "3", bottom: "45" },
+        { top: "4", bottom: "60" },
+      ],
+      caption: "Sam's table. Test the choices against the columns: check day 3 both ways — adding 15 to the day number, or multiplying the day number by 15 — and see which one gives 45.",
+    },
   },
   {
     n: 4, type: "short",
@@ -75,6 +140,20 @@ export const U09L2_ITEMS: PracticeItem[] = [
       "From the start, add 4 once for input 1, again for input 2, again for input 3: 5, 9, 13, ___.",
       "5 + 4 + 4 + 4 = 17.",
     ],
+    wrongFeedback:
+      "Start at the input-0 output (5), then add 4 per step: 5, 9, 13, 17 - the output for input 3 is 17.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Input", "Output"],
+      columns: [
+        { top: "0", bottom: "5" },
+        { top: "1", bottom: "9" },
+        { top: "2", bottom: "13" },
+        { top: "3", bottom: "?" },
+      ],
+      highlightCol: 3,
+      caption: "The start-and-add table: input 0 shows the start, 5, and each step adds 4 — 5, 9, 13. The output for input 3 is marked ?.",
+    },
   },
   {
     n: 5, type: "short",
@@ -85,6 +164,21 @@ export const U09L2_ITEMS: PracticeItem[] = [
       "Multiply each number of vans by 9: 1 x 9, 2 x 9, and so on.",
       "5 x 9 = 45 students.",
     ],
+    wrongFeedback:
+      "The rule is multiply by 9: 5 vans x 9 = 45 students.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Vans", "Students"],
+      columns: [
+        { top: "1", bottom: "9" },
+        { top: "2", bottom: "18" },
+        { top: "3", bottom: "27" },
+        { top: "4", bottom: "36" },
+        { top: "5", bottom: "?" },
+      ],
+      highlightCol: 4,
+      caption: "Each van carries 9 students: multiply each number of vans by 9. The number of students 5 vans can carry is marked ?.",
+    },
   },
   {
     n: 6, type: "short",
@@ -95,6 +189,21 @@ export const U09L2_ITEMS: PracticeItem[] = [
       "The missing row is input 3. Apply the rule to it.",
       "3 x 6 = 18 (and it fits the pattern: 12 + 6 = 18).",
     ],
+    wrongFeedback:
+      "The missing row is input 3: 3 x 6 = 18 (and it fits the pattern, 12 + 6).",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Input", "Output"],
+      columns: [
+        { top: "1", bottom: "6" },
+        { top: "2", bottom: "12" },
+        { top: "3", bottom: "?" },
+        { top: "4", bottom: "24" },
+        { top: "5", bottom: "30" },
+      ],
+      highlightCol: 2,
+      caption: "The 'multiply by 6' table with one output missing, marked ?. The hole belongs to input 3 — and it must also fit the pattern of its neighbours, 12 and 24.",
+    },
   },
   {
     n: 7, type: "short",
@@ -105,26 +214,67 @@ export const U09L2_ITEMS: PracticeItem[] = [
       "Each ticket adds the same $5; the rule is multiply by 5. Extend it past the rows shown.",
       "6 x $5 = $30.",
     ],
+    wrongFeedback:
+      "Extend the multiply-by-5 rule past the shown rows: 6 x $5 = $30.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Tickets", "Total cost ($)"],
+      columns: [
+        { top: "1", bottom: "5" },
+        { top: "2", bottom: "10" },
+        { top: "3", bottom: "15" },
+        { top: "6", bottom: "?" },
+      ],
+      highlightCol: 3,
+      caption: "The table from the question, extended by one column. The rule that built the first three columns builds the last one too: the cost of 6 tickets is marked ?.",
+    },
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
-    question: "Tom built a table for the rule \"multiply by 4\": input 1 -> 4, 2 -> 8, 3 -> 12, 4 -> 14. Find his mistake and give the correct output for input 4.",
-    answer: "16", accept: ["16, not 14", "The output for input 4 should be 16"],
+    question: "Tom built a table for the rule “multiply by 6”: input 1 -> 6, 2 -> 12, 3 -> 19, 4 -> 24. Find his mistake and give the correct output for input 3.",
+    answer: "18", accept: ["18, not 19", "The output for input 3 should be 18"],
     hints: [
       "Check each row against the rule, one by one. Which row breaks it?",
-      "Rows 1-3 follow \"multiply by 4\". Test row 4: is 14 equal to 4 x 4?",
-      "4 x 4 = 16, so the correct output is 16.",
+      "Rows 1, 2 and 4 follow “multiply by 6”. Test row 3: is 19 equal to 3 x 6?",
+      "3 x 6 = 18, so the correct output is 18.",
     ],
+    wrongFeedback:
+      "Check every row against the rule - three rows obey 'multiply by 6' and one breaks it. Input 3 must give 3 x 6 = 18; Tom's 19 belongs to no multiplication by 6.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Input", "Output"],
+      columns: [
+        { top: "1", bottom: "6" },
+        { top: "2", bottom: "12" },
+        { top: "3", bottom: "19" },
+        { top: "4", bottom: "24" },
+      ],
+      caption: "Tom's table, exactly as he built it. Check each column against the rule 'multiply by 6', one by one — three columns obey it and one does not.",
+    },
   },
   {
     n: 9, type: "short",
     question: "Ava starts with $20 in her savings jar and adds $10 every week. The table is: week 0 -> $20, week 1 -> $30, week 2 -> $40, week 3 -> ___. How much is in the jar after 3 weeks, and what is the rule in words?",
-    answer: "$50; start at $20 and add $10 each week", accept: ["$50", "50; start at 20 and add 10 each week", "$50; the rule is \"start at $20 and add $10 each week\""],
+    answer: "$50; start at $20 and add $10 each week", accept: ["50; start at 20 and add 10 each week", "$50; the rule is \"start at $20 and add $10 each week\""],
     hints: [
       "Is this a multiplying rule or a start-and-add rule? What tells you?",
       "Week 0 shows the start: $20. Each week adds $10: 20, 30, 40, ___.",
       "After 3 weeks: 20 + 10 + 10 + 10 = $50.",
     ],
+    wrongFeedback:
+      "Week 0 shows the start ($20); add $10 three times: $50 after 3 weeks - start at $20 and add $10 each week.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Week", "Savings ($)"],
+      columns: [
+        { top: "0", bottom: "20" },
+        { top: "1", bottom: "30" },
+        { top: "2", bottom: "40" },
+        { top: "3", bottom: "?" },
+      ],
+      highlightCol: 3,
+      caption: "Ava's jar: week 0 shows the start, $20 already in the jar, and each week adds $10. The amount after 3 weeks is marked ? — and the rule names both the start and the weekly add.",
+    },
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - find the rule and extend",
@@ -137,5 +287,18 @@ export const U09L2_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Your rule says how the outputs grow but not where they start. A start-and-add rule needs both: where it starts (the output when the input is 0) and how much is added each step.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Input", "Output"],
+      columns: [
+        { top: "0", bottom: "3" },
+        { top: "1", bottom: "8" },
+        { top: "2", bottom: "13" },
+        { top: "3", bottom: "18" },
+        { top: "4", bottom: "?" },
+      ],
+      highlightCol: 4,
+      caption: "Input 0 shows where the outputs start: 3. From there the outputs grow 3, 8, 13, 18 — measure the jump from each output to the next. The output for input 4 is marked ?.",
+    },
   },
 ];

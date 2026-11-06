@@ -2,6 +2,7 @@
 // Data transcribed from curriculum/content/G8U05-linear-equations.md
 
 import type { Lesson, PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 import { G8U05L1_GOAL, G8U05L1_ITEMS, G8U05L1_TEACHING, G8U05L1_VOCAB } from "./l1";
 import { G8U05L2_GOAL, G8U05L2_ITEMS, G8U05L2_TEACHING, G8U05L2_VOCAB } from "./l2";
 import { G8U05L3_GOAL, G8U05L3_ITEMS, G8U05L3_TEACHING, G8U05L3_VOCAB } from "./l3";
@@ -34,6 +35,10 @@ export interface G8U05LessonData {
     selfExplanation: { prompt: string; choices: string[]; answer: string };
     paired: string;
     faded: string;
+    visuals?: {
+      workedExample?: VisualSpec;
+      paired?: VisualSpec;
+    };
   };
   items: PracticeItem[];
 }

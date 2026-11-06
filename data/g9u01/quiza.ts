@@ -25,7 +25,7 @@ export const G9U01_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 4, type: "short",
-    question: "Is {4, 8} ⊆ {2, 4, 6, 8, 10}? Justify your answer.",
+    question: "Is {4, 8} ⊆ {2, 4, 6, 8, 10}?",
     answer: "Yes", accept: ["Yes - 4 ∈ {2, 4, 6, 8, 10} and 8 ∈ {2, 4, 6, 8, 10}; every element passes"],
     hints: ["", "", ""],
   },
@@ -64,7 +64,7 @@ export const G9U01_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short",
     question: "Write the set of even integers strictly between -4 and 6 in set-builder notation, and list its elements.",
-    answer: "{x | -4 < x < 6, x ∈ Z, x is even} = {-2, 0, 2, 4}", accept: ["{-2, 0, 2, 4}", "{x | x ∈ Z, -4 < x < 6, x even} = {-2, 0, 2, 4}"],
+    answer: "{x | -4 < x < 6, x ∈ Z, x is even} = {-2, 0, 2, 4}", accept: ["{x | x ∈ Z, -4 < x < 6, x even} = {-2, 0, 2, 4}"],
     hints: ["", "", ""],
   },
 ];

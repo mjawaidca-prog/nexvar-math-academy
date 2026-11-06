@@ -7,8 +7,8 @@ import type { PracticeItem } from "../u04";
 export const U10_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "A die was rolled 30 times. The number 5 came up 7 times. What is the frequency of rolling a 5?",
-    answer: "7",
+    question: "A die was rolled 30 times: the number 5 came up 7 times and the number 2 came up 4 times. a) What is the frequency of rolling a 2? b) What is the relative frequency of rolling a 5, in simplest form?",
+    answer: "(a) 4 (b) 7/30", accept: ["4; 7/30", "(a) 4 (b) 7/30"],
     hints: ["", "", ""],
   },
   {
@@ -52,7 +52,7 @@ export const U10_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - conversion chain",
     question: "An outcome occurred 18 times in 24 trials. Write its relative frequency as a fraction in simplest form, as a decimal, and as a percent.",
-    answer: "3/4 = 0.75 = 75%", accept: ["18/24 = 3/4 = 0.75 = 75%", "0.75 and 75%", "3/4, 0.75, 75%"],
+    answer: "3/4 = 0.75 = 75%", accept: ["18/24 = 3/4 = 0.75 = 75%", "3/4, 0.75, 75%"],
     hints: ["", "", ""],
   },
   {
@@ -64,7 +64,7 @@ export const U10_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short",
     question: "A counter was drawn from a bag (and replaced each time) 80 times in total: red 32 times, blue 28 times, green 20 times. a) Find the relative frequency of blue, in simplest form. b) Show that the three relative frequencies add to 1.",
-    answer: "7/20", accept: ["28/80", "7/20; they add to 1", "7/20 (2/5 + 7/20 + 1/4 = 1)"],
+    answer: "7/20; they add to 1", accept: ["28/80", "7/20; they add to 1", "7/20 (2/5 + 7/20 + 1/4 = 1)"],
     hints: ["", "", ""],
   },
 ];

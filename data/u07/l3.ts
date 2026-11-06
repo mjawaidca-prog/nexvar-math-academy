@@ -1,5 +1,6 @@
 // Lesson U07 L3 - transcribed from curriculum/content/U07-L3-tessellations-and-symmetry-in-design.md
 import type { PracticeItem } from "../u04";
+import type { U07LessonData } from "./index";
 
 export const U07L3_GOAL =
   "I can say whether a shape tessellates by checking the angles around a point, and I can describe the reflection and rotation symmetry in a tessellation - including the eight-pointed star design used in First Nations and Métis star blankets.";
@@ -11,14 +12,15 @@ export const U07L3_VOCAB = [
   { term: "Interior angle", def: "the angle inside a shape at one of its corners." },
 ];
 
-export const U07L3_TEACHING = {
+export const U07L3_TEACHING: U07LessonData["teaching"] = {
   workedExample:
-    "Do regular hexagons tessellate? Step 1: The interior angle of a regular hexagon is 120°. Step 2: Around one vertex point, 3 hexagons can meet: 120° + 120° + 120° = 360°. Step 3: The angles fill the full turn exactly - no gap, no overlap. So regular hexagons DO tessellate (this is the honeycomb pattern). The test is always the same: the interior angles meeting at a point must add to exactly 360°. Squares pass (4 x 90° = 360°) and equilateral triangles pass (6 x 60° = 360°).",
+    "Do regular hexagons tessellate? Step 1: The interior angle of a regular hexagon is 120°. Step 2: Around one vertex point, 3 hexagons can meet: 120° + 120° + 120° = 360°. Step 3: The angles fill the full turn exactly - no gap, no overlap. So regular hexagons DO tessellate (this is the honeycomb pattern). The test is always the same: the interior angles meeting at a point must add to exactly 360°. Squares pass (4 x 90° = 360°) and equilateral triangles pass (6 x 60° = 360°). The star at the centre of a star blanket design has 8 points spaced evenly around its centre. Fold it through opposite points: the halves match. Fold it through the gaps between opposite points: the halves match again. That is 4 + 4 = 8 lines of symmetry, and turning it by one point-step, 360 / 8 = 45°, maps it onto itself.",
   selfExplanation: {
     prompt: "A shape tessellates on its own when...",
     choices: [
       "Its interior angles can meet around a point and add to exactly 360°",
       "It has at least one line of symmetry",
+      "Its interior angles are all equal",
     ],
     answer: "Its interior angles can meet around a point and add to exactly 360°",
   },
@@ -26,6 +28,27 @@ export const U07L3_TEACHING = {
     "Do regular pentagons tessellate? Interior angle of a regular pentagon = 108°. -> No. 3 pentagons give 3 x 108° = 324°, leaving a 36° gap, and 4 pentagons give 432°, which overlaps. No whole number of pentagons makes exactly 360°, so regular pentagons do NOT tessellate.",
   faded:
     "\"Square tiles meet 4 at a point: 4 x 90° = ___°, so squares tessellate.\" -> 360°",
+  visuals: {
+    workedExample: {
+      kind: "circle",
+      sectors: [
+        { angle: 120, label: "120°", tone: "a" },
+        { angle: 120, label: "120°", tone: "b" },
+        { angle: 120, label: "120°" },
+      ],
+      caption: "The angles around one vertex point, drawn as sectors of a full turn: three hexagon corners of 120° each fill the circle exactly — 120° + 120° + 120° = 360°, no gap and no overlap. That exact fill is why regular hexagons tessellate.",
+    },
+    paired: {
+      kind: "circle",
+      sectors: [
+        { angle: 108, label: "108°", tone: "a" },
+        { angle: 108, label: "108°", tone: "b" },
+        { angle: 108, label: "108°" },
+        { angle: 36, label: "36° gap", tone: "attention" },
+      ],
+      caption: "Three pentagon corners around a point: 108° + 108° + 108° = 324°, and the gold sector is what is missing — a 36° gap. A fourth pentagon would need 432° and overlap. No whole number of 108° angles fills the turn, so regular pentagons do not tessellate.",
+    },
+  },
 };
 
 export const U07L3_ITEMS: PracticeItem[] = [
@@ -39,6 +62,8 @@ export const U07L3_ITEMS: PracticeItem[] = [
       "Check the floor: every corner is covered exactly once.",
       "No gaps and no overlaps - Yes, it is a tessellation.",
     ],
+    wrongFeedback:
+      "Covering with no gaps and no overlaps is exactly the definition - Yes, the square-tiled floor is a tessellation.",
   },
   {
     n: 2, type: "mc",
@@ -50,6 +75,8 @@ export const U07L3_ITEMS: PracticeItem[] = [
       "Triangle 60°, square 90°, hexagon 120° all divide 360 - pentagon 108°: 360 / 108 is not a whole number.",
       "Regular pentagon - the third choice.",
     ],
+    wrongFeedback:
+      "Run the angle test: 60°, 90° and 120° all divide 360 exactly; 108° does not (3 x 108° = 324°, 4 x 108° = 432°) - the regular pentagon cannot tessellate.",
   },
   {
     n: 3, type: "short",
@@ -61,6 +88,8 @@ export const U07L3_ITEMS: PracticeItem[] = [
       "360 / 6 = 60.",
       "Each interior angle is 60°.",
     ],
+    wrongFeedback:
+      "Six equal angles fill the full turn: 360 / 6 = 60° each.",
   },
   {
     n: 4, type: "mc",
@@ -91,6 +120,8 @@ export const U07L3_ITEMS: PracticeItem[] = [
       "Divide 360 by the number of tiles at the point.",
       "360 / 3 = 120°.",
     ],
+    wrongFeedback:
+      "Three equal angles fill 360° around the point: 360 / 3 = 120°.",
   },
   {
     n: 6, type: "short",
@@ -98,9 +129,11 @@ export const U07L3_ITEMS: PracticeItem[] = [
     answer: "8", accept: ["8 points"],
     hints: [
       "Count the tips radiating from the centre of the described design.",
-      "The worked example counted the star's tips one by one around the centre.",
+      "The goal names the design: an eight-pointed star. Count the tips radiating from its centre.",
       "The star has 8 points.",
     ],
+    wrongFeedback:
+      "Count the tips radiating from the centre: the star blanket design is an eight-pointed star - 8 points.",
   },
   {
     n: 7, type: "short",
@@ -140,6 +173,22 @@ export const U07L3_ITEMS: PracticeItem[] = [
       "8 x 45°.",
       "8 x 45° = 360° - exactly a full turn, so the centre closes perfectly.",
     ],
+    wrongFeedback:
+      "Multiply at the centre: 8 diamonds x 45° = 360° - exactly a full turn, so the design closes with no gap and no overlap: Yes.",
+    visual: {
+      kind: "circle",
+      sectors: [
+        { angle: 45, label: "45°", tone: "a" },
+        { angle: 45 },
+        { angle: 45 },
+        { angle: 45 },
+        { angle: 45 },
+        { angle: 45 },
+        { angle: 45 },
+        { angle: 45 },
+      ],
+      caption: "The centre of the star design as a full turn: 8 equal sectors, one for each diamond's tip angle of 45°. Eight 45° angles fill the circle exactly — 8 x 45° = 360° — so the design closes with no gap.",
+    },
   },
   {
     n: 10, type: "mc", gate: true, gateLabel: "Gate - design description",
@@ -157,5 +206,7 @@ export const U07L3_ITEMS: PracticeItem[] = [
       "Then the turn: smallest turn = 360 / 8 points.",
       "8 lines of symmetry and smallest turn 45° - the second choice.",
     ],
+    wrongFeedback:
+      "Count both symmetries with their own tests: folds - 4 point-to-point plus 4 gap-to-gap = 8 lines; turns - smallest turn = 360 / 8 = 45°. The correct statement is '8 lines of symmetry; smallest turn 45°'.",
   },
 ];

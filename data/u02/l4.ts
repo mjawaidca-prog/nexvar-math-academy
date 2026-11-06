@@ -1,5 +1,6 @@
 // Lesson L4 — transcribed from curriculum/content/U02-L4-common-factors-from-prime-factorization.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const U02L4_GOAL =
   "I can find all the common factors of two numbers — and the greatest one — by comparing their prime factorizations.";
@@ -18,11 +19,29 @@ export const U02L4_TEACHING = {
     choices: [
       "4 is even and 18 is even too, so it should be",
       "4 = 2 × 2 needs two 2s, and 18's factorization has only one 2",
+      "Because 4 is a factor of 12 twice over, so it counts double",
     ],
     answer: "4 = 2 × 2 needs two 2s, and 18's factorization has only one 2",
   },
   paired: "Find the GCF of 10 and 15 using prime factorizations. → 10 = 2 × 5, 15 = 3 × 5; shared prime is 5, so GCF = 5",
   faded: "“20 = 2 × 2 × 5 and 30 = 2 × 3 × 5. Shared primes: 2 and 5. GCF = 2 × 5 = ___.” → 10",
+  visuals: {
+    workedExample: {
+      kind: "numberLine", min: 0, max: 18, step: 1,
+      points: [
+        { value: 1, label: "1 — in both" },
+        { value: 2, label: "2 — in both" },
+        { value: 3, label: "3 — in both" },
+        { value: 6, label: "6 — in both: the GCF", tone: "result" },
+      ],
+      caption: "12 = 2 × 2 × 3 and 18 = 2 × 3 × 3 share one 2 and one 3. The factors that land for BOTH numbers: 1, 2, 3, 6. The greatest shared landing is the GCF: 6.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "numberLine", min: 0, max: 15, step: 1,
+      points: [{ value: 1, label: "1 — in both" }, { value: 5, label: "5 — in both: ?", tone: "attention" }],
+      caption: "10 = 2 × 5 and 15 = 3 × 5 share exactly one prime: 5. The shared landings are 1 and the ringed one — the greatest of them is the GCF.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const U02L4_ITEMS: PracticeItem[] = [
@@ -35,6 +54,13 @@ export const U02L4_ITEMS: PracticeItem[] = [
       "8 = 2 × 2 × 2; 12 = 2 × 2 × 3. Shared: two 2s. Build factors from them: 2, and 2 × 2 = 4, plus 1.",
       "Common factors: 1, 2, 4.",
     ],
+    wrongFeedback:
+      "A common factor must divide BOTH numbers. From the shared primes — two 2s — build every product: 1, 2, and 2 × 2 = 4. (Anything with a 3 divides 12 but not 8.)",
+    visual: {
+      kind: "numberLine", min: 0, max: 12, step: 1,
+      points: [{ value: 1, label: "1 — in both" }, { value: 2, label: "2 — in both" }, { value: 4, label: "4 — in both" }],
+      caption: "8 = 2 × 2 × 2 and 12 = 2 × 2 × 3 share two 2s. Every factor built from the shared primes — 1, and the products of one or two shared 2s — lands for both numbers.",
+    },
   },
   {
     n: 2, type: "short",
@@ -46,6 +72,13 @@ export const U02L4_ITEMS: PracticeItem[] = [
       "Rainbow overlap check: factors of 15 are 1, 3, 5, 15; of 25 are 1, 5, 25. The overlap's biggest member?",
       "Shared prime is 5 alone → GCF = 5.",
     ],
+    wrongFeedback:
+      "The GCF is built from shared primes only: 15 = 3 × 5 and 25 = 5 × 5 share just the 5, so GCF = 5.",
+    visual: {
+      kind: "numberLine", min: 0, max: 25, step: 5,
+      points: [{ value: 1, label: "1 — in both" }, { value: 5, label: "5 — in both: ?", tone: "attention" }],
+      caption: "15 = 3 × 5 and 25 = 5 × 5 share the prime 5 only. The shared landings are 1 and the ringed one — the greatest shared landing is the GCF.",
+    },
   },
   {
     n: 3, type: "mc",
@@ -56,6 +89,8 @@ export const U02L4_ITEMS: PracticeItem[] = [
       "Shared: one 2 and one 3. Multiply them — and rule out 4 and 8, which need primes 18 doesn't have (4 needs two 2s; 8 needs three).",
       "GCF = 2 × 3 = 6.",
     ],
+    wrongFeedback:
+      "Count shared copies, not just shared types: 18 and 24 share one 2 and one 3, so GCF = 2 × 3 = 6. (4 needs two 2s and 8 needs three — 18 hasn't got them.)",
   },
   {
     n: 4, type: "mc",
@@ -66,6 +101,8 @@ export const U02L4_ITEMS: PracticeItem[] = [
       "10 = 2 × 5 and 14 = 2 × 7 share one 2 only; 9 has no 2s at all; 15 and 25 share 5. Only the first pair survives.",
       "12 = 2 × 2 × 3, 20 = 2 × 2 × 5 → shared 2 × 2 = 4. ✓",
     ],
+    wrongFeedback:
+      "Test each pair for two shared 2s: only 12 = 2 × 2 × 3 and 20 = 2 × 2 × 5 both carry two 2s, so their GCF is 2 × 2 = 4.",
   },
   {
     n: 5, type: "short",
@@ -77,6 +114,18 @@ export const U02L4_ITEMS: PracticeItem[] = [
       "Shared: one 2 (42 has only one) and one 7. The 3 in 42 and the second 2 in 28 are not shared.",
       "GCF = 2 × 7 = 14. Check: 28 ÷ 14 = 2, 42 ÷ 14 = 3. ✓",
     ],
+    wrongFeedback:
+      "Line up the factorizations and take only what appears in both, at the smaller count: one 2 and one 7 are shared. GCF = 2 × 7 = 14.",
+    visual: {
+      kind: "numberLine", min: 0, max: 42, step: 7,
+      points: [
+        { value: 1, label: "1 — in both" },
+        { value: 2, label: "2 — in both" },
+        { value: 7, label: "7 — in both" },
+        { value: 14, label: "14 — in both: ?", tone: "attention" },
+      ],
+      caption: "The factorizations are given: 28 = 2 × 2 × 7 and 42 = 2 × 3 × 7 share one 2 and one 7. Their products land for both numbers — the greatest shared landing is the GCF.",
+    },
   },
   {
     n: 6, type: "short",
@@ -88,17 +137,31 @@ export const U02L4_ITEMS: PracticeItem[] = [
       "Factorize: 18 = 2 × 3 × 3; 24 = 2 × 2 × 2 × 3. Circle the shared primes.",
       "GCF = 2 × 3 = 6 packs. Check: 18 ÷ 6 = 3 red per pack, 24 ÷ 6 = 4 blue per pack. ✓",
     ],
+    wrongFeedback:
+      "The pack count must divide 18 and 24 exactly, and be the greatest: GCF = 2 × 3 = 6 packs (3 red and 4 blue in each).",
+    visual: {
+      kind: "numberLine", min: 0, max: 24, step: 6,
+      points: [
+        { value: 1, label: "1 — in both" },
+        { value: 2, label: "2 — in both" },
+        { value: 3, label: "3 — in both" },
+        { value: 6, label: "6 — in both: ?", tone: "attention" },
+      ],
+      caption: "The number of packs must land for both 18 and 24: the shared landings are 1, 2, 3 and the ringed one. The greatest landing packs all the pens with none left over.",
+    },
   },
   {
     n: 7, type: "short",
-    question: "Two ribbons are 20 cm and 30 cm long. They are cut into pieces that are all the same length, with nothing left over. What is the longest possible piece?",
-    answer: "10 cm",
-    accept: ["10", "GCF = 10 cm"],
+    question: "Two ribbons are 24 cm and 36 cm long. They are cut into pieces that are all the same length, with nothing left over. What is the longest possible piece?",
+    answer: "12 cm",
+    accept: ["12", "GCF = 12 cm"],
     hints: [
-      "The piece length must be a common factor of 20 and 30 — and we want the greatest.",
-      "20 = 2 × 2 × 5; 30 = 2 × 3 × 5. Shared primes: 2 and 5.",
-      "GCF = 2 × 5 = 10 cm. Check: 20 ÷ 10 = 2 pieces, 30 ÷ 10 = 3 pieces.",
+      "The piece length must be a common factor of 24 and 36 — and we want the greatest.",
+      "24 = 2 × 2 × 2 × 3; 36 = 2 × 2 × 3 × 3. Shared primes: two 2s and one 3.",
+      "GCF = 2 × 2 × 3 = 12 cm. Check: 24 ÷ 12 = 2 pieces, 36 ÷ 12 = 3 pieces.",
     ],
+    wrongFeedback:
+      "The longest piece is the GCF of 24 and 36: the shared primes are two 2s and one 3, so GCF = 2 × 2 × 3 = 12 cm — 2 pieces from the 24 cm ribbon, 3 from the 36 cm ribbon.",
   },
   {
     n: 8, type: "short",
@@ -109,6 +172,18 @@ export const U02L4_ITEMS: PracticeItem[] = [
       "16 = 2 × 2 × 2 × 2; 24 = 2 × 2 × 2 × 3. Shared: three 2s. Build every product from up to three 2s, plus 1.",
       "1, 2, 2 × 2 = 4, 2 × 2 × 2 = 8. (The 3 in 24 is not shared, so nothing with a 3 qualifies.)",
     ],
+    wrongFeedback:
+      "Shared primes set the ceiling: 16 and 24 share three 2s, so the common factors are built from up to three 2s, plus 1: 1, 2, 4, 8.",
+    visual: {
+      kind: "numberLine", min: 0, max: 24, step: 4,
+      points: [
+        { value: 1, label: "1 — in both" },
+        { value: 2, label: "2 — in both" },
+        { value: 4, label: "4 — in both" },
+        { value: 8, label: "8 — in both" },
+      ],
+      caption: "16 is all 2s, and 24 has three 2s and a 3. The shared primes are three 2s — every product built from one, two or three of them, plus 1, lands for both numbers.",
+    },
   },
   {
     n: 9, type: "short", gate: true, gateLabel: "Gate — error analysis",
@@ -133,5 +208,19 @@ export const U02L4_ITEMS: PracticeItem[] = [
       "Factorize: 36 = 2 × 2 × 3 × 3; 48 = 2 × 2 × 2 × 2 × 3. Circle what's shared: two 2s and one 3.",
       "GCF = 2 × 2 × 3 = 12 teams. Check: 36 ÷ 12 = 3 boys per team, 48 ÷ 12 = 4 girls per team. ✓",
     ],
+    wrongFeedback:
+      "The team count must divide BOTH class numbers, and be the greatest that does. The shared prime copies give GCF = 2 x 2 x 3 = 12 teams (3 boys and 4 girls on each).",
+    visual: {
+      kind: "numberLine", min: 0, max: 48, step: 12,
+      points: [
+        { value: 1, label: "1 — in both" },
+        { value: 2, label: "2 — in both" },
+        { value: 3, label: "3 — in both" },
+        { value: 4, label: "4 — in both" },
+        { value: 6, label: "6 — in both" },
+        { value: 12, label: "12 — in both: ?", tone: "attention" },
+      ],
+      caption: "36 = 2 × 2 × 3 × 3 and 48 = 2 × 2 × 2 × 2 × 3 share two 2s and one 3. The shared landings are 1, 2, 3, 4, 6 and the ringed one — the greatest landing is the number of teams.",
+    },
   },
 ];

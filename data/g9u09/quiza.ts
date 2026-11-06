@@ -7,14 +7,14 @@ import type { PracticeItem } from "../u04";
 export const G9U09_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "One roll of a die. Let A = multiples of 2 and B = numbers greater than 3. List A ∩ B and A ∪ B.",
-    answer: "A ∩ B = {4, 6}; A ∪ B = {2, 4, 5, 6}", accept: ["{4, 6}; {2, 4, 5, 6}"],
+    question: "One roll of a die. Let A = odd numbers and B = multiples of 3. List A ∩ B and A ∪ B.",
+    answer: "A ∩ B = {3}; A ∪ B = {1, 3, 5, 6}", accept: ["{3}; {1, 3, 5, 6}"],
     hints: ["", "", ""],
   },
   {
     n: 2, type: "short",
     question: "One roll of a die. Let A = roll a 1 or a 2, and B = roll a 5 or a 6. Are A and B mutually exclusive? Justify your answer.",
-    answer: "Yes", accept: ["Yes - A = {1, 2} and B = {5, 6} share no outcome, A ∩ B = ∅, so they cannot occur together on one roll"],
+    answer: "Yes - A = {1, 2} and B = {5, 6} share no outcome, so A ∩ B = ∅", accept: ["Yes - A = {1, 2} and B = {5, 6} share no outcome, A ∩ B = ∅, so they cannot occur together on one roll"],
     hints: ["", "", ""],
   },
   {
@@ -51,7 +51,7 @@ export const G9U09_QUIZA_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "One roll of a die: A = odd = {1, 3, 5} and B = less than 4 = {1, 2, 3}. Sana writes: \"P(A or B) = P(A) + P(B) = 3/6 + 3/6 = 1.\" Find her error and give the correct probability.",
-    answer: "2/3", accept: ["Sana added the probabilities without repairing a double count. A and B overlap: A ∩ B = {1, 3}, so P(A ∩ B) = 2/6 was counted twice. Correct: P(A ∪ B) = 3/6 + 3/6 - 2/6 = 4/6 = 2/3.", "4/6 = 2/3", "4/6"],
+    answer: "2/3", accept: ["Sana added the probabilities without repairing a double count. A and B overlap: A ∩ B = {1, 3}, so P(A ∩ B) = 2/6 was counted twice. Correct: P(A ∪ B) = 3/6 + 3/6 - 2/6 = 4/6 = 2/3.", "4/6 = 2/3"],
     hints: ["", "", ""],
   },
   {
@@ -64,7 +64,7 @@ export const G9U09_QUIZA_ITEMS: PracticeItem[] = [
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "Given P(A) = 0.55, P(B) = 0.35 and P(A ∩ B) = 0.15: (a) find P(A ∪ B); (b) find P((A ∪ B)^c); (c) are A and B mutually exclusive? How do you know?",
-    answer: "(a) 0.75 (b) 0.25 (c) No", accept: ["(a) 0.75. (b) 0.25. (c) No: P(A ∩ B) = 0.15 ≠ 0, so the events can occur together; mutually exclusive events have an empty intersection."],
+    answer: "(a) 0.75 (b) 0.25 (c) No - P(A ∩ B) = 0.15 ≠ 0", accept: ["0.75; 0.25; No", "(a) 0.75 (b) 0.25 (c) No - P(A ∩ B) = 0.15 ≠ 0"],
     hints: ["", "", ""],
   },
 ];

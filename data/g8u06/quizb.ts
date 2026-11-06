@@ -25,7 +25,7 @@ export const G8U06_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 4, type: "short",
-    question: "Is -5 a solution of x + 8 < 3? Show the substitution.",
+    question: "Is -5 a solution of x + 8 < 3?",
     answer: "No", accept: ["No - -5 + 8 = 3, and 3 < 3 is false"],
     hints: ["", "", ""],
   },
@@ -50,8 +50,8 @@ export const G8U06_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Omar models x ≥ 5 with an open dot at 5, explaining: \"5 is where the solutions start, and starting points are open.\" Find Omar's mistake and describe the correct model.",
-    answer: "Closed dot at 5, shading to the right", accept: ["The dot must be CLOSED. x ≥ 5 is non-strict and 5 is itself a solution (5 ≥ 5 is true); \"where the solutions start\" does not decide the dot - inclusion does. Correct model: closed dot at 5, shading to the right.", "The dot must be closed because 5 is a solution"],
+      "Sana says: \"5 is a solution of x - 3 > 2, because 5 - 3 = 2, and 2 is basically greater than 2.\" Find Sana's mistake and give the correct verdict.",
+    answer: "5 is NOT a solution", accept: ["Sana's arithmetic is right but her comparison is wrong. 2 > 2 is FALSE - a number is never greater than itself, and \"basically greater\" is not a relation. 5 is NOT a solution of x - 3 > 2.", "5 is not a solution because 2 > 2 is false"],
     hints: ["", "", ""],
   },
   {

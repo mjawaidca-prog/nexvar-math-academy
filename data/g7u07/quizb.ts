@@ -43,8 +43,8 @@ export const G7U07_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 7, type: "short",
-    question: "A circular hoop's circumference is 94.2 cm. What is its diameter? (Use π ≈ 3.14.)",
-    answer: "30 cm", accept: ["30"],
+    question: "A parallelogram has base 9 cm, perpendicular height 5 cm, and a slanted side of 6 cm. Find its area.",
+    answer: "45 cm2", accept: ["45 cm²", "45", "45 square cm"],
     hints: ["", "", ""],
   },
   {
@@ -54,18 +54,18 @@ export const G7U07_QUIZB_ITEMS: PracticeItem[] = [
     hints: ["", "", ""],
   },
   {
-    n: 9, type: "short", gate: true, gateLabel: "Gate - circle area",
+    n: 9, type: "short",
     question: "A circular tray has diameter 10 cm. Find its area. (Use π ≈ 3.14.)",
     answer: "78.5 cm2", accept: ["78.5 cm²", "78.5", "78.5 square cm"],
     hints: ["", "", ""],
   },
   {
-    n: 10, type: "short",
+    n: 10, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Sue's problem: \"Find the area of a circle with radius 5 cm.\" Sue writes: A = 3.14 x 5 x 2 = 31.4 cm2. Find Sue's mistake and write the correct area.",
+      "Tara's problem: \"Find the circumference of a circle with radius 6 cm.\" Tara writes: C = 3.14 x 6 = 18.84 cm. Find Tara's mistake and write the correct circumference.",
     answer:
-      "Sue multiplied the radius by 2 instead of squaring it - the doubling move belongs to circumference. Correct: A = 3.14 x (5 x 5) = 78.5 cm2.",
-    accept: ["78.5 cm2", "78.5 cm²", "78.5"],
+      "Tara used π x r - the radius where the diameter belongs. Correct: C = 2 x 3.14 x 6 = 37.68 cm.",
+    accept: ["37.68 cm", "37.68"],
     hints: ["", "", ""],
   },
 ];

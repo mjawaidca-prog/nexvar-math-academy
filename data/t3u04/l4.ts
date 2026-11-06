@@ -1,5 +1,6 @@
 // Lesson T3U04 L4 - transcribed from curriculum/content/T3U04-area-surface-area.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const T3U04L4_GOAL =
   "I can find the surface area of a right cylinder and a right cone from their formulas - every face accounted for - and review the surface area of prisms by adding face areas. I know which faces a real job actually exposes.";
@@ -19,12 +20,36 @@ export const T3U04L4_TEACHING = {
     choices: [
       "One term covers the two circular ends; the other covers the wrapped-around side",
       "One term is for metric and one for imperial",
+      "Because one term is for the top face and one for the bottom face only",
     ],
     answer: "One term covers the two circular ends; the other covers the wrapped-around side",
   },
   paired: "Closed cylinder, r = 3 cm, h = 10 cm. -> 244.92 cm² (ends 2 x 3.14 x 9 = 56.52; side 2 x 3.14 x 3 x 10 = 188.4)",
   faded:
     "\"Cylinder, r = 4 cm, h = 9 cm: ends 2πr² = ___ cm²; side 2πrh = ___ cm²; SA = ___ cm².\" -> 100.48; 226.08; 326.56 cm²",
+  visuals: {
+    workedExample: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "rectangle",
+          w: 31.4,
+          h: 12,
+          sideLabels: ["31.4 cm", "12 cm", "31.4 cm", "12 cm"],
+          label: "the can's label, unrolled (the lateral surface)",
+          areaLabel: "376.8 cm²"
+        }
+      ],
+      caption: "The can unrolled: its side is this rectangle — length 31.4 cm, exactly one trip around the base (2 × 3.14 × 5), by the height, 12 cm — area 376.8 cm². The net's other pieces are the two circular ends, radius 5 cm, 157 cm² together. Surface area: 157 + 376.8 = 533.8 cm². (The ends are not drawn in this slot; the rectangle is the piece being read.)"
+    } satisfies VisualSpec,
+    paired: {
+      kind: "circle",
+      radius: {
+        label: "r = 3 cm"
+      },
+      caption: "One circular end of the paired cylinder: radius 3 cm. A closed cylinder has two ends exactly like this one (56.52 cm² together), plus the unrolled side — a rectangle 18.84 cm long (one trip around) by 10 cm — for a surface area of 244.92 cm²."
+    } satisfies VisualSpec,
+  },
 };
 
 export const T3U04L4_ITEMS: PracticeItem[] = [
@@ -39,6 +64,13 @@ export const T3U04L4_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "A CLOSED cylinder has two circular ends. The formula's first term, 2πr², is those ends - leaving it out under-covers the can.",
+    visual: {
+      kind: "circle",
+      radius: {
+        label: "r = 7 cm"
+      },
+      caption: "One circular end of the closed cylinder: radius 7 cm. The full census is two circles exactly like this one, plus the unrolled lateral rectangle of height 10 cm. The surface area is not labelled — price every piece."
+    },
   },
   {
     n: 2, type: "short",
@@ -51,6 +83,19 @@ export const T3U04L4_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "That is the label only. Add the two ends: 2 x 3.14 x 2² = 25.12.",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "rectangle",
+          w: 12.56,
+          h: 5,
+          sideLabels: ["12.56 m", "5 m", "12.56 m", "5 m"],
+          label: "the lateral surface, unrolled"
+        }
+      ],
+      caption: "The closed cylinder's side, unrolled: a rectangle whose length, 12.56 m, is one trip around the base of radius 2 m, and whose width is the height, 5 m. The census also holds two circular ends of radius 2 m — the surface area is not labelled."
+    },
   },
   {
     n: 3, type: "short",
@@ -63,6 +108,13 @@ export const T3U04L4_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "That is only the base circle. A cone's surface includes the sloped side, πrs - usually the bigger part.",
+    visual: {
+      kind: "circle",
+      radius: {
+        label: "r = 4 cm"
+      },
+      caption: "The cone's base: a circle of radius 4 cm. The cone's other piece is its sloped side, measured with the slant height, 9 cm — that sector piece cannot be drawn by any built kind (see §(c), F-G3). The surface area is not labelled."
+    },
   },
   {
     n: 4, type: "short",
@@ -75,6 +127,20 @@ export const T3U04L4_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "The job defines the surface: label = lateral only. Adding the ends (100.48) prices paper that will never be printed. Read which faces the problem exposes.",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "rectangle",
+          w: 25.12,
+          h: 11,
+          sideLabels: ["25.12 cm", "11 cm", "25.12 cm", "11 cm"],
+          label: "the label, unrolled",
+          areaLabel: "?"
+        }
+      ],
+      caption: "The label IS the lateral surface, unrolled: a rectangle whose length, 25.12 cm, is one full trip around the can of radius 4 cm, and whose width is the can's height, 11 cm. Its area — the ? — is the whole job: no circles belong in this census."
+    },
   },
   {
     n: 5, type: "short",
@@ -87,6 +153,13 @@ export const T3U04L4_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Open-top means ONE circle, not two: the full formula's 2πr² becomes πr². The net of this solid has one circle and one rectangle.",
+    visual: {
+      kind: "circle",
+      radius: {
+        label: "r = 6 cm"
+      },
+      caption: "The one and only base of the open-top bin: a circle of radius 6 cm. 'Open-top' removes the second circle from the census — what remains is this base plus the unrolled lateral rectangle of height 15 cm. The surface area is not labelled."
+    },
   },
   {
     n: 6, type: "short",
@@ -99,6 +172,34 @@ export const T3U04L4_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "You added only the three rectangles. The two triangular ENDS are faces too: 2 x (1/2 x 6 x 4) = 24. Count faces on the net: five.",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "isoscelesTriangle",
+          sideLabels: ["5 cm", "6 cm", "5 cm"],
+          label: "triangular end — there are 2",
+          dashedHeight: {
+            label: "4 cm"
+          }
+        },
+        {
+          preset: "rectangle",
+          w: 10,
+          h: 6,
+          sideLabels: ["10 cm", "6 cm", "10 cm", "6 cm"],
+          label: "rectangle on the 6 cm edge"
+        },
+        {
+          preset: "rectangle",
+          w: 10,
+          h: 5,
+          sideLabels: ["10 cm", "5 cm", "10 cm", "5 cm"],
+          label: "rectangle on a 5 cm edge — there are 2"
+        }
+      ],
+      caption: "The prism's census, drawn as separate faces: two triangular ends (base 6 cm, dashed height 4 cm) and three rectangles, each 10 cm long — the prism's length — and as wide as one triangle edge (6, 5, 5). The surface area is not labelled; count all five faces."
+    },
   },
   {
     n: 7, type: "short",
@@ -111,20 +212,41 @@ export const T3U04L4_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Side only. The base circle (πr² = 314) is a face of the solid - include it.",
+    visual: {
+      kind: "circle",
+      radius: {
+        label: "r = 10 cm"
+      },
+      caption: "The cone's base: a circle of radius 10 cm. The cone's other piece is its sloped side, measured with the slant height, 15 cm — that sector piece cannot be drawn by any built kind (see §(c), F-G3). The surface area is not labelled."
+    },
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Dana finds the surface area of a closed cylinder (r = 5 cm, h = 8 cm): \"SA = 2 x 3.14 x 5 x 8 = 251.2 cm².\" Find the error and the correct surface area.",
-    answer: "Dana computed only the lateral surface and stopped. The two circular ends add 2πr² = 157 cm². Correct SA = 251.2 + 157 = 408.2 cm2.",
-    accept: ["408.2 cm2", "408.2 cm²"],
+    answer: "408.2 cm2",
+    accept: ["408.2 cm2", "408.2 cm²", "Dana computed only the lateral surface and stopped. The two circular ends add 2πr² = 157 cm². Correct SA = 251.2 + 157 = 408.2 cm2."],
     hints: [
       "Dana's computation used which term of SA = 2πr² + 2πrh - and which term is absent?",
       "The absent term is the two ends. Compute it for r = 5 and add.",
       "Set it up: missing = 2 x 3.14 x 25 = ?; correct SA = 251.2 + ? = ? cm² - and write the error in one sentence.",
     ],
     wrongFeedback:
-      "The gate is the diagnosis: one term of a two-term formula was used. If you cannot say WHICH faces are missing, the same omission returns on the cone items.",
+      "Dana's 251.2 cm² is only the wrapped-around side (2πrh). A CLOSED cylinder also has two circular ends: 2πr² = 157 cm². Total: 251.2 + 157 = 408.2 cm².",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "rectangle",
+          w: 31.4,
+          h: 8,
+          sideLabels: ["31.4 cm", "8 cm", "31.4 cm", "8 cm"],
+          label: "Dana's piece: the lateral surface, unrolled",
+          areaLabel: "251.2 cm²"
+        }
+      ],
+      caption: "Dana's piece — and this piece of her work is right: the unrolled side, 31.4 cm (one trip around the base of radius 5 cm) by 8 cm, area 251.2 cm². But a closed cylinder's census has two more pieces her sum never included: the two circular ends. Name them, price them, add them."
+    },
   },
   {
     n: 9, type: "short",
@@ -137,18 +259,38 @@ export const T3U04L4_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Exposed means touchable by weather: the cone's base sits ON the cylinder - it is inside the building, not a surface to paint. Choose faces by the job, not by the formula's default.",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "rectangle",
+          w: 18.84,
+          h: 9,
+          sideLabels: ["18.84 m", "9 m", "18.84 m", "9 m"],
+          label: "the silo wall, unrolled"
+        }
+      ],
+      caption: "The silo's wall, unrolled: a rectangle whose length, 18.84 m, is one trip around the base of radius 3 m, and whose width is the wall height, 9 m. The second exposed piece — the cone roof's sloped side, radius 3 m and slant height 5 m — cannot be drawn by any built kind (see §(c), F-G3). No bases or floors are painted: only exposed surfaces count."
+    },
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "Find the surface area of a closed cylinder with radius 9 cm and height 14 cm. Show both terms separately before adding.",
-    answer: "1,299.96 cm2", accept: ["1299.96 cm2", "1,299.96 cm²"],
+      "Find the surface area of a closed cylinder with radius 9 cm and height 14 cm.",
+    answer: "1,299.96 cm2", accept: ["1299.96 cm2", "1,299.96 cm²", "1299.96"],
     hints: [
-      "The task demands both terms shown separately - compute the ends first.",
+      "Compute the ends first, then the side.",
       "Ends: 2πr² with r = 9 (r² = 81). Side: 2πrh.",
       "Set it up: ends = ?; side = ?; SA = ? + ? = ? cm² - check the side is NOT your final answer.",
     ],
     wrongFeedback:
       "That is the side alone - Dana's error from Q8, repeated at gate level. The ends of a fat cylinder are large: 2πr² with r = 9 is over 500 cm². Never submit a one-term cylinder.",
+    visual: {
+      kind: "circle",
+      radius: {
+        label: "r = 9 cm"
+      },
+      caption: "One circular end of the closed cylinder: radius 9 cm. The census is two circles exactly like this one, plus the unrolled lateral rectangle of height 14 cm. Show both terms separately before adding — the surface area is not labelled."
+    },
   },
 ];

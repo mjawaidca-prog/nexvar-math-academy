@@ -55,8 +55,8 @@ export const U03_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 9, type: "short", gate: true, gateLabel: "Gate - division with decimal remainder",
-    question: "Divide, writing the remainder as a decimal: 83 / 5 = ___",
-    answer: "16.6",
+    question: "Divide, writing the remainder as a decimal: 87 / 5 = ___",
+    answer: "17.4",
     hints: ["", "", ""],
   },
   {

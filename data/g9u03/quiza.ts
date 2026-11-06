@@ -31,8 +31,8 @@ export const G9U03_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 5, type: "short",
-    question: "Expand (x + 4)(x - 3).",
-    answer: "x^2 + x - 12",
+    question: "Expand (x + 5)(x - 3).",
+    answer: "x^2 + 2x - 15",
     hints: ["", "", ""],
   },
   {
@@ -51,7 +51,7 @@ export const G9U03_QUIZA_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Ren expands (x + 2)^2 and writes x^2 + 4. Find Ren's mistake and give the correct expansion.",
-    answer: "Ren squared each term separately and deleted the middle term. (x + 2)^2 = (x + 2)(x + 2) has four cells: x^2, 2x, 2x, 4. Correct expansion: x^2 + 4x + 4.",
+    answer: "x^2 + 4x + 4",
     accept: ["x^2 + 4x + 4"],
     hints: ["", "", ""],
   },
@@ -63,9 +63,9 @@ export const G9U03_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
-    question: "Factor x^2 + 2x - 35 completely, and justify your factorization by expanding it.",
-    answer: "(x + 7)(x - 5). Justification by expansion: (x + 7)(x - 5) = x^2 - 5x + 7x - 35 = x^2 + 2x - 35 - the original is recovered.",
-    accept: ["(x + 7)(x - 5)", "(x - 5)(x + 7)"],
+    question: "Factor x^2 + 2x - 35 completely.",
+    answer: "(x + 7)(x - 5)",
+    accept: ["(x - 5)(x + 7)", "(x + 7)(x - 5)"],
     hints: ["", "", ""],
   },
 ];

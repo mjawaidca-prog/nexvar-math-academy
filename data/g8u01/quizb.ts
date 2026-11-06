@@ -51,7 +51,7 @@ export const G8U01_QUIZB_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Lena evaluates 1/4 + 3/4 / 2 by adding first: (1/4 + 3/4) / 2 = 1 / 2 = 1/2. Find Lena's mistake and write the correct value.",
-    answer: "5/8", accept: ["Lena added before dividing - division comes first. Correct: 3/4 / 2 = 3/8, then 1/4 + 3/8 = 2/8 + 3/8 = 5/8."],
+    answer: "5/8 (division before addition)", accept: ["Lena added before dividing - division comes first. Correct: 3/4 / 2 = 3/8, then 1/4 + 3/8 = 2/8 + 3/8 = 5/8."],
     hints: ["", "", ""],
   },
   {

@@ -1,8 +1,9 @@
 // Lesson G8U07 L2 - transcribed from curriculum/content/G8U07-similarity.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G8U07L2_GOAL =
-  "I can move between the linear scale factor and the area scale factor in both directions - squaring to get from lengths to areas, and taking the square root to get back - and I can find areas and corresponding lengths for similar figures.";
+  "I can turn a length scale factor into an area scale factor by squaring, and go back with a square root.";
 
 export const G8U07L2_VOCAB = [
   { term: "Linear scale factor", def: "the Lesson L1 scale factor k: it multiplies LENGTHS." },
@@ -17,13 +18,24 @@ export const G8U07L2_TEACHING = {
     prompt: "The area multiplier is k^2, not 2k, because...",
     choices: [
       "Area is length x length, and both lengths are multiplied by k, giving k x k = k^2",
-      "Areas are always bigger than lengths",
+      "The scale factor is applied twice because there are two sides to multiply together, so you double it: 2k",
     ],
     answer: "Area is length x length, and both lengths are multiplied by k, giving k x k = k^2",
   },
   paired: "With k = 3, an original area of 5 cm2 becomes what? -> Area scale factor 3^2 = 9; 5 x 9 = 45 cm2.",
   faded:
     "\"A reduction has k = 1/2. Area scale factor = (1/2)^2 = ______. An original area of 48 cm2 becomes 48 x ______ = ______ cm2.\" -> 1/4; 1/4; 12 cm2",
+  visuals: {
+    workedExample: {
+      kind: "polygons",
+      sharedScale: true,
+      shapes: [
+        { preset: "square", w: 3, h: 3, sideLabels: ["3 cm", null, null, null], areaLabel: "9 cm²", label: "original" },
+        { preset: "square", w: 6, h: 6, sideLabels: ["6 cm", null, null, null], areaLabel: "36 cm²", label: "enlarged, k = 2" },
+      ],
+      caption: "Lengths took k = 2 — but covering takes k²: the area multiplied by 4, not by 2. Area is built from two lengths, and each one took the factor.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G8U07L2_ITEMS: PracticeItem[] = [
@@ -126,7 +138,7 @@ export const G8U07L2_ITEMS: PracticeItem[] = [
   },
   {
     n: 9, type: "short",
-    question: "A model village square has area 45 cm2 on a model built with linear scale factor 1/50 (model / real). Find the area of the real village square, in cm2 and then in m2.",
+    question: "A model village square has area 45 cm2 on a model built with linear scale factor 1/50 (model / real). Find the area of the real village square, in cm2 and then in m2. (1 m2 = 10,000 cm2)",
     answer: "112,500 cm2 = 11.25 m2", accept: ["112500 cm2 = 11.25 m2", "Area scale factor (model / real) = (1/50)^2 = 1/2500, so the real area is 45 x 2500 = 112,500 cm2 = 11.25 m2"],
     hints: [
       "Square the length factor: (1/50)^2 = 1/2500 - the model's area is 1/2500 of the real one.",
@@ -141,6 +153,20 @@ export const G8U07L2_ITEMS: PracticeItem[] = [
     question:
       "Two similar triangles have areas 15 cm2 (small) and 60 cm2 (large). A side of the small triangle is 7 cm. Find the corresponding side of the large triangle.",
     answer: "14 cm", accept: ["Area scale factor = 60 / 15 = 4; linear scale factor = sqrt(4) = 2; corresponding side = 7 x 2 = 14 cm"],
+    visual: {
+      kind: "triangle",
+      angles: [50, 60, 70],
+      sideLabels: ["7 cm", null, null],
+      areaLabel: "15 cm²",
+      label: "small triangle",
+      second: {
+        angles: [50, 60, 70],
+        sideLabels: ["?", null, null],
+        areaLabel: "60 cm²",
+        label: "large triangle",
+      },
+      caption: "Areas 15 → 60 is a factor of 4 — that is k². Lengths took only k, so the 7 cm side's partner is waiting to be found.",
+    },
     hints: [
       "What do the areas give you directly? 60 / 15 = ?",
       "Undo the square to get the linear factor: sqrt(4) = 2.",

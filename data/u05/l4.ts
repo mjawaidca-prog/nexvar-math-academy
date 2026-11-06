@@ -1,5 +1,6 @@
 // Lesson U05 L4 - transcribed from curriculum/content/U05-L4-rates-and-unit-rates.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const U05L4_GOAL =
   "I can tell a rate from a ratio, and find a unit rate by scaling the second quantity down to 1 - then use unit rates to compare two rates fairly.";
@@ -12,30 +13,79 @@ export const U05L4_VOCAB = [
 
 export const U05L4_TEACHING = {
   workedExample:
-    "A car travels 240 km in 4 hours, at a steady speed. Step 1: This is a rate: two different units, kilometres and hours. Write it as a ratio table: km 240, hours 4. Step 2: A unit rate has 1 as the second quantity. Scale both terms down by 4 (4 -> 1): 240 / 4 = 60. Step 3: The unit rate is 60 km per hour (60 km/h). On the double number line, hours 0, 1, 2, 3, 4 align with km 0, 60, 120, 180, 240 - the unit rate is the mark above 1 hour. Finding a unit rate is just scaling a ratio down until the second term is 1 - the same skill as L2, with units attached.",
+    "A car travels 240 km in 4 hours, at a steady speed. Step 1: This is a rate: two different units, kilometres and hours. Write it as a ratio table: km 240, hours 4. Step 2: A unit rate has 1 as the second quantity. Scale both terms down by 4 (4 -> 1): 240 / 4 = 60. Step 3: The unit rate is 60 km per hour (60 km/h). Finding a unit rate is just scaling a ratio down until the second term is 1 - the same skill as L2, with units attached. Worked example 2 - comparing fairly: Tap A fills 36 L in 4 minutes. Tap B fills 30 L in 3 minutes. Which tap is faster? The totals cannot be compared - the times differ. Unit rates first: A: 36 / 4 = 9 L per minute. B: 30 / 3 = 10 L per minute. Tap B is faster, even though Tap A delivered more water in total. Comparing unit rates is comparing 'per 1' - that is what makes the comparison fair.",
   selfExplanation: {
     prompt: "A unit rate always has which number as its second quantity?",
     choices: [
       "1",
       "100",
+      "The first quantity is always 1",
     ],
     answer: "1",
   },
   paired: "A cyclist rides 100 km in 2 hours. Find the unit rate -> 50 km per hour",
   faded:
     "\"$12 for 4 kg of rice is $___ per kg\" -> $3",
+  visuals: {
+    workedExample: {
+      kind: "doubleLine",
+      top: {
+        label: "hours", max: 4,
+        marks: [
+          { value: 0, text: "0" },
+          { value: 1, text: "1", emphasis: true },
+          { value: 2, text: "2" },
+          { value: 3, text: "3" },
+          { value: 4, text: "4" },
+        ],
+      },
+      bottom: {
+        label: "km", max: 240,
+        marks: [
+          { value: 0, text: "0" },
+          { value: 60, text: "60", emphasis: true },
+          { value: 120, text: "120" },
+          { value: 180, text: "180" },
+          { value: 240, text: "240" },
+        ],
+      },
+      caption: "The ringed pair is the unit rate: above 1 hour sits 60 km. The car travels 60 km per hour.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "doubleLine",
+      top: {
+        label: "hours", max: 2,
+        marks: [
+          { value: 0, text: "0" },
+          { value: 1, text: "1", emphasis: true },
+          { value: 2, text: "2" },
+        ],
+      },
+      bottom: {
+        label: "km", max: 100,
+        marks: [
+          { value: 0, text: "0" },
+          { value: 50, text: "50", emphasis: true },
+          { value: 100, text: "100" },
+        ],
+      },
+      caption: "Above 1 hour: 50 km. Unit rate 50 km per hour.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const U05L4_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "A bus travels 180 km in 3 hours at a steady speed. Find its unit rate in km per hour.",
-    answer: "60 km per hour", accept: ["60 km/h", "60"],
+    question: "A bus travels 150 km in 3 hours at a steady speed. Find its unit rate in km per hour.",
+    answer: "50 km per hour", accept: ["50 km/h", "50"],
     hints: [
       "A unit rate needs the hours scaled down to what number?",
-      "On the double number line, divide both terms by 3: hours 3 -> 1, km 180 -> ?",
-      "180 / 3 = 60, so 60 km per hour.",
+      "Divide both terms by 3: hours 3 -> 1, km 150 -> ?",
+      "150 / 3 = 50, so 50 km per hour.",
     ],
+    wrongFeedback:
+      "Scale the hours down to 1: divide both terms by 3. 150 / 3 = 50, so the unit rate is 50 km per hour. A unit rate always says what happens in ONE hour.",
   },
   {
     n: 2, type: "short",
@@ -46,6 +96,8 @@ export const U05L4_ITEMS: PracticeItem[] = [
       "Scale 5 notebooks down to 1 by dividing both terms by 5.",
       "15 / 5 = 3, so $3 per notebook.",
     ],
+    wrongFeedback:
+      "The notebooks are what must become 1: divide both terms by 5. $15 / 5 = $3, so the unit rate is $3 per notebook. Dividing the other way prices a fraction of one notebook, not one notebook.",
   },
   {
     n: 3, type: "mc",
@@ -57,7 +109,7 @@ export const U05L4_ITEMS: PracticeItem[] = [
       "24 / 6 = 4 laps per minute.",
     ],
     wrongFeedback:
-      "The unit rate is named 'km per hour' - kilometres first, hours second, and the hours are what scale down to 1. Here: laps first, minutes second, scaled down to 1 minute: 24 / 6 = 4 laps per minute.",
+      "The unit rate is named 'laps per minute' - laps first, minutes second, and the minutes are what scale down to 1. If you divided the other way (6 / 24) you found minutes per lap, not laps per minute. Here: 24 / 6 = 4 laps per minute.",
   },
   {
     n: 4, type: "short",
@@ -68,16 +120,20 @@ export const U05L4_ITEMS: PracticeItem[] = [
       "Divide both terms by 8.",
       "400 / 8 = 50 words per minute.",
     ],
+    wrongFeedback:
+      "The minutes become 1 by dividing both terms by 8: 400 / 8 = 50 words per minute. Both terms always divide together - the first quantity scales down alongside the second.",
   },
   {
     n: 5, type: "short",
-    question: "A printer prints 96 pages in 4 minutes. How many pages does it print per minute?",
-    answer: "24 pages per minute", accept: ["24"],
+    question: "A car travels at a unit rate of 45 km per hour. How far does it travel in 3 hours at this rate?",
+    answer: "135 km", accept: ["135"],
     hints: [
-      "'Per minute' means the second quantity is 1 - set up the rate 96 pages : 4 minutes.",
-      "Scale down by 4 on the double number line.",
-      "96 / 4 = 24 pages per minute.",
+      "A unit rate tells you the distance for 1 hour. What does scaling UP from 1 hour look like?",
+      "Scale the ratio 45 km : 1 h by 3 - the L2 move, run forwards.",
+      "45 x 3 = 135 km.",
     ],
+    wrongFeedback:
+      "Run the unit rate forwards: 45 km for EACH of the 3 hours is 45 x 3 = 135 km. Dividing here would shrink the answer below one hour's travel - the wrong direction.",
   },
   {
     n: 6, type: "short",
@@ -88,6 +144,8 @@ export const U05L4_ITEMS: PracticeItem[] = [
       "45 : 5, divide both by 5.",
       "45 / 5 = 9 L per minute.",
     ],
+    wrongFeedback:
+      "The minutes become 1 by dividing both terms by 5: 45 / 5 = 9 L per minute. Keep the units attached - the answer is a rate, not a bare count.",
   },
   {
     n: 7, type: "mc",
@@ -99,7 +157,7 @@ export const U05L4_ITEMS: PracticeItem[] = [
       "Only one choice has second quantity 1: 20 km per hour.",
     ],
     wrongFeedback:
-      "60 km in 2 hours is a rate, but not a UNIT rate - the second quantity must be exactly 1.",
+      "A unit rate's second quantity must be exactly 1. Check each choice: '$5 per 2 kg' has second quantity 2; '3 scarves for $9' never reaches 1; '100 m in 4 seconds' has second quantity 4. Only '20 km per hour' - per 1 hour - is a unit rate.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
@@ -124,7 +182,7 @@ export const U05L4_ITEMS: PracticeItem[] = [
       "Sam 30 pages/h, Ali 45 pages/h - Ali is faster.",
     ],
     wrongFeedback:
-      "84 L sounds like more than 65 L, but the times are different too. Unit rates put both on 'per 1' footing first - only then is the comparison fair. Sam reads 30 pages per hour; Ali reads 45.",
+      "60 pages sounds like more than 45 pages, but the times are different too - Sam took 2 hours, Ali took 1. Unit rates put both on 'per 1 hour' footing first: Sam reads 30 pages per hour; Ali reads 45 pages per hour. Ali reads faster.",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - comparing unit rates",

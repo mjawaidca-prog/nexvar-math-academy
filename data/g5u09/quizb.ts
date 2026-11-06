@@ -7,8 +7,8 @@ import type { PracticeItem } from "../u04";
 export const G5U09_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "mc",
-    question: "How many lines of symmetry does a regular pentagon have?",
-    choices: ["5", "4", "10", "1"], answer: "5",
+    question: "A regular polygon has 11 equal sides and 11 equal angles. How many lines of symmetry does it have?",
+    choices: ["11", "5", "22", "1"], answer: "11",
     hints: ["", "", ""],
   },
   {
@@ -50,8 +50,8 @@ export const G5U09_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Ben says: \"A square has only 2 lines of symmetry - the vertical and horizontal ones - because the diagonals just cut it into triangles.\" Find Ben's mistake and state the correct number.",
-    answer: "A square has 4 lines of symmetry", accept: ["Ben's mistake is dismissing the diagonals without testing them - folding a square on either diagonal makes the halves match exactly, so the diagonals ARE lines of symmetry. A square has 4 lines of symmetry, not 2.", "4"],
+      "Maya says: \"A circle has exactly 2 lines of symmetry - the vertical line and the horizontal line through its centre.\" Find Maya's mistake.",
+    answer: "A circle has infinitely many lines of symmetry", accept: ["The two named lines are only examples. ANY line through the circle's centre passes the fold test, so a circle has infinitely many lines of symmetry, not exactly 2.", "Infinitely many - any line through the centre works"],
     hints: ["", "", ""],
   },
   {

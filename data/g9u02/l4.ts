@@ -19,6 +19,7 @@ export const G9U02L4_TEACHING = {
     choices: [
       "Because the coefficient 45 breaks the rule 1 ≤ a < 10; the same value must be written 4.5 × 10⁵",
       "Because the exponent must be negative",
+      "Because scientific notation allows any coefficient as long as the power of 10 is right",
     ],
     answer: "Because the coefficient 45 breaks the rule 1 ≤ a < 10; the same value must be written 4.5 × 10⁵",
   },
@@ -30,15 +31,15 @@ export const G9U02L4_TEACHING = {
 export const G9U02L4_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "Write 38,000 in scientific notation.",
-    answer: "3.8 × 10⁴", accept: ["3.8 x 10^4", "3.8 × 10^4"],
+    question: "Write 52,000 in scientific notation.",
+    answer: "5.2 × 10⁴", accept: ["5.2 x 10^4", "5.2 × 10^4"],
     hints: [
       "Where must the decimal point sit so the coefficient is between 1 and 10?",
-      "3.8 - now what power of 10 rebuilds 38,000 from 3.8?",
-      "3.8 × 10,000 = 3.8 × 10⁴.",
+      "5.2 - now what power of 10 rebuilds 52,000 from 5.2?",
+      "5.2 × 10,000 = 5.2 × 10⁴.",
     ],
     wrongFeedback:
-      "Coefficient first: 3.8 (in [1, 10)). Then count: 38,000 = 3.8 × 10,000, and 10,000 = 10⁴.",
+      "Coefficient first: 5.2 (in [1, 10)). Then count: 52,000 = 5.2 × 10,000, and 10,000 = 10⁴.",
   },
   {
     n: 2, type: "short",
@@ -62,7 +63,7 @@ export const G9U02L4_ITEMS: PracticeItem[] = [
       "One option survives both tests.",
     ],
     wrongFeedback:
-      "A and D have the right VALUE but break the coefficient rule (45 ≥ 10; 0.45 < 1). C has the wrong sign - this number is far below 1. Only B obeys 1 ≤ a < 10 with a negative exponent.",
+      "B is the only option with a coefficient in [1, 10) AND the right value. A breaks the coefficient rule and also misses the value: 45 × 10⁻⁷ = 4.5 × 10⁻⁶. D has the right value but 0.45 < 1 breaks the rule. C has the wrong sign - this number is far below 1.",
   },
   {
     n: 4, type: "short",
@@ -115,15 +116,15 @@ export const G9U02L4_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Kai writes 45 × 10⁴ and labels it \"scientific notation for 450,000.\" Find Kai's mistake and write 450,000 correctly in scientific notation.",
-    answer: "Mistake: the coefficient 45 violates 1 ≤ a < 10. The value is right, the form is not. Correct: 4.5 × 10⁵", accept: ["4.5 × 10⁵", "4.5 x 10^5"],
+      "Kai writes 67 × 10³ and labels it \"scientific notation for 67,000.\" Find Kai's mistake and write 67,000 correctly in scientific notation.",
+    answer: "6.7 × 10⁴", accept: ["6.7 x 10^4", "6.7 × 10⁴", "Mistake: the coefficient 67 violates 1 ≤ a < 10. The value is right, the form is not. Correct: 6.7 × 10⁴"],
     hints: [
-      "State the coefficient rule out loud and test 45 against it.",
+      "State the coefficient rule out loud and test 67 against it.",
       "Slide Kai's point one place left; what must the exponent do to preserve the value?",
-      "4.5 with exponent 5: 4.5 × 10⁵ = 450,000.",
+      "6.7 with exponent 4: 6.7 × 10⁴ = 67,000.",
     ],
     wrongFeedback:
-      "Scientific notation is a FORM with a rule, not just 'digits times a power of 10.' Slide the point one more place: 45 -> 4.5, and the exponent grows by 1 to keep the value: 10⁴ -> 10⁵.",
+      "Scientific notation is a FORM with a rule, not just 'digits times a power of 10.' Slide the point one more place: 67 -> 6.7, and the exponent grows by 1 to keep the value: 10³ -> 10⁴.",
   },
   {
     n: 9, type: "short",

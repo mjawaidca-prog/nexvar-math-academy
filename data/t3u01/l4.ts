@@ -1,5 +1,6 @@
 // Lesson T3U01 L4 - transcribed from curriculum/content/T3U01-si-measurement.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const T3U01L4_GOAL =
   "I can convert SI measurements to imperial units by setting up a proportion from a provided conversion factor, use the temperature formulas in both directions, and give a sensible approximation when an exact answer is not needed.";
@@ -17,14 +18,47 @@ export const T3U01L4_TEACHING = {
   selfExplanation: {
     prompt: "To convert centimetres to inches we DIVIDE by 2.54 because...",
     choices: [
-      "The factor says each inch CONTAINS 2.54 cm, so the question is 'how many groups of 2.54 cm are in my measurement?' - a division question",
-      "Inches are American, so you divide",
+      "Each inch contains 2.54 cm, so the question is how many groups of 2.54 cm fit - division",
+      "Because division is always used when leaving the SI system",
+      "Because centimetres are bigger than inches, so fewer of them are needed",
     ],
-    answer: "The factor says each inch CONTAINS 2.54 cm, so the question is 'how many groups of 2.54 cm are in my measurement?' - a division question",
+    answer: "Each inch contains 2.54 cm, so the question is how many groups of 2.54 cm fit - division",
   },
   paired: "Convert 30 cm to inches (1 in = 2.54 cm) -> 30 / 2.54 = 11.81... -> ≈ 11.8 in",
   faded:
     "\"Convert 200 cm to inches: inches = 200 / ___ = ___ in (nearest tenth).\" -> 2.54; 78.7",
+  visuals: {
+    workedExample: {
+      kind: "ratioTable",
+      rowLabels: ["Centimetres (cm)", "Inches (in)"],
+      columns: [
+        {
+          top: "2.54",
+          bottom: "1"
+        },
+        {
+          top: "45",
+          bottom: "17.7"
+        }
+      ],
+      caption: "The proportion from the worked example: every 1 inch contains 2.54 centimetres, so 45 centimetres holds 45 divided by 2.54, about 17.7 inches. The second example has the same shape: 120 kilometres divided by 1.6093 kilometres per mile is about 74.6 miles."
+    } satisfies VisualSpec,
+    paired: {
+      kind: "ratioTable",
+      rowLabels: ["Centimetres (cm)", "Inches (in)"],
+      columns: [
+        {
+          top: "2.54",
+          bottom: "1"
+        },
+        {
+          top: "30",
+          bottom: "≈ 11.8"
+        }
+      ],
+      caption: "The paired conversion in table form: 2.54 centimetres per inch, and 30 centimetres to convert. Dividing gives about 11.8 inches."
+    } satisfies VisualSpec,
+  },
 };
 
 export const T3U01L4_ITEMS: PracticeItem[] = [
@@ -39,6 +73,22 @@ export const T3U01L4_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Inches = 60 / 2.54 = 23.62... ≈ 23.6 in. If you multiplied, your answer (152.4) says the shelf is over 150 inches long - bigger number, wrong direction: inches are the bigger unit, so the count must shrink.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Centimetres (cm)", "Inches (in)"],
+      columns: [
+        {
+          top: "2.54",
+          bottom: "1"
+        },
+        {
+          top: "60",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "The given factor: 1 inch contains 2.54 centimetres. The ? is how many inches are in 60 centimetres, to the nearest tenth."
+    },
   },
   {
     n: 2, type: "short",
@@ -51,6 +101,22 @@ export const T3U01L4_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Miles = 5 / 1.6093 = 3.106... ≈ 3.1 mi. A mile is LONGER than a kilometre, so 5 km must be fewer than 5 miles.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Kilometres (km)", "Miles (mi)"],
+      columns: [
+        {
+          top: "1.6093",
+          bottom: "1"
+        },
+        {
+          top: "5",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "The given factor: 1 mile is about 1.6093 kilometres. The ? is 5 kilometres in miles, to the nearest tenth — fewer than 5, because a mile is the longer unit."
+    },
   },
   {
     n: 3, type: "mc",
@@ -63,6 +129,22 @@ export const T3U01L4_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Yards = 100 / 0.9144 = 109.36... ≈ 109.4 yd. A is the factor itself multiplied by 100 (100 x 0.9144) - that converts in the wrong direction; a yard is slightly SHORTER than a metre, so the yard count is slightly MORE than 100.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Metres (m)", "Yards (yd)"],
+      columns: [
+        {
+          top: "0.9144",
+          bottom: "1"
+        },
+        {
+          top: "100",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "The given factor: 1 yard is about 0.9144 metres. The rope is 100 metres; the ? is its length in yards — compute it, then match it to a choice."
+    },
   },
   {
     n: 4, type: "short",
@@ -88,6 +170,22 @@ export const T3U01L4_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "12.5 / 1.6093 = 7.767... ≈ 7.8 mi. The mile count must be smaller than the kilometre count, because each mile covers more ground.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Kilometres (km)", "Miles (mi)"],
+      columns: [
+        {
+          top: "1.6093",
+          bottom: "1"
+        },
+        {
+          top: "12.5",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "The hiker's loop, in her friend's unit: 1 mile is about 1.6093 kilometres, and the loop is 12.5 kilometres. The ? is the loop in miles, to the nearest tenth."
+    },
   },
   {
     n: 6, type: "short",
@@ -100,6 +198,22 @@ export const T3U01L4_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Approximation accepted here - but the operation still matters: 80 x 2.5 = 200 cm. (Dividing would say the door is 32 cm tall - knee height.)",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Inches (in)", "Centimetres (cm)"],
+      columns: [
+        {
+          top: "1",
+          bottom: "≈ 2.5"
+        },
+        {
+          top: "80",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "This time the table builds upward: each of the door's 80 inches adds about 2.5 centimetres. The ? is the door's approximate height in centimetres."
+    },
   },
   {
     n: 7, type: "short",
@@ -124,6 +238,24 @@ export const T3U01L4_ITEMS: PracticeItem[] = [
       "Read the factor aloud: 'one inch is 2.54 centimetres.' To count inches inside centimetres, you group the centimetres by 2.54 - grouping is which operation?",
       "Divide 254 by 2.54; the answer is a whole number of inches.",
     ],
+    wrongFeedback:
+      "The factor says each inch CONTAINS 2.54 cm, so count the groups of 2.54 in 254: divide, 254 / 2.54 = 100 in. Multiplying builds centimetres out of inches - the wrong direction here.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Centimetres (cm)", "Inches (in)"],
+      columns: [
+        {
+          top: "2.54",
+          bottom: "1"
+        },
+        {
+          top: "254",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "The given factor: each inch contains 2.54 centimetres, so counting inches inside 254 centimetres is a grouping question. The ? is the correct inch count. Mia multiplied instead — her 645.16 is not in this table."
+    },
   },
   {
     n: 9, type: "short",
@@ -142,7 +274,7 @@ export const T3U01L4_ITEMS: PracticeItem[] = [
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "(a) Convert 30°C to Fahrenheit. (b) A US weather app reports 68°F. Using °C = (5/9) x (°F - 32), convert it to Celsius and state what kind of day it describes in Calgary terms.",
-    answer: "86°F; 20°C - a mild, pleasant day", accept: ["(a) 86°F. (b) 20°C - a mild, pleasant day (room temperature)", "86°F; 20°C"],
+    answer: "(a) 86°F (b) 20°C - a mild, pleasant day", accept: ["86°F; 20°C - a mild, pleasant day", "(a) 86°F. (b) 20°C - a mild, pleasant day (room temperature)"],
     hints: [
       "For (a), run the forward formula in order. For (b), notice the brackets in the reverse formula: which operation do they force first?",
       "(a) 30 x 1.8 = 54, plus the shift. (b) 68 - 32 = 36, and 36 is chosen because 5/9 of it is exact.",

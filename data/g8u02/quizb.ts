@@ -13,8 +13,8 @@ export const G8U02_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 2, type: "short",
-    question: "Is -√27 rational or irrational? Justify.",
-    answer: "Irrational", accept: ["Irrational - 27 is a non-perfect square (25 < 27 < 36), so √27 ≈ 5.196 is non-terminating and non-repeating; the minus sign doesn't change the family"],
+    question: "Ana says: \"√17 must be rational, because my calculator shows 4.123105626 - the decimal stops, so it terminates.\" Find her error and give the correct classification of √17.",
+    answer: "Irrational - the display is a rounded cut-off; the decimal itself continues without repeating", accept: ["The calculator shows a rounded, cut-off window of the decimal - the display stops, the number doesn't. 17 is a non-perfect square, so √17 = 4.1231056256... continues forever without repeating: √17 is irrational, and 4.123105626 is only an approximate value."],
     hints: ["", "", ""],
   },
   {
@@ -44,14 +44,14 @@ export const G8U02_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 7, type: "short",
     question: "Approximate √105 to the nearest tenth, showing the squared tests you used.",
-    answer: "≈ 10.2", accept: ["About 10.2 (10.2^2 = 104.04, short by 0.96; 10.3^2 = 106.09, over by 1.09 - 10.2 wins)", "10.2"],
+    answer: "≈ 10.2 (10.2^2 = 104.04, short by 0.96; 10.3^2 = 106.09, over by 1.09)", accept: ["About 10.2 (10.2^2 = 104.04, short by 0.96; 10.3^2 = 106.09, over by 1.09 - 10.2 wins)", "≈ 10.2", "10.2", "About 10.2"],
     hints: ["", "", ""],
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Leo says: \"√13 must be rational, because my calculator shows 3.605551275 - the decimal stops, so it terminates.\" Find his error and give the correct classification of √13.",
-    answer: "Irrational", accept: ["The calculator shows a rounded, cut-off window of the decimal - the display stops, the number doesn't. 13 is a non-perfect square, so √13 = 3.6055512754... continues forever without repeating: √13 is irrational, and 3.605551275 is only an approximate value."],
+      "Mina writes \"√36 = ±6, because 6 and -6 both square to 36.\" Find her error and state what √36 actually equals, and what the ± belongs to.",
+    answer: "√36 = 6 - the ± belongs to the equation x^2 = 36", accept: ["The symbol √ names only the principal (positive) root: √36 = 6. The ± belongs to the EQUATION x^2 = 36, whose solutions are x = ±6. Mina attached the pair to the symbol."],
     hints: ["", "", ""],
   },
   {
@@ -61,7 +61,7 @@ export const G8U02_QUIZB_ITEMS: PracticeItem[] = [
     hints: ["", "", ""],
   },
   {
-    n: 10, type: "short",
+    n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "A square has area 88 cm2. Write its exact side length, then approximate the side length to the nearest tenth.",
     answer: "Exact: √88 cm; approximate: ≈ 9.4 cm", accept: ["√88 cm; about 9.4 cm"],
     hints: ["", "", ""],

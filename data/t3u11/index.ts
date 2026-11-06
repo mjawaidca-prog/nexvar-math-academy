@@ -2,6 +2,7 @@
 // Data transcribed from curriculum/content/T3U11-spatial-puzzles.md
 
 import type { Lesson, PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 import { T3U11L1_GOAL, T3U11L1_ITEMS, T3U11L1_TEACHING, T3U11L1_VOCAB } from "./l1";
 import { T3U11L2_GOAL, T3U11L2_ITEMS, T3U11L2_TEACHING, T3U11L2_VOCAB } from "./l2";
 import { T3U11_QUIZA_ITEMS } from "./quiza";
@@ -28,6 +29,7 @@ export interface T3U11LessonData {
     selfExplanation: { prompt: string; choices: string[]; answer: string };
     paired: string;
     faded: string;
+    visuals?: { workedExample?: VisualSpec; paired?: VisualSpec };
   };
   items: PracticeItem[];
 }

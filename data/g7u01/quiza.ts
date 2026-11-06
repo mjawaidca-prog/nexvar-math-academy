@@ -14,7 +14,7 @@ export const G7U01_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 2, type: "short",
     question: "Use the digit-sum test: is 8,316 divisible by 3? By 9? Show the digit sum.",
-    answer: "Both", accept: ["Both - digit sum 8 + 3 + 1 + 6 = 18, a multiple of 9 and therefore also of 3", "Yes; yes"],
+    answer: "Both - digit sum 8 + 3 + 1 + 6 = 18, a multiple of 9 and therefore also of 3", accept: ["Both - digit sum 18", "Both; 18"],
     hints: ["", "", ""],
   },
   {

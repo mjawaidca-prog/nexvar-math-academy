@@ -50,8 +50,8 @@ export const G8U05_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "A student solves (1/2)(x + 6) = 10 by expanding it as (1/2)x + 6 = 10 and finishing with x = 8. Find the mistake, and solve the equation correctly.",
-    answer: "x = 14", accept: ["The expansion is wrong: (1/2) multiplies EVERY term inside the parentheses, so (1/2)(x + 6) = (1/2)x + 3, not (1/2)x + 6. (Their x = 8 fails: (1/2)(8 + 6) = 7, not 10.) Correct: (1/2)x + 3 = 10, so (1/2)x = 7 and x = 14. Check: (1/2)(14 + 6) = (1/2)(20) = 10.", "The student forgot to multiply the 6 by 1/2; correct answer x = 14"],
+      "A student converts (1/4)x + 3 = 6 by multiplying by 4 and writes x + 3 = 24, then finishes with x = 21. Find the mistake, and solve the equation correctly.",
+    answer: "x = 12", accept: ["The student multiplied only two of the three terms by 4 - the +3 was left unstamped, so the written equation is not equivalent to the original. (Their x = 21 fails: (1/4)(21) + 3 = 33/4, not 6.) Correct conversion: x + 12 = 24, so x = 12. Check: (1/4)(12) + 3 = 3 + 3 = 6.", "The +3 was not multiplied by 4; correct conversion x + 12 = 24 gives x = 12"],
     hints: ["", "", ""],
   },
   {
@@ -63,7 +63,7 @@ export const G8U05_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "Solve (3/4)x - 2 = (1/4)x + 6 and verify your solution by substitution.",
+      "Solve (3/4)x - 2 = (1/4)x + 6. It is given that substituting x = 16 gives (3/4)(16) - 2 = 10 on the left and (1/4)(16) + 6 = 10 on the right.",
     answer: "x = 16", accept: ["x = 16. Convert (x4): 3x - 8 = x + 24; collect: 2x = 32; x = 16. Verification: (3/4)(16) - 2 = 12 - 2 = 10 and (1/4)(16) + 6 = 4 + 6 = 10."],
     hints: ["", "", ""],
   },

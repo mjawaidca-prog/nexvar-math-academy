@@ -1,5 +1,6 @@
 // Lesson G8U06 L1 - transcribed from curriculum/content/G8U06-inequalities.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G8U06L1_GOAL =
   "I can tell whether an inequality is strict or non-strict, and I can model any inequality with <, >, ≤ or ≥ on a number line - the right dot, at the right number, shading the right way.";
@@ -19,12 +20,29 @@ export const G8U06L1_TEACHING = {
     choices: [
       "The boundary 10 is itself a solution: 10 ≤ 10 is true",
       "≤ is a friendlier symbol",
+      "Because 10 is the largest solution, and largest values are always included",
     ],
     answer: "The boundary 10 is itself a solution: 10 ≤ 10 is true",
   },
   paired: "Classify x < -2 as strict or non-strict, and test the boundary to prove it. -> Strict: -2 < -2 is false, so -2 is not a solution.",
   faded:
     "\"For x ≥ -5: substitute the boundary -5: -5 ≥ -5 is ______ (true/false), so -5 ______ (is / is not) a solution, and the inequality is ______.\" -> true; is; non-strict",
+  visuals: {
+    workedExample: {
+      kind: "numberLine",
+      min: 0, max: 6, step: 1,
+      points: [{ value: 3, label: "3 — boundary" }, { value: 4, label: "4" }],
+      caption:
+        "The two numbers the boundary test uses, placed on the line: 3, the boundary itself, and 4, one step past it. Everything in this lesson is decided at 3 — past the boundary, the two inequalities agree.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "numberLine",
+      min: -5, max: 1, step: 1,
+      points: [{ value: -2, label: "-2 — boundary" }],
+      caption:
+        "The boundary, −2, on the line. Test it in the symbol: −2 < −2 is false, so the boundary is excluded — the mark of a strict inequality.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G8U06L1_ITEMS: PracticeItem[] = [
@@ -56,6 +74,13 @@ export const G8U06L1_ITEMS: PracticeItem[] = [
     n: 3, type: "short",
     question: "Describe the number-line model of x < -1: the dot (open or closed, and where) and the shading direction.",
     answer: "Open dot at -1, shading to the left",
+    visual: {
+      kind: "numberLine",
+      min: -4, max: 2, step: 1,
+      ray: { from: -1, filled: false, direction: "left", label: "x < -1" },
+      caption:
+        "The model of x < −1, drawn: an open dot at −1 — the boundary itself is shut out — with the shading running left, over every smaller value.",
+    },
     hints: [
       "Is -1 itself a solution of x < -1? That decides the dot.",
       "Numbers less than -1, like -3, sit on which side of -1?",
@@ -68,6 +93,13 @@ export const G8U06L1_ITEMS: PracticeItem[] = [
     n: 4, type: "short",
     question: "A number line shows a closed dot at 4 with shading to the right. Write the inequality it models.",
     answer: "x ≥ 4", accept: ["x >= 4"],
+    visual: {
+      kind: "numberLine",
+      min: 0, max: 8, step: 1,
+      ray: { from: 4, filled: true, direction: "right", label: "x ≥ 4" },
+      caption:
+        "The ray in the question, drawn: a closed dot at 4 with the shading running right. Read the picture in two parts — the dot first (is the boundary in?), then the direction (which values?).",
+    },
     hints: [
       "Closed dot - which two symbols include their boundary?",
       "Shading to the right means values greater than 4.",
@@ -91,7 +123,14 @@ export const G8U06L1_ITEMS: PracticeItem[] = [
   {
     n: 6, type: "short",
     question: "A ray has an open dot at -3 and shades to the right. Write the inequality, then give one solution and one non-solution.",
-    answer: "x > -3; solution 0; non-solution -3", accept: ["x > -3; e.g. solution 0 (0 > -3 is true), non-solution -3 (-3 > -3 is false) - any value right of -3 is a solution, any value at or left of -3 is not", "x > -3"],
+    answer: "x > -3; solution 0; non-solution -3", accept: ["x > -3; e.g. solution 0 (0 > -3 is true), non-solution -3 (-3 > -3 is false) - any value right of -3 is a solution, any value at or left of -3 is not"],
+    visual: {
+      kind: "numberLine",
+      min: -6, max: 3, step: 1,
+      ray: { from: -3, filled: false, direction: "right", label: "x > -3" },
+      caption:
+        "The ray from the question, drawn: an open dot at −3 with the shading running right. The inequality and one solution and one non-solution are still yours to state — the boundary itself is the safest non-solution.",
+    },
     hints: [
       "Open dot plus rightward shading - which symbol has both features?",
       "Solutions are all numbers to the right of -3, like -2 or 0.",
@@ -104,6 +143,13 @@ export const G8U06L1_ITEMS: PracticeItem[] = [
     n: 7, type: "short",
     question: "Describe the model of x ≤ 0, and state whether 0 is a solution.",
     answer: "Closed dot at 0, shading to the left; yes, 0 is a solution", accept: ["Closed dot at 0, shading to the left; yes, 0 is a solution (0 ≤ 0 is true)", "Closed dot at 0, shade left; 0 is a solution"],
+    visual: {
+      kind: "numberLine",
+      min: -4, max: 3, step: 1,
+      ray: { from: 0, filled: true, direction: "left", label: "x ≤ 0" },
+      caption:
+        "The model of x ≤ 0, drawn: a closed dot at 0 with the shading running left. The closed dot is the picture's way of saying the boundary itself counts as a solution.",
+    },
     hints: [
       "Does ≤ include its boundary? That settles the dot and the yes/no.",
       "Values less than 0 sit to the left of 0.",
@@ -117,6 +163,13 @@ export const G8U06L1_ITEMS: PracticeItem[] = [
     question:
       "Mina models x > -4 with a closed dot at -4, shading to the right, and says: \"-4 is included because the ray starts there.\" Find Mina's mistake and describe the correct model.",
     answer: "Open dot at -4, shading to the right; -4 is not a solution", accept: ["The dot is wrong. x > -4 is strict, so -4 is NOT a solution (-4 > -4 is false) and the dot must be OPEN. Where a ray starts is not what decides inclusion - the symbol does. Correct model: open dot at -4, shading to the right (that part Mina had right).", "The dot must be open because -4 is not a solution"],
+    visual: {
+      kind: "numberLine",
+      min: -8, max: 2, step: 1,
+      ray: { from: -4, filled: true, direction: "right" },
+      caption:
+        "Mina's model, exactly as she drew it: a closed dot at −4 with the shading running right. One of those two decisions is wrong for x > −4 — find which one, and say why.",
+    },
     hints: [
       "Substitute -4 into x > -4. Is the statement true?",
       "A false boundary means the boundary is excluded - which dot shows exclusion?",
@@ -140,8 +193,15 @@ export const G8U06L1_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "Model x ≤ -1.5: state the dot type, its position, and the shading direction. Then give one solution and one non-solution, each with its substitution check.",
-    answer: "Closed dot at -1.5, shading to the left; solution -2; non-solution 0", accept: ["Closed dot at -1.5, shading to the left. Solution, e.g. -2: -2 ≤ -1.5 is true (also -1.5 itself works: -1.5 ≤ -1.5 is true). Non-solution, e.g. 0: 0 ≤ -1.5 is false.", "Closed dot at -1.5, shade left; -2 is a solution, 0 is not"],
+      "Model x ≤ -1.5: state the dot type, its position, and the shading direction. Then test x = -2 and x = 0, and state which is a solution and which is not.",
+    answer: "Closed dot at -1.5, shading to the left; solution -2; non-solution 0", accept: ["Closed dot at -1.5, shading to the left. Solution, e.g. -2: -2 ≤ -1.5 is true (also -1.5 itself works: -1.5 ≤ -1.5 is true). Non-solution, e.g. 0: 0 ≤ -1.5 is false.", "Closed dot at -1.5, shade left; -2 is a solution, 0 is not", "Closed dot at -1.5, shading to the left; solution -1.5; non-solution 0", "Closed dot at -1.5, shade left; -3 is a solution, 1 is not"],
+    visual: {
+      kind: "numberLine",
+      min: -4, max: 1, step: 0.5,
+      ray: { from: -1.5, filled: true, direction: "left", label: "x ≤ -1.5" },
+      caption:
+        "The model of x ≤ −1.5, drawn: a closed dot at −1.5 with the shading running left. The tests still have to be run by substitution — judge −2 and 0 against the boundary.",
+    },
     hints: [
       "Is -1.5 itself a solution of x ≤ -1.5? That fixes the dot.",
       "Solutions of a \"less than\" inequality sit on the left. Test -2 and 0 by substitution.",

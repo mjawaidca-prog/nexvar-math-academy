@@ -19,8 +19,8 @@ export const G7U09_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 3, type: "mc",
-    question: "The mode of 3, 7, 3, 9, 3, 7, 5 is:",
-    choices: ["7", "5", "3", "9"], answer: "3",
+    question: "A cafeteria asks 200 students their favourite lunch special. Which measure would tell the cafeteria which special to make the most of?",
+    choices: ["Mean", "Median", "Mode", "Range"], answer: "Mode",
     hints: ["", "", ""],
   },
   {
@@ -54,13 +54,13 @@ export const G7U09_QUIZA_ITEMS: PracticeItem[] = [
     hints: ["", "", ""],
   },
   {
-    n: 9, type: "short", gate: true, gateLabel: "Gate - circle graph",
+    n: 9, type: "short",
     question: "In a survey of 40 students, 16 chose soccer as their favourite sport. For a circle graph of this survey, find the percent and the central angle for soccer.",
-    answer: "40%, angle 144°", accept: ["40%; 144°", "40%, 144", "144°"],
+    answer: "40%, angle 144°", accept: ["40%; 144°", "40%, 144"],
     hints: ["", "", ""],
   },
   {
-    n: 10, type: "short",
+    n: 10, type: "short", gate: true, gateLabel: "Gate - circle graph interpretation",
     question: "A circle graph shows how 60 students spend recess: Reading 25%, Sports 45%, Music 30%. How many students chose Sports?",
     answer: "27 students", accept: ["27"],
     hints: ["", "", ""],

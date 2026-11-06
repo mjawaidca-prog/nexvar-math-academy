@@ -1,5 +1,6 @@
 // Lesson G9U01 L4 - transcribed from curriculum/content/G9U01-real-numbers-sets.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G9U01L4_GOAL =
   "I can compute the union and intersection of two sets, graph a set of integers or reals on a number line, and describe a graphed set in set-builder notation.";
@@ -19,12 +20,35 @@ export const G9U01L4_TEACHING = {
     choices: [
       "Because a set lists each element once - being in both sets doesn't make two copies of 3",
       "Because 3 is in the intersection, and intersections are removed from unions",
+      "Because 3 belongs to two sets, so it must be written in both places",
     ],
     answer: "Because a set lists each element once - being in both sets doesn't make two copies of 3",
   },
   paired: "C = {2, 4, 6}, D = {4, 5, 6}: find C ∪ D and C ∩ D -> C ∪ D = {2, 4, 5, 6}; C ∩ D = {4, 6}.",
   faded:
     "\"For A = {1, 2, 3} and B = {3, 4, 5}: A ∩ B = {___} and A ∪ B = {___, ___, ___, ___, ___}.\" -> {3}; {1, 2, 3, 4, 5}",
+  visuals: {
+    workedExample: {
+      kind: "venn",
+      leftLabel: "A",
+      rightLabel: "B",
+      leftOnly: "1, 2",
+      overlap: "3, 4",
+      rightOnly: "5, 6",
+      caption:
+        "The picture behind the words: A and B as overlapping circles. The overlap in the middle holds 3 and 4 — they are in BOTH sets, and that overlap is the intersection, A ∩ B = {3, 4}. The rest of A holds 1 and 2; the rest of B holds 5 and 6. The union is everything inside either circle — {1, 2, 3, 4, 5, 6} — with the overlapped 3 and 4 still written only once.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "venn",
+      leftLabel: "C",
+      rightLabel: "D",
+      leftOnly: "2",
+      overlap: "4, 6",
+      rightOnly: "5",
+      caption:
+        "C and D as overlapping circles: the overlap holds 4 and 6, the elements in both sets — C ∩ D = {4, 6}. 2 sits in C only and 5 sits in D only. Everything inside either circle is the union: C ∪ D = {2, 4, 5, 6}, each element once.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G9U01L4_ITEMS: PracticeItem[] = [
@@ -68,6 +92,13 @@ export const G9U01L4_ITEMS: PracticeItem[] = [
     n: 4, type: "short",
     question: "A number line shows dots at -2, -1, 0, 1 and 2, and nothing else. Write the set in set-builder notation.",
     answer: "{x | -2 ≤ x ≤ 2, x ∈ Z}", accept: ["{x | x ∈ Z, -2 ≤ x ≤ 2}", "{x | -2 <= x <= 2, x in Z}"],
+    visual: {
+      kind: "numberLine",
+      min: -3, max: 3, step: 1,
+      points: [{ value: -2, label: "-2" }, { value: -1, label: "-1" }, { value: 0, label: "0" }, { value: 1, label: "1" }, { value: 2, label: "2" }],
+      caption:
+        "The line the question describes: five separate dots at -2, -1, 0, 1 and 2, and nothing between them. Separate dots — not a solid segment — are what the picture claims; write that claim in set-builder notation.",
+    },
     hints: [
       "Dots (not shading) tell you the domain letter - Z or R?",
       "Endpoints -2 and 2 both have dots, so both are included.",
@@ -115,12 +146,12 @@ export const G9U01L4_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Priya writes: for A = {1, 2, 3} and B = {3, 4, 5}, A ∪ B = {1, 2, 3, 3, 4, 5}. Find Priya's mistake and write the correct union.",
-    answer: "Mistake: 3 is listed twice. A set lists each element once. Correct: A ∪ B = {1, 2, 3, 4, 5}", accept: ["A ∪ B = {1, 2, 3, 4, 5}", "{1, 2, 3, 4, 5}"],
+      "Priya writes: for A = {2, 4, 6} and B = {6, 7, 8}, A ∪ B = {2, 4, 6, 6, 7, 8}. Find Priya's mistake and write the correct union.",
+    answer: "A ∪ B = {2, 4, 6, 7, 8}", accept: ["{2, 4, 6, 7, 8}", "A ∪ B = {2, 4, 6, 7, 8}", "Mistake: 6 is listed twice. A set lists each element once. Correct: A ∪ B = {2, 4, 6, 7, 8}"],
     hints: [
       "Scan Priya's union for a repeated entry.",
-      "The 3 came from both sets - but a set never lists an element twice.",
-      "Delete the extra 3: five elements remain.",
+      "The 6 came from both sets - but a set never lists an element twice.",
+      "Delete the extra 6: five elements remain.",
     ],
     wrongFeedback:
       "Belonging to both sets does not create two copies of an element. Whenever you build a union, scan for duplicates and delete the extras.",
@@ -140,8 +171,8 @@ export const G9U01L4_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "Let A = {2, 3, 5, 7} and B = {3, 5, 9}. (a) Find A ∪ B. (b) Find A ∩ B. (c) Is A ∩ B ⊆ A? Justify.",
-    answer: "(a) {2, 3, 5, 7, 9} (b) {3, 5} (c) Yes", accept: ["(a) {2, 3, 5, 7, 9} (b) {3, 5} (c) Yes - both elements of A ∩ B (3 and 5) are elements of A", "{2, 3, 5, 7, 9}; {3, 5}; yes"],
+      "Let A = {2, 3, 5, 7} and B = {3, 5, 9}. (a) Find A ∪ B. (b) Find A ∩ B. (c) Is A ∩ B ⊆ A?",
+    answer: "(a) {2, 3, 5, 7, 9} (b) {3, 5} (c) Yes", accept: ["{2, 3, 5, 7, 9}; {3, 5}; yes", "(a) {2, 3, 5, 7, 9} (b) {3, 5} (c) Yes - both elements of A ∩ B (3 and 5) are elements of A"],
     hints: [
       "Overlap first: which of B's elements are also in A?",
       "3 and 5 are shared; 9 is not in A.",

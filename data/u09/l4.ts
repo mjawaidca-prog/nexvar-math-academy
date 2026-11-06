@@ -1,5 +1,6 @@
 // Lesson U09 L4 - transcribed from curriculum/content/U09-L4-writing-an-equation-for-a-function.md
 import type { PracticeItem } from "../u04";
+import type { U09LessonData } from "./index";
 
 export const U09L4_GOAL =
   "I can write an equation for a function - like d = 15t - explain what every letter and number in it means, and use the equation to calculate outputs for any input.";
@@ -11,7 +12,7 @@ export const U09L4_VOCAB = [
   { term: "Substitute", def: "to put a number in place of a letter in an equation and calculate, like putting t = 4 into d = 15t to get d = 60." },
 ];
 
-export const U09L4_TEACHING = {
+export const U09L4_TEACHING: U09LessonData["teaching"] = {
   workedExample:
     "A bus travels 15 km every hour. The equation is d = 15t, where t is the time in hours (independent) and d is the distance in kilometres (dependent). Step 1: Read the equation in words: \"distance equals 15 times the time\". The 15 is the number of kilometres travelled in each hour. Step 2: Substitute t = 4: d = 15 x 4 = 60 km. Step 3: Check against the table and the graph: the table row 4 -> 60 and the point (4, 60) say the same thing three ways - words, table, graph, equation all describe one function.",
   selfExplanation: {
@@ -19,12 +20,40 @@ export const U09L4_TEACHING = {
     choices: [
       "n is the total cost",
       "n is the number of notebooks - the independent variable you choose",
+      "n is the price of one notebook",
     ],
     answer: "n is the number of notebooks - the independent variable you choose",
   },
   paired: "Each bag of feed has a mass of 4 kg: m = 4b. Find m when b = 7. -> m = 4 x 7 = 28 kg",
   faded:
     "\"P = 9h (pay in dollars for h hours). When h = 5, P = 9 x 5 = ___.\" -> $45",
+  visuals: {
+    workedExample: {
+      kind: "graph",
+      xRange: [0, 5],
+      yRange: [0, 75],
+      xStep: 1,
+      yStep: 15,
+      axisLabels: { x: "t — time (h)", y: "d — distance (km)" },
+      lines: [
+        { p1: [0, 0], p2: [4, 60], tone: "a", label: "d = 15t" },
+      ],
+      points: [
+        { at: [4, 60], label: "(4, 60)", tone: "result" },
+      ],
+      caption: "The bus's function on the plane: the line d = 15t, distance equals 15 times the time. The marked point is the substitution from Step 2 — at t = 4 the line is at (4, 60), so d = 60 km, the same value the table row 4 → 60 gives.",
+    },
+    paired: {
+      kind: "ratioTable",
+      rowLabels: ["Bags (b)", "Mass m (kg)"],
+      columns: [
+        { top: "1", bottom: "4" },
+        { top: "7", bottom: "28" },
+      ],
+      highlightCol: 1,
+      caption: "m = 4b as a table: each bag is 4 kg, so the highlighted column is the substitution — b = 7 gives m = 4 × 7 = 28 kg.",
+    },
+  },
 };
 
 export const U09L4_ITEMS: PracticeItem[] = [
@@ -37,16 +66,30 @@ export const U09L4_ITEMS: PracticeItem[] = [
       "d = 12 x t, so replace t with 6 and multiply.",
       "d = 12 x 6 = 72 km.",
     ],
+    wrongFeedback:
+      "Substitute and multiply: d = 12 x 6 = 72 km.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Time t (h)", "Distance d (km)"],
+      columns: [
+        { top: "1", bottom: "12" },
+        { top: "6", bottom: "?" },
+      ],
+      highlightCol: 1,
+      caption: "d = 12t: in 1 hour the distance is 12 km. Substitute t = 6 in the highlighted column — the distance is marked ?.",
+    },
   },
   {
     n: 2, type: "short",
     question: "A baker puts 24 buns on every tray. Write an equation for the total number of buns B made with t trays, and say what each letter means.",
-    answer: "B = 24t", accept: ["B=24t", "B = 24 x t", "B = 24t, where t is the number of trays and B is the total number of buns"],
+    answer: "B = 24t", accept: ["B = 24 x t", "B = 24t, where t is the number of trays and B is the total number of buns"],
     hints: [
       "What is the rule in words first?",
       "Each tray multiplies the count by 24; the total (dependent) letter goes alone on the left.",
       "B = 24 x t = 24t.",
     ],
+    wrongFeedback:
+      "Dependent letter alone on the left, rate times the independent letter: B = 24t - B is the total number of buns, t the number of trays.",
   },
   {
     n: 3, type: "mc",
@@ -58,6 +101,8 @@ export const U09L4_ITEMS: PracticeItem[] = [
       "Each ticket adds another $7, so the total is the number of tickets times 7, with C alone on the left.",
       "C = 7n.",
     ],
+    wrongFeedback:
+      "Each ticket repeats the $7 - multiplication, with the total alone on the left: C = 7n. (Test n = 2: $14.)",
   },
   {
     n: 4, type: "short",
@@ -68,6 +113,8 @@ export const U09L4_ITEMS: PracticeItem[] = [
       "When h = 1, P = 11 - that is the pay for a single hour.",
       "The number in front of the letter is the amount per one unit of the independent variable: $11 per hour.",
     ],
+    wrongFeedback:
+      "Set h = 1: P = 11 - the number in front of the letter is the amount per one unit: $11 per hour.",
   },
   {
     n: 5, type: "short",
@@ -78,6 +125,18 @@ export const U09L4_ITEMS: PracticeItem[] = [
       "Substitute c = 4 into E = 18c.",
       "E = 18 x 4 = 72 eggs.",
     ],
+    wrongFeedback:
+      "Substitute c = 4: E = 18 x 4 = 72 eggs.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Crates (c)", "Eggs (E)"],
+      columns: [
+        { top: "1", bottom: "18" },
+        { top: "4", bottom: "?" },
+      ],
+      highlightCol: 1,
+      caption: "E = 18c: one crate holds 18 eggs. Substitute c = 4 in the highlighted column — the number of eggs is marked ?.",
+    },
   },
   {
     n: 6, type: "short",
@@ -88,6 +147,18 @@ export const U09L4_ITEMS: PracticeItem[] = [
       "Each week multiplies the savings by 10; savings is the dependent letter.",
       "S = 10 x w = 10w.",
     ],
+    wrongFeedback:
+      "Each week multiplies savings by 10, savings dependent: S = 10w.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Weeks (w)", "Savings S ($)"],
+      columns: [
+        { top: "1", bottom: "10" },
+        { top: "2", bottom: "20" },
+        { top: "3", bottom: "30" },
+      ],
+      caption: "The table from the question. Each savings value is its week number times the same amount — the equation you write has to produce exactly these three columns.",
+    },
   },
   {
     n: 7, type: "mc",
@@ -104,6 +175,8 @@ export const U09L4_ITEMS: PracticeItem[] = [
       "The equation multiplies: A is 4 for each s. Look for the situation with \"each\".",
       "Only the bags situation has 4 for each of the s bags.",
     ],
+    wrongFeedback:
+      "The 4 multiplies s - look for 'each': each of the s bags holds 4 apples, A the total.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
@@ -116,6 +189,16 @@ export const U09L4_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "The word 'each' is the clue: 6 pens in each box means the 6 repeats for every box - that is multiplication. Test your equation with 1 box: it must give exactly 6.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Boxes (b)", "Pens (P)"],
+      columns: [
+        { top: "1", bottom: "6" },
+        { top: "2", bottom: "12" },
+        { top: "3", bottom: "18" },
+      ],
+      caption: "What 'each box holds 6 pens' actually gives: 1 box → 6 pens, 2 boxes → 12, 3 boxes → 18. Test Ben's equation, P = 6 + b, against these columns — at b = 1 it gives 7, not 6.",
+    },
   },
   {
     n: 9, type: "short",
@@ -126,6 +209,18 @@ export const U09L4_ITEMS: PracticeItem[] = [
       "Substitute t = 3, then t = 7, and multiply by 20 each time.",
       "d = 20 x 3 = 60 km; d = 20 x 7 = 140 km.",
     ],
+    wrongFeedback:
+      "Use the equation twice: d = 20 x 3 = 60 km; d = 20 x 7 = 140 km.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Time t (h)", "Distance d (km)"],
+      columns: [
+        { top: "1", bottom: "20" },
+        { top: "3", bottom: "?" },
+        { top: "7", bottom: "?" },
+      ],
+      caption: "d = 20t: in 1 hour the train covers 20 km. The same equation is used twice — the distances for t = 3 and t = 7 are both marked ?.",
+    },
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - write the equation from a table, then use it",
@@ -136,5 +231,20 @@ export const U09L4_ITEMS: PracticeItem[] = [
       "Each output is the hours x 14, so the equation is P = 14h with P alone on the left.",
       "Substitute h = 8: 14 x 8 = $112.",
     ],
+    wrongFeedback:
+      "Each hour is worth the same $14, so pay = hours x 14: P = 14h. Use it: 14 x 8 = $112 for 8 hours. Test the equation at h = 1 before trusting it at h = 8.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Hours worked (h)", "Pay P ($)"],
+      columns: [
+        { top: "1", bottom: "14" },
+        { top: "2", bottom: "28" },
+        { top: "3", bottom: "42" },
+        { top: "4", bottom: "56" },
+        { top: "8", bottom: "?" },
+      ],
+      highlightCol: 4,
+      caption: "The table from the question, extended to 8 hours. Each pay value is its hours times the same hourly amount — that amount is the number your equation needs, and the pay for 8 hours is marked ?.",
+    },
   },
 ];

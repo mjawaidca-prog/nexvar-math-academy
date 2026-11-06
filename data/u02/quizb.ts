@@ -7,9 +7,9 @@ import type { PracticeItem } from "../u04";
 export const U02_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "List all the factor pairs of 30.",
-    answer: "(1, 30), (2, 15), (3, 10), (5, 6)",
-    accept: ["1 × 30, 2 × 15, 3 × 10, 5 × 6", "1x30, 2x15, 3x10, 5x6"],
+    question: "List all the factor pairs of 28.",
+    answer: "(1, 28), (2, 14), (4, 7)",
+    accept: ["1 × 28, 2 × 14, 4 × 7", "1x28, 2x14, 4x7"],
     hints: ["", "", ""],
   },
   {
@@ -36,7 +36,7 @@ export const U02_QUIZB_ITEMS: PracticeItem[] = [
     n: 5, type: "short",
     question: "A hall has 64 chairs. Can they be set out in equal rows of 8, with no chairs left over? Answer yes or no, and justify it using prime factors.",
     answer: "Yes — 64 = 2⁶, and 8 = 2³ fits inside it (64 ÷ 8 = 8 rows)",
-    accept: ["Yes", "Yes — 8 = 2^3 fits inside 64 = 2^6"],
+    accept: ["Yes — 8 = 2^3 fits inside 64 = 2^6"],
     hints: ["", "", ""],
   },
   {

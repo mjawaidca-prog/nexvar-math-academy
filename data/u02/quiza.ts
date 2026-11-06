@@ -7,9 +7,9 @@ import type { PracticeItem } from "../u04";
 export const U02_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "List all the factor pairs of 24.",
-    answer: "(1, 24), (2, 12), (3, 8), (4, 6)",
-    accept: ["1 × 24, 2 × 12, 3 × 8, 4 × 6", "1x24, 2x12, 3x8, 4x6"],
+    question: "List all the factor pairs of 42.",
+    answer: "(1, 42), (2, 21), (3, 14), (6, 7)",
+    accept: ["1 × 42, 2 × 21, 3 × 14, 6 × 7", "1x42, 2x21, 3x14, 6x7"],
     hints: ["", "", ""],
   },
   {
@@ -20,9 +20,9 @@ export const U02_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 3, type: "short",
-    question: "Write the prime factorization of 36.",
-    answer: "2 × 2 × 3 × 3",
-    accept: ["2 x 2 x 3 x 3", "2x2x3x3", "2² × 3²", "2^2 x 3^2", "2^2x3^2"],
+    question: "Write the prime factorization of 90.",
+    answer: "2 × 3 × 3 × 5",
+    accept: ["2 x 3 x 3 x 5", "2x3x3x5", "2 × 3² × 5", "2 x 3^2 x 5", "2x3^2x5"],
     hints: ["", "", ""],
   },
   {
@@ -36,7 +36,7 @@ export const U02_QUIZA_ITEMS: PracticeItem[] = [
     n: 5, type: "short",
     question: "A hall has 54 chairs. Can they be set out in equal rows of 6, with no chairs left over? Answer yes or no, and justify it using prime factors.",
     answer: "Yes — 54 = 2 × 3³, and 6 = 2 × 3 fits inside it (54 ÷ 6 = 9 rows)",
-    accept: ["Yes", "Yes — 6 = 2 x 3 fits inside 54 = 2 x 3^3"],
+    accept: ["Yes — 6 = 2 x 3 fits inside 54 = 2 x 3^3"],
     hints: ["", "", ""],
   },
   {
@@ -54,9 +54,9 @@ export const U02_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate — prime factorization",
-    question: "Write the prime factorization of 72.",
-    answer: "2 × 2 × 2 × 3 × 3",
-    accept: ["2 x 2 x 2 x 3 x 3", "2x2x2x3x3", "2³ × 3²", "2^3 x 3^2", "2^3x3^2"],
+    question: "Write the prime factorization of 108.",
+    answer: "2 × 2 × 3 × 3 × 3",
+    accept: ["2 x 2 x 3 x 3 x 3", "2x2x3x3x3", "2² × 3³", "2^2 x 3^3", "2^2x3^3"],
     hints: ["", "", ""],
   },
   {

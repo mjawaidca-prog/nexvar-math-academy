@@ -50,21 +50,21 @@ export const T3U06_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Dana checks two triangles: corresponding sides measure 4 cm -> 8 cm and 5 cm -> 15 cm. She writes: \"Both sides got bigger, so the triangles are similar.\" Find Dana's error and give the correct verdict.",
-    answer: "Not similar - the sides grew by different factors", accept: ["\"Bigger\" is not the test - every pair must grow by the SAME factor. 4 -> 8 is x2, but 5 -> 15 is x3. The scale factors disagree, so the triangles are NOT similar.", "Factors x2 vs x3 disagree - not similar"],
+      "A student writes: \"A 4 cm x 4 cm square and a 4 cm x 8 cm rectangle are always similar because all their angles are 90°.\" Find the error, and give the correct verdict with ratios.",
+    answer: "Angles-only error - the square and rectangle are not similar (4/4 = 1 but 4/8 = 1/2)", accept: ["Angles matching is only one of the two conditions - the sides must also share one ratio. Here 4/4 = 1 but 4/8 = 1/2 - the ratios disagree, so they are NOT similar despite eight 90° angles.", "Angles-only error; 4x4 square vs 4x8 rectangle are not similar"],
     hints: ["", "", ""],
   },
   {
     n: 9, type: "short",
-    question: "Find the measure of one interior angle of a regular octagon.",
-    answer: "135°", accept: ["135 degrees", "135"],
+    question: "Find the measure of one interior angle of a regular decagon (10 sides).",
+    answer: "144°", accept: ["144 degrees", "144"],
     hints: ["", "", ""],
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "Two rectangular gardens are similar. The smaller is 6 m by 10 m. The larger garden's short side is 15 m. (a) Find the larger garden's long side. (b) A third garden measures 9 m by 16 m. Is it similar to the smaller garden? Show both ratios.",
-    answer: "(a) 25 m (b) No", accept: ["(a) 25 m (SF = 15/6 = 2.5; 10 x 2.5) (b) No - 6/9 = 2/3 (about 0.667) but 10/16 = 0.625; the ratios disagree", "(a) 25 m (b) No, ratios disagree"],
+    answer: "(a) 25 m (b) No - ratios disagree (6/9 ≈ 0.667 but 10/16 = 0.625)", accept: ["(a) 25 m (SF = 15/6 = 2.5; 10 x 2.5) (b) No - 6/9 = 2/3 (about 0.667) but 10/16 = 0.625; the ratios disagree"],
     hints: ["", "", ""],
   },
 ];

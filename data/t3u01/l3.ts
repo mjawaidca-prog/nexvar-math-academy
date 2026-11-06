@@ -1,5 +1,6 @@
 // Lesson T3U01 L3 - transcribed from curriculum/content/T3U01-si-measurement.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const T3U01L3_GOAL =
   "I can convert between SI units in both directions by counting ladder steps - multiply going down to smaller units, divide coming up to larger units - and explain why SI measurements are written as decimals instead of fractions.";
@@ -18,12 +19,45 @@ export const T3U01L3_TEACHING = {
     choices: [
       "A metre is a smaller unit than a kilometre, so more metres are needed to cover the same distance",
       "Multiplication always makes numbers bigger",
+      "Because dividing by 1000 always makes the number bigger",
     ],
     answer: "A metre is a smaller unit than a kilometre, so more metres are needed to cover the same distance",
   },
   paired: "Convert 0.45 km to metres -> 3 steps down (km -> m), x1000: 0.45 x 1000 = 450 m",
   faded:
     "\"Convert 2.05 m to millimetres: two steps to cm, one more to mm, so x1000 altogether: 2.05 x 1000 = ___ mm.\" -> 2050 mm",
+  visuals: {
+    workedExample: {
+      kind: "ratioTable",
+      rowLabels: ["Metres (m)", "Centimetres (cm)"],
+      columns: [
+        {
+          top: "1",
+          bottom: "100"
+        },
+        {
+          top: "3.2",
+          bottom: "320"
+        }
+      ],
+      caption: "The proportion table from the worked example: 100 centimetres per 1 metre, scaled by 3.2, gives 320 centimetres. The ladder says the same thing in two steps of ×10 — the unit got smaller, so the number got bigger."
+    } satisfies VisualSpec,
+    paired: {
+      kind: "ratioTable",
+      rowLabels: ["Kilometres (km)", "Metres (m)"],
+      columns: [
+        {
+          top: "1",
+          bottom: "1000"
+        },
+        {
+          top: "0.45",
+          bottom: "450"
+        }
+      ],
+      caption: "Kilometre to metre is three steps down, ×1000: the table scales the unit rate by 0.45 and lands on 450 metres."
+    } satisfies VisualSpec,
+  },
 };
 
 export const T3U01L3_ITEMS: PracticeItem[] = [
@@ -38,6 +72,22 @@ export const T3U01L3_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Metre to centimetre is two steps down: x100. 4.6 x 100 = 460 cm - the point moves two places right.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Metres (m)", "Centimetres (cm)"],
+      columns: [
+        {
+          top: "1",
+          bottom: "100"
+        },
+        {
+          top: "4.6",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "The first column is the ladder fact: 1 metre is 100 centimetres. Convert 4.6 metres — the ? is its length in centimetres."
+    },
   },
   {
     n: 2, type: "short",
@@ -50,6 +100,22 @@ export const T3U01L3_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Millimetre to metre is three steps up: /1000. 920 / 1000 = 0.92 m - the bigger unit means a smaller number.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Millimetres (mm)", "Metres (m)"],
+      columns: [
+        {
+          top: "1000",
+          bottom: "1"
+        },
+        {
+          top: "920",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "The first column is the ladder fact: 1000 millimetres make 1 metre. Convert 920 millimetres — the ? is its length in metres, and it must come out smaller than 1."
+    },
   },
   {
     n: 3, type: "mc",
@@ -62,6 +128,22 @@ export const T3U01L3_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Kilometre to metre is three steps down: x1000. 0.08 x 1000 = 80 m. A multiplies by 100 only (two steps); C by 10,000.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Kilometres (km)", "Metres (m)"],
+      columns: [
+        {
+          top: "1",
+          bottom: "1000"
+        },
+        {
+          top: "0.08",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "The first column is the ladder fact: 1 kilometre is 1000 metres. The ? is 0.08 kilometres in metres — compute it, then match it to a choice."
+    },
   },
   {
     n: 4, type: "short",
@@ -74,6 +156,22 @@ export const T3U01L3_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Litre to millilitre is three steps down: x1000. 3.75 x 1000 = 3750 mL.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Litres (L)", "Millilitres (mL)"],
+      columns: [
+        {
+          top: "1",
+          bottom: "1000"
+        },
+        {
+          top: "3.75",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "The first column is the ladder fact: 1 litre is 1000 millilitres. The ? is 3.75 litres in millilitres."
+    },
   },
   {
     n: 5, type: "short",
@@ -87,6 +185,22 @@ export const T3U01L3_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "2.35 m x 100 = 235 cm. Two steps down, point two places right.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Metres (m)", "Centimetres (cm)"],
+      columns: [
+        {
+          top: "1",
+          bottom: "100"
+        },
+        {
+          top: "2.35",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "The ribbon roll, in the pattern's unit: 1 metre is 100 centimetres, and the roll holds 2.35 metres. The ? is the ribbon she has, in centimetres."
+    },
   },
   {
     n: 6, type: "short",
@@ -99,6 +213,22 @@ export const T3U01L3_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Gram to kilogram is three steps up: /1000. 6400 / 1000 = 6.4 kg. Watch the trailing zeros - they cancel with the division, they are not dropped carelessly.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Grams (g)", "Kilograms (kg)"],
+      columns: [
+        {
+          top: "1000",
+          bottom: "1"
+        },
+        {
+          top: "6400",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "The first column is the ladder fact: 1000 grams make 1 kilogram. The ? is 6400 grams in kilograms — a smaller number, because the unit got bigger."
+    },
   },
   {
     n: 7, type: "short",
@@ -111,6 +241,22 @@ export const T3U01L3_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "205 / 100 = 2.05 m. Do not drop the zero in the middle: 2.5 m would be 250 cm - a much taller door.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Centimetres (cm)", "Metres (m)"],
+      columns: [
+        {
+          top: "100",
+          bottom: "1"
+        },
+        {
+          top: "205",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "The doorway, in the ad's unit: 100 centimetres make 1 metre, and the door is 205 centimetres tall. The ? is its height in metres — a little over 2."
+    },
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
@@ -123,6 +269,24 @@ export const T3U01L3_ITEMS: PracticeItem[] = [
       "Three rungs means the point moves three places, multiplying by 10 x 10 x 10.",
       "Apply the three-place slide to 5.2 and compare with Leo's 520.",
     ],
+    wrongFeedback:
+      "Kilometre to metre is THREE ladder steps (x1000), not the two steps of metre to centimetre (x100). 5.2 x 1000 = 5200 m - Leo's answer is ten times too small.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Kilometres (km)", "Metres (m)"],
+      columns: [
+        {
+          top: "1",
+          bottom: "1000"
+        },
+        {
+          top: "5.2",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "The correct ladder fact for Leo's conversion: 1 kilometre is 1000 metres — three steps, not the two steps of metres to centimetres. The ? is 5.2 kilometres in metres. Leo's 520 came from using the wrong column of the ladder."
+    },
   },
   {
     n: 9, type: "short",
@@ -141,7 +305,7 @@ export const T3U01L3_ITEMS: PracticeItem[] = [
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "(a) Convert 0.035 km to metres. (b) A soup kitchen pot holds 4800 mL. A batch of stock needs 0.6 L. How many full batches fit in the pot?",
-    answer: "35 m; 8 batches", accept: ["(a) 35 m. (b) 8 batches"],
+    answer: "(a) 35 m (b) 8 batches", accept: ["35 m; 8 batches", "(a) 35 m. (b) 8 batches"],
     hints: [
       "For (a), count the steps from km to m. For (b), the pot and the batch are in different units - convert the pot into litres first.",
       "(a) x1000 moves the point three places. (b) 4800 / 1000 gives the pot in litres; then divide by the batch size 0.6.",
@@ -149,5 +313,21 @@ export const T3U01L3_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "For (a): three steps down, 0.035 x 1000 = 35 m. For (b): convert to one unit first - 4800 mL = 4.8 L - then 4.8 / 0.6 = 8 batches exactly.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Kilometres (km)", "Metres (m)"],
+      columns: [
+        {
+          top: "1",
+          bottom: "1000"
+        },
+        {
+          top: "0.035",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "For part (a): 1 kilometre is 1000 metres, and the distance is 0.035 kilometres. The ? is that distance in metres. (Part (b) converts the pot to litres first, then divides by the batch size.)"
+    },
   },
 ];

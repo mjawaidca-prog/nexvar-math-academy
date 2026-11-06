@@ -1,5 +1,6 @@
 // Lesson T3U04 L3 - transcribed from curriculum/content/T3U04-area-surface-area.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const T3U04L3_GOAL =
   "I can convert area measurements between squared units - SI and imperial - by SQUARING the linear conversion factor (1 ft² = 144 in²), in both directions, including multistep conversions like yd² -> in².";
@@ -17,13 +18,40 @@ export const T3U04L3_TEACHING = {
     prompt: "Why is 1 yd² equal to 9 ft² and not 3 ft²?",
     choices: [
       "Each side converts: 1 yd = 3 ft, and area multiplies the two sides: 3 x 3",
-      "Someone rounded it up",
+      "Because 1 yd² is measured with a longer ruler than 1 ft²",
+      "Because a yard is 3 feet long and area uses the same factor as length",
     ],
     answer: "Each side converts: 1 yd = 3 ft, and area multiplies the two sides: 3 x 3",
   },
   paired: "Convert 5 yd² to ft². -> 45 ft² (5 x 9)",
   faded:
     "\"Convert 2.5 ft² to in²: 2.5 x ___ = ___ in².\" -> 144; 360 in²",
+  visuals: {
+    workedExample: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "square",
+          sideLabels: ["12 in", "12 in", "12 in", "12 in"],
+          label: "one square foot, measured in inches",
+          areaLabel: "144 in²"
+        }
+      ],
+      caption: "One square foot, measured in inches: 12 in along every side, so the square holds 12 × 12 = 144 square inches. Scaling up: 3 ft² is 3 × 144 = 432 in². (The 144 unit squares themselves are not drawn one by one — the side labels carry the count.)"
+    } satisfies VisualSpec,
+    paired: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "square",
+          sideLabels: ["3 ft", "3 ft", "3 ft", "3 ft"],
+          label: "one square yard, measured in feet",
+          areaLabel: "9 ft²"
+        }
+      ],
+      caption: "One square yard, measured in feet: 3 ft along every side, area 3 × 3 = 9 ft². The paired conversion scales it: 5 yd² is 5 × 9 = 45 ft²."
+    } satisfies VisualSpec,
+  },
 };
 
 export const T3U04L3_ITEMS: PracticeItem[] = [
@@ -38,6 +66,22 @@ export const T3U04L3_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "You used the LINEAR factor 12. Area factors are squared: 1 ft² = 144 in². Multiply by 144.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Square feet (ft²)", "Square inches (in²)"],
+      columns: [
+        {
+          top: "1",
+          bottom: "144"
+        },
+        {
+          top: "4",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "The area factor: 1 square foot is 144 square inches — the linear factor 12, squared. The ? is 4 square feet in square inches."
+    },
   },
   {
     n: 2, type: "short",
@@ -50,6 +94,18 @@ export const T3U04L3_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "3 is the linear factor (1 yd = 3 ft). The area factor is 3² = 9: a square yard is 3 ft by 3 ft.",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "square",
+          sideLabels: ["3 ft", "3 ft", "3 ft", "3 ft"],
+          label: "one square yard, measured in feet",
+          areaLabel: "?"
+        }
+      ],
+      caption: "One square yard, drawn: 3 feet along each side. Find this one square's area in square feet first — the ? — then scale it to the 7 square yards the question asks about."
+    },
   },
   {
     n: 3, type: "short",
@@ -62,6 +118,22 @@ export const T3U04L3_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "You used 100 - the linear factor. For area it is 100² = 10,000. Decimals convert by the same squared factor.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Square metres (m²)", "Square centimetres (cm²)"],
+      columns: [
+        {
+          top: "1",
+          bottom: "10,000"
+        },
+        {
+          top: "1.5",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "The area factor: 1 square metre is 10,000 square centimetres — the linear factor 100, squared. The ? is 1.5 square metres in square centimetres."
+    },
   },
   {
     n: 4, type: "mc",
@@ -74,6 +146,18 @@ export const T3U04L3_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "That is 1 m in cm - a length fact. A square metre is 100 cm by 100 cm: the 100 is applied twice.",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "square",
+          sideLabels: ["100 cm", "100 cm", "100 cm", "100 cm"],
+          label: "one square metre, measured in centimetres",
+          areaLabel: "?"
+        }
+      ],
+      caption: "One square metre, measured in centimetres: 100 cm along every side. Its area in square centimetres — the ? — is the two sides multiplied. Compute it, then match it to a choice."
+    },
   },
   {
     n: 5, type: "short",
@@ -86,6 +170,22 @@ export const T3U04L3_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "You divided by 12 - the linear factor. in² -> ft² divides by the AREA factor, 144. Check direction: ft² is bigger, so the number shrinks a lot.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Square inches (in²)", "Square feet (ft²)"],
+      columns: [
+        {
+          top: "144",
+          bottom: "1"
+        },
+        {
+          top: "864",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "The area factor, inverted: 144 square inches group into 1 square foot. The ? is 864 square inches in square feet — a smaller number, because the unit got bigger."
+    },
   },
   {
     n: 6, type: "short",
@@ -98,6 +198,22 @@ export const T3U04L3_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Same linear-factor slip: 8 x 12 prices less than a tenth of the material actually needed. Area conversions square the factor: 8 x 144.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Square feet (ft²)", "Square inches (in²)"],
+      columns: [
+        {
+          top: "1",
+          bottom: "144"
+        },
+        {
+          top: "8",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "The countertop, in the supplier's unit: 1 square foot is 144 square inches, and the countertop is 8 square feet. The ? is its area in square inches."
+    },
   },
   {
     n: 7, type: "short",
@@ -110,20 +226,48 @@ export const T3U04L3_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "You divided by 100. The cm² -> m² divisor is 10,000, and the answer must be SMALLER than 36,000 - 360 m² is a house lot, not this surface.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Square centimetres (cm²)", "Square metres (m²)"],
+      columns: [
+        {
+          top: "10,000",
+          bottom: "1"
+        },
+        {
+          top: "36,000",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "The area factor, inverted: 10,000 square centimetres group into 1 square metre. The ? is 36,000 square centimetres in square metres."
+    },
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "\"Convert 5 ft² to in².\" Cara multiplies 5 x 12 = 60 and writes 60 in². Find her error and the correct conversion.",
-    answer: "She used the linear factor 12 instead of the squared area factor 144. Correct: 5 x 144 = 720 in2.",
-    accept: ["720 in2", "720 in²"],
+    answer: "720 in2",
+    accept: ["720 in2", "720 in²", "She used the linear factor 12 instead of the squared area factor 144. Correct: 5 x 144 = 720 in2."],
     hints: [
       "Cara's factor was 12. Where does 12 belong - lengths or areas?",
       "Areas square the linear factor: 12² = 144. Her 60 in² would be the count if only ONE dimension converted.",
       "Recompute: 5 x 144 = ? in², and write the error in one sentence.",
     ],
     wrongFeedback:
-      "The diagnosis is the gate: lengths convert by 12, AREAS by 144, because the conversion happens along both dimensions. Name it.",
+      "Areas convert by the SQUARED factor: 1 ft² = 144 in², because the 12 acts along both dimensions. 5 x 144 = 720 in² - the linear factor 12 belongs to lengths only.",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "square",
+          sideLabels: ["12 in", "12 in", "12 in", "12 in"],
+          label: "one square foot, measured in inches",
+          areaLabel: "?"
+        }
+      ],
+      caption: "One square foot, measured in inches: 12 in along the top AND 12 in down the side — the conversion happens along both dimensions. The ? is one square foot in square inches; Cara's conversion of 5 square feet used 12 as if only one dimension converted."
+    },
   },
   {
     n: 9, type: "short",
@@ -136,6 +280,22 @@ export const T3U04L3_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Two conversions were asked. Chain them: yd² -> ft² (x 9), then ft² -> in² (x 144). Each step squares its own linear factor.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Square yards (yd²)", "Square feet (ft²)"],
+      columns: [
+        {
+          top: "1",
+          bottom: "9"
+        },
+        {
+          top: "12",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "The first leg of the chain: 1 square yard is 9 square feet, and the plot is 12 square yards. The ? is the plot in square feet — then convert that result to square inches with the 144 factor for the second answer."
+    },
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
@@ -150,5 +310,21 @@ export const T3U04L3_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "You used 100 - the linear factor again. 1 m² = 10,000 cm². (The tile check exposes it: at 5600 cm² the whole floor would be about 6 tiles.)",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Square metres (m²)", "Square centimetres (cm²)"],
+      columns: [
+        {
+          top: "1",
+          bottom: "10,000"
+        },
+        {
+          top: "56",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "The floor order, converted: 1 square metre is 10,000 square centimetres, and the floor is 56 square metres. The ? is the order in square centimetres. The check that follows prices one 30 cm by 30 cm tile — its area is a 30 × 30 square."
+    },
   },
 ];

@@ -19,6 +19,7 @@ export const G9U01L3_TEACHING = {
     choices: [
       "Because it repeats - a repeating decimal can always be written as a fraction (1/3)",
       "Because 0.333... is close to a whole number",
+      "Because any decimal with ... after it is irrational",
     ],
     answer: "Because it repeats - a repeating decimal can always be written as a fraction (1/3)",
   },
@@ -30,7 +31,7 @@ export const G9U01L3_TEACHING = {
 export const G9U01L3_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "Classify 0.363636... as rational or irrational, and say why.",
+    question: "Classify 0.363636... as rational or irrational.",
     answer: "Rational", accept: ["Rational - the block \"36\" repeats forever"],
     hints: [
       "Read the digits in chunks - do you see the same block twice?",
@@ -42,10 +43,10 @@ export const G9U01L3_ITEMS: PracticeItem[] = [
   },
   {
     n: 2, type: "short",
-    question: "Classify 0.101001000100001... as rational or irrational, and say why.",
+    question: "Classify 0.505005000500005... as rational or irrational, and say why.",
     answer: "Irrational", accept: ["Irrational - it never terminates and the zeros grow (1, 2, 3, ... of them), so no block ever repeats"],
     hints: [
-      "Count the zeros between the 1s: one, then two, then three - what happens next?",
+      "Count the zeros between the 5s: one, then two, then three - what happens next?",
       "For 'repeating', the SAME block must recur; here the gap grows every time.",
       "Never ends + the pattern never repeats = the irrational signature.",
     ],
@@ -66,15 +67,15 @@ export const G9U01L3_ITEMS: PracticeItem[] = [
   },
   {
     n: 4, type: "short",
-    question: "Write 7/9 as a decimal, then classify it.",
-    answer: "0.777..., rational", accept: ["0.777... (0.7 repeating), rational", "0.777...", "0.7 repeating; rational"],
+    question: "Write 4/9 as a decimal, then classify it.",
+    answer: "0.444..., rational", accept: ["0.444... (0.4 repeating), rational", "0.4 repeating; rational"],
     hints: [
-      "Do the division 7 ÷ 9 and watch the remainders.",
-      "The remainder 7 keeps coming back, so the digit 7 repeats forever: 0.777....",
+      "Do the division 4 ÷ 9 and watch the remainders.",
+      "The remainder 4 keeps coming back, so the digit 4 repeats forever: 0.444....",
       "A fraction's decimal always terminates or repeats - either way it is rational.",
     ],
     wrongFeedback:
-      "Divide: 7 ÷ 9 = 0.777... - the same digit forever. Repeating decimals are rational; indeed it came from a fraction.",
+      "Divide: 4 ÷ 9 = 0.444... - the same digit forever. Repeating decimals are rational; indeed it came from a fraction.",
   },
   {
     n: 5, type: "short",
@@ -115,12 +116,12 @@ export const G9U01L3_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Tomás says: \"0.121212... is irrational because its decimal never ends.\" Find Tomás's mistake and give the correct classification.",
-    answer: "Mistake: non-terminating alone does not make a number irrational. 0.121212... repeats the block \"12\", so it is rational (it equals 12/99 = 4/33)", accept: ["Rational", "0.121212... is rational - it repeats"],
+      "Tomás says: \"0.343434... is irrational because its decimal never ends.\" Find Tomás's mistake and give the correct classification.",
+    answer: "Rational", accept: ["0.343434... is rational - it repeats", "Rational"],
     hints: [
       "What are the TWO requirements for a decimal to be irrational?",
-      "0.121212... fails one of them: the block '12' repeats.",
-      "A repeating decimal is always a fraction (this one is 4/33) - so the classification flips.",
+      "0.343434... fails one of them: the block '34' repeats.",
+      "A repeating decimal is always a fraction (this one is 34/99) - so the classification flips.",
     ],
     wrongFeedback:
       "The irrational test has TWO parts: never terminates AND never repeats. Tomás used only the first part. This decimal repeats, so it is a fraction in disguise.",

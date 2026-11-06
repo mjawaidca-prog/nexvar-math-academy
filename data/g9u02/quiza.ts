@@ -7,8 +7,8 @@ import type { PracticeItem } from "../u04";
 export const G9U02_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "Evaluate (-3)² and -3².",
-    answer: "(-3)² = 9; -3² = -9", accept: ["9; -9"],
+    question: "Evaluate (-6)² and -6².",
+    answer: "(-6)² = 36; -6² = -36", accept: ["36; -36"],
     hints: ["", "", ""],
   },
   {
@@ -37,8 +37,8 @@ export const G9U02_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 6, type: "short",
-    question: "Write 10⁻⁴ (a) as a decimal and (b) as a fraction.",
-    answer: "(a) 0.0001 (b) 1/10,000", accept: ["0.0001; 1/10000", "0.0001 and 1/10,000"],
+    question: "Write 10⁻⁵ (a) as a decimal and (b) as a fraction.",
+    answer: "(a) 0.00001 (b) 1/100,000", accept: ["0.00001; 1/100000", "0.00001 and 1/100,000"],
     hints: ["", "", ""],
   },
   {

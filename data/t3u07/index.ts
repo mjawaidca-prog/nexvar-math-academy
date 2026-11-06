@@ -2,6 +2,7 @@
 // Data transcribed from curriculum/content/T3U07-trigonometry.md
 
 import type { Lesson, PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 import { T3U07L1_GOAL, T3U07L1_ITEMS, T3U07L1_TEACHING, T3U07L1_VOCAB } from "./l1";
 import { T3U07L2_GOAL, T3U07L2_ITEMS, T3U07L2_TEACHING, T3U07L2_VOCAB } from "./l2";
 import { T3U07L3_GOAL, T3U07L3_ITEMS, T3U07L3_TEACHING, T3U07L3_VOCAB } from "./l3";
@@ -30,6 +31,11 @@ export interface T3U07LessonData {
     selfExplanation: { prompt: string; choices: string[]; answer: string };
     paired: string;
     faded: string;
+    visuals?: {
+      workedExample?: VisualSpec;
+      paired?: VisualSpec;
+      faded?: VisualSpec;
+    };
   };
   items: PracticeItem[];
 }

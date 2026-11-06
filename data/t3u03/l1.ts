@@ -1,5 +1,6 @@
 // Lesson T3U03 L1 - transcribed from curriculum/content/T3U03-linear-measurement.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const T3U03L1_GOAL =
   "I can pick a referent - a familiar object whose length I know - for any common SI or imperial unit, and use it to estimate lengths and the dimensions of objects before I measure them.";
@@ -18,12 +19,45 @@ export const T3U03L1_TEACHING = {
     choices: [
       "The width of your baby fingernail",
       "The length of your whole hand",
+      "The length of a paperclip, about 3 cm",
     ],
     answer: "The width of your baby fingernail",
   },
   paired: "Estimate the width of a textbook in centimetres using your fingernail referent. -> about 20-22 fingernail-widths, so ≈ 21 cm (accept 18-24 cm with the referent named).",
   faded:
     "\"A water bottle is about 2 hand-widths tall. One hand-width is about 10 cm. The bottle is about 2 x 10 cm = ___ cm tall.\" -> 20 cm",
+  visuals: {
+    workedExample: {
+      kind: "ratioTable",
+      rowLabels: ["Doorknob-heights (referents)", "Metres (m)"],
+      columns: [
+        {
+          top: "1",
+          bottom: "≈ 1"
+        },
+        {
+          top: "3",
+          bottom: "≈ 3"
+        }
+      ],
+      caption: "The estimate in table form: one doorknob-height is about 1 metre, and the whiteboard spans about 3 of them laid end to end — about 3 metres. An estimate always names its referent: this one's referent is the doorknob-height."
+    } satisfies VisualSpec,
+    paired: {
+      kind: "ratioTable",
+      rowLabels: ["Fingernail-widths (referents)", "Centimetres (cm)"],
+      columns: [
+        {
+          top: "1",
+          bottom: "≈ 1"
+        },
+        {
+          top: "≈ 21",
+          bottom: "≈ 21"
+        }
+      ],
+      caption: "The paired estimate: one baby-fingernail width is about 1 centimetre, and the textbook is about 21 fingernail-widths across — about 21 centimetres (anything from 18 to 24, with the referent named, is a sound estimate)."
+    } satisfies VisualSpec,
+  },
 };
 
 export const T3U03L1_ITEMS: PracticeItem[] = [
@@ -41,7 +75,7 @@ export const T3U03L1_ITEMS: PracticeItem[] = [
   },
   {
     n: 2, type: "short",
-    question: "A door is about 2 m tall. A gym wall is about 4 door-heights tall. Estimate the height of the wall, and name your referent.",
+    question: "A door is about 2 m tall. A gym wall is about 4 door-heights tall. Estimate the height of the wall.",
     answer: "≈ 8 m", accept: ["About 8 m", "8 m", "≈ 8 m (referent: door height, 2 m)"],
     hints: [
       "How tall is ONE referent here, and how many are stacked?",
@@ -50,6 +84,22 @@ export const T3U03L1_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "You counted referents but forgot each one is worth 2 m: 4 x 2 m. Multiply the count by the referent's size.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Door-heights (referents)", "Metres (m)"],
+      columns: [
+        {
+          top: "1",
+          bottom: "2"
+        },
+        {
+          top: "4",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "The estimate set up: one door-height is about 2 metres, and the gym wall is about 4 door-heights. The ? is the wall's estimated height in metres — name the referent (door height) with your answer."
+    },
   },
   {
     n: 3, type: "short",
@@ -62,6 +112,22 @@ export const T3U03L1_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Check the referent's size: one pace ≈ 1 m, not 10 m. 9 x 1 m. Always ask \"how big is ONE referent?\" before multiplying.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Paces (referents)", "Metres (m)"],
+      columns: [
+        {
+          top: "1",
+          bottom: "≈ 1"
+        },
+        {
+          top: "9",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "One pace is about 1 metre, and the classroom is about 9 paces long. The ? is the estimated length in metres."
+    },
   },
   {
     n: 4, type: "mc",
@@ -86,6 +152,22 @@ export const T3U03L1_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "6 shoe-lengths is 6 FEET. Yards come after: 6 ft / 3 ft per yard = 2 yd. Feet first, then convert.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Shoe-lengths (referents)", "Feet (ft)"],
+      columns: [
+        {
+          top: "1",
+          bottom: "1"
+        },
+        {
+          top: "6",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "One shoe-length is 1 foot, and the picnic table is about 6 shoe-lengths long. The ? is its length in feet — then change feet to yards (3 feet per yard) for the second answer."
+    },
   },
   {
     n: 6, type: "short",
@@ -98,6 +180,22 @@ export const T3U03L1_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "You found 180 CENTIMETRES. The question asks for metres: 180 cm / 100 = 1.8 m. The unit is part of the answer.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Milk crates (referents)", "Centimetres (cm)"],
+      columns: [
+        {
+          top: "1",
+          bottom: "≈ 30"
+        },
+        {
+          top: "6",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "One crate is about 30 centimetres tall, and the fridge is about 6 crates tall. The ? is the height in centimetres — then change it to metres for the final answer."
+    },
   },
   {
     n: 7, type: "short",
@@ -110,20 +208,52 @@ export const T3U03L1_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "250 clicks at 1 m each is 250 m - about two and a half football fields, not a drive to another city. Sanity-check against the referent.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Wheel clicks (referents)", "Metres (m)"],
+      columns: [
+        {
+          top: "1",
+          bottom: "1"
+        },
+        {
+          top: "250",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "Each click is worth 1 metre, and the wheel clicked 250 times. The ? is the distance in metres — then change it to kilometres for the second answer."
+    },
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Jay estimates the width of a window (truly about 90 cm) as \"about 9 m,\" explaining: \"It is about 9 hand-widths, and each hand-width is 1 m.\" Find his error and give a reasonable estimate.",
-    answer: "His referent size is wrong: a hand-width is about 10 cm, not 1 m. Estimate: 9 x 10 cm = 90 cm ≈ 0.9 m.",
-    accept: ["The hand-width is about 10 cm, not 1 m; 9 x 10 cm = 90 cm (about 0.9 m)", "90 cm", "0.9 m"],
+      "Jay estimates the width of a window as \"about 7 m,\" explaining: \"It is about 7 hand-widths, and each hand-width is 1 m.\" Find his error and give a reasonable estimate.",
+    answer: "70 cm (about 0.7 m)",
+    accept: ["70 cm", "0.7 m", "The hand-width is about 10 cm, not 1 m; 7 x 10 cm = 70 cm (about 0.7 m)", "His referent size is wrong: a hand-width is about 10 cm, not 1 m. Estimate: 7 x 10 cm = 70 cm ≈ 0.7 m."],
     hints: [
       "Test the claim \"one hand-width is 1 m\" against your own hand.",
       "Hold your hand beside a metre stick in your mind: about how many hand-widths fit in 1 m?",
-      "If one hand-width ≈ 10 cm, the estimate is 9 x 10 cm = ? cm - compare that with the true 90 cm.",
+      "If one hand-width ≈ 10 cm, the estimate is 7 x 10 cm = ? cm.",
     ],
     wrongFeedback:
-      "The COUNT (9) is fine - the SIZE of one referent is the error. One hand-width ≈ 10 cm. A 9 m window would be as wide as a house.",
+      "The COUNT (7) is fine - the SIZE of one referent is the error. One hand-width ≈ 10 cm. A 7 m window would be as wide as a house.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Hand-widths (referents)", "Centimetres (cm)"],
+      columns: [
+        {
+          top: "1",
+          bottom: "≈ 10"
+        },
+        {
+          top: "7",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "The estimate rebuilt with the correct referent size: one hand-width is about 10 centimetres — not 1 metre — and Jay counted 7 hand-widths. The ? is a reasonable estimate of the window's width in centimetres."
+    },
   },
   {
     n: 9, type: "short",
@@ -136,11 +266,27 @@ export const T3U03L1_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Convert first: 2 km = 2000 m, then 2000 / 400. Dividing 2 by 400 mixes units - kilometres against metres.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Laps (referents)", "Metres (m)"],
+      columns: [
+        {
+          top: "1",
+          bottom: "400"
+        },
+        {
+          top: "?",
+          bottom: "2000"
+        }
+      ],
+      highlightCol: 1,
+      caption: "The trail in track units: 2 kilometres is 2000 metres, and one lap is 400 metres. The ? is how many laps make the trail."
+    },
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "Estimate the length of a school bus. A bus is about as long as 3 car lengths, and one car is about 4.5 m long. Give your estimate and the reasoning.",
+      "Estimate the length of a school bus. A bus is about as long as 3 car lengths, and one car is about 4.5 m long. Give your estimate.",
     answer: "≈ 13.5 m", accept: ["About 13.5 m (3 x 4.5 m)", "13.5 m", "12 m", "15 m"],
     hints: [
       "The bus is not measured directly - what is it measured IN?",
@@ -149,5 +295,21 @@ export const T3U03L1_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "That is ONE car. The referent chain has two links: bus = 3 cars, car = 4.5 m. Multiply both links: 3 x 4.5.",
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Car lengths (referents)", "Metres (m)"],
+      columns: [
+        {
+          top: "1",
+          bottom: "≈ 4.5"
+        },
+        {
+          top: "3",
+          bottom: "?"
+        }
+      ],
+      highlightCol: 1,
+      caption: "The referent chain in table form: one car is about 4.5 metres long, and the bus is about 3 car lengths. The ? is the bus's estimated length in metres — say both links of the chain with your answer."
+    },
   },
 ];

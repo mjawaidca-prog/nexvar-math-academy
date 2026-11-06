@@ -25,7 +25,7 @@ export const G8U06_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 4, type: "short",
-    question: "Is 9 a solution of x - 5 ≥ 4? Show the substitution.",
+    question: "Is 9 a solution of x - 5 ≥ 4?",
     answer: "Yes", accept: ["Yes - 9 - 5 = 4, and 4 ≥ 4 is true", "Yes, 4 >= 4 is true"],
     hints: ["", "", ""],
   },
@@ -37,8 +37,8 @@ export const G8U06_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 6, type: "short",
-    question: "\"A water tank must contain more than 200 L to start the pump.\" Let V = the volume of water in the tank, in litres. Write the inequality.",
-    answer: "V > 200",
+    question: "\"A water slide may operate only when the water flow is more than 350 litres per minute.\" Let F = the water flow, in litres per minute. Write the inequality.",
+    answer: "F > 350",
     hints: ["", "", ""],
   },
   {

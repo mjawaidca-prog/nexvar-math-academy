@@ -1,5 +1,6 @@
 // Lesson U01 L7 — transcribed from curriculum/content/U01-L7-standard-algorithm-adding.md
 import type { PracticeItem } from "../u04";
+import type { U01LessonData } from "./index";
 
 export const U01L7_GOAL =
   "I can add large whole numbers, money amounts, and metric measurements with the standard column algorithm - lining up place values (and decimal points), and regrouping whenever a column reaches ten.";
@@ -11,9 +12,9 @@ export const U01L7_VOCAB = [
   { term: "Align", def: "to line up digits by place value. With decimals, aligning the decimal points aligns every place at once." },
 ];
 
-export const U01L7_TEACHING = {
+export const U01L7_TEACHING: U01LessonData["teaching"] = {
   workedExample:
-    "8,476 + 5,389. Step 1: Write the addends in columns - ones under ones, tens under tens. Step 2: Ones: 6 + 9 = 15. Write 5, carry 1 ten. Tens: 7 + 8 + 1 = 16. Write 6, carry 1 hundred. Hundreds: 4 + 3 + 1 = 8. Thousands: 8 + 5 = 13. Write 13. Step 3: 8,476 + 5,389 = 13,865. Sanity check by rounding: about 8,500 + 5,400 = 13,900 - close to 13,865, so the size is right. Model both ways, side by side: the column grid with carries written small above, AND base-ten blocks trading 10 ones for 1 ten rod at the first regroup. Regrouping is just trading - 10 of a place for 1 of the next place. Nothing is \"carried away\"; the value is conserved.",
+    "8,476 + 5,389. Step 1: Write the addends in columns - ones under ones, tens under tens. Step 2: Ones: 6 + 9 = 15. Write 5, carry 1 ten. Tens: 7 + 8 + 1 = 16. Write 6, carry 1 hundred. Hundreds: 4 + 3 + 1 = 8. Thousands: 8 + 5 = 13. Write 13. Step 3: 8,476 + 5,389 = 13,865. Sanity check by rounding: about 8,500 + 5,400 = 13,900 - close to 13,865, so the size is right. Model both ways, side by side: the column grid with carries written small above. Regrouping is just trading - 10 of a place for 1 of the next place. Nothing is \"carried away\"; the value is conserved.",
   selfExplanation: {
     prompt: "When the ones column gives 15, we write 5 and carry 1 because...",
     choices: [
@@ -24,6 +25,18 @@ export const U01L7_TEACHING = {
   },
   paired: "6,295 + 3,478 = 9,773 (ones 13: write 3 carry 1; tens 9+7+1=17: write 7 carry 1; hundreds 2+4+1=7; thousands 6+3=9)",
   faded: "\"4,568 + 2,795: ones 8+5=13, write 3 carry 1; tens 6+9+1=16, write 6 carry 1; hundreds 5+7+1=13, write ___ carry ___; thousands 4+2+1 = ___.\" -> 3; 1; 7 - total 7,363",
+  visuals: {
+    workedExample: {
+      kind: "placeValue", variant: "algorithm",
+      algorithm: { op: "add", top: "8476", bottom: "5389", carriesAbove: { 1: 1, 2: 1 }, result: "13865" },
+      caption: "Regrouping is trading: 10 ones for 1 ten, 10 tens for 1 hundred. The small gold digits are the trades.",
+    },
+    paired: {
+      kind: "placeValue", variant: "algorithm",
+      algorithm: { op: "add", top: "6295", bottom: "3478", carriesAbove: { 1: 1, 2: 1 }, result: "9773" },
+      caption: "Ones make a ten, tens make a hundred: 9,773.",
+    },
+  },
 };
 
 export const U01L7_ITEMS: PracticeItem[] = [
@@ -36,6 +49,8 @@ export const U01L7_ITEMS: PracticeItem[] = [
       "Ones: 8 + 7 = 15 - write 5, carry 1 into the tens.",
       "Tens 4 + 9 + 1 = 14, write 4 carry 1; hundreds 6 + 2 + 1 = 9; thousands 5 + 3 = 8: 8,945.",
     ],
+    wrongFeedback:
+      "A dropped carry in the early columns shifts every later column. Ones: 8 + 7 = 15, write 5 and carry 1; tens: 4 + 9 + 1 = 14, write 4 and carry 1; hundreds: 6 + 2 + 1 = 9 and thousands: 5 + 3 = 8, so 5,648 + 3,297 = 8,945.",
   },
   {
     n: 2, type: "short",
@@ -46,6 +61,8 @@ export const U01L7_ITEMS: PracticeItem[] = [
       "Ones 8 + 5 = 13 (carry), tens 1 + 3 + 1 = 5, hundreds 4 + 9 = 13 (carry).",
       "Thousands 6 + 7 + 1 = 14 (carry), ten-thousands 2 + 1 + 1 = 4: 44,353.",
     ],
+    wrongFeedback:
+      "This sum has three separate regroups, and missing any one of them shrinks the total. Ones: 8 + 5 = 13, carry 1; hundreds: 4 + 9 = 13, carry 1; thousands: 6 + 7 + 1 = 14, carry 1 into the ten-thousands, so 26,418 + 17,935 = 44,353.",
   },
   {
     n: 3, type: "mc",
@@ -56,6 +73,8 @@ export const U01L7_ITEMS: PracticeItem[] = [
       "Ones 6 + 7 = 13, tens 8 + 9 + 1 = 18, hundreds 5 + 2 + 1 = 8, thousands 7 + 4 = 11.",
       "Reading the written digits: 11,883. (11,783 missed the tens regroup; 11,873 mixed the carries.)",
     ],
+    wrongFeedback:
+      "The 11,783 choice missed the tens regroup. Ones: 6 + 7 = 13, write 3 and carry 1; tens: 8 + 9 + 1 = 18, write 8 and carry 1; hundreds: 5 + 2 + 1 = 8 and thousands: 7 + 4 = 11, so 7,586 + 4,297 = 11,883.",
   },
   {
     n: 4, type: "short",
@@ -64,8 +83,10 @@ export const U01L7_ITEMS: PracticeItem[] = [
     hints: [
       "What must line up before you add a cent?",
       "Align decimal points; hundredths 5 + 0 = 5, tenths 7 + 5 = 12 - write 2, carry 1 into the dollars.",
-      "Ones 8 + 6 + 1 = 15, tens 4 + 9 = 13, hundreds 2: $345.25.",
+      "Ones 8 + 6 + 1 = 15, tens 4 + 9 + 1 = 14, hundreds 2 + 1 = 3: $345.25.",
     ],
+    wrongFeedback:
+      "If the decimal points slip out of line, tenths get added as ones and the cents are lost. Align the points: hundredths 5 + 0 = 5, tenths 7 + 5 = 12, write 2 and carry 1; ones 8 + 6 + 1 = 15, write 5 and carry 1; tens 4 + 9 + 1 = 14, write 4 and carry 1; hundreds 2 + 1 = 3, so $248.75 + $96.50 = $345.25.",
   },
   {
     n: 5, type: "short",
@@ -76,6 +97,8 @@ export const U01L7_ITEMS: PracticeItem[] = [
       "Right-align by place value (7 ones under 6 ones), NOT by the comma.",
       "Ones 13, tens 8+4+1=13, hundreds 2+9+1=12, thousands 1+1=2: 2,233 km.",
     ],
+    wrongFeedback:
+      "Lining 947 up by its first digit instead of by place value puts 9 in the thousands column and inflates the sum. Right-align so 7 ones sit under 6 ones: ones 6 + 7 = 13, carry 1; tens 8 + 4 + 1 = 13, carry 1; hundreds 2 + 9 + 1 = 12, carry 1; thousands 1 + 1 = 2, so 1,286 + 947 = 2,233 km.",
   },
   {
     n: 6, type: "mc",
@@ -98,6 +121,8 @@ export const U01L7_ITEMS: PracticeItem[] = [
       "Align all three by place value; ones column is 5 + 8 + 6 = 19 - write 9, carry 1.",
       "Tens 0 + 4 + 9 + 1 = 14, hundreds 2 + 3 + 1 = 6, thousands 1: 1,649.",
     ],
+    wrongFeedback:
+      "Adding only two addends at a time is where the third addend gets dropped from a column. Stack all three by place value: ones 5 + 8 + 6 = 19, write 9 and carry 1; tens 0 + 4 + 9 + 1 = 14, write 4 and carry 1; hundreds 2 + 3 + 0 + 1 = 6 and thousands 1, so 1,205 + 348 + 96 = 1,649.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
@@ -120,6 +145,8 @@ export const U01L7_ITEMS: PracticeItem[] = [
       "Cents first: hundredths 0 + 5 + 0 = 5; tenths 5 + 2 + 0 = 7 - no regroup in the cents.",
       "Dollars: ones 5 + 2 + 0 = 7; tens 7 + 4 + 9 = 20, write 0 carry 2; hundreds 3 + 8 + 3 + 2 = 16, write 6 carry 1; thousands 1 + 0 + 0 + 1 = 2: $2,607.75.",
     ],
+    wrongFeedback:
+      "The tens column is the trap here: 7 + 4 + 9 = 20 tens, which is 2 hundreds, not 1. Carry 2: hundreds 3 + 8 + 3 + 2 = 16, write 6 and carry 1; thousands 1 + 0 + 0 + 1 = 2, with tenths 5 + 2 + 0 = 7 and hundredths 0 + 5 + 0 = 5, so the total is $2,607.75.",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - heavy regrouping",
@@ -131,6 +158,6 @@ export const U01L7_ITEMS: PracticeItem[] = [
       "Ten-thousands 8 + 1 = 9: 96,065. Four regroups in a row is exactly where dropped carries hide.",
     ],
     wrongFeedback:
-      "Your columns are right until the hundreds - 4 + 8 + 1 = 13 means a thousand MUST move into the next column. Write every carry small and immediately, and tick it off as you use it.",
+      "Your columns are right until the hundreds - 4 + 5 + 1 = 10 means a thousand MUST move into the next column. Write every carry small and immediately, and tick it off as you use it.",
   },
 ];

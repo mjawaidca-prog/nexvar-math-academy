@@ -1,5 +1,6 @@
 // Lesson T3U09 L1 - transcribed from curriculum/content/T3U09-pricing-currency.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const T3U09L1_GOAL =
   "I can find the unit price of an item two ways - with a unit rate and with equivalent fractions - and I can judge a best buy using cost AND quality, quantity and waste.";
@@ -19,38 +20,67 @@ export const T3U09L1_TEACHING = {
     choices: [
       "The price and the amount shrink in the same proportion, so the cost per litre is unchanged",
       "Division always makes prices smaller",
+      "Because dividing by 4 makes both amounts cheaper per litre",
     ],
     answer: "The price and the amount shrink in the same proportion, so the cost per litre is unchanged",
   },
   paired: "500 g of pasta costs $1.80. Find the unit price per 100 g. -> 500 g holds five 100 g units; 1.80 / 5 = $0.36 per 100 g",
   faded:
     "\"6 juice boxes cost $3.00, so 1 juice box costs 3.00 / ___ = $___\" -> 6; 0.50",
+  visuals: {
+    workedExample: {
+      kind: "doubleLine",
+      top: { label: "Amount (L)", max: 4, marks: [{ value: 0, text: "0" }, { value: 1, text: "1" }, { value: 2, text: "2" }, { value: 4, text: "4" }] },
+      bottom: { label: "Cost ($)", max: 5.2, marks: [{ value: 0, text: "0" }, { value: 1.3, text: "1.30" }, { value: 2.6, text: "2.60" }, { value: 5.2, text: "5.20" }] },
+      caption: "Litres on the top line, dollars on the bottom line: 0 lines up with 0, 2 litres with $2.60, and 4 litres with $5.20. The mark above 1 litre is $1.30 — that aligned pair is the unit price.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "ratioTable",
+      rowLabels: ["Cost ($)", "Amount (g)"],
+      columns: [{ top: "0.36", bottom: "100" }, { top: "1.80", bottom: "500" }],
+      caption: "The rate table for the pasta: $1.80 buys 500 grams. Shrunk to one 100-gram unit, the same rate is $0.36 — the unit price per 100 grams.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const T3U09L1_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "A 4 L jug of juice costs $5.20. What is the unit price per litre?",
-    answer: "$1.30 per L", accept: ["$1.30 per litre", "1.30 per L", "$1.30/L"],
+    question: "A 5 L jug of juice costs $7.50. What is the unit price per litre?",
+    answer: "$1.50 per L", accept: ["$1.50 per litre", "1.50 per L", "$1.50/L"],
     hints: [
       "Unit price is the cost for how many litres?",
-      "On the rate table, scale $5.20 : 4 L down by 4.",
-      "Set up 5.20 / 4 and compute it.",
+      "On the rate table, scale $7.50 : 5 L down by 5.",
+      "Set up 7.50 / 5 and compute it.",
     ],
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Cost ($)", "Amount (L)"],
+      columns: [{ top: "?", bottom: "1" }, { top: "7.50", bottom: "5" }],
+      highlightCol: 0,
+      caption: "The jug's rate: $7.50 for 5 litres. The highlighted column asks for the cost of 1 litre — shrink the given column until the amount is 1.",
+    },
     wrongFeedback:
-      "You may have divided by the price instead. Unit price = total cost / amount: the amount (4 L) is what becomes 1.",
+      "You may have divided by the price instead. Unit price = total cost / amount: the amount (5 L) is what becomes 1.",
   },
   {
     n: 2, type: "short",
-    question: "A 500 g bag of pasta costs $1.80. What is the unit price per 100 g?",
-    answer: "$0.36 per 100 g", accept: ["$0.36 per 100g", "0.36 per 100 g"],
+    question: "A 400 g bag of pasta costs $2.00. What is the unit price per 100 g?",
+    answer: "$0.50 per 100 g", accept: ["$0.50 per 100g", "0.50 per 100 g"],
     hints: [
-      "How many 100 g units are inside 500 g?",
-      "The rate table: $1.80 for 5 units of 100 g - shrink both amounts by 5.",
-      "Set up 1.80 / 5 and compute it.",
+      "How many 100 g units are inside 400 g?",
+      "The rate table: $2.00 for 4 units of 100 g - shrink both amounts by 4.",
+      "Set up 2.00 / 4 and compute it.",
     ],
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Cost ($)", "Amount (g)"],
+      columns: [{ top: "?", bottom: "100" }, { top: "2.00", bottom: "400" }],
+      highlightCol: 0,
+      caption: "The bag's rate: $2.00 for 400 grams. The highlighted column asks for the cost of one 100-gram unit — 400 grams holds four of them.",
+    },
     wrongFeedback:
-      "500 g is five 100 g units, not one. Divide the price by 5, the number of 100 g units - dividing by 500 prices a single gram.",
+      "400 g is four 100 g units, not one. Divide the price by 4, the number of 100 g units - dividing by 400 prices a single gram.",
   },
   {
     n: 3, type: "mc",
@@ -66,20 +96,23 @@ export const T3U09L1_ITEMS: PracticeItem[] = [
   },
   {
     n: 4, type: "short",
-    question: "Store 1 sells 6 juice boxes for $3.00. Store 2 sells the same juice boxes at $0.60 each. Using equivalent fractions, how much do 6 juice boxes cost at Store 2, and which store is the better buy?",
-    answer: "$3.60 at Store 2; Store 1 is the better buy", accept: ["$3.60; Store 1", "Store 1 is the better buy ($3.60 at Store 2)"],
-    hints: [
-      "To compare fairly, both stores must be priced for the same number of boxes - how many?",
-      "Equivalent fractions: $0.60/1 box = ?/6 boxes - what do you multiply the top and bottom by?",
-      "Set up 0.60 x 6 for Store 2, then compare with $3.00.",
-    ],
+    question: "Store 1 sells 8 juice boxes for $3.60. Store 2 sells the same juice boxes at $0.60 each. Using equivalent fractions, how much do 8 juice boxes cost at Store 2, and which store is the better buy?",
+    answer: "$4.80 at Store 2; Store 1 is the better buy", accept: ["$4.80; Store 1", "Store 1 is the better buy ($4.80 at Store 2)"],
+    hints: ["To compare fairly, both stores must be priced for the same number of boxes - how many?", "Equivalent fractions: $0.60/1 box = ?/8 boxes - what do you multiply the top and bottom by?", "Set up 0.60 x 8 for Store 2, then compare with $3.60."],
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Cost ($)", "Juice boxes"],
+      columns: [{ top: "0.60", bottom: "1" }, { top: "?", bottom: "8" }],
+      highlightCol: 1,
+      caption: "Store 2's rate scaled up: one juice box costs $0.60. The highlighted column asks what 8 boxes cost at Store 2 — compare that with Store 1's $3.60 for 8 boxes, given in the question.",
+    },
     wrongFeedback:
-      "Scale Store 2's rate up to the same quantity: $0.60/1 box = $3.60/6 boxes. Compare equal quantities, or equal unit prices - never a pack price against a single price.",
+      "Scale Store 2's rate up to the same quantity: $0.60/1 box = $4.80/8 boxes. Compare equal quantities, or equal unit prices - never a pack price against a single price.",
   },
   {
     n: 5, type: "short",
     question: "A 2 kg bag of rice costs $4.60. A 5 kg bag costs $10.50. Which bag is the better buy on cost? Show both unit prices.",
-    answer: "The 5 kg bag: $2.30 per kg vs $2.10 per kg", accept: ["The 5 kg bag", "5 kg bag ($2.10 per kg)"],
+    answer: "The 5 kg bag ($2.10 per kg vs $2.30 per kg for the 2 kg bag)",
     hints: [
       "The bags hold different masses - what do you compare instead of the two price tags?",
       "Rate table for each: divide price by kilograms.",
@@ -91,7 +124,7 @@ export const T3U09L1_ITEMS: PracticeItem[] = [
   {
     n: 6, type: "short",
     question: "You need 500 g of flour for one recipe. A 1 kg bag costs $1.60 ($0.16 per 100 g); a 500 g bag costs $1.00 ($0.20 per 100 g). You have no storage space and the leftover flour would go stale and be thrown away. Which bag is the smarter buy, and why?",
-    answer: "The 500 g bag", accept: ["The 500 g bag. The 1 kg bag has the lower unit price, but the unused 500 g is wasted, so the flour you actually use costs $1.60 from the big bag versus $1.00 from the small bag.", "The 500 g bag - the flour you actually use costs $1.00, versus $1.60 for the big bag with 500 g wasted"],
+    answer: "The 500 g bag - the flour you actually use costs $1.00, versus $1.60 for the big bag with 500 g wasted", accept: ["The 500 g bag. The 1 kg bag has the lower unit price, but the unused 500 g is wasted, so the flour you actually use costs $1.60 from the big bag versus $1.00 from the small bag.", "The 500 g bag - the flour you actually use costs $1.00, versus $1.60 for the big bag with 500 g wasted"],
     hints: [
       "Forget unit price for a moment: from the big bag, how much flour will you actually use, and what happens to the rest?",
       "Compare the cost of 500 g USED: big bag charges its full price for the bag; small bag charges its price.",
@@ -109,6 +142,13 @@ export const T3U09L1_ITEMS: PracticeItem[] = [
       "Scale $2.40/100 g up by the number of 100 g units in 500 g.",
       "Set up 2.40 x 5 and compute it.",
     ],
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Cost ($)", "Amount (g)"],
+      columns: [{ top: "2.40", bottom: "100" }, { top: "?", bottom: "500" }],
+      highlightCol: 1,
+      caption: "The deli rate: $2.40 for each 100 grams of ham. The highlighted column asks the cost of 500 grams — five 100-gram units at the same rate.",
+    },
     wrongFeedback:
       "Scale the rate UP this time: 500 g is five 100 g units, so multiply $2.40 by 5. Dividing gives the price of a crumb.",
   },
@@ -123,17 +163,24 @@ export const T3U09L1_ITEMS: PracticeItem[] = [
       "Compute 6.00 / 3 and 9.50 / 5; state which unit price is lower, then name Jay's error.",
     ],
     wrongFeedback:
-      "Jay's error is comparing totals when the masses differ. The gate requires both unit prices AND the corrected verdict.",
+      "Jay's error is comparing totals when the masses differ. Compare unit prices instead: $6.00 / 3 = $2.00 per 100 g for the small bag, $9.50 / 5 = $1.90 per 100 g for the large bag - the 500 g bag is the better buy.",
   },
   {
     n: 9, type: "short",
     question: "Store A advertises grapes at \"$2 per 100 g\". Store B advertises the same grapes at \"$18 per kilogram\". Which store is actually cheaper, and what is Store A's price per kilogram?",
-    answer: "Store B - Store A is $20 per kg", accept: ["Store B. Store A: $2 x 10 = $20 per kg; Store B: $18 per kg.", "Store B"],
+    answer: "Store B - Store A is $20 per kg", accept: ["Store B. Store A: $2 x 10 = $20 per kg; Store B: $18 per kg."],
     hints: [
       "The two ads use different units - what common unit settles it?",
       "1 kg = ten 100 g units. Scale Store A's rate up by 10.",
       "Set up 2 x 10 for Store A's per-kg price, then compare with $18.",
     ],
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Cost ($)", "Amount (g)"],
+      columns: [{ top: "2.00", bottom: "100" }, { top: "?", bottom: "1000" }],
+      highlightCol: 1,
+      caption: "Store A's rate: $2.00 for 100 grams. One kilogram is 1000 grams, so the highlighted column asks Store A's price for a full kilogram — compare it with Store B's $18 per kilogram, given in the question.",
+    },
     wrongFeedback:
       "The small unit makes Store A's price SOUND small. Convert both offers to the same unit before judging - per kilogram, A is $20, not less than $18.",
   },
@@ -141,7 +188,7 @@ export const T3U09L1_ITEMS: PracticeItem[] = [
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "A 1.5 L bottle of detergent costs $6.30. A 2.5 L bottle costs $10.00. Find the unit price per litre of each bottle and state the better buy.",
-    answer: "The 2.5 L bottle is the better buy ($4.00 per L vs $4.20 per L)", accept: ["1.5 L bottle: 6.30 / 1.5 = $4.20 per L. 2.5 L bottle: 10.00 / 2.5 = $4.00 per L. The 2.5 L bottle is the better buy.", "The 2.5 L bottle"],
+    answer: "The 2.5 L bottle is the better buy ($4.00 per L vs $4.20 per L)", accept: ["1.5 L bottle: 6.30 / 1.5 = $4.20 per L. 2.5 L bottle: 10.00 / 2.5 = $4.00 per L. The 2.5 L bottle is the better buy."],
     hints: [
       "What amount must both bottles be priced for - 1 L. How do you get a 1.5 L rate down to 1 L?",
       "Rate table: for 1.5 L, double to $12.60 per 3 L, then divide by 3. For 2.5 L, divide price by 2.5 directly.",

@@ -14,7 +14,7 @@ export const T3U05_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 2, type: "short",
     question: "A triangle has sides 9 m, 12 m and 15 m. Is it a right triangle? Show the check.",
-    answer: "Yes", accept: ["Yes - 9^2 + 12^2 = 81 + 144 = 225 = 15^2"],
+    answer: "Yes - 9^2 + 12^2 = 81 + 144 = 225 = 15^2", accept: ["Yes, the areas balance: 81 + 144 = 225 = 15^2"],
     hints: ["", "", ""],
   },
   {
@@ -32,7 +32,7 @@ export const T3U05_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 5, type: "short",
     question: "In c^2 = a^2 + b^2, c = 26 and a = 10. Find b, showing the isolation step. (A1)",
-    answer: "b = 24", accept: ["24"],
+    answer: "b = 24 (b^2 = 676 - 100 = 576)", accept: ["b^2 = c^2 - a^2 = 676 - 100 = 576, so b = 24", "b = 24 from b^2 = 576"],
     hints: ["", "", ""],
   },
   {
@@ -43,21 +43,21 @@ export const T3U05_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 7, type: "short",
-    question: "To square a corner, a builder marks 90 cm along one side and 120 cm along the other. What diagonal measurement proves the corner is square?",
-    answer: "150 cm",
+    question: "To square a corner, a builder marks 27 cm along one side and 36 cm along the other. What diagonal measurement proves the corner is square?",
+    answer: "45 cm",
     hints: ["", "", ""],
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "A student finds the hypotenuse for legs 7 cm and 24 cm and writes: \"c^2 = 7^2 + 24^2 = 49 + 576 = 625, so c = 625 cm.\" Find the mistake and give the correct hypotenuse.",
-    answer: "25 cm", accept: ["The student stopped at c^2 - 625 is the AREA of the square on the hypotenuse, not its length. Correct: c = √625 = 25 cm.", "625 is c^2, not c; c = 25 cm"],
+      "A student finds the hypotenuse for legs 8 cm and 15 cm and writes: \"c^2 = 8^2 + 15^2 = 64 + 225 = 289, so c = 289 cm.\" Find the mistake and give the correct hypotenuse.",
+    answer: "17 cm", accept: ["The student stopped at c^2 - 289 is the AREA of the square on the hypotenuse, not its length. Correct: c = √289 = 17 cm.", "289 is c^2, not c; c = 17 cm"],
     hints: ["", "", ""],
   },
   {
     n: 9, type: "short",
-    question: "The square on the hypotenuse of a right triangle has area 625 cm2. The square on one leg has area 49 cm2. What is the area of the square on the other leg?",
-    answer: "576 cm2", accept: ["576 cm²", "576"],
+    question: "The square on the hypotenuse of a right triangle has area 625 cm2. The square on one leg has area 225 cm2. What is the area of the square on the other leg?",
+    answer: "400 cm2", accept: ["400 cm²", "400"],
     hints: ["", "", ""],
   },
   {

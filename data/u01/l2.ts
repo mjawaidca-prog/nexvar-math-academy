@@ -1,5 +1,6 @@
 // Lesson U01 L2 — transcribed from curriculum/content/U01-L2-the-number-line-magnitude-and-direction.md
 import type { PracticeItem } from "../u04";
+import type { U01LessonData } from "./index";
 
 export const U01L2_GOAL =
   "I can place positive and negative numbers on a number line, and I can find a number's magnitude - its distance from zero - which is never negative.";
@@ -10,19 +11,34 @@ export const U01L2_VOCAB = [
   { term: "Opposite", def: "two numbers the same distance from zero, on opposite sides: 6 and -6 are opposites. (We use opposites fully in L4.)" },
 ];
 
-export const U01L2_TEACHING = {
+export const U01L2_TEACHING: U01LessonData["teaching"] = {
   workedExample:
-    "Plot -3 and 5, then find each magnitude. Step 1: On the number line, -3 sits 3 units to the LEFT of zero; 5 sits 5 units to the RIGHT. Step 2: Magnitude means distance from zero, and distance is measured without a direction: |-3| = 3 and |5| = 5. Step 3: Point back at L1: -3°C is 3 degrees from freezing; a balance of -$3 is $3 from $0. Model both ways, side by side: the horizontal number line with jump-arcs from 0 to -3 and 0 to 5, AND zero-pair counters: 3 negative counters lined up under the point -3, showing \"3 units of distance, negative side.\" The sign gives the side; the magnitude gives the distance. Distance cannot be negative.",
+    "Plot -3 and 5, then find each magnitude. Step 1: On the number line, -3 sits 3 units to the LEFT of zero; 5 sits 5 units to the RIGHT. Step 2: Magnitude means distance from zero, and distance is measured without a direction: |-3| = 3 and |5| = 5. Step 3: Point back at L1: -3°C is 3 degrees from freezing; a balance of -$3 is $3 from $0. The sign gives the side; the magnitude gives the distance. Distance cannot be negative.",
   selfExplanation: {
     prompt: "Why is the magnitude of -3 equal to 3, and not -3?",
     choices: [
-      "Magnitude measures distance from zero, and distance is never negative",
-      "We always delete the minus sign from every number",
+      "Magnitude measures the distance from 0 to -3, and a distance - like the length of a walk - is never negative",
+      "Because -3 is secretly positive",
+      "Because magnitude is only defined for the number 3",
     ],
-    answer: "Magnitude measures distance from zero, and distance is never negative",
+    answer: "Magnitude measures the distance from 0 to -3, and a distance - like the length of a walk - is never negative",
   },
   paired: "Plot -6 and state its magnitude: -6 sits 6 units left of zero; |-6| = 6",
   faded: "\"-8 is ___ units from zero, on the ___ side, so |-8| = ___.\" -> 8; left (negative); 8",
+  visuals: {
+    workedExample: {
+      kind: "numberLine", min: -6, max: 6,
+      points: [{ value: -3, label: "−3" }, { value: 5, label: "5" }],
+      jumps: [{ from: 0, to: -3, label: "3 units" }, { from: 0, to: 5, label: "5 units" }],
+      caption: "Magnitude is distance from zero: |−3| = 3 and |5| = 5. Distance is never negative.",
+    },
+    paired: {
+      kind: "numberLine", min: -7, max: 1,
+      points: [{ value: -6, label: "−6" }],
+      jumps: [{ from: 0, to: -6, label: "6 units" }],
+      caption: "−6 sits 6 units left of zero, so |−6| = 6.",
+    },
+  },
 };
 
 export const U01L2_ITEMS: PracticeItem[] = [
@@ -35,6 +51,8 @@ export const U01L2_ITEMS: PracticeItem[] = [
       "Count 5 equal spaces left from 0 on the line.",
       "Five units left of zero is -5.",
     ],
+    wrongFeedback:
+      "Counting 5 spaces but landing on 5 puts the point on the right, positive side of 0. The left side of 0 is the negative side, so 5 units left of 0 is -5.",
   },
   {
     n: 2, type: "short",
@@ -45,6 +63,8 @@ export const U01L2_ITEMS: PracticeItem[] = [
       "Count the units from 0 to -9 on the line.",
       "-9 is 9 units from zero, so its magnitude is 9.",
     ],
+    wrongFeedback:
+      "Keeping the - sign on a magnitude keeps a direction on a distance. -9 is 9 units from zero, and distance is never negative, so the magnitude of -9 is 9.",
   },
   {
     n: 3, type: "mc",
@@ -55,6 +75,8 @@ export const U01L2_ITEMS: PracticeItem[] = [
       "Draw both arcs on the line - they are the same length.",
       "Both are 6 units from zero, so both have magnitude 6.",
     ],
+    wrongFeedback:
+      "Giving the magnitude only to 6 misses that distance does not depend on side: -6 is also 6 units from zero, on the left. Both 6 and -6 have magnitude 6.",
   },
   {
     n: 4, type: "short",
@@ -65,6 +87,8 @@ export const U01L2_ITEMS: PracticeItem[] = [
       "Count spaces from 0 to -2.",
       "Two spaces: -2 is 2 units from zero.",
     ],
+    wrongFeedback:
+      "Answering -2 units attaches a direction to a distance. From 0 to -2 is 2 spaces on the line, so -2 is 2 units from zero.",
   },
   {
     n: 5, type: "short",
@@ -75,6 +99,14 @@ export const U01L2_ITEMS: PracticeItem[] = [
       "Count from 0 down to -3 on a vertical line.",
       "The distance is 3 floors (the magnitude of -3).",
     ],
+    wrongFeedback:
+      "Answering -3 floors keeps the sign on a count of floors. The question asks how far, not which direction: from 0 down to -3 is 3 floors, so the parking level is 3 floors from ground level.",
+    visual: {
+      kind: "numberLine", orientation: "vertical", min: -4, max: 1,
+      points: [{ value: -3, label: "parking: −3" }],
+      jumps: [{ from: 0, to: -3, label: "3 floors" }],
+      caption: "Ground level is 0 and the parking level is −3. The jump between them is a distance: 3 floors.",
+    },
   },
   {
     n: 6, type: "mc",
@@ -85,6 +117,8 @@ export const U01L2_ITEMS: PracticeItem[] = [
       "On the line: distances are 4, 3, 7, and 6 units.",
       "The biggest distance is 7, which belongs to -7.",
     ],
+    wrongFeedback:
+      "Choosing 6 goes by the largest positive number instead of distance from zero. The magnitudes are 4, 3, 7, and 6, and the largest distance is 7, so -7 is furthest from zero.",
   },
   {
     n: 7, type: "short",
@@ -95,6 +129,8 @@ export const U01L2_ITEMS: PracticeItem[] = [
       "8 is 8 units right of zero; mirror it to the left.",
       "The mirror point is -8.",
     ],
+    wrongFeedback:
+      "Leaving 8 unchanged keeps the point on the same side of zero, so it cannot be the opposite. An opposite mirrors across zero at the same distance, 8 units to the left, so the opposite of 8 is -8.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
@@ -118,6 +154,13 @@ export const U01L2_ITEMS: PracticeItem[] = [
       "On the thermometer line: -6 is 6 from zero; -1 is 1 from zero.",
       "Distance 1 is smaller, so Town B at -1°C is closer to 0°C.",
     ],
+    wrongFeedback:
+      "Choosing Town A treats the larger magnitude, 6, as closer. On the line -6 is 6 units from zero and -1 is only 1 unit from zero, so Town B at -1°C is closer to 0°C.",
+    visual: {
+      kind: "numberLine", min: -7, max: 1,
+      points: [{ value: -6, label: "Town A: −6°C" }, { value: -1, label: "Town B: −1°C", tone: "b" }],
+      caption: "Closer to 0°C means a smaller distance from zero: Town A sits 6 units away, Town B sits 1 unit away.",
+    },
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - magnitude with sign",
@@ -128,5 +171,13 @@ export const U01L2_ITEMS: PracticeItem[] = [
       "Start at 0 and count 11 units left - where do you land?",
       "You land on -11; its distance back to zero is 11.",
     ],
+    wrongFeedback:
+      "Writing the number as 11 puts it on the right side, and writing its magnitude as -11 keeps a sign on a distance. Eleven units left of zero is -11, and its magnitude is 11.",
+    visual: {
+      kind: "numberLine", min: -12, max: 2,
+      points: [{ value: -11, label: "−11" }],
+      jumps: [{ from: 0, to: -11, label: "11 units" }],
+      caption: "11 units from zero, on the left side: the number is −11 and its magnitude is 11.",
+    },
   },
 ];

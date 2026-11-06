@@ -26,7 +26,7 @@ export const G9U07_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 4, type: "short",
     question: "A generator's fuel is modelled by F(t) = 60 - 4t, where F is litres of fuel remaining after t hours. State the F-intercept and the t-intercept, and interpret each in context.",
-    answer: "F-intercept 60: the tank starts full with 60 L. t-intercept 15: the fuel runs out after 15 hours", accept: ["F-intercept: 60 L (starting fuel); t-intercept: 15 h (fuel is 0)", "60; 15"],
+    answer: "F-intercept 60: the tank starts full with 60 L. t-intercept 15: the fuel runs out after 15 hours", accept: ["F-intercept: 60 L (starting fuel); t-intercept: 15 h (fuel is 0)"],
     hints: ["", "", ""],
   },
   {
@@ -63,8 +63,8 @@ export const G9U07_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "A car is rented by the whole day only, for at most 3 days. Ren writes the domain of the rental-cost function as D: {d | 0 ≤ d ≤ 3, d ∈ R}. Find Ren's mistake and write the correct domain.",
-    answer: "D: {d | 0 ≤ d ≤ 3, d ∈ Z}", accept: ["Days are counted in whole numbers, so the domain must use the integers, not the reals. Correct: D: {d | 0 ≤ d ≤ 3, d ∈ Z}.", "{d | 0 <= d <= 3, d in Z}", "D: {d | 1 ≤ d ≤ 3, d ∈ Z}"],
+      "A cleaning service's cost is C(h) = 25h + 40, where h is hours worked. Dev says: \"The slope is 40, and the starting charge is $25.\" Find Dev's mistake and give the correct slope and starting charge.",
+    answer: "Slope 25; starting charge $40", accept: ["Slope 25; starting charge $40", "Dev swapped the two numbers. The slope is 25 (dollars per hour - the coefficient of h); the starting charge (value at h = 0) is $40."],
     hints: ["", "", ""],
   },
 ];

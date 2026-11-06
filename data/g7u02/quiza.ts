@@ -7,8 +7,9 @@ import type { PracticeItem } from "../u04";
 export const G7U02_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "7.48 + 5.6 = ___",
-    answer: "13.08",
+    question:
+      "Jae computes 4.7 + 2.35 = 2.82. He says: \"I lined up the last digits - the 7 and the 5 - and added.\" Find Jae's mistake and give the correct sum.",
+    answer: "7.05", accept: ["Jae aligned the last digits instead of the decimal points, so he actually added 0.47 + 2.35. Aligning the points (and padding) gives 4.70 + 2.35 = 7.05.", "4.70 + 2.35 = 7.05"],
     hints: ["", "", ""],
   },
   {
@@ -50,8 +51,8 @@ export const G7U02_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Mina computes 8.4 / 2 = 42. She says: \"8 / 2 = 4 and 4 / 2 = 2, so the answer is 42.\" Find Mina's mistake and give the correct quotient.",
-    answer: "4.2", accept: ["Mina's digits are right but the places are wrong: the 4 is 4 ONES and the 2 is 2 TENTHS, so the quotient is 4.2, not 42.", "8.4 / 2 = 4.2"],
+      "Mina computes 9.6 / 3 = 32. She says: \"9 / 3 = 3 and 6 / 3 = 2, so the answer is 32.\" Find Mina's mistake and give the correct quotient.",
+    answer: "3.2", accept: ["Mina's digits are right but the places are wrong: the 3 is 3 ONES and the 2 is 2 TENTHS, so the quotient is 3.2, not 32.", "9.6 / 3 = 3.2"],
     hints: ["", "", ""],
   },
   {

@@ -14,7 +14,7 @@ export const T3U05_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 2, type: "short",
     question: "A triangle has sides 8 m, 15 m and 17 m. Is it a right triangle? Show the check.",
-    answer: "Yes", accept: ["Yes - 8^2 + 15^2 = 64 + 225 = 289 = 17^2"],
+    answer: "Yes - 8^2 + 15^2 = 64 + 225 = 289 = 17^2", accept: ["Yes, the areas balance: 64 + 225 = 289 = 17^2"],
     hints: ["", "", ""],
   },
   {
@@ -32,7 +32,7 @@ export const T3U05_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 5, type: "short",
     question: "In c^2 = a^2 + b^2, c = 34 and a = 16. Find b, showing the isolation step. (A1)",
-    answer: "b = 30", accept: ["30"],
+    answer: "b = 30 (b^2 = 1156 - 256 = 900)", accept: ["b^2 = c^2 - a^2 = 1156 - 256 = 900, so b = 30", "b = 30 from b^2 = 900"],
     hints: ["", "", ""],
   },
   {
@@ -43,21 +43,21 @@ export const T3U05_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 7, type: "short",
-    question: "To square a corner, a builder marks 45 cm along one side and 60 cm along the other. What diagonal measurement proves the corner is square?",
-    answer: "75 cm",
+    question: "To square a corner, a builder marks 51 cm along one side and 68 cm along the other. What diagonal measurement proves the corner is square?",
+    answer: "85 cm",
     hints: ["", "", ""],
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "A student finds a missing leg: hypotenuse 15 cm, known leg 9 cm. The student writes: \"b^2 = 15^2 + 9^2 = 306, so b is about 17.5 cm.\" Find the TWO mistakes and give the correct leg.",
-    answer: "12 cm", accept: ["Mistake 1 - added the squares instead of subtracting to isolate the leg: b^2 = 225 - 81 = 144. Mistake 2 - the size check: 17.5 cm is longer than the 15 cm hypotenuse, impossible for a leg. Correct leg: b = √144 = 12 cm.", "Added instead of subtracting, and the answer is longer than the hypotenuse; correct leg 12 cm"],
+      "A student finds the hypotenuse for legs 12 cm and 16 cm and writes: \"c^2 = 12^2 + 16^2 = 144 + 256 = 400, so c = 400 cm.\" Find the mistake and give the correct hypotenuse.",
+    answer: "20 cm", accept: ["The student stopped at c^2 - 400 is the AREA of the square on the hypotenuse, not its length. Correct: c = √400 = 20 cm.", "400 is c^2, not c; c = 20 cm"],
     hints: ["", "", ""],
   },
   {
     n: 9, type: "short",
-    question: "The square on the hypotenuse of a right triangle has area 289 cm2. The square on one leg has area 64 cm2. What is the area of the square on the other leg?",
-    answer: "225 cm2", accept: ["225 cm²", "225"],
+    question: "The square on the hypotenuse of a right triangle has area 1681 cm2. The square on one leg has area 81 cm2. What is the area of the square on the other leg?",
+    answer: "1600 cm2", accept: ["1600 cm²", "1600"],
     hints: ["", "", ""],
   },
   {

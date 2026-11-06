@@ -49,8 +49,8 @@ export const G9U08_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
-    question: "Tom finds the quartiles of 8, 12, 16, 20, 24, 28, 32 (already ordered). Including the median in both halves, he gets Q1 = 14 and Q3 = 26. Find his error and give the correct Q1 and Q3.",
-    answer: "He included the median in both halves; correct Q1 = 12, Q3 = 28", accept: ["Tom counted the median 20 in both halves (8, 12, 16, 20 -> median 14; 20, 24, 28, 32 -> median 26). With an odd count, the median belongs to neither half: lower half 8, 12, 16 -> Q1 = 12; upper half 24, 28, 32 -> Q3 = 28."],
+    question: "For a data set with Q1 = 18 and Q3 = 34, Priya writes: \"IQR = 16, so the lower outlier limit is 18 - 16 = 2 and the upper outlier limit is 34 + 16 = 50.\" Find her error and give the correct limits.",
+    answer: "She used 1 x IQR instead of 1.5 x IQR; correct limits are -6 and 58", accept: ["Priya stretched the limits by 1 x IQR instead of 1.5 x IQR. 1.5 x 16 = 24, so the correct limits are 18 - 24 = -6 and 34 + 24 = 58.", "-6 and 58"],
     hints: ["", "", ""],
   },
   {
@@ -62,7 +62,7 @@ export const G9U08_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "A farm records the masses of 10 eggs (in grams): 52, 55, 54, 57, 53, 56, 55, 54, 58, 31. The 31 g egg was cracked and had partly dried out before it was weighed. (a) Show that 31 is an outlier. (b) Should the 31 g value be included in the farm's records? Justify your answer, and name the measure of spread that is least affected either way.",
-    answer: "(a) 31 is an outlier (lower limit 48.5). (b) Exclude it - it is a measurement error; the IQR is least affected", accept: ["(a) Ordered: 31, 52, 53, 54, 54, 55, 55, 56, 57, 58. Median = (54 + 55) / 2 = 54.5. Lower half 31, 52, 53, 54, 54 -> Q1 = 53. Upper half 55, 55, 56, 57, 58 -> Q3 = 56. IQR = 3. Lower limit = 53 - 4.5 = 48.5; 31 < 48.5, so 31 is an outlier. (b) Exclude it: the recorded mass is a measurement error - the egg had lost moisture, so 31 g is not the mass of the egg as laid. The IQR (3 g) is the least affected measure: it stays 3 whether or not the value is included, while the range would jump from 6 g to 27 g."],
+    answer: "(a) lower limit 48.5; 31 is an outlier (b) exclude it (c) IQR least affected; range 6 without vs 27 with", accept: ["48.5; exclude; IQR; 6 vs 27", "(a) The lower outlier limit is 48.5 and 31 is an outlier (b) Exclude it (c) The IQR is least affected; the range would be 6 without 31 vs 27 with it"],
     hints: ["", "", ""],
   },
 ];

@@ -1,5 +1,6 @@
 // Lesson G8U06 L4 - transcribed from curriculum/content/G8U06-inequalities.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G8U06L4_GOAL =
   "I can move between all three faces of an inequality - symbols, number-line model, and real situation - and I can verify any claim about solutions by substitution. I interpret inequalities; I do not solve them (that is Grade 9).";
@@ -17,12 +18,30 @@ export const G8U06L4_TEACHING = {
     choices: [
       "The situation allows exactly 60 cars, so 60 is a solution",
       "Models of situations always use closed dots",
+      "Because 60 is where the shading stops, and stopping points are closed",
     ],
     answer: "The situation allows exactly 60 cars, so 60 is a solution",
   },
   paired: "A ray has an open dot at 10, shading right. Write the inequality and invent a matching situation. -> x > 10; e.g. \"Entry is for children over 10\" or \"The temperature rose above 10 °C\" - any strict \"more than 10\" situation.",
   faded:
     "\"Situation: 'A tank must hold more than 500 L to start the pump.' Symbols: V ______ 500 (V in litres). Model: ______ dot at 500, shading ______.\" -> >; open; right",
+  visuals: {
+    workedExample: {
+      kind: "numberLine",
+      min: 0, max: 70, step: 10,
+      points: [{ value: 45, label: "45" }, { value: 60, label: "60 — boundary" }, { value: 61, label: "61" }],
+      ray: { from: 60, filled: true, direction: "left", label: "c ≤ 60" },
+      caption:
+        "The three checked counts placed against the boundary, 60: 45 sits under it, 60 sits exactly on it, and 61 sits one past it. At most includes its boundary, so the first two counts ride and the third does not. Face 2 is drawn on the same line: a closed dot at 60 with the shading running left — in context, every count from 0 up to 60.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "numberLine",
+      min: 0, max: 20, step: 5,
+      ray: { from: 10, filled: false, direction: "right", label: "x > 10" },
+      caption:
+        "The paired model, drawn: an open dot at 10 with the ray running right — every value greater than 10, with 10 itself shut out by the open dot.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G8U06L4_ITEMS: PracticeItem[] = [
@@ -42,6 +61,13 @@ export const G8U06L4_ITEMS: PracticeItem[] = [
     n: 2, type: "short",
     question: "Describe the number-line model of x > -6.",
     answer: "Open dot at -6, shading to the right",
+    visual: {
+      kind: "numberLine",
+      min: -10, max: 2, step: 1,
+      ray: { from: -6, filled: false, direction: "right", label: "x > -6" },
+      caption:
+        "The model of x > −6, drawn: an open dot at −6 — the boundary fails its own test — with the shading running right, over −5, 0 and everything beyond.",
+    },
     hints: [
       "Is -6 itself a solution? That fixes the dot.",
       "A solution like -2 sits on which side of -6?",
@@ -54,6 +80,13 @@ export const G8U06L4_ITEMS: PracticeItem[] = [
     n: 3, type: "short",
     question: "A ray has a closed dot at 2.5 with shading to the left. Write the inequality.",
     answer: "x ≤ 2.5", accept: ["x <= 2.5"],
+    visual: {
+      kind: "numberLine",
+      min: -1, max: 5, step: 0.5,
+      ray: { from: 2.5, filled: true, direction: "left", label: "x ≤ 2.5" },
+      caption:
+        "The ray in the question, drawn: a closed dot at 2.5 with the shading running left. Read it in two parts — the dot settles whether the boundary is included; the direction settles which side holds the solutions.",
+    },
     hints: [
       "Which symbols include their boundary?",
       "Which of those points toward smaller values?",
@@ -64,7 +97,7 @@ export const G8U06L4_ITEMS: PracticeItem[] = [
   },
   {
     n: 4, type: "short",
-    question: "Is -1 a solution of 2x + 3 > 0? Show the substitution.",
+    question: "Is -1 a solution of 2x + 3 > 0?",
     answer: "Yes", accept: ["Yes - 2(-1) + 3 = 1, and 1 > 0 is true"],
     hints: [
       "Substitute -1 for x: 2(-1) + 3 = ?",
@@ -115,6 +148,13 @@ export const G8U06L4_ITEMS: PracticeItem[] = [
     question:
       "Sam models x ≤ -2 with an open dot at -2, shading to the left, and explains: \"≤ points left, so the dot is open.\" Find Sam's mistake, explain what is wrong with his reasoning, and describe the correct model.",
     answer: "Closed dot at -2, shading to the left", accept: ["The shading direction is right, but the dot is wrong: ≤ is non-strict and -2 IS a solution (-2 ≤ -2 is true), so the dot must be CLOSED. Sam's reasoning mixes up the two decisions - direction comes from \"less than/greater than\"; the dot comes from whether the boundary is included, and shading direction never decides the dot.", "The dot must be closed because -2 is a solution; shading left was correct"],
+    visual: {
+      kind: "numberLine",
+      min: -6, max: 2, step: 1,
+      ray: { from: -2, filled: false, direction: "left" },
+      caption:
+        "Sam's model, exactly as he drew it: an open dot at −2 with the shading running left. Grade the two decisions separately — one of them is right, and one is wrong.",
+    },
     hints: [
       "Substitute -2 into x ≤ -2. True or false?",
       "A true boundary forces which dot? Was the leftward shading right for a \"less\" inequality?",

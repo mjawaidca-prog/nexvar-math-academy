@@ -1,5 +1,6 @@
 // Lesson U03 L4 - transcribed from curriculum/content/U03-L4-dividing-decimals.md
 import type { PracticeItem } from "../u04";
+import type { U03LessonData } from "./index";
 
 export const U03L4_GOAL =
   "I can divide a decimal by a whole number by sharing a count of tenths or hundredths, keep the quotient's decimal point aligned with the dividend's, trade tenths for hundredths when I need to keep dividing - and use an estimate to prove the quotient is the right size.";
@@ -11,7 +12,7 @@ export const U03L4_VOCAB = [
   { term: "Place value", def: "the value of a digit because of where it sits: ones, tenths, hundredths. Dividing is done place by place, and a leftover tenth can be traded for 10 hundredths." },
 ];
 
-export const U03L4_TEACHING = {
+export const U03L4_TEACHING: U03LessonData["teaching"] = {
   workedExample:
     "Divide 7.2 / 3. Step 1: Estimate first. 7.2 sits between 6 and 9 on the number line, so 7.2 / 3 sits between 6 / 3 = 2 and 9 / 3 = 3. The quotient must land between 2 and 3. Step 2: Rename by place value. 7.2 is 72 tenths (place-value chart: 7 ones = 70 tenths, plus 2 tenths). The dividend's point marks where the ones end - the quotient's point goes directly above it. Step 3: Share the count. 72 tenths / 3 = 24 tenths. Step 4: Rename back. 24 tenths = 2.4. Check against the estimate: 2.4 is between 2 and 3. Check by multiplying back: 2.4 x 3 = 7.2.",
   selfExplanation: {
@@ -26,6 +27,28 @@ export const U03L4_TEACHING = {
   paired: "Divide 8.4 / 4. -> 84 tenths / 4 = 21 tenths = 2.1",
   faded:
     "\"9.6 / 3: estimate between 9 / 3 = 3 and 12 / 3 = 4. 96 tenths / 3 = 32 tenths, so 9.6 / 3 = ___\" -> 3.2",
+  visuals: {
+    workedExample: {
+      kind: "numberLine", min: 0, max: 4, step: 1,
+      points: [
+        { value: 2, label: "2 = 6 ÷ 3" },
+        { value: 3, label: "3 = 9 ÷ 3" },
+        { value: 2.4, label: "2.4", tone: "result" },
+      ],
+      bracket: { from: 2, to: 3, label: "7.2 ÷ 3 must land in here" },
+      caption: "Estimate first: 7.2 sits between 6 and 9, so 7.2 ÷ 3 sits between 6 ÷ 3 = 2 and 9 ÷ 3 = 3. Rename to tenths — 72 tenths ÷ 3 = 24 tenths — and the quotient, 2.4, lands inside the bracket.",
+    },
+    paired: {
+      kind: "numberLine", min: 0, max: 4, step: 1,
+      points: [
+        { value: 2, label: "2 = 8 ÷ 4" },
+        { value: 3, label: "3 = 12 ÷ 4" },
+        { value: 2.1, label: "2.1", tone: "result" },
+      ],
+      bracket: { from: 2, to: 3, label: "8.4 ÷ 4 must land in here" },
+      caption: "8.4 sits between 8 and 12, so each of the 4 shares sits between 8 ÷ 4 = 2 and 12 ÷ 4 = 3. Eighty-four tenths ÷ 4 = 21 tenths = 2.1 — inside the bracket.",
+    },
+  },
 };
 
 export const U03L4_ITEMS: PracticeItem[] = [
@@ -38,6 +61,17 @@ export const U03L4_ITEMS: PracticeItem[] = [
       "Place-value chart: 6.9 is 69 tenths. Share the count into 3 equal parts, and keep the quotient's point aligned with the dividend's.",
       "69 tenths / 3 = 23 tenths = 2.3.",
     ],
+    wrongFeedback:
+      "Rename and share the count: 6.9 is 69 tenths, and 69 tenths / 3 = 23 tenths = 2.3 — just above the estimate of 2, as predicted.",
+    visual: {
+      kind: "numberLine", min: 1, max: 4, step: 1,
+      points: [
+        { value: 2, label: "2 = 6 ÷ 3" },
+        { value: 3, label: "3 = 9 ÷ 3" },
+      ],
+      bracket: { from: 2, to: 3, label: "6.9 ÷ 3: ?" },
+      caption: "6.9 is close to 6, and 6 ÷ 3 = 2 — so the quotient lands inside the bracket, a little above 2. Rename 6.9 as tenths and share the count into 3 parts.",
+    },
   },
   {
     n: 2, type: "short",
@@ -48,6 +82,17 @@ export const U03L4_ITEMS: PracticeItem[] = [
       "Place-value chart: 12.8 is 128 tenths. Share the count into 4 equal parts.",
       "128 tenths / 4 = 32 tenths = 3.2.",
     ],
+    wrongFeedback:
+      "Rename and share: 12.8 is 128 tenths, and 128 tenths / 4 = 32 tenths = 3.2 — between the estimates 3 and 4.",
+    visual: {
+      kind: "numberLine", min: 2, max: 5, step: 1,
+      points: [
+        { value: 3, label: "3 = 12 ÷ 4" },
+        { value: 4, label: "4 = 16 ÷ 4" },
+      ],
+      bracket: { from: 3, to: 4, label: "12.8 ÷ 4: ?" },
+      caption: "12.8 sits between 12 and 16, so the quotient is trapped between 12 ÷ 4 = 3 and 16 ÷ 4 = 4. Rename 12.8 as tenths and share the count into 4 parts.",
+    },
   },
   {
     n: 3, type: "short",
@@ -60,6 +105,15 @@ export const U03L4_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "In this unit the divisor is a whole number - there is no point to move. Rename the dividend instead: 0.96 is 96 hundredths, and 96 hundredths / 6 = 16 hundredths = 0.16.",
+    visual: {
+      kind: "numberLine", min: 0, max: 1, step: 0.5,
+      points: [
+        { value: 0, label: "0" },
+        { value: 1, label: "1" },
+      ],
+      bracket: { from: 0, to: 1, label: "0.96 ÷ 6: ?" },
+      caption: "The dividend, 0.96, is smaller than 1 — so each of its 6 shares is smaller than 1 too, inside the bracket. Rename 0.96 as hundredths and share the count.",
+    },
   },
   {
     n: 4, type: "short",
@@ -70,6 +124,17 @@ export const U03L4_ITEMS: PracticeItem[] = [
       "Place-value chart: 7.5 is 75 tenths. Share the count into 5 equal parts.",
       "75 tenths / 5 = 15 tenths = 1.5.",
     ],
+    wrongFeedback:
+      "Rename and share: 7.5 is 75 tenths, and 75 tenths / 5 = 15 tenths = 1.5 — between the estimates 1 and 2.",
+    visual: {
+      kind: "numberLine", min: 0, max: 3, step: 1,
+      points: [
+        { value: 1, label: "1 = 5 ÷ 5" },
+        { value: 2, label: "2 = 10 ÷ 5" },
+      ],
+      bracket: { from: 1, to: 2, label: "7.5 ÷ 5: ?" },
+      caption: "7.5 sits between 5 and 10, so the quotient is trapped between 5 ÷ 5 = 1 and 10 ÷ 5 = 2. Rename 7.5 as tenths and share the count into 5 parts.",
+    },
   },
   {
     n: 5, type: "mc",
@@ -92,6 +157,8 @@ export const U03L4_ITEMS: PracticeItem[] = [
       "Place-value chart: 1.44 is 144 hundredths. Share the count into 6 equal parts.",
       "144 hundredths / 6 = 24 hundredths = 0.24.",
     ],
+    wrongFeedback:
+      "Estimate the size first: sharing about 1.5 into 6 parts gives parts well under 0.5. Rename: 1.44 is 144 hundredths, and 144 hundredths / 6 = 24 hundredths = 0.24.",
   },
   {
     n: 7, type: "short",
@@ -116,6 +183,12 @@ export const U03L4_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Sharing 5.4 into 6 equal parts makes each part smaller than the whole being shared. Your estimate said 'a little under 1' - trust it: the quotient is 0.9.",
+    visual: {
+      kind: "numberLine", min: 0, max: 2, step: 1,
+      points: [{ value: 1, label: "1 m = 6 ÷ 6", tone: "attention" }],
+      bracket: { from: 0, to: 1, label: "each piece: a little under 1 m — ?" },
+      caption: "5.4 is close to 6, and 6 ÷ 6 = 1 — so each of the 6 pieces lands just left of the gold point, a little under 1 m, inside the bracket.",
+    },
   },
   {
     n: 9, type: "short", gate: true, gateLabel: "Gate - error analysis",
@@ -140,5 +213,16 @@ export const U03L4_ITEMS: PracticeItem[] = [
       "Place-value chart: 15.6 is 156 tenths. 156 tenths / 6 = 26 of what unit? Align the quotient's point with the dividend's.",
       "26 tenths = 2.6 - between 2 and 3. (26 is far too big and 0.26 is far too small; the estimate rules both out.)",
     ],
+    wrongFeedback:
+      "Bracket first: 15.6 / 6 sits between 12 / 6 = 2 and 18 / 6 = 3. The digits 26 are 26 tenths - 2.6, inside the bracket. (26 is far too big; 0.26 far too small.)",
+    visual: {
+      kind: "numberLine", min: 1, max: 4, step: 1,
+      points: [
+        { value: 2, label: "2 = 12 ÷ 6" },
+        { value: 3, label: "3 = 18 ÷ 6" },
+      ],
+      bracket: { from: 2, to: 3, label: "15.6 ÷ 6: ?" },
+      caption: "The digits are 26 — the estimate decides where the point goes. 15.6 sits between 12 and 18, so the quotient is trapped between 12 ÷ 6 = 2 and 18 ÷ 6 = 3, inside the bracket.",
+    },
   },
 ];

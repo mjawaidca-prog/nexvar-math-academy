@@ -14,13 +14,13 @@ export const G7U01_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 2, type: "short",
     question: "Use the digit-sum test: is 9,352 divisible by 3? By 9? Show the digit sum.",
-    answer: "Neither", accept: ["Neither - digit sum 9 + 3 + 5 + 2 = 19, a multiple of neither 3 nor 9", "No; no"],
+    answer: "Neither - digit sum 9 + 3 + 5 + 2 = 19, a multiple of neither 3 nor 9", accept: ["Neither - digit sum 19", "Neither; 19"],
     hints: ["", "", ""],
   },
   {
     n: 3, type: "mc",
-    question: "Which number is divisible by 8?",
-    choices: ["5,230", "5,236", "5,248", "5,250"], answer: "5,248",
+    question: "Which number is divisible by 4?",
+    choices: ["6,214", "6,232", "6,226", "6,238"], answer: "6,232",
     hints: ["", "", ""],
   },
   {
@@ -37,8 +37,8 @@ export const G7U01_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 6, type: "short",
-    question: "Write 0.45 as a fraction in lowest terms.",
-    answer: "9/20",
+    question: "Write 0.35 as a fraction in lowest terms.",
+    answer: "7/20",
     hints: ["", "", ""],
   },
   {
@@ -50,8 +50,8 @@ export const G7U01_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Sofia says: \"5,555 is divisible by 3 because it ends in 5, and numbers ending in 5 pass divisibility tests.\" Find Sofia's mistake and give the correct verdict for 5,555.",
-    answer: "NOT divisible by 3", accept: ["Sofia used the wrong test - ending in 5 is the 5-test. The 3-test uses the digit sum: 5 + 5 + 5 + 5 = 20, which is not a multiple of 3. 5,555 is NOT divisible by 3 (though it is divisible by 5).", "Not divisible by 3"],
+      "Lena says: \"6,514 is divisible by 6 because it is even, and even numbers are divisible by 6.\" Find Lena's mistake and give the correct verdict for 6,514.",
+    answer: "NOT divisible by 6", accept: ["Lena used only half the test. Divisibility by 6 needs BOTH the 2-test AND the 3-test, because 6 = 2 x 3. 6,514 is even, but its digit sum is 6 + 5 + 1 + 4 = 16, not a multiple of 3. 6,514 is NOT divisible by 6.", "Not divisible by 6"],
     hints: ["", "", ""],
   },
   {

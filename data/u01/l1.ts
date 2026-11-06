@@ -1,5 +1,6 @@
 // Lesson U01 L1 — transcribed from curriculum/content/U01-L1-positive-and-negative-numbers-in-real-life.md
 import type { PracticeItem } from "../u04";
+import type { U01LessonData } from "./index";
 
 export const U01L1_GOAL =
   "I can write a positive or negative number for a real-life situation - temperature, debt, and elevation - and I can say what the number means, using zero as the reference point.";
@@ -11,31 +12,46 @@ export const U01L1_VOCAB = [
   { term: "Integer", def: "a whole number that can be positive, negative, or zero: ..., -2, -1, 0, 1, 2, ..." },
 ];
 
-export const U01L1_TEACHING = {
+export const U01L1_TEACHING: U01LessonData["teaching"] = {
   workedExample:
-    "Reading temperatures as signed numbers. Step 1: Zero is the reference point. On a thermometer, 0°C is where water freezes. Step 2: Above zero is positive: 7°C above zero is written 7 (or +7). Step 3: Below zero is negative: 4°C below zero is written -4. The - sign is not decoration - it tells us which side of zero we are on. Model both ways, side by side: a thermometer with 7 and -4 marked, AND a vertical number line from -10 to 10 with both points plotted. The sign tells the direction from zero; the number tells how far from zero.",
+    "Reading temperatures as signed numbers. Step 1: Zero is the reference point. On a thermometer, 0°C is where water freezes. Step 2: Above zero is positive: 7°C above zero is written 7 (or +7). Step 3: Below zero is negative: 4°C below zero is written -4. The - sign is not decoration - it tells us which side of zero we are on. The sign tells the direction from zero; the number tells how far from zero.",
   selfExplanation: {
-    prompt: "Why does '4 degrees below zero' need the - sign?",
+    prompt: "Your friend writes 'the temperature is 4' for a Calgary morning that is 4 degrees BELOW zero. What goes wrong?",
     choices: [
-      "Without it, 4 would mean 4 degrees ABOVE zero - the opposite meaning",
-      "Negative numbers are always written in red",
+      "Without the - sign, 4 means 4 degrees ABOVE zero - the opposite side of zero, a completely different morning",
+      "Nothing goes wrong - below zero is understood from the weather",
+      "4 below zero should be written 0 - 4, because negative numbers are subtractions",
     ],
-    answer: "Without it, 4 would mean 4 degrees ABOVE zero - the opposite meaning",
+    answer: "Without the - sign, 4 means 4 degrees ABOVE zero - the opposite side of zero, a completely different morning",
   },
   paired: "Write 9 degrees below zero as a signed number: -9",
   faded: "\"Zero is the reference point. 12 degrees above zero is written 12. One degree below zero is written ___.\" -> -1",
+  visuals: {
+    workedExample: {
+      kind: "numberLine", orientation: "vertical", min: -10, max: 10,
+      points: [{ value: 7, label: "7°C — above zero" }, { value: -4, label: "−4°C — below zero", tone: "b" }],
+      caption: "Zero is the reference point. The sign tells the side; the number tells how far.",
+    },
+    paired: {
+      kind: "numberLine", orientation: "vertical", min: -10, max: 10,
+      points: [{ value: -9, label: "−9", tone: "b" }],
+      caption: "9 degrees below zero is written −9.",
+    },
+  },
 };
 
 export const U01L1_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "The temperature is 4 degrees below zero. Write it as a signed number.",
-    answer: "-4", accept: ["-4°C"],
+    question: "The temperature is 6 degrees below zero. Write it as a signed number.",
+    answer: "-6", accept: ["-6°C"],
     hints: [
       "Is below zero positive or negative?",
-      "On the thermometer, start at 0 and move DOWN 4.",
-      "Below zero means negative: -4.",
+      "On the thermometer, start at 0 and move DOWN 6.",
+      "Below zero means negative: -6.",
     ],
+    wrongFeedback:
+      "Writing 6 without the - sign puts the temperature on the wrong side of zero: 6 means 6 degrees ABOVE zero. Below zero is the negative side, 6 steps down from 0, so the temperature is -6.",
   },
   {
     n: 2, type: "short",
@@ -46,6 +62,13 @@ export const U01L1_ITEMS: PracticeItem[] = [
       "Sea level is 0; below sea level goes on the negative side of the line.",
       "15 m below sea level = -15 m.",
     ],
+    wrongFeedback:
+      "15 on its own means 15 m ABOVE sea level - the opposite side of 0. Sea level is 0 and below it is the negative side, 15 m down, so her elevation is -15 m.",
+    visual: {
+      kind: "numberLine", orientation: "vertical", min: -20, max: 5,
+      points: [{ value: -15, label: "−15 m" }],
+      caption: "15 m below sea level: −15.",
+    },
   },
   {
     n: 3, type: "mc",
@@ -57,6 +80,8 @@ export const U01L1_ITEMS: PracticeItem[] = [
       "Picture the thermometer: -8 sits below 0.",
       "Only one choice is below the reference point: a temperature 8 degrees below zero.",
     ],
+    wrongFeedback:
+      "Matching the 8 and ignoring the - sign leads to choices like earning $8, which is a gain on the positive side of 0. -8 sits 8 units below the reference point, so it matches a temperature of 8 degrees below zero.",
   },
   {
     n: 4, type: "short",
@@ -67,6 +92,8 @@ export const U01L1_ITEMS: PracticeItem[] = [
       "On the number line, -12 is 12 units on the owing side of $0.",
       "It means you owe $12.",
     ],
+    wrongFeedback:
+      "A balance of $12 would mean money you have, on the having side of $0. -$12 sits 12 units on the owing side of $0, so it means you owe the bank $12.",
   },
   {
     n: 5, type: "short",
@@ -77,6 +104,13 @@ export const U01L1_ITEMS: PracticeItem[] = [
       "Mark 0 on the thermometer and count 5 steps down.",
       "Five below zero is written -5°C.",
     ],
+    wrongFeedback:
+      "Using the noon 3, or writing 5 without a sign, describes a temperature above zero. The midnight reading is its own position: 5 steps down from 0 on the thermometer, so it is -5°C.",
+    visual: {
+      kind: "numberLine", orientation: "vertical", min: -10, max: 10,
+      points: [{ value: 3, label: "noon: 3°C" }, { value: -5, label: "midnight: −5°C", tone: "b" }],
+      caption: "From 3 above zero at noon to 5 below zero at midnight.",
+    },
   },
   {
     n: 6, type: "mc",
@@ -87,6 +121,8 @@ export const U01L1_ITEMS: PracticeItem[] = [
       "On a vertical line: ground 0, one level down -1, two levels down -2.",
       "Two levels below ground is -2.",
     ],
+    wrongFeedback:
+      "Choosing 2 matches the count of levels but puts the floor above ground, on the positive side of 0. Ground is 0, one level down is -1 and two levels down is -2, so the parking floor is -2.",
   },
   {
     n: 7, type: "short",
@@ -97,6 +133,13 @@ export const U01L1_ITEMS: PracticeItem[] = [
       "Sea level is 0; the number 40 tells the distance from 0.",
       "The - means below, and 40 is the distance: 40 m below sea level.",
     ],
+    wrongFeedback:
+      "Reading only the 40 and ignoring the - sign flips the side of sea level. The - sign puts -40 m below 0, and 40 is the distance from 0, so it is 40 m below sea level.",
+    visual: {
+      kind: "numberLine", orientation: "vertical", min: -50, max: 10,
+      points: [{ value: -40, label: "−40 m" }],
+      caption: "The submarine sits at −40 m: the minus sign puts it below sea level (0), and 40 tells how far below.",
+    },
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
@@ -120,6 +163,13 @@ export const U01L1_ITEMS: PracticeItem[] = [
       "Negative balances sit on the owing side of $0; positive balances sit on the having side.",
       "Mia's -$7 means she owes $7; her brother's $7 means he has $7 saved.",
     ],
+    wrongFeedback:
+      "Swapping the two balances gives Mia money she does not have: -$7 sits on the owing side of $0, while $7 sits on the having side. Mia owes $7, and her brother has $7 in the bank.",
+    visual: {
+      kind: "numberLine", min: -8, max: 8,
+      points: [{ value: -7, label: "Mia: −$7" }, { value: 7, label: "brother: $7", tone: "b" }],
+      caption: "Two balances, mirror sides of $0: Mia's −$7 sits on the owing side, her brother's $7 sits on the having side.",
+    },
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - signed number in a new context",
@@ -130,5 +180,12 @@ export const U01L1_ITEMS: PracticeItem[] = [
       "Sea level is 0, and this is a big distance below it on the line.",
       "86 m below sea level = -86 m.",
     ],
+    wrongFeedback:
+      "Writing 86 without the - sign places the valley 86 m ABOVE sea level. Below sea level is the negative side of 0, 86 m down, so its elevation is -86 m.",
+    visual: {
+      kind: "numberLine", orientation: "vertical", min: -90, max: 0, step: 10,
+      points: [{ value: -86, label: "−86 m" }],
+      caption: "86 m below sea level is written −86.",
+    },
   },
 ];

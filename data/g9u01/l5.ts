@@ -19,6 +19,7 @@ export const G9U01L5_TEACHING = {
     choices: [
       "Because 5/5 = 1 exactly, and 1 ∈ N - the value decides",
       "Because fractions are natural numbers",
+      "Because fractions are a separate set from the natural numbers, whatever they equal",
     ],
     answer: "Because 5/5 = 1 exactly, and 1 ∈ N - the value decides",
   },
@@ -66,7 +67,7 @@ export const G9U01L5_ITEMS: PracticeItem[] = [
   },
   {
     n: 4, type: "short",
-    question: "True or false: \"Q′ ⊆ Q.\" If false, correct the statement.",
+    question: "True or false: \"Q′ ⊆ Q.\"",
     answer: "False", accept: ["False. Q′ and Q are disjoint subsets of R: Q ∩ Q′ = ∅, and Q ∪ Q′ = R", "False - Q and Q' are disjoint"],
     hints: [
       "Can one number be in both Q and Q′? What would its decimal have to do?",
@@ -115,15 +116,15 @@ export const G9U01L5_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Leah says: \"-√16 is irrational because it has a negative sign AND a square root sign.\" Find both errors and classify -√16 correctly.",
-    answer: "Error 1: the root evaluates - √16 = 4. Error 2: sign is irrelevant to rationality. -√16 = -4, an integer (rational, real)", accept: ["-√16 = -4, an integer", "Integer (rational, real)"],
+      "Leah says: \"-√36 is irrational because it has a negative sign AND a square root sign.\" Find both errors and classify -√36 correctly.",
+    answer: "-√36 = -6, an integer", accept: ["Integer (rational, real)", "-√36 = -6, an integer", "Error 1: the root evaluates - √36 = 6. Error 2: sign is irrelevant to rationality. -√36 = -6, an integer (rational, real)"],
     hints: [
-      "Evaluate √16. Then ask: does a negative sign ever affect the a/b test?",
-      "-√16 = -4 = -4/1.",
-      "Both of Leah's 'reasons' are about appearance; the value -4 is an integer.",
+      "Evaluate √36. Then ask: does a negative sign ever affect the a/b test?",
+      "-√36 = -6 = -6/1.",
+      "Both of Leah's 'reasons' are about appearance; the value -6 is an integer.",
     ],
     wrongFeedback:
-      "Classify values, not decorations. Evaluate the root first, then ask the only question that matters: can the value be written as a/b? -4 = -4/1 - yes.",
+      "Classify values, not decorations. Evaluate the root first, then ask the only question that matters: can the value be written as a/b? -6 = -6/1 - yes.",
   },
   {
     n: 9, type: "short",
@@ -141,7 +142,7 @@ export const G9U01L5_ITEMS: PracticeItem[] = [
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "Consider the numbers -2, 0, 4/2, √8, 1.25. (a) Give the smallest set for each. (b) Order them from least to greatest.",
-    answer: "(a) -2 -> Z; 0 -> whole; 4/2 = 2 -> N; √8 -> Q′; 1.25 -> Q. (b) -2 < 0 < 1.25 < 4/2 < √8", accept: ["(a) Z; whole; N; Q′; Q (b) -2, 0, 1.25, 4/2, √8", "-2 < 0 < 1.25 < 2 < √8"],
+    answer: "(a) Z; whole; N; Q′; Q (b) -2 < 0 < 1.25 < 4/2 < √8", accept: ["(a) Z; whole; N; Q′; Q (b) -2, 0, 1.25, 4/2, √8", "-2 < 0 < 1.25 < 2 < √8"],
     hints: [
       "Evaluate 4/2 and estimate √8 (2.8² = 7.84, 2.83² ≈ 8.01) before anything else.",
       "Values: -2, 0, 2, ≈2.83, 1.25.",

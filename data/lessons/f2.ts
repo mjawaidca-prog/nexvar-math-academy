@@ -1,5 +1,6 @@
 // Lesson F2 — transcribed from curriculum/content/U04-F2-fraction-to-decimal.md
 import type { PracticeItem } from "../u04";
+import type { Teaching } from "./index";
 
 export const F2_GOAL =
   "I can turn any fraction into a division, divide to find its decimal, and turn a decimal back into a fraction — and show that the fraction and the decimal sit at the same point on the number line.";
@@ -11,20 +12,33 @@ export const F2_VOCAB = [
   { term: "Equivalent", def: "different names for the same value. 3/4, 3 ÷ 4, and 0.75 are equivalent." },
 ];
 
-export const F2_TEACHING = {
+export const F2_TEACHING: Teaching = {
   workedExample:
-    "Write 3/4 as a decimal. Step 1: A fraction is a division — 3/4 means 3 ÷ 4. Step 2: 4 does not go into 3, so write 0. and keep going into tenths: 3.0 is 30 tenths. Step 3: 30 tenths ÷ 4 = 7 tenths, remainder 2 tenths; 2 tenths is 20 hundredths. Step 4: 20 hundredths ÷ 4 = 5 hundredths. So 3 ÷ 4 = 0.75. Model: a bar split into 4 equal parts with 3 shaded (3/4), beside a 0–2 number line marked in quarters where the mark for 3/4 is also labelled 0.75 — one point, two names.",
+    "Write 3/4 as a decimal. Step 1: A fraction is a division — 3/4 means 3 ÷ 4. Step 2: 4 does not go into 3, so write 0. and keep going into tenths: 3.0 is 30 tenths. Step 3: 30 tenths ÷ 4 = 7 tenths, remainder 2 tenths; 2 tenths is 20 hundredths. Step 4: 20 hundredths ÷ 4 = 5 hundredths. So 3 ÷ 4 = 0.75.",
   selfExplanation: {
     prompt: "Why do we write 3 as 3.0 before dividing?",
     choices: [
       "It changes the value of 3",
       "It lets us keep dividing into tenths and hundredths",
-      "It makes the answer bigger",
+      "It means 3/4 is bigger than 1",
     ],
     answer: "It lets us keep dividing into tenths and hundredths",
   },
   paired: "Write 1/2 as a decimal. → 1 ÷ 2 = 0.5",
   faded: "“3/5 = 3 ÷ 5. 30 tenths ÷ 5 = 6 tenths, so 3/5 = 0.___” → 0.6",
+  visuals: {
+    workedExample: {
+      kind: "fraction",
+      bars: [{ label: "3/4", parts: 4, shaded: 3 }],
+      line: { divisions: 4, points: [{ at: { n: 3, d: 4 }, label: "3/4", sublabel: "0.75" }] },
+      caption: "One point, two names: 3/4 = 0.75.",
+    },
+    paired: {
+      kind: "fraction",
+      bars: [{ label: "1/2", parts: 2, shaded: 1 }],
+      caption: "1 ÷ 2 = 0.5 — the bar cut in 2, 1 part taken.",
+    },
+  },
 };
 
 export const F2_ITEMS: PracticeItem[] = [
@@ -37,6 +51,8 @@ export const F2_ITEMS: PracticeItem[] = [
       "Divide into tenths, then hundredths: 10 tenths ÷ 4 = 2, remainder 2; 20 hundredths ÷ 4 = 5.",
       "1 ÷ 4 = 0.25.",
     ],
+    wrongFeedback:
+      "Watch for two slips: 0.4 flips the division, and 0.14 just joins the digits. 1/4 means 1 ÷ 4 = 0.25 — a quarter of the way to 1.",
   },
   {
     n: 2, type: "short",
@@ -47,6 +63,8 @@ export const F2_ITEMS: PracticeItem[] = [
       "0.6 = 6/10. Now scale 6/10 down by dividing both numbers by 2.",
       "6/10 = 3/5.",
     ],
+    wrongFeedback:
+      "0.6 means 6 tenths, so start with 6/10 — then scale down by 2 to reach lowest terms: 3/5. Check which place value the 6 sits in before writing the denominator.",
   },
   {
     n: 3, type: "short",
@@ -57,6 +75,8 @@ export const F2_ITEMS: PracticeItem[] = [
       "On the line, 7/10 is 7 tenth-steps from 0.",
       "7 ÷ 10 = 7/10 = 0.7.",
     ],
+    wrongFeedback:
+      "Both names come from the same quotient: 7 ÷ 10 is the fraction 7/10, and 7 tenths written as a decimal is 0.7. A decimal like 0.07 or 7.10 puts the 7 in the wrong place.",
   },
   {
     n: 4, type: "mc",
@@ -79,6 +99,8 @@ export const F2_ITEMS: PracticeItem[] = [
       "0.45 = 45/100. Scale down by 5. Or check the line: 0.45 sits just under one half.",
       "45/100 = 9/20.",
     ],
+    wrongFeedback:
+      "0.45 is 45 hundredths: 45/100, which scales down by 5 to 9/20. 45/10 is worth 4.5 — ten times too big — and 4/5 = 0.8, not 0.45.",
   },
   {
     n: 6, type: "short",
@@ -89,6 +111,8 @@ export const F2_ITEMS: PracticeItem[] = [
       "Each piece is 3/4 m. Use the bar from Chunk A: 3 of 4 parts.",
       "3 ÷ 4 = 0.75 m.",
     ],
+    wrongFeedback:
+      "Each piece is 3 ÷ 4 of a metre: 0.75. Check the size — each piece is less than a whole metre but more than half. If your answer is bigger than 1, the division flipped: the amount shared (3 m) is divided by the number of pieces (4).",
   },
   {
     n: 7, type: "short",
@@ -99,6 +123,8 @@ export const F2_ITEMS: PracticeItem[] = [
       "The share is 5/4 dollars. On the line it sits past 1.",
       "5 ÷ 4 = $1.25.",
     ],
+    wrongFeedback:
+      "The share is 5/4 dollars — more than $1 each, because $5 split 4 ways leaves more than a dollar per kid: $1.25. An answer under $1 flipped the share into 4/5.",
   },
   {
     n: 8, type: "short",
@@ -109,6 +135,14 @@ export const F2_ITEMS: PracticeItem[] = [
       "Count eighth-steps: 1/8 = 0.125, 2/8 = 0.25. Keep counting.",
       "3/8 = 0.375.",
     ],
+    wrongFeedback:
+      "Count eighths as decimals: 1/8 = 0.125, 2/8 = 0.25, 3/8 = 0.375. And 0.375 is not the digits 3 and 75 joined — it is 375 thousandths, exactly 3 eighth-steps.",
+    visual: {
+      kind: "fraction",
+      bars: [],
+      line: { divisions: 8, points: [{ at: { n: 3, d: 8 }, label: "3/8", sublabel: "0.375" }] },
+      caption: "0.375 sits exactly on the 3/8 mark.",
+    },
   },
   {
     n: 9, type: "short", gate: true, gateLabel: "Gate — error analysis",
@@ -134,5 +168,14 @@ export const F2_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "A decimal can be bigger than 1, exactly like a fraction can — 9/4 = 2.25 sits past 2 on the number line.",
+    visual: {
+      kind: "fraction",
+      bars: [
+        { label: "1 whole", parts: 4, shaded: 4 },
+        { label: "9/4", parts: 4, shaded: 1 },
+      ],
+      line: { divisions: 4, points: [{ at: { n: 9, d: 4 }, label: "9/4", sublabel: "2.25" }] },
+      caption: "9/4 runs past two wholes: 2.25.",
+    },
   },
 ];

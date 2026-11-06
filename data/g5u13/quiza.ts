@@ -57,7 +57,7 @@ export const G5U13_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 9, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "A juice seller will stock more of the most popular juice. One day's sales: Apple 13, Berry 13, Orange 8, Mango 4. She says, \"Apple is the mode, so I'll stock more apple juice.\" Is she fully correct? Justify your answer using the frequencies.",
+      "A juice seller will stock more of the most popular juice. One day's sales: Apple 13, Berry 13, Orange 8, Mango 4. She says, \"Apple is the mode, so I'll stock more apple juice.\" Is she fully correct?",
     answer: "Not fully correct", accept: ["No - Apple and Berry tie at 13, so there are two modes; she should stock more of both juices, not apple alone", "Not fully correct - Apple and Berry tie at 13 (two modes)"],
     hints: ["", "", ""],
   },

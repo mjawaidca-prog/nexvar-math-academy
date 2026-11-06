@@ -2,6 +2,7 @@
 // Transcribed from curriculum/content/U04-F9-natural-times-fraction.md (outcome AB-MAT6-N7)
 
 import type { PracticeItem } from "../u04";
+import type { Teaching } from "./index";
 
 export const F9_GOAL =
   "I can multiply a natural number by a fraction. I can show it as repeated addition. I can explain why the answer can be smaller than the natural number.";
@@ -12,21 +13,38 @@ export const F9_VOCAB = [
   { term: "Repeated addition", def: "adding the same number again and again. Multiplication is a short way to write it." },
 ];
 
-export const F9_TEACHING = {
+export const F9_TEACHING: Teaching = {
   workedExample:
-    "2 × 1/4. Read it as repeated addition: 1/4 + 1/4. Add the numerators. The denominator stays 4, because the size of the parts does not change: 2/4. Simplify: 2/4 = 1/2. Model both ways, side by side: a bar split in quarters with 2 quarters shaded, AND jumps of 1/4 on a 0–2 number line — two jumps land on 2/4, which is the point 1/2.",
+    "2 × 1/4. Read it as repeated addition: 1/4 + 1/4. Add the numerators. The denominator stays 4, because the size of the parts does not change: 2/4. Simplify: 2/4 = 1/2. Compare the size: the product 1/2 is smaller than 2. That can happen because each jump is only 1/4 of a whole — multiplying by a fraction less than 1 collects parts of wholes, not wholes, so the total can land before the natural number you started with.",
   selfExplanation: {
     prompt: "In 2 × 1/4, why does the denominator stay 4?",
     choices: [
       "We are counting more quarters, not cutting smaller parts",
-      "Denominators never change",
-      "4 is an even number",
+      "The denominator stays 4 because multiplication copies the denominator",
+      "Because 2 × 1/4 is the same as 1/4 ÷ 2",
     ],
     answer: "We are counting more quarters, not cutting smaller parts",
   },
-  paired: "3 × 1/6 → 1/6 + 1/6 + 1/6 = 3/6 = 1/2.",
+  paired: "3 × 1/6 → 1/6 + 1/6 + 1/6 = 3/6 = 1/2. 3 × 1/6 = 1/2 — again smaller than 3, for the same reason.",
   faded:
     "4 × 1/8 = 1/8 + 1/8 + 1/8 + 1/8 = 4/8 = ___. Finish the last step: simplify the product. → 1/2",
+  visuals: {
+    workedExample: {
+      kind: "fraction",
+      bars: [{ label: "2 × 1/4", parts: 4, shaded: 2 }],
+      line: {
+        divisions: 4,
+        jumps: [{ from: { n: 0, d: 1 }, to: { n: 2, d: 4 }, label: "1/4 hops", hops: 2 }],
+        points: [{ at: { n: 2, d: 4 }, label: "2/4", sublabel: "= 1/2", tone: "result" }],
+      },
+      caption: "Two hops of 1/4 land on 2/4 — the same point as 1/2.",
+    },
+    paired: {
+      kind: "fraction",
+      bars: [{ label: "3 × 1/6", parts: 6, shaded: 3 }],
+      caption: "3/6 — half the bar.",
+    },
+  },
 };
 
 export const F9_ITEMS: PracticeItem[] = [
@@ -39,6 +57,8 @@ export const F9_ITEMS: PracticeItem[] = [
       "Add 1/5 three times on a bar split in fifths.",
       "1/5 + 1/5 + 1/5 = 3/5.",
     ],
+    wrongFeedback:
+      "Only the count of parts is multiplied: 3 × 1 fifth = 3 fifths. The parts stay fifths — an answer like 3/15 multiplied the denominator too, as if the parts had been cut smaller.",
   },
   {
     n: 2, type: "short",
@@ -49,6 +69,8 @@ export const F9_ITEMS: PracticeItem[] = [
       "Two jumps of 3/8 on a line in eighths land on 6/8.",
       "(2 × 3)/8 = 6/8 = 3/4.",
     ],
+    wrongFeedback:
+      "Multiply the numerator only: (2 × 3)/8 = 6/8 = 3/4. If the denominator was multiplied as well (6/16), the parts shrank — adding more parts never makes them smaller.",
   },
   {
     n: 3, type: "mc",
@@ -71,6 +93,8 @@ export const F9_ITEMS: PracticeItem[] = [
       "Three jumps of 2/5 on a line in fifths.",
       "3 × 2/5 = 6/5 = 1 1/5 L.",
     ],
+    wrongFeedback:
+      "The same 2/5 L is used 3 times: 3 × 2/5 = 6/5 = 1 1/5 L. Check the size: three lots of almost half a litre must pass 1 litre — an answer under 1 L (like 6/15) multiplied the denominator too.",
   },
   {
     n: 5, type: "short",
@@ -81,6 +105,18 @@ export const F9_ITEMS: PracticeItem[] = [
       "Count four jumps of 3/10 on a 0–2 line in tenths.",
       "4 × 3/10 = 12/10 = 1 1/5 m.",
     ],
+    wrongFeedback:
+      "Each hop adds 3/10: four hops count 12 tenths = 1 1/5 m. The frog must land past 1 m — if your answer is under 1, the denominator was probably multiplied too (12/40), shrinking the hops.",
+    visual: {
+      kind: "fraction",
+      bars: [],
+      line: {
+        divisions: 10,
+        jumps: [{ from: { n: 0, d: 1 }, to: { n: 12, d: 10 }, label: "3/10 hops", hops: 4 }],
+        points: [{ at: { n: 12, d: 10 }, label: "12/10 m", sublabel: "1 2/10 m", tone: "result" }],
+      },
+      caption: "Four hops of 3/10 land at 12/10 m.",
+    },
   },
   {
     n: 6, type: "short",
@@ -91,6 +127,8 @@ export const F9_ITEMS: PracticeItem[] = [
       "Five jumps of 2/3 on a line in thirds pass 3 and land on 10/3.",
       "(5 × 2)/3 = 10/3 = 3 1/3.",
     ],
+    wrongFeedback:
+      "Multiply the numerator only: (5 × 2)/3 = 10/3 = 3 1/3. Check the size: five lots of 2/3 land between 3 and 4 — an answer like 10/15 multiplied the denominator as well.",
   },
   {
     n: 7, type: "mc",
@@ -127,6 +165,19 @@ export const F9_ITEMS: PracticeItem[] = [
       "Four jumps of 5/8 on a line in eighths.",
       "4 × 5/8 = 20/8 = 2 1/2 m.",
     ],
+    wrongFeedback:
+      "Four equal pieces means multiply: (4 × 5)/8 = 20/8 = 2 1/2 m. The total must pass 2 m — four pieces of more than half a metre each. An answer like 20/32 multiplied the denominator too.",
+    visual: {
+      kind: "fraction",
+      bars: [],
+      line: {
+        max: 3,
+        divisions: 8,
+        jumps: [{ from: { n: 0, d: 1 }, to: { n: 20, d: 8 }, label: "5/8 hops", hops: 4 }],
+        points: [{ at: { n: 20, d: 8 }, label: "20/8 m", sublabel: "2 1/2 m", tone: "result" }],
+      },
+      caption: "Four pieces of 5/8 m make 2 1/2 m.",
+    },
   },
   {
     n: 10, type: "mc", gate: true, gateLabel: "Gate — multiplication can make smaller",

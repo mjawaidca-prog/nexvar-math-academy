@@ -1,5 +1,6 @@
 // Lesson G7U06 L1 - transcribed from curriculum/content/G7U06-L1-expression-or-equation.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G7U06L1_GOAL =
   "I can explain the difference between an expression and an equation, and translate words into each one correctly.";
@@ -19,12 +20,22 @@ export const G7U06L1_TEACHING = {
     choices: [
       "The equals sign: the equation claims the two sides have the same value",
       "The equation is longer",
+      "The equation has a variable on both sides of the equals sign",
     ],
     answer: "The equals sign: the equation claims the two sides have the same value",
   },
   paired: "Classify 7 - y. -> Expression (no equals sign; it names a value but claims nothing)",
   faded:
     "\"'A number plus 9' written in symbols is ___, and it is an ___\" -> n + 9; expression",
+  visuals: {
+    workedExample: {
+      kind: "balance",
+      left: { groups: [{ boxes: 3, boxLabel: "x" }, { count: 5 }], label: "3x + 5" },
+      right: { groups: [{ count: 20 }], label: "20" },
+      caption:
+      "The second card, 3x + 5 = 20, as a balance: three x-boxes and 5 counters claim to weigh exactly the 20 on the right pan. That claim — two sides, one equals sign — is what makes it an equation. The first card, 3x + 5, has no right pan and makes no claim: an expression.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G7U06L1_ITEMS: PracticeItem[] = [
@@ -37,6 +48,8 @@ export const G7U06L1_ITEMS: PracticeItem[] = [
       "Scan 4x + 9 for an equals sign. There is none.",
       "No equals sign, no claim - an expression.",
     ],
+    wrongFeedback:
+      "There is no equals sign in 4x + 9 - nothing is claimed to equal anything. It names a value: an expression.",
   },
   {
     n: 2, type: "short",
@@ -47,6 +60,8 @@ export const G7U06L1_ITEMS: PracticeItem[] = [
       "The equals sign claims 4x + 9 has the same value as 25.",
       "A claim of equality - an equation.",
     ],
+    wrongFeedback:
+      "The equals sign claims 4x + 9 has the same value as 25. A claim of equality is an equation.",
   },
   {
     n: 3, type: "mc",
@@ -57,6 +72,8 @@ export const G7U06L1_ITEMS: PracticeItem[] = [
       "A, C and D are phrases - no equals sign anywhere. Only B claims two sides are equal.",
       "B is the equation.",
     ],
+    wrongFeedback:
+      "Run the equals-sign test on each option: only 7n - 3 = 18 has an equals sign claiming two sides are equal. The others are phrases.",
   },
   {
     n: 4, type: "short",
@@ -67,6 +84,8 @@ export const G7U06L1_ITEMS: PracticeItem[] = [
       "No equality word appears, so you are building a phrase: the number, then + 5.",
       "m + 5.",
     ],
+    wrongFeedback:
+      "'5 more than m' is the phrase m + 5. Nothing is claimed to be equal, so it stays an expression - no equals sign is added.",
   },
   {
     n: 5, type: "short",
@@ -77,6 +96,8 @@ export const G7U06L1_ITEMS: PracticeItem[] = [
       "s split into 4 groups is s/4; \"each group HAS 6\" claims equality with 6.",
       "s/4 = 6.",
     ],
+    wrongFeedback:
+      "s split into 4 equal groups is s/4, and 'each group has 6' claims equality with 6: s/4 = 6 - an equation.",
   },
   {
     n: 6, type: "mc",
@@ -87,10 +108,12 @@ export const G7U06L1_ITEMS: PracticeItem[] = [
       "\"Twice a number\" is 2n (an expression); \"is\" adds the equals sign and the 14.",
       "2n = 14.",
     ],
+    wrongFeedback:
+      "'Twice a number' is 2n, and the word 'is' makes it a claim: 2n = 14. Writing only 2n drops the claim and leaves an expression.",
   },
   {
     n: 7, type: "short",
-    question: "Classify x/3 and explain your answer in one sentence.",
+    question: "Classify x/3.",
     answer: "An expression - it has no equals sign, so it names a value without claiming anything",
     accept: ["An expression", "Expression - no equals sign", "An expression, because it has no equals sign"],
     hints: [
@@ -98,6 +121,8 @@ export const G7U06L1_ITEMS: PracticeItem[] = [
       "x/3 contains a variable and an operation but no equals sign.",
       "Expression: a phrase, not a claim.",
     ],
+    wrongFeedback:
+      "x/3 has a variable and an operation but no equals sign - it names a value without claiming anything. An expression.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
@@ -122,6 +147,8 @@ export const G7U06L1_ITEMS: PracticeItem[] = [
       "That phrase is 3n - 4. The word \"equals\" then attaches = 23.",
       "3n - 4 = 23, an equation because it claims the phrase has the value 23.",
     ],
+    wrongFeedback:
+      "'Three times a number, decreased by 4' is 3n - 4, and the word 'equals' attaches the claim: 3n - 4 = 23 - an equation.",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - sorting all four kinds",

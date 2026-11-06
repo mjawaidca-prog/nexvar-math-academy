@@ -1,5 +1,6 @@
 // Lesson U06 L6 - transcribed from curriculum/content/U06-L6-solving-and-verifying-equations.md
 import type { PracticeItem } from "../u04";
+import type { U06LessonData } from "./index";
 
 export const U06L6_GOAL =
   "I can solve an equation of one or two steps by using inverse operations to keep the balance, and I can VERIFY my solution by substituting it back into the original equation.";
@@ -10,7 +11,7 @@ export const U06L6_VOCAB = [
   { term: "Verify", def: "check a solution by substituting it back into the original equation and confirming both sides are equal." },
 ];
 
-export const U06L6_TEACHING = {
+export const U06L6_TEACHING: U06LessonData["teaching"] = {
   workedExample:
     "Solve x + 7 = 15. Step 1: The balance: x and a 7-weight on the left, 15 on the right. Step 2: Undo the +7 with its inverse, -7 - applied to BOTH sides to keep the balance: x + 7 - 7 = 15 - 7, so x = 8. Step 3: VERIFY. Substitute 8 into the original: 8 + 7 = 15. Both sides equal - 8 is the solution. Second quick model: 3x = 21. Undo x 3 with / 3 on both sides: x = 7. Verify: 3 x 7 = 21. Whatever you do to one side, you do to the other - that is what keeps the equation true while you unwrap the variable.",
   selfExplanation: {
@@ -18,12 +19,27 @@ export const U06L6_TEACHING = {
     choices: [
       "Subtraction is the inverse of the +7 that is attached to x, and both sides must stay balanced",
       "7 is the smallest number in the equation",
+      "Because subtracting is always the first step in solving",
     ],
     answer: "Subtraction is the inverse of the +7 that is attached to x, and both sides must stay balanced",
   },
   paired: "Solve and verify: 4n = 28 -> n = 7 (/ 4 both sides; verify 4 x 7 = 28)",
   faded:
     "\"m + 9 = 20: subtract ___ from both sides, so m = ___; check: ___ + 9 = 20\" -> 9; 11; 11",
+  visuals: {
+    workedExample: {
+      kind: "balance",
+      left: { groups: [{ boxes: 1, boxLabel: "x" }, { count: 7 }], label: "x + 7" },
+      right: { groups: [{ count: 15 }], label: "15" },
+      caption: "The starting balance: one x-box and a 7-weight on the left pan, 15 on the right. Undo the +7 by removing a 7-weight from BOTH pans — the beam stays level — then check the answer by putting it back: the solution must rebuild this same balance.",
+    },
+    paired: {
+      kind: "balance",
+      left: { groups: [{ boxes: 4, boxLabel: "n" }], label: "4n" },
+      right: { groups: [{ count: 28 }], label: "28" },
+      caption: "Four n-boxes balance 28. Splitting both pans into 4 equal parts is the inverse of the x 4 that wraps n — one part of the right pan matches one n-box.",
+    },
+  },
 };
 
 export const U06L6_ITEMS: PracticeItem[] = [
@@ -36,6 +52,14 @@ export const U06L6_ITEMS: PracticeItem[] = [
       "Balance: remove a 9-weight from BOTH trays.",
       "x = 17 - 9 = 8. Verify: 8 + 9 = 17.",
     ],
+    wrongFeedback:
+      "Undo the +9 with its inverse on both sides: x = 17 - 9 = 8. Verify: 8 + 9 = 17.",
+    visual: {
+      kind: "balance",
+      left: { groups: [{ boxes: 1, boxLabel: "x" }, { count: 9 }], label: "x + 9" },
+      right: { groups: [{ count: 17 }], label: "17" },
+      caption: "One x-box and a 9-weight balance 17. The 9 is attached to x — remove a 9-weight from both pans to unwrap it, and whatever the right pan keeps is x.",
+    },
   },
   {
     n: 2, type: "short",
@@ -46,6 +70,14 @@ export const U06L6_ITEMS: PracticeItem[] = [
       "Split both trays into 6 equal parts.",
       "b = 42 / 6 = 7. Verify: 6 x 7 = 42.",
     ],
+    wrongFeedback:
+      "Undo the x 6 by dividing both sides by 6: b = 42 / 6 = 7. Verify: 6 x 7 = 42.",
+    visual: {
+      kind: "balance",
+      left: { groups: [{ boxes: 6, boxLabel: "b" }], label: "6b" },
+      right: { groups: [{ count: 42 }], label: "42" },
+      caption: "Six b-boxes balance 42. Divide both pans into 6 equal parts: one part of the right pan is the weight of a single b-box.",
+    },
   },
   {
     n: 3, type: "mc",
@@ -58,6 +90,12 @@ export const U06L6_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Undo -8 with its inverse, +8, on both sides: y = 23. Subtracting again uses the same operation instead of the inverse - and the verify step catches it: 7 - 8 is not 15.",
+    visual: {
+      kind: "balance",
+      left: { groups: [{ boxes: 1, boxLabel: "y" }, { count: 8, crossed: 8, tone: "b" }], label: "y - 8" },
+      right: { groups: [{ count: 15 }], label: "15" },
+      caption: "The left pan shows y with 8 taken away — the crossed counters are the removed 8. Undo a taking-away by restoring: add the 8 back to BOTH pans, then read what y balances.",
+    },
   },
   {
     n: 4, type: "short",
@@ -70,6 +108,12 @@ export const U06L6_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Undo the OUTER layer first - the addition or subtraction - then the multiplication or division. Dividing first splits every term and tangles the equation.",
+    visual: {
+      kind: "balance",
+      left: { groups: [{ boxes: 2, boxLabel: "x" }, { count: 5 }], label: "2x + 5" },
+      right: { groups: [{ count: 19 }], label: "19" },
+      caption: "Two layers wrap x: two x-boxes, then a 5-weight on top, balancing 19. Unwrap the OUTER layer first — remove the 5-weight from both pans — then split what remains into 2 equal parts.",
+    },
   },
   {
     n: 5, type: "short",
@@ -80,6 +124,14 @@ export const U06L6_ITEMS: PracticeItem[] = [
       "Restore the 6 to both sides of the balance.",
       "m = 14 + 6 = 20. Verify: 20 - 6 = 14.",
     ],
+    wrongFeedback:
+      "Undo the -6 by adding 6 to both sides: m = 14 + 6 = $20. Verify: 20 - 6 = 14.",
+    visual: {
+      kind: "balance",
+      left: { groups: [{ boxes: 1, boxLabel: "m" }, { count: 6, crossed: 6, tone: "b" }], label: "m - 6" },
+      right: { groups: [{ count: 14 }], label: "14" },
+      caption: "Zara's money as a balance: the starting amount m with 6 crossed out — spent — leaves 14. Restore the crossed 6 to both pans to undo the spending, and the left pan is m alone.",
+    },
   },
   {
     n: 6, type: "short",
@@ -90,6 +142,14 @@ export const U06L6_ITEMS: PracticeItem[] = [
       "Add 4 to both sides: 3n = 18. Then divide both sides by 3.",
       "n = 6. Verify: 3(6) - 4 = 14.",
     ],
+    wrongFeedback:
+      "Undo the outer layer first: add 4 to both sides (3n = 18), then divide by 3: n = 6. Verify: 3(6) - 4 = 14.",
+    visual: {
+      kind: "balance",
+      left: { groups: [{ boxes: 3, boxLabel: "n" }, { count: 4, crossed: 4, tone: "b" }], label: "3n - 4" },
+      right: { groups: [{ count: 14 }], label: "14" },
+      caption: "Three n-boxes with 4 crossed out balance 14. Undo in reverse order: first restore the crossed 4 to both pans, then split the pans into 3 equal parts — one part is n.",
+    },
   },
   {
     n: 7, type: "mc",
@@ -102,6 +162,12 @@ export const U06L6_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "A solution is a claim until it is substituted back. Only x = 7 makes both sides of 5x = 35 equal.",
+    visual: {
+      kind: "balance",
+      left: { groups: [{ boxes: 5, boxLabel: "x" }], label: "5x" },
+      right: { groups: [{ count: 35 }], label: "35" },
+      caption: "Five x-boxes balance 35 — this is the balance each choice must rebuild. A substitution VERIFIES only if putting that value in every x-box makes the left pan weigh exactly 35.",
+    },
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
@@ -115,6 +181,12 @@ export const U06L6_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Adding 12 made the left side BIGGER - the opposite of unwrapping x. Undo +12 with -12 on both sides, and let the verify step catch it: 32 + 12 is 44, not 20.",
+    visual: {
+      kind: "balance",
+      left: { groups: [{ boxes: 1, boxLabel: "x" }, { count: 12 }], label: "x + 12" },
+      right: { groups: [{ count: 20 }], label: "20" },
+      caption: "The equation as written: one x-box and a 12-weight balance 20. Omar ADDED 12 to both pans — picture what that does to this left pan: it grows heavier, further from x alone. Run his answer through this balance: does it rebuild 20?",
+    },
   },
   {
     n: 9, type: "short",
@@ -125,6 +197,14 @@ export const U06L6_ITEMS: PracticeItem[] = [
       "Subtract 4 from both sides: 2k = 14. Then divide by 2.",
       "k = 7 km. Verify: 2(7) + 4 = 18.",
     ],
+    wrongFeedback:
+      "Undo the outer layer first: subtract the $4 fee from both sides (2k = 14), then divide by 2: k = 7 km. Verify: 2(7) + 4 = 18.",
+    visual: {
+      kind: "balance",
+      left: { groups: [{ boxes: 2, boxLabel: "k" }, { count: 4 }], label: "2k + 4" },
+      right: { groups: [{ count: 18 }], label: "18" },
+      caption: "The taxi fare on a balance: two k-boxes for the kilometres, a 4-weight for the pickup fee, balancing the $18 total. Remove the fee — the outer layer — from both pans first, then split what is left into 2 equal parts.",
+    },
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - solve and verify, two-step",
@@ -137,5 +217,11 @@ export const U06L6_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "A solution is a claim until it is substituted back. 4(7) - 3 = 25 takes five seconds and proves the answer.",
+    visual: {
+      kind: "balance",
+      left: { groups: [{ boxes: 4, boxLabel: "x" }, { count: 3, crossed: 3, tone: "b" }], label: "4x - 3" },
+      right: { groups: [{ count: 25 }], label: "25" },
+      caption: "Four x-boxes with 3 crossed out balance 25. Restore the crossed 3 to both pans, then split into 4 equal parts — and finish by substituting back into THIS balance: your value in all four boxes, minus 3, must weigh 25.",
+    },
   },
 ];

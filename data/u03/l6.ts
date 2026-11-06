@@ -1,5 +1,6 @@
 // Lesson U03 L6 - transcribed from curriculum/content/U03-L6-multiply-divide-problem-solving.md
 import type { PracticeItem } from "../u04";
+import type { U03LessonData } from "./index";
 
 export const U03L6_GOAL =
   "I can read a problem, choose multiply or divide (sometimes both, in steps), solve it, and interpret the answer in context - keeping a decimal answer when the thing can be split, and rounding up when the context needs whole containers.";
@@ -11,7 +12,7 @@ export const U03L6_VOCAB = [
   { term: "Unit price / unit amount", def: "the amount for ONE item or ONE share, found by dividing a total by how many there are." },
 ];
 
-export const U03L6_TEACHING = {
+export const U03L6_TEACHING: U03LessonData["teaching"] = {
   workedExample:
     "A class buys 6 packs of markers at $3.75 per pack and one storage box for $8.50. What is the total cost? Step 1: Read for the steps. '6 packs at $3.75 per pack' is a multiplication - equal groups. The box is a single extra amount - an addition at the end. Step 2: Multiply first. Use the place-value chart for 3.75 (3 ones, 7 tenths, 5 hundredths): 6 x $3.75 = $22.50. Step 3: Add the single item: $22.50 + $8.50 = $31.00. Step 4: Check with an estimate: 6 x $4 = $24, plus about $9, is about $33 - $31.00 sits close to the estimate on the number line, so it is reasonable.",
   selfExplanation: {
@@ -27,6 +28,16 @@ export const U03L6_TEACHING = {
     "Five notebooks cost $2.40 each, plus one pen for $3.00. Total? -> 5 x $2.40 = $12.00; $12.00 + $3.00 = $15.00",
   faded:
     "\"8 x $4.25 = ___. Then add a $6.00 case: ___ + $6.00 = ___.\" -> $34.00; $34.00; $40.00",
+  visuals: {
+    workedExample: {
+      kind: "numberLine", min: 0, max: 40, step: 5,
+      points: [
+        { value: 31, label: "exact: $31.00", tone: "result" },
+        { value: 33, label: "estimate: about $33", tone: "attention" },
+      ],
+      caption: "Multiply first, then add the box: 6 × $3.75 = $22.50, and $22.50 + $8.50 = $31.00. The exact total lands right beside the estimate point, about $33 — reasonable.",
+    },
+  },
 };
 
 export const U03L6_ITEMS: PracticeItem[] = [
@@ -39,16 +50,29 @@ export const U03L6_ITEMS: PracticeItem[] = [
       "Use the place-value chart for 13.50: 8 x 13 ones = 104, 8 x 5 tenths = 40 tenths = 4 ones. Add the parts.",
       "8 x $13.50 = $108.00.",
     ],
+    wrongFeedback:
+      "Equal groups of the same price means multiply: 8 x $13.50 = $108.00. (Dividing would shrink one ticket's price instead of building the cost of 8.)",
   },
   {
     n: 2, type: "short",
-    question: "A 9.6 m ribbon is cut into 4 equal pieces. How long is each piece?",
-    answer: "2.4 m", accept: ["2.4", "2.40 m", "2.40"],
+    question: "A 8.4 m ribbon is cut into 6 equal pieces. How long is each piece?",
+    answer: "1.4 m", accept: ["1.4", "1.40 m", "1.40"],
     hints: [
       "A total length split into equal pieces - which operation?",
-      "Estimate on the number line first: 9.6 is close to 10, and 10 / 4 is between 2 and 3, so each piece is between 2 m and 3 m. Divide 9.6 by 4 by place value: 8 / 4 = 2, then 16 tenths / 4 = 4 tenths.",
-      "9.6 / 4 = 2.4 m.",
+      "Estimate on the number line first: 8.4 is close to 9, and 9 / 6 is between 1 and 2, so each piece is between 1 m and 2 m. Divide 8.4 by 6 by place value: 84 tenths / 6 = 14 tenths.",
+      "8.4 / 6 = 1.4 m.",
     ],
+    wrongFeedback:
+      "Splitting a length into equal pieces is division, and ribbon can be split, so keep the decimal: 8.4 / 6 = 1.4 m per piece.",
+    visual: {
+      kind: "numberLine", min: 0, max: 3, step: 1,
+      points: [
+        { value: 1, label: "1 m" },
+        { value: 2, label: "2 m" },
+      ],
+      bracket: { from: 1, to: 2, label: "each piece: ?" },
+      caption: "The 8.4 m ribbon is close to 9 m, and 9 ÷ 6 lands between 1 and 2 — so each of the 6 equal pieces lands inside the bracket.",
+    },
   },
   {
     n: 3, type: "short",
@@ -59,6 +83,8 @@ export const U03L6_ITEMS: PracticeItem[] = [
       "Estimate first: 5 x $3 is $15, plus about $5, so the total is near $20. Now multiply the bottles on the place-value chart: 5 x $3.20 = $16.00.",
       "5 x $3.20 = $16.00; $16.00 + $4.50 = $20.50.",
     ],
+    wrongFeedback:
+      "Two moves, in story order: build the equal groups first (5 x $3.20 = $16.00), then add the single extra ($16.00 + $4.50 = $20.50). Adding first mixes the ball into the bottle price.",
   },
   {
     n: 4, type: "short",
@@ -95,6 +121,12 @@ export const U03L6_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "4.6 is the arithmetic answer, but cars cannot be split. 4 cars carry only 20 students and leave 3 behind, so the story rounds the quotient UP - 5 cars.",
+    visual: {
+      kind: "numberLine", min: 0, max: 6, step: 1,
+      points: [{ value: 4.6, label: "4.6 cars", tone: "attention" }],
+      bracket: { from: 4, to: 5, label: "between 4 and 5 cars" },
+      caption: "The division lands at 4.6 — inside the bracket, between 4 whole cars and 5 whole cars. Cars cannot be split, and 4 cars carry only 20 of the 23 students: the story decides which end of the bracket to use.",
+    },
   },
   {
     n: 7, type: "short",
@@ -105,6 +137,8 @@ export const U03L6_ITEMS: PracticeItem[] = [
       "Divide by place value: 54 / 6 = 9 dollars, remainder $2.70. Trade into cents: 270 cents / 6 = 45 cents. So each share is 9 dollars and 45 cents.",
       "$56.70 / 6 = $9.45.",
     ],
+    wrongFeedback:
+      "A money total split equally is division, and money keeps its decimals: $56.70 / 6 = $9.45 for each friend.",
   },
   {
     n: 8, type: "short",
@@ -140,5 +174,16 @@ export const U03L6_ITEMS: PracticeItem[] = [
       "Step 1, multiply on the place-value chart: 3 x $12.75 - 3 x 12 = 36 dollars, 3 x 75 cents = 225 cents = $2.25, so the games cost $38.25. Estimate the change: $50 - about $38 is about $12.",
       "3 x $12.75 = $38.25; $50.00 - $38.25 = $11.75.",
     ],
+    wrongFeedback:
+      "Two steps in story order: cost first, change second. 3 x $12.75 = $38.25; $50.00 - $38.25 = $11.75. Estimate the change at about $12 before you trust the exact cents.",
+    visual: {
+      kind: "numberLine", min: 0, max: 50, step: 10,
+      points: [
+        { value: 38.25, label: "games: $38.25" },
+        { value: 50, label: "$50 bill" },
+      ],
+      bracket: { from: 38.25, to: 50, label: "change: ?" },
+      caption: "Step 1: the games cost 3 × $12.75 = $38.25. Step 2: Sara's change is the gap from the games point up to her $50 bill.",
+    },
   },
 ];

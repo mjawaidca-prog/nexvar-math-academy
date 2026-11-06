@@ -2,6 +2,7 @@
 // Data transcribed from curriculum/content/G9U03-polynomials.md
 
 import type { Lesson, PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 import { G9U03L1_GOAL, G9U03L1_ITEMS, G9U03L1_TEACHING, G9U03L1_VOCAB } from "./l1";
 import { G9U03L2_GOAL, G9U03L2_ITEMS, G9U03L2_TEACHING, G9U03L2_VOCAB } from "./l2";
 import { G9U03L3_GOAL, G9U03L3_ITEMS, G9U03L3_TEACHING, G9U03L3_VOCAB } from "./l3";
@@ -38,6 +39,10 @@ export interface G9U03LessonData {
     selfExplanation: { prompt: string; choices: string[]; answer: string };
     paired: string;
     faded: string;
+    visuals?: {
+      workedExample?: VisualSpec;
+      paired?: VisualSpec;
+    };
   };
   items: PracticeItem[];
 }

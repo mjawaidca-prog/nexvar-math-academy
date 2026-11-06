@@ -19,6 +19,7 @@ export const G5U13L4_TEACHING = {
     choices: [
       "The stem holds the tens place and the leaf holds the ones place, so together they make 23",
       "Because the 2 is written first",
+      "Because the stem is always the bigger number",
     ],
     answer: "The stem holds the tens place and the leaf holds the ones place, so together they make 23",
   },
@@ -103,7 +104,7 @@ export const G5U13L4_ITEMS: PracticeItem[] = [
   {
     n: 7, type: "short",
     question: "Laps swum by 8 students: 14, 22, 14, 30, 18, 22, 14, 26. Build the stem-and-leaf plot (include a key) and state the mode.",
-    answer: "1 | 4 4 4 8 / 2 | 2 2 6 / 3 | 0 - Key: 1|4 means 14 laps. Mode 14", accept: ["Mode 14 - plot: stem 1 leaves 4 4 4 8; stem 2 leaves 2 2 6; stem 3 leaf 0", "14"],
+    answer: "1 | 4 4 4 8 / 2 | 2 2 6 / 3 | 0 - Key: 1|4 means 14 laps. Mode 14", accept: ["Mode 14 - plot: stem 1 leaves 4 4 4 8; stem 2 leaves 2 2 6; stem 3 leaf 0", "1 | 4 4 4 8 / 2 | 2 2 6 / 3 | 0 - Key: 1|4 means 14 laps. Mode 14"],
     hints: [
       "What is the first step in building any stem-and-leaf plot?",
       "Sort the laps: 14, 14, 14, 18, 22, 22, 26, 30. Now split each into stem and leaf and group by stem.",
@@ -141,7 +142,7 @@ export const G5U13L4_ITEMS: PracticeItem[] = [
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "Heights of 9 tomato plants (cm): 23, 31, 23, 28, 35, 31, 23, 40, 28. Build the stem-and-leaf plot with a key. State the mode. Then explain how the leaf count proves no plant is missing.",
-    answer: "2 | 3 3 3 8 8 / 3 | 1 1 5 / 4 | 0 - Key: 2|3 means 23 cm. Mode 23. Leaf count: 5 + 3 + 1 = 9 leaves = 9 plants, so no plant is missing", accept: ["Mode 23; 9 leaves = 9 plants"],
+    answer: "2 | 3 3 3 8 8 / 3 | 1 1 5 / 4 | 0 - Key: 2|3 means 23 cm. Mode 23. Leaf count: 5 + 3 + 1 = 9 leaves = 9 plants, so no plant is missing", accept: ["2 | 3 3 3 8 8 / 3 | 1 1 5 / 4 | 0 - Key: 2|3 means 23 cm. Mode 23; 9 leaves = 9 plants", "Mode 23; plot 2 | 3 3 3 8 8 / 3 | 1 1 5 / 4 | 0 with key; 9 leaves = 9 plants, so no plant is missing"],
     hints: [
       "What are the two things a finished plot must include besides the rows? (A key, and leaves in order.)",
       "Sort the heights first: 23, 23, 23, 28, 28, 31, 31, 35, 40. Stems will be 2, 3 and 4.",

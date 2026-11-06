@@ -2,6 +2,7 @@
 // Data transcribed from curriculum/content/G8U11-distribution-shape.md
 
 import type { Lesson, PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 import { G8U11L1_GOAL, G8U11L1_ITEMS, G8U11L1_TEACHING, G8U11L1_VOCAB } from "./l1";
 import { G8U11L2_GOAL, G8U11L2_ITEMS, G8U11L2_TEACHING, G8U11L2_VOCAB } from "./l2";
 import { G8U11L3_GOAL, G8U11L3_ITEMS, G8U11L3_TEACHING, G8U11L3_VOCAB } from "./l3";
@@ -34,6 +35,11 @@ export interface G8U11LessonData {
     selfExplanation: { prompt: string; choices: string[]; answer: string };
     paired: string;
     faded: string;
+    visuals?: {
+      workedExample?: VisualSpec;
+      paired?: VisualSpec;
+      faded?: VisualSpec;
+    };
   };
   items: PracticeItem[];
 }

@@ -19,6 +19,7 @@ export const U07L2_TEACHING = {
     choices: [
       "It looks the same after a turn smaller than 360° about its centre",
       "It looks the same after sliding it sideways",
+      "It looks the same after any turn",
     ],
     answer: "It looks the same after a turn smaller than 360° about its centre",
   },
@@ -39,6 +40,8 @@ export const U07L2_ITEMS: PracticeItem[] = [
       "All four sides are equal and all four corners are right angles, so the turned square covers the original exactly.",
       "Yes - a quarter turn maps a square onto itself.",
     ],
+    wrongFeedback:
+      "All four sides equal, all corners right angles: after a quarter turn each side lands where a side was - Yes, it looks exactly the same.",
   },
   {
     n: 2, type: "mc",
@@ -49,6 +52,8 @@ export const U07L2_ITEMS: PracticeItem[] = [
       "360 / 4 = 90.",
       "The smallest working turn is 90°.",
     ],
+    wrongFeedback:
+      "The square matches every quarter turn, and a quarter of 360° is 90° - the smallest working turn.",
   },
   {
     n: 3, type: "short",
@@ -56,7 +61,6 @@ export const U07L2_ITEMS: PracticeItem[] = [
       "Does a scalene triangle (all three sides different lengths) have rotation symmetry? Answer Yes or No, and say why in a few words.",
     answer:
       "No - every side is a different length, so any turn smaller than 360° puts a side where a different-length side was.",
-    accept: ["No"],
     hints: [
       "Turn it 120° in your mind: does the longest side land on a side of the same length?",
       "Each vertex of a scalene triangle sits between two different side lengths, so no turn can line everything up.",
@@ -75,6 +79,8 @@ export const U07L2_ITEMS: PracticeItem[] = [
       "360 / 5 = 72.",
       "First match at 72°.",
     ],
+    wrongFeedback:
+      "Five equal sections: 360 / 5 = 72° is the first match.",
   },
   {
     n: 5, type: "short",
@@ -86,6 +92,8 @@ export const U07L2_ITEMS: PracticeItem[] = [
       "Order 6, so smallest turn = 360 / 6.",
       "360 / 6 = 60°.",
     ],
+    wrongFeedback:
+      "Order 6 means matches every 360 / 6 = 60° - the smallest turn is 60°.",
   },
   {
     n: 6, type: "short",
@@ -96,6 +104,8 @@ export const U07L2_ITEMS: PracticeItem[] = [
       "Each match moves every vertex to the next vertex's place.",
       "3 matches - order 3.",
     ],
+    wrongFeedback:
+      "Count the matches in one full turn: 120°, 240° and 360° - 3 matches, order 3.",
   },
   {
     n: 7, type: "short",
@@ -106,6 +116,8 @@ export const U07L2_ITEMS: PracticeItem[] = [
       "360 / 4 = 90.",
       "The smallest turn is 90°.",
     ],
+    wrongFeedback:
+      "Smallest turn = 360° / order: 360 / 4 = 90°.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
@@ -131,6 +143,8 @@ export const U07L2_ITEMS: PracticeItem[] = [
       "Matches at 90°, 180°, 270°, 360° - 45° is not one of these.",
       "90° - Yes, each blade lands on the next blade's place. 45° - No, each blade stops halfway between two old positions.",
     ],
+    wrongFeedback:
+      "Four evenly spaced blades match every 360 / 4 = 90°: Yes for 90° (each blade lands on the next blade's place); No for 45° (each blade stops halfway between positions).",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - two-part turn test",
@@ -143,5 +157,20 @@ export const U07L2_ITEMS: PracticeItem[] = [
       "A 90° turn sends the top arm to (5, 4) - exactly where the right arm was. All four arms swap places, so the shape covers itself.",
       "(a) Yes - the arms land on arms. (b) A 180° turn sends each arm to the opposite arm's place, so Yes again. (This plus sign has order 4.)",
     ],
+    wrongFeedback:
+      "Track one arm through each turn. The 90° turn sends the top arm to the right arm's place, and every arm lands on an arm - Yes. The 180° turn sends each arm to the opposite arm - Yes again. (This plus sign has order 4.)",
+    visual: {
+      kind: "graph",
+      xRange: [0, 8],
+      yRange: [0, 8],
+      points: [
+        { at: [4, 5], label: "(4, 5)", tone: "a" },
+        { at: [5, 4], label: "(5, 4)", tone: "a" },
+        { at: [4, 3], label: "(4, 3)", tone: "a" },
+        { at: [3, 4], label: "(3, 4)", tone: "a" },
+        { at: [4, 4], label: "centre (4, 4)", tone: "attention", ring: true },
+      ],
+      caption: "The plus sign marked by the centres of its 5 squares: four arm centres around the gold-ringed centre (4, 4), one step up, down, left and right. Turn the pattern a quarter turn about the centre — track the top arm centre (4, 5): it lands where the right arm centre (5, 4) sits.",
+    },
   },
 ];

@@ -1,5 +1,6 @@
 // Lesson T3U10 L3 - transcribed from curriculum/content/T3U10-income.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const T3U10L3_GOAL =
   "I can explain why gross pay and net pay differ, calculate CPP, EI and income tax deductions when the problem GIVES me the rates, subtract other given deductions, and arrive at net pay - the amount that actually lands in the bank account.";
@@ -19,26 +20,50 @@ export const T3U10L3_TEACHING = {
     choices: [
       "Deductions are subtracted from gross pay before the worker is paid",
       "Employers round pay down to even numbers",
+      "Because gross pay is calculated after the deductions are removed",
     ],
     answer: "Deductions are subtracted from gross pay before the worker is paid",
   },
   paired: "Gross pay $800; given rates: CPP 5%, income tax 10% (no EI in this problem). Find the net pay. -> CPP 40; tax 80; net = 800 - 120 = $680",
   faded:
     "\"Gross $950; income tax at a given rate of 12% = $114; net = 950 - ___ = $___\" -> 114; 836",
+  visuals: {
+    workedExample: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 1100],
+      axisLabels: { y: "Amount ($)" },
+      bars: [{ label: "Gross pay", value: 1000, tone: "a" }, { label: "CPP", value: 50 }, { label: "EI", value: 20 }, { label: "Income tax", value: 100 }, { label: "Net pay", value: 830, tone: "result" }],
+      caption: "The pay stub as amounts: gross pay is $1,000. The deductions are $50 for CPP, $20 for EI and $100 for income tax — $170 taken off in total. The green bar is what is left: net pay of $830.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 900],
+      axisLabels: { y: "Amount ($)" },
+      bars: [{ label: "Gross pay", value: 800, tone: "a" }, { label: "CPP", value: 40 }, { label: "Income tax", value: 80 }, { label: "Net pay", value: 680, tone: "result" }],
+      caption: "This stub's amounts: gross pay is $800, with $40 taken off for CPP and $80 for income tax. The green bar is what is left: net pay of $680.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const T3U10L3_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "Gross pay is $800. The CPP rate given in this problem is 5%. What is the CPP deduction?",
-    answer: "$40", accept: ["$40.00", "0.05 x 800 = $40"],
+    question: "Gross pay is $900. The CPP rate given in this problem is 5%. What is the CPP deduction?",
+    answer: "$45", accept: ["$45.00", "0.05 x 900 = $45"],
     hints: [
       "Is CPP a flat amount here or a percent - and of what?",
       "Stub line: CPP = given rate x gross. Write 5% as 0.05.",
-      "Set up 0.05 x 800 and compute it.",
+      "Set up 0.05 x 900 and compute it.",
     ],
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Gross pay ($)", "CPP deduction ($)"],
+      columns: [{ top: "100", bottom: "5" }, { top: "900", bottom: "?" }],
+      highlightCol: 1,
+      caption: "The given CPP rate: every $100 of gross pay loses $5 to CPP — that is what 5% means. The highlighted column asks the CPP deduction on $900 of gross pay.",
+    },
     wrongFeedback:
-      "A percent deduction applies the given rate to the GROSS pay. $40 is 5% of 800 - if you got $160, you used the rate on something four times too big.",
+      "A percent deduction applies the given rate to the GROSS pay. $40 is 5% of 800 - if you got $180, you used the rate on something four times too big.",
   },
   {
     n: 2, type: "short",
@@ -49,6 +74,13 @@ export const T3U10L3_ITEMS: PracticeItem[] = [
       "Stub line: EI = 0.015 x gross.",
       "Set up 0.015 x 1,200 and compute it.",
     ],
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Gross pay ($)", "EI deduction ($)"],
+      columns: [{ top: "100", bottom: "1.50" }, { top: "1,200", bottom: "?" }],
+      highlightCol: 1,
+      caption: "The given EI rate: every $100 of gross pay loses $1.50 to EI — that is what 1.5% means. The highlighted column asks the EI deduction on $1,200 of gross pay.",
+    },
     wrongFeedback:
       "1.5% as a decimal is 0.015, not 0.15. Check by size: 1.5% is a small slice - a deduction of $180 would be 15%.",
   },
@@ -66,27 +98,34 @@ export const T3U10L3_ITEMS: PracticeItem[] = [
   },
   {
     n: 4, type: "short",
-    question: "Gross pay is $950. The income tax rate given in this problem is 12%. What is the income tax deduction?",
-    answer: "$114", accept: ["$114.00", "0.12 x 950 = $114"],
+    question: "Gross pay is $850. The income tax rate given in this problem is 12%. What is the income tax deduction?",
+    answer: "$102", accept: ["$102.00", "0.12 x 850 = $102"],
     hints: [
       "The rate is given - apply it to which amount?",
-      "Stub line: tax = 0.12 x 950.",
-      "Set up 0.12 x 950 and compute it.",
+      "Stub line: tax = 0.12 x 850.",
+      "Set up 0.12 x 850 and compute it.",
     ],
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Gross pay ($)", "Income tax deduction ($)"],
+      columns: [{ top: "100", bottom: "12" }, { top: "850", bottom: "?" }],
+      highlightCol: 1,
+      caption: "The given income tax rate: every $100 of gross pay loses $12 to income tax — that is what 12% means. The highlighted column asks the tax deduction on $850 of gross pay.",
+    },
     wrongFeedback:
-      "Apply the given rate to the gross: 12% means 0.12 x 950. Note the rate was given in the problem - rates are never supplied from memory in this course.",
+      "Apply the given rate to the gross: 12% means 0.12 x 850. Note the rate was given in the problem - rates are never supplied from memory in this course.",
   },
   {
     n: 5, type: "short",
-    question: "Gross pay is $1,000. Given rates: CPP 5%, EI 2%, income tax 10%. Find all three deductions and the net pay.",
-    answer: "CPP $50; EI $20; income tax $100; net pay $830", accept: ["CPP $50; EI $20; income tax $100; total deductions $170; net pay $830.", "Net pay $830"],
+    question: "Gross pay is $1,200. Given rates: CPP 5%, EI 2%, income tax 10%. Find all three deductions and the net pay.",
+    answer: "CPP $60; EI $24; income tax $120; net pay $996", accept: ["CPP $60; EI $24; income tax $120; total deductions $204; net pay $996."],
     hints: [
       "Three percents, one base. What is the base for all three?",
-      "Stub: three lines (5%, 2%, 10% of $1,000), add them, subtract once.",
-      "Compute each line, total them, then set up 1,000 - total.",
+      "Stub: three lines (5%, 2%, 10% of $1,200), add them, subtract once.",
+      "Compute each line, total them, then set up 1,200 - total.",
     ],
     wrongFeedback:
-      "Each percent applies to the same gross ($1,000) - then add the three deductions and subtract ONCE. Subtracting them one at a time from shrinking amounts re-prices each later deduction.",
+      "Each percent applies to the same gross ($1,200) - then add the three deductions and subtract ONCE. Subtracting them one at a time from shrinking amounts re-prices each later deduction.",
   },
   {
     n: 6, type: "short",
@@ -109,6 +148,13 @@ export const T3U10L3_ITEMS: PracticeItem[] = [
       "Substitute 32.5 for hours - including the half hour.",
       "Set up 19 x 32.5 and compute it.",
     ],
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Hours", "Gross pay ($)"],
+      columns: [{ top: "1", bottom: "19" }, { top: "32.5", bottom: "?" }],
+      highlightCol: 1,
+      caption: "The spreadsheet's rate: 1 hour earns $19. The highlighted column asks the gross pay the formula shows for 32.5 hours — the half hour counts.",
+    },
     wrongFeedback:
       "The formula multiplies the rate by the hours in the cell. 32.5 hours - the half hour counts: 19 x 32.5, not 19 x 32.",
   },
@@ -123,7 +169,7 @@ export const T3U10L3_ITEMS: PracticeItem[] = [
       "Set up 900 - 135 and state the direction error in words.",
     ],
     wrongFeedback:
-      "The gate requires the direction AND the corrected net. A net larger than the gross ($1,035) is impossible - the worker cannot keep more than she earned.",
+      "Deductions come OFF the gross - they are amounts taken before Mia is paid, not added to her cheque. Net pay: $900 - $135 = $765. A net larger than the gross ($1,035) is impossible.",
   },
   {
     n: 9, type: "short",
@@ -134,6 +180,13 @@ export const T3U10L3_ITEMS: PracticeItem[] = [
       "The match equals the employee's deduction: 0.05 x 1,100. Total cost adds it to the gross.",
       "Compute the CPP, then set up 1,100 + (that amount).",
     ],
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Gross pay ($)", "CPP deduction ($)"],
+      columns: [{ top: "100", bottom: "5" }, { top: "1,100", bottom: "?" }],
+      highlightCol: 1,
+      caption: "The given CPP rate: every $100 of gross pay loses $5. The highlighted column asks the employee's CPP deduction on $1,100 of gross pay — the employer's contribution, asked for next, matches that amount exactly.",
+    },
     wrongFeedback:
       "The employer match EQUALS the employee's CPP - compute the employee's first. The employer's total cost is gross PLUS its own contribution; the employee's net is a different number (gross minus the employee's deductions).",
   },

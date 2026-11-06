@@ -16,10 +16,11 @@ export const G9U03L2_TEACHING = {
   selfExplanation: {
     prompt: "In the sum above, why can 3x^2 and x^2 be combined, but 2x and -5 cannot?",
     choices: [
-      "3x^2 and x^2 have the same variable part; 2x and -5 have different variable parts (degree 1 vs degree 0), so they are not like terms",
+      "3x^2 and x^2 share the same variable part; 2x and -5 have different parts, so they are not like terms",
       "Because x^2 terms are always added first in the order of operations",
+      "Because any two terms can combine if you add their coefficients and keep both variable parts",
     ],
-    answer: "3x^2 and x^2 have the same variable part; 2x and -5 have different variable parts (degree 1 vs degree 0), so they are not like terms",
+    answer: "3x^2 and x^2 share the same variable part; 2x and -5 have different parts, so they are not like terms",
   },
   paired: "Simplify (5x^2 - 3x + 2) + (2x^2 + 6x - 8). -> 7x^2 + 3x - 6 (5x^2 + 2x^2 = 7x^2; -3x + 6x = 3x; 2 - 8 = -6)",
   faded:
@@ -36,6 +37,8 @@ export const G9U03L2_ITEMS: PracticeItem[] = [
       "Groups: (2x^2, 4x^2), (3x, -x), (-1, 5).",
       "Group sums: x^2 group 6x^2; x group 3x - x = 2x; constants -1 + 5 = 4. Write the three group sums in descending order.",
     ],
+    wrongFeedback:
+      "Combine like terms column by column: 2x^2 + 4x^2 = 6x^2; 3x - x = 2x; -1 + 5 = 4. Result: 6x^2 + 2x + 4.",
   },
   {
     n: 2, type: "short",
@@ -46,6 +49,8 @@ export const G9U03L2_ITEMS: PracticeItem[] = [
       "Groups: (5x^2, -x^2), (-2x, 6x), (7, -3).",
       "Group sums: 4x^2; 4x; 4. Assemble in descending order.",
     ],
+    wrongFeedback:
+      "Add term by term: 5x^2 - x^2 = 4x^2; -2x + 6x = 4x; 7 - 3 = 4. Result: 4x^2 + 4x + 4. Watch the signs on the second polynomial's terms.",
   },
   {
     n: 3, type: "mc",
@@ -56,6 +61,8 @@ export const G9U03L2_ITEMS: PracticeItem[] = [
       "x^2 group: 3x^2 + 2x^2 = 5x^2. x group: 4x - 4x = 0 - the x terms cancel completely. Constant: 9.",
       "Two pieces survive: a 5x^2 term and the constant 9. Find the option with exactly those two pieces (5x^4 added the exponents - combining never does that).",
     ],
+    wrongFeedback:
+      "The x-terms cancel: 4x - 4x = 0, so no x-term survives. 3x^2 + 2x^2 = 5x^2 and the constant is 9: 5x^2 + 9.",
   },
   {
     n: 4, type: "short",
@@ -66,6 +73,8 @@ export const G9U03L2_ITEMS: PracticeItem[] = [
       "After the flip: 8x^2 + 3x - 2 - 3x^2 - x + 6. Note -(-6) = +6.",
       "Group sums: 5x^2; 3x - x = 2x; -2 + 6 = 4. Assemble in descending order.",
     ],
+    wrongFeedback:
+      "Subtraction flips every sign in the second bracket first: -(3x^2 + x - 6) = -3x^2 - x + 6. Then 8x^2 - 3x^2 = 5x^2, 3x - x = 2x, -2 + 6 = 4: 5x^2 + 2x + 4.",
   },
   {
     n: 5, type: "short",
@@ -76,16 +85,26 @@ export const G9U03L2_ITEMS: PracticeItem[] = [
       "Watch the x group: -5x + 2x - subtracting a negative term reduced the debt, it did not add to it.",
       "Group sums: 4x^2 - 6x^2 = -2x^2; -5x + 2x = -3x; 1 - 8 = -7. Assemble, keeping the leading negative sign.",
     ],
+    wrongFeedback:
+      "Flip the whole second bracket: -(6x^2 - 2x + 8) = -6x^2 + 2x - 8. Then 4x^2 - 6x^2 = -2x^2, -5x + 2x = -3x, 1 - 8 = -7: -2x^2 - 3x - 7.",
   },
   {
     n: 6, type: "short",
     question: "The perimeter of a triangle is 9x + 4. Two of its sides measure 2x + 1 and 3x - 2. What is the length of the third side?",
     answer: "4x + 5",
+    visual: {
+      kind: "polygons",
+      shapes: [{ preset: "scaleneTriangle", sideLabels: ["2x + 1", "?", "3x − 2"], label: "triangle — perimeter 9x + 4" }],
+      caption:
+        "The triangle from the question: two sides are labelled 2x + 1 and 3x − 2, the third side is the ? side, and the walk around all three totals the perimeter, 9x + 4. The drawing is not to scale — the labels carry the measures. Find the ? side by subtracting the two known sides from the perimeter.",
+    },
     hints: [
       "Third side = perimeter - (the two known sides). Set that subtraction up with brackets around the known sides.",
       "(9x + 4) - (2x + 1) - (3x - 2): flip in stages - subtract (2x + 1) first, then subtract (3x - 2), where the -2 flips to +2.",
       "x terms: 9x - 2x - 3x = 4x. Constants: 4 - 1 + 2 = 5. Combine the two pieces.",
     ],
+    wrongFeedback:
+      "Third side = perimeter - the two known sides: (9x + 4) - (2x + 1) - (3x - 2) = 9x + 4 - 2x - 1 - 3x + 2 = 4x + 5. The -2 flips to +2 when subtracted.",
   },
   {
     n: 7, type: "short",
@@ -96,12 +115,14 @@ export const G9U03L2_ITEMS: PracticeItem[] = [
       "After the flip: x^2 + 7x - 3 + 2x - 7 - x^2 - x. The x^2 terms cancel exactly.",
       "Survivors: x group 7x + 2x - x = 8x; constants -3 - 7 = -10. Assemble the two survivors.",
     ],
+    wrongFeedback:
+      "Work left to right, flipping the subtracted bracket: (x^2 + 7x - 3) + (2x - 7) = x^2 + 9x - 10; subtract (x^2 + x): the x^2 terms cancel and 9x - x = 8x, giving 8x - 10.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Mina computes (5x^2 - 3x + 2) - (2x^2 - 3x + 1) and gets 3x^2 - 6x + 1. Find her mistake and give the correct answer.",
-    answer: "Mina subtracted -3x as if it were +3x: she computed -3x - 3x = -6x. In the flip, -(-3x) = +3x, so the x terms are -3x + 3x = 0 - they cancel. Correct answer: 3x^2 + 1.",
+    answer: "3x^2 + 1",
     accept: ["3x^2 + 1"],
     hints: [
       "Check only the x group of Mina's work: she had -3x in the first bracket and -3x in the second. What should subtracting -3x do?",
@@ -120,6 +141,8 @@ export const G9U03L2_ITEMS: PracticeItem[] = [
       "After the flip: 6x^2 - x + 3 - 6x^2 + x + 3. The x^2 terms cancel and the x terms cancel.",
       "Only the constants remain: 3 + 3. That single number is the answer (0 is the trap: identical-looking brackets, but the constants differ in sign, so they add instead of cancelling).",
     ],
+    wrongFeedback:
+      "Everything except the constants cancels: 6x^2 - 6x^2 = 0 and -x - (-x) = 0, while 3 - (-3) = 6. The difference is just 6.",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
@@ -131,5 +154,7 @@ export const G9U03L2_ITEMS: PracticeItem[] = [
       "After the flip: 7x^2 + 3x + 2 - 4x^2 + 2x - 9. Mind the x group: 3x - (-2x) = 3x + 2x.",
       "Group sums: 3x^2; 5x; 2 - 9 = -7. Assemble in descending order - then check by adding your answer to 4x^2 - 2x + 9 to recover 7x^2 + 3x + 2.",
     ],
+    wrongFeedback:
+      "Other = sum - known, and subtraction flips every sign: (7x^2 + 3x + 2) - (4x^2 - 2x + 9) = 3x^2 + 5x - 7. Check by adding your answer back to 4x^2 - 2x + 9.",
   },
 ];

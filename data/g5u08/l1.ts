@@ -1,5 +1,6 @@
 // Lesson G5U08 L1 - transcribed from curriculum/content/G5U08-expressions-equations.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G5U08L1_GOAL =
   "I can read and write algebraic expressions with one or two terms - using coefficient form like 3n and fraction form like n/4 - and evaluate an expression by substituting a number for the variable.";
@@ -17,14 +18,29 @@ export const G5U08L1_TEACHING = {
   selfExplanation: {
     prompt: "In 4n, why is there no multiplication sign, and what does the 4 tell you?",
     choices: [
-      "The 4 is the coefficient: it counts 4 groups of n, and the sign is left out by agreement - 4n still means 4 x n",
+      "The letter stands for a number you do not know yet - a value, not a label for an object",
       "Because 4n means 4 next to n, like the number 4n is forty-something",
+      "Because writing 4 x n would make the x look like another letter",
     ],
-    answer: "The 4 is the coefficient: it counts 4 groups of n, and the sign is left out by agreement - 4n still means 4 x n",
+    answer: "The letter stands for a number you do not know yet - a value, not a label for an object",
   },
   paired: "Write k + k + k in coefficient form, then evaluate it when k = 6 -> 3k; 3 x 6 = 18",
   faded:
     "\"When m = 12, m/3 = 12 / 3 = ___\" -> 4",
+  visuals: {
+    workedExample: {
+      kind: "array",
+      layout: "grid", rows: 4, cols: 5,
+      caption:
+        "4 groups of n, with n = 5 substituted: 4 rows of 5 counters — 4n = 4 × 5 = 20. The quotient term runs the same way: n/4 with n = 20 is 20 / 4 = 5.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "array",
+      layout: "grid", rows: 3, cols: 6,
+      caption:
+        "k + k + k is 3 groups of k; with k = 6 that is 3 rows of 6 — 3k = 3 × 6 = 18.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G5U08L1_ITEMS: PracticeItem[] = [
@@ -44,6 +60,12 @@ export const G5U08L1_ITEMS: PracticeItem[] = [
     n: 2, type: "short",
     question: "Evaluate 5k when k = 3.",
     answer: "15",
+    visual: {
+      kind: "array",
+      layout: "grid", rows: 5, cols: 3,
+      caption:
+        "5k with k = 3 substituted: 5 groups of 3 counters. The coefficient multiplies — count the counters in the 5 groups.",
+    },
     hints: [
       "What operation hides inside 5k?",
       "Arrow: k -> (x5) -> 5k. Run the arrow forward with k = 3.",
@@ -54,20 +76,32 @@ export const G5U08L1_ITEMS: PracticeItem[] = [
   },
   {
     n: 3, type: "short",
-    question: "Evaluate n/4 when n = 20.",
-    answer: "5",
+    question: "Evaluate n/4 when n = 28.",
+    answer: "7",
+    visual: {
+      kind: "fraction",
+      bars: [{ label: "1/4 of 28", parts: 4, shaded: 1 }],
+      caption:
+        "The whole bar is 28, split into 4 equal parts. n/4 asks for ONE of those parts — the shaded part.",
+    },
     hints: [
       "What operation does the fraction bar show in n/4?",
-      "Arrow: n -> (/4) -> n/4. Substitute n = 20 and run it.",
-      "Compute 20 / 4.",
+      "Arrow: n -> (/4) -> n/4. Substitute n = 28 and run it.",
+      "Compute 28 / 4.",
     ],
     wrongFeedback:
-      "n/4 means n divided by 4. Substitute: 20 / 4 = 5.",
+      "n/4 means n divided by 4. Substitute: 28 / 4 = 7.",
   },
   {
     n: 4, type: "short",
     question: "Evaluate 2m + 3 when m = 6.",
     answer: "15",
+    visual: {
+      kind: "array",
+      layout: "groups", clusters: [{ dots: [{ tone: "a", count: 6 }] }, { dots: [{ tone: "a", count: 6 }] }, { dots: [{ tone: "b", count: 3 }] }], joiner: "+",
+      caption:
+        "2m + 3 with m = 6 substituted: two groups of 6 first, then the fixed group of 3. Evaluate the product part before adding the constant part.",
+    },
     hints: [
       "Which operation do you do first - the product or the addition?",
       "Two-part bar: the 2m part first (2 groups of 6), then the fixed +3 part.",
@@ -117,6 +151,12 @@ export const G5U08L1_ITEMS: PracticeItem[] = [
     question:
       "Ravi says: \"4n when n = 3 equals 43, because 4n means 4 beside 3.\" Find Ravi's error and evaluate 4n correctly.",
     answer: "12", accept: ["Error: 4n is a product, not digits placed side by side. 4n = 4 x 3 = 12."],
+    visual: {
+      kind: "array",
+      layout: "grid", rows: 4, cols: 3,
+      caption:
+        "Ravi's claim, tested with counters: 4 groups of 3. Count every counter — a coefficient MULTIPLIES the substituted value; it does not sit beside it as a tens digit.",
+    },
     hints: [
       "Test Ravi's claim: is 4 groups of 3 the same as the number forty-three? Count 4 groups of 3 counters.",
       "Coefficient form means multiplication. Ravi read it as place value - digits side by side.",
@@ -140,7 +180,7 @@ export const G5U08L1_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "Evaluate 6a - 4 when a = 4, writing the substitution step before the answer.",
+      "Evaluate 6a - 4 when a = 4. A substitution step writes the number in place of the letter - 6(4) - 4 - before the value is worked out.",
     answer: "20", accept: ["6(4) - 4 = 24 - 4 = 20", "6 x 4 - 4 = 20"],
     hints: [
       "Write the substitution line first: what replaces a?",
@@ -148,6 +188,6 @@ export const G5U08L1_ITEMS: PracticeItem[] = [
       "Compute 6 x 4, then subtract 4 from that result.",
     ],
     wrongFeedback:
-      "The gate needs the substitution line: replace a with 4, multiply (6 x 4 = 24), then subtract 4.",
+      "Substitution first protects you: replace a with 4, multiply (6 x 4 = 24), then subtract 4 - 20. If your answer came from 6 x 4 - 4 in a different order, rebuild it in that order and compare.",
   },
 ];

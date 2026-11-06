@@ -1,5 +1,6 @@
 // Lesson G8U11 L5 - transcribed from curriculum/content/G8U11-distribution-shape.md
 import type { PracticeItem } from "../u04";
+import type { G8U11LessonData } from "./index";
 
 export const G8U11L5_GOAL =
   "I can put the whole unit together on fresh data: name a distribution's shape, choose and justify a typifying statistic, spot when a histogram's intervals are misleading, and build and read circle graphs - running the checks (percents to 100, angles to 360) every time.";
@@ -11,7 +12,7 @@ export const G8U11L5_VOCAB = [
   { term: "Central angle", def: "the angle at the centre of the circle that opens up a sector; angle = percent x 360°." },
 ];
 
-export const G8U11L5_TEACHING = {
+export const G8U11L5_TEACHING: G8U11LessonData["teaching"] = {
   workedExample:
     "Texts sent per day by 8 teens: 5, 8, 9, 10, 10, 11, 12, 60. Step 1: Shape: the values pile from 5 to 12 and one value trails far to the right - skewed right. Step 2: Predict before computing: right skew means the mean will be pulled ABOVE the median. Step 3: Median: average of the 4th and 5th values = (10 + 10) / 2 = 10. Mean: sum = 125; 125 / 8 = 15.6. Prediction confirmed: 15.6 > 10. Step 4: Decide: a \"typical\" teen in this group sends about 10 texts a day (the median). The mean (15.6) describes the one 60-text day more than the group.",
   selfExplanation: {
@@ -19,6 +20,7 @@ export const G8U11L5_TEACHING = {
     choices: [
       "The shape - a right tail always pulls the mean above the median",
       "The mean is always the bigger statistic",
+      "Because the mode sits in the pile, and the mean must sit above the mode",
     ],
     answer: "The shape - a right tail always pulls the mean above the median",
   },
@@ -26,6 +28,44 @@ export const G8U11L5_TEACHING = {
     "Quiz scores: 45, 70, 75, 80, 82, 85, 88, 90, 95. Name the shape, find the mean and median, and choose the typifying value. -> Skewed left (tail at 45). Median = 82 (5th value). Mean = 710 / 9 ≈ 78.9. The median (82) typifies - the mean is pulled down toward the tail.",
   faded:
     "\"Data: 2, 3, 3, 4, 5, 30. Mean = 47 / 6 ≈ 7.8 and median = 3.5. The shape is skewed ___ and the better typical value is ___.\" -> right; the median (3.5)",
+  visuals: {
+    workedExample: {
+      kind: "dotPlot",
+      min: 0,
+      max: 60,
+      step: 10,
+      stacks: [
+        { value: 5, count: 1 },
+        { value: 8, count: 1 },
+        { value: 9, count: 1 },
+        { value: 10, count: 2 },
+        { value: 11, count: 1 },
+        { value: 12, count: 1 },
+        { value: 60, count: 1 },
+      ],
+      axisLabel: "Texts sent per day",
+      caption: "The eight teens plotted: seven pile between 5 and 12 texts, and one — 60 — trails far to the right: skewed right. So predict before computing: the mean will be pulled ABOVE the median. It is — median 10, mean 125 / 8 ≈ 15.6 — and the median is the honest 'typical' here.",
+    },
+    paired: {
+      kind: "dotPlot",
+      min: 40,
+      max: 100,
+      step: 5,
+      stacks: [
+        { value: 45, count: 1 },
+        { value: 70, count: 1 },
+        { value: 75, count: 1 },
+        { value: 80, count: 1 },
+        { value: 82, count: 1 },
+        { value: 85, count: 1 },
+        { value: 88, count: 1 },
+        { value: 90, count: 1 },
+        { value: 95, count: 1 },
+      ],
+      axisLabel: "Quiz score",
+      caption: "The quiz scores plotted: a high pile from 70 to 95 and one score, 45, trailing to the left — skewed left. The median is the 5th value, 82; the mean (710 / 9 ≈ 78.9) is pulled DOWN toward the tail, so the median typifies.",
+    },
+  },
 };
 
 export const G8U11L5_ITEMS: PracticeItem[] = [
@@ -40,6 +80,20 @@ export const G8U11L5_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Read the heights: 1, 1, 2, 5, 6 - they grow toward the high end. The thin part of the graph (the tail) is at the LOW end, and the skew is named for the tail: skewed left.",
+    visual: {
+      kind: "graph",
+      xRange: [0, 0],
+      yRange: [0, 7],
+      yStep: 1,
+      bars: [
+        { label: "50–59", value: 1 },
+        { label: "60–69", value: 1 },
+        { label: "70–79", value: 2 },
+        { label: "80–89", value: 5 },
+        { label: "90–100", value: 6 },
+      ],
+      caption: "The test-score dot plot's stacks, drawn as bars over the score bands — all neutral. Read the heights from the lowest band to the highest: 1, 1, 2, 5, 6. Where is the pile, and which end is thin — the tail? The skew is named for the tail.",
+    },
   },
   {
     n: 2, type: "short",
@@ -56,7 +110,7 @@ export const G8U11L5_ITEMS: PracticeItem[] = [
   {
     n: 3, type: "short",
     question: "With histogram intervals of width 10, a data set shows ONE tall peak. With intervals of width 2, the SAME data shows TWO peaks. Explain how both pictures can be honest.",
-    answer: "The wide intervals merge two nearby clusters into single bars, hiding the valley between them; the narrow intervals reveal the two clusters", accept: ["The wide intervals merge two nearby clusters into single bars, hiding the valley between them; the narrow intervals reveal the two clusters. Interval size changes the visible shape - the data itself never changed."],
+    answer: "The wide intervals merge two nearby clusters into single bars, hiding the valley between them; the narrow intervals reveal the two clusters", accept: ["The wide intervals merge two nearby clusters into single bars, hiding the valley between them; the narrow intervals reveal the two clusters. Interval size changes the visible shape - the data itself never changed.", "Wide intervals hide the two clusters", "Interval width changes the shape"],
     hints: [
       "What changed between the two drawings: the data or the grouping?",
       "A width-10 bar covers five width-2 bars. If two peaks sit inside one wide bar with a valley between them, what does the wide bar show?",
@@ -76,18 +130,35 @@ export const G8U11L5_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Sort the week: 30, 31, 32, 33, 34, 35, 210. Six of the seven days are 35 or fewer - \"about 58\" describes none of them. The middle value, 33, sits in the pile of ordinary days.",
+    visual: {
+      kind: "dotPlot",
+      min: 0,
+      max: 210,
+      step: 30,
+      stacks: [
+        { value: 30, count: 1 },
+        { value: 31, count: 1 },
+        { value: 32, count: 1 },
+        { value: 33, count: 1 },
+        { value: 34, count: 1 },
+        { value: 35, count: 1 },
+        { value: 210, count: 1 },
+      ],
+      axisLabel: "Customers in a day",
+      caption: "The café's week plotted — and the axis must stretch to 210 to hold the festival day, which squeezes the six ordinary days (30–35) into one tight pile at the left. That squeeze IS the story: 'about 58' describes none of the ordinary days. The middle sorted value sits in the pile.",
+    },
   },
   {
     n: 5, type: "short",
-    question: "In a circle graph, what central angle does a category with 30% of the data receive?",
-    answer: "108°", accept: ["108"],
+    question: "In a circle graph, what central angle does a category with 65% of the data receive?",
+    answer: "234°", accept: ["234"],
     hints: [
       "Angle = percent of what?",
-      "The whole circle is 360°; take 30% of it. Use the anchor 10% = 36°.",
-      "30% is three 10%s: 3 x 36° = your angle.",
+      "The whole circle is 360°; take 65% of it. Split 65% into 50% + 15%.",
+      "50% of 360° is 180°, and 15% is 54° - add them.",
     ],
     wrongFeedback:
-      "The angle is the percent OF the full circle: 30% x 360°. The percent itself (30) is not the angle.",
+      "The angle is the percent OF the full circle: 65% x 360° = 234°. The percent itself (65) is not the angle.",
   },
   {
     n: 6, type: "short",
@@ -123,7 +194,7 @@ export const G8U11L5_ITEMS: PracticeItem[] = [
       "The last bar is tall because its interval collects four times the range. Leo's flaw: comparing bars of a histogram whose intervals are not equal.",
     ],
     wrongFeedback:
-      "Check the intervals before the bars. A bar covering 20 cm of heights will almost always beat bars covering 5 cm, no matter what the data looks like. The KUSP rule: histograms represent distributions with EQUAL intervals.",
+      "Check the intervals before the bars. A bar covering 20 cm of heights will almost always beat bars covering 5 cm, no matter what the data looks like. Remember the rule from L1: a histogram's shape can only be trusted when its intervals are equal.",
   },
   {
     n: 9, type: "short",
@@ -136,11 +207,21 @@ export const G8U11L5_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "First check the graph is complete: 126 + 90 + 90 + 54 = 360. Then reverse the chain for Pizza: angle / 360° = 35%, and 35% of the whole (200) is the count.",
+    visual: {
+      kind: "circle",
+      sectors: [
+        { angle: 126, label: "Pizza 126°" },
+        { angle: 90, label: "Salad 90°" },
+        { angle: 90, label: "Sandwich 90°" },
+        { angle: 54, label: "Soup 54°" },
+      ],
+      caption: "The lunch circle graph, labelled with angles only; the whole is 200 students. First check the graph is complete: the angles sum to 360°. Then run the reverse chain for Pizza alone: angle / 360° = percent, and that percent of 200 is the count.",
+    },
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "Data: 4, 5, 5, 5, 6, 7, 43. (a) Find the mean, the median and the mode. (b) Which single value best typifies this data? Justify your answer using the shape of the distribution.",
-    answer: "(a) Mean = 75 / 7 ≈ 10.7; median = 5; mode = 5. (b) The median or the mode (5)", accept: ["(a) Mean = 75 / 7 ≈ 10.7; median = 5; mode = 5. (b) The median or the mode (both 5). The distribution is skewed right - 43 is a long tail - so the mean (about 10.7) is pulled above every value except 43 itself and does not typify; 5 sits in the pile."],
+    answer: "(a) Mean ≈ 10.7; median = 5; mode = 5. (b) Median (5)", accept: ["(a) Mean = 75 / 7 ≈ 10.7; median = 5; mode = 5. (b) The median or the mode (both 5). The distribution is skewed right - 43 is a long tail - so the mean (about 10.7) is pulled above every value except 43 itself and does not typify; 5 sits in the pile.", "(a) Mean = 75 / 7 ≈ 10.7; median = 5; mode = 5. (b) The median or the mode (5)"],
     hints: [
       "Compute all three: sum is 75 (divide by 7); median is the 4th ordered value; mode is the most frequent.",
       "Now the shape: six values huddle between 4 and 7 - where is 43, and what does it do to the mean?",
@@ -148,5 +229,20 @@ export const G8U11L5_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Part (b) is decided by the shape, not by which statistic you like. Six values live between 4 and 7; one value sits at 43. Any statistic dragged toward 43 fails to typify the group - check where your candidate sits relative to the pile.",
+    visual: {
+      kind: "dotPlot",
+      min: 0,
+      max: 45,
+      step: 5,
+      stacks: [
+        { value: 4, count: 1 },
+        { value: 5, count: 3 },
+        { value: 6, count: 1 },
+        { value: 7, count: 1 },
+        { value: 43, count: 1 },
+      ],
+      axisLabel: "Value",
+      caption: "The data plotted: six values huddle between 4 and 7, and one — 43 — sits far to the right. Compute all three statistics for part (a); then let the SHAPE decide part (b): any statistic dragged toward 43 fails to typify the group, and the pile sits at 5.",
+    },
   },
 ];

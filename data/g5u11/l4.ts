@@ -1,5 +1,6 @@
 // Lesson G5U11 L4 - transcribed from curriculum/content/G5U11-area-perimeter.md (Lesson L4)
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G5U11L4_GOAL =
   "I can choose whether cm2, m2, or km2 is the appropriate unit for a given area and justify my choice, estimate an area using a 1 cm2 or 1 m2 benchmark, convert between m2 and cm2, and solve problems that mix perimeter and area.";
@@ -26,6 +27,16 @@ export const G5U11L4_TEACHING = {
   paired: "The area of a city park -> km2 (land-sized; a park can cover several km2, and m2 would give a number in the millions)",
   faded:
     "\"The area of a sticky note: choose ___, because it is a small flat object about the size of a few fingernails\" -> cm2",
+  visuals: {
+    workedExample: {
+      kind: "polygons",
+      shapes: [
+        { preset: "rectangle", w: 6, h: 4, sideLabels: ["30 cm", "20 cm", "30 cm", "20 cm"], areaLabel: "600 cm²", label: "notebook cover" },
+      ],
+      caption:
+        "The notebook cover: 30 cm by 20 cm, covering 600 cm² — a friendly, picturable number. In m² the same cover is 0.06, and in km² it is hopeless, so cm² is the appropriate unit.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G5U11L4_ITEMS: PracticeItem[] = [
@@ -69,6 +80,11 @@ export const G5U11L4_ITEMS: PracticeItem[] = [
     n: 4, type: "short",
     question: "A floor is covered by about 5 rows of one-metre squares, with about 4 squares in each row. Estimate the floor's area.",
     answer: "About 20 m2", accept: ["About 20 m²", "20 m2", "about 20"],
+    visual: {
+      kind: "array",
+      layout: "grid", rows: 5, cols: 4, cell: "tile",
+      caption: "About 5 rows of one-metre squares, about 4 squares in each row. Estimates from a grid still multiply: about 5 × 4 squares, so about 20 m².",
+    },
     hints: [
       "The benchmark squares form an array - which operation counts an array?",
       "About 5 x 4 one-metre squares.",
@@ -105,6 +121,11 @@ export const G5U11L4_ITEMS: PracticeItem[] = [
     n: 7, type: "short",
     question: "A classroom floor is 9 m long and 7 m wide. Floor tiles come as 1 m2 squares. How many tiles are needed to cover the whole floor exactly?",
     answer: "63 tiles", accept: ["63"],
+    visual: {
+      kind: "array",
+      layout: "grid", rows: 7, cols: 9, cell: "tile",
+      caption: "Tiles cover the floor, so count the covering: 9 one-metre squares in a row, 7 rows. The area in m² is the tile count.",
+    },
     hints: [
       "Tiles COVER the floor - which measure counts the covering?",
       "A = 9 x 7 m2, and each tile covers exactly 1 m2.",
@@ -116,20 +137,35 @@ export const G5U11L4_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Sofia measures her notebook cover (30 cm by 20 cm) and writes: \"Area = 600 m2.\" Find Sofia's two mistakes and write the corrected statement.",
-    answer: "600 cm2", accept: ["The number is right but the unit is wrong: 30 x 20 = 600, and since the sides were measured in centimetres, the area is 600 cm2, not 600 m2. 600 m2 would be the size of several classrooms - impossible for a notebook. (The two mistakes: wrong unit chosen, and no size check against a benchmark.)", "600 cm²", "600"],
+      "Sofia measures her textbook cover (45 cm by 20 cm) and writes: \"Area = 900 m2.\" Find Sofia's mistake and write the corrected statement.",
+    answer: "900 cm2", accept: ["The number is right but the unit is wrong: 45 x 20 = 900, and since the sides were measured in centimetres, the area is 900 cm2, not 900 m2. 900 m2 would be the size of several classrooms - impossible for a textbook.", "900 cm²", "900"],
+    visual: {
+      kind: "polygons",
+      shapes: [
+        { preset: "rectangle", w: 9, h: 4, sideLabels: ["45 cm", "20 cm", "45 cm", "20 cm"], areaLabel: "?", label: "Sofia's textbook cover" },
+      ],
+      caption: "Check the number and the unit separately: the sides are centimetres, so the covering — 45 × 20 — must wear a centimetre square unit. A textbook cover cannot be classroom-sized.",
+    },
     hints: [
-      "Check the number and the unit separately. Is 30 x 20 really 600? Is a notebook cover classroom-sized?",
+      "Check the number and the unit separately. Is 45 x 20 really 900? Is a textbook cover classroom-sized?",
       "The cover is hand-sized - which unit belongs to hand-sized areas?",
-      "Rewrite the statement keeping 600 but with the correct square unit.",
+      "Rewrite the statement keeping 900 but with the correct square unit.",
     ],
     wrongFeedback:
-      "If your correction changes the 600, recompute 30 x 20 - the arithmetic was fine; the failure is the unit and the missing reasonableness check.",
+      "If your correction changes the 900, recompute 45 x 20 - the arithmetic was fine; the failure is the unit and the missing reasonableness check.",
   },
   {
     n: 9, type: "short",
     question: "(a) A rectangular park is 2 km long and 1 km wide. Find its area. (b) A rectangular garden is 6 m long and 4 m wide. A low fence goes around all of it. Find the length of the fence.",
     answer: "(a) 2 km2 (b) 20 m", accept: ["(a) A = 2 x 1 = 2 km2. (b) P = 2 x (6 + 4) = 20 m.", "2 km²; 20 m"],
+    visual: {
+      kind: "polygons",
+      shapes: [
+        { preset: "rectangle", w: 2, h: 1, sideLabels: ["2 km", "1 km", "2 km", "1 km"], areaLabel: "?", label: "(a) the park" },
+        { preset: "rectangle", w: 6, h: 4, sideLabels: ["6 m", "4 m", "6 m", "4 m"], label: "(b) the garden" },
+      ],
+      caption: "Two shapes, two different unit worlds — they are NOT drawn to the same scale. Part (a) covers with kilometre sides; part (b) walks the garden's four sides for a fence.",
+    },
     hints: [
       "Name each job before computing: (a) covering with km sides; (b) walking with m sides.",
       "(a) multiply 2 x 1 in square kilometres. (b) double (6 + 4).",
@@ -143,6 +179,14 @@ export const G5U11L4_ITEMS: PracticeItem[] = [
     question:
       "(a) A rectangular sticker is 10 cm long and 4 cm wide. Find its area. (b) A rectangular rug is 3 m long and 2 m wide. Find its area in m2. (c) Restate the rug's area in cm2.",
     answer: "(a) 40 cm2 (b) 6 m2 (c) 60 000 cm2", accept: ["(a) A = 10 x 4 = 40 cm2. (b) A = 3 x 2 = 6 m2. (c) 6 x 10 000 = 60 000 cm2.", "40 cm2; 6 m2; 60 000 cm2"],
+    visual: {
+      kind: "polygons",
+      shapes: [
+        { preset: "rectangle", w: 10, h: 4, sideLabels: ["10 cm", "4 cm", "10 cm", "4 cm"], areaLabel: "?", label: "(a) the sticker" },
+        { preset: "rectangle", w: 3, h: 2, sideLabels: ["3 m", "2 m", "3 m", "2 m"], areaLabel: "?", label: "(b) the rug" },
+      ],
+      caption: "Parts (a) and (b) are the same job in different units: multiply each pair of sides for the covering inside each ?. Part (c) then changes the rug's unit, not its area.",
+    },
     hints: [
       "Parts (a) and (b) are the same job in different units: multiply the sides. Part (c) changes units, not area.",
       "(c): each of the 6 square metres holds 10 000 cm2.",

@@ -59,13 +59,13 @@ export const G9U04_QUIZA_ITEMS: PracticeItem[] = [
     n: 9, type: "short",
     question: "Solve 4x + 1 ≥ 17. Write the solution set in set-builder notation and describe its number-line graph in words.",
     answer: "4x ≥ 16, so x ≥ 4. Set-builder: {x | x ≥ 4, x ∈ R}. Graph in words: closed circle at 4, arrow running to the right.",
-    accept: ["x ≥ 4; {x | x ≥ 4, x ∈ R}; closed circle at 4, arrow right", "x ≥ 4"],
+    accept: ["x ≥ 4; {x | x ≥ 4, x ∈ R}; closed circle at 4, arrow right"],
     hints: ["", "", ""],
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "Solve x² - 72 = 0 and verify both solutions by substitution in the original equation.",
+      "Solve x² - 72 = 0.",
     answer: "x² = 72, so x = ±√72. Verification: (√72)² - 72 = 72 - 72 = 0; (-√72)² - 72 = 0.",
     accept: ["x = ±√72", "±sqrt(72)"],
     hints: ["", "", ""],

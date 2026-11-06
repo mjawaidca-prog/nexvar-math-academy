@@ -32,7 +32,7 @@ export const G8U03_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 5, type: "short",
     question: "Table: x: 2, 5, 8 → y: 12, 30, 52. Is the relationship proportional? Justify with quotients.",
-    answer: "Not proportional - 52/8 = 6.5 ≠ 6", accept: ["Not proportional - quotients 12/2 = 6 and 30/5 = 6, but 52/8 = 6.5 ≠ 6. The last row breaks the constant.", "No"],
+    answer: "Not proportional - 52/8 = 6.5 ≠ 6", accept: ["Not proportional - quotients 12/2 = 6 and 30/5 = 6, but 52/8 = 6.5 ≠ 6. The last row breaks the constant."],
     hints: ["", "", ""],
   },
   {
@@ -50,15 +50,15 @@ export const G8U03_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Checking the pairs (2, 10), (3, 15), (4, 21), Ben says: \"The quotients are 5, 5, and about 5, so it's proportional - rounding is fine here.\" Correct him.",
-    answer: "Not proportional - 21/4 = 5.25, which is NOT 5", accept: ["21/4 = 5.25, which is NOT 5 - \"about 5\" is not 5. Proportionality requires the quotient to be EXACTLY constant; the third pair breaks it, so the relationship is not proportional and has no k. Rounding a quotient to make it fit manufactures a constant that isn't there."],
+      "Checking the pairs (2, 12), (5, 30), (4, 25), Ben says: \"The quotients are 6, 6, and about 6, so it's proportional - rounding is fine here.\" Correct him.",
+    answer: "Not proportional - 25/4 = 6.25, which is NOT 6", accept: ["25/4 = 6.25, which is NOT 6 - \"about 6\" is not 6. Proportionality requires the quotient to be EXACTLY constant; the third pair breaks it, so the relationship is not proportional and has no k. Rounding a quotient to make it fit manufactures a constant that isn't there."],
     hints: ["", "", ""],
   },
   {
     n: 9, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "Classify the relationship (a, b) = (3, 20), (4, 15), (5, 12) as directly proportional, inversely proportional, or neither. Give k if one exists, with evidence.",
-    answer: "Inversely proportional, k = ab = 60", accept: ["Inversely proportional, k = ab = 60 - products 3 × 20 = 4 × 15 = 5 × 12 = 60 are constant, while the quotients (20/3 ≈ 6.67, 15/4 = 3.75, 12/5 = 2.4) are not."],
+      "Classify the relationship (a, b) = (4, 18), (6, 12), (8, 9) as directly proportional, inversely proportional, or neither. Give k if one exists, with evidence.",
+    answer: "Inversely proportional, k = ab = 72", accept: ["Inversely proportional, k = ab = 72 - products 4 × 18 = 6 × 12 = 8 × 9 = 72 are constant, while the quotients (18/4 = 4.5, 12/6 = 2, 9/8 = 1.125) are not."],
     hints: ["", "", ""],
   },
   {

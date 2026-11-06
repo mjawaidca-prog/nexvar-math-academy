@@ -1,5 +1,6 @@
 // Lesson G8U11 L3 - transcribed from curriculum/content/G8U11-distribution-shape.md
 import type { PracticeItem } from "../u04";
+import type { G8U11LessonData } from "./index";
 
 export const G8U11L3_GOAL =
   "I can represent categorical data in a circle graph: turn counts into percents of the whole, turn each percent into a central angle (percent x 360°), draw and label every sector - and check that the percents sum to 100% and the angles sum to 360°. Each sector is PROPORTIONAL: its share of the circle equals its share of the data.";
@@ -11,7 +12,7 @@ export const G8U11L3_VOCAB = [
   { term: "Proportional", def: "each sector's angle is the same fraction of 360° as its category is of the whole data: a category with twice the percent gets twice the angle." },
 ];
 
-export const G8U11L3_TEACHING = {
+export const G8U11L3_TEACHING: G8U11LessonData["teaching"] = {
   workedExample:
     "A survey of 200 students asked how they get to school. Results: Walk 35%, Bus 30%, Car 25%, Bike 10%. Step 1: Check the shares: 35 + 30 + 25 + 10 = 100%. Good - the parts make the whole. Step 2: The whole circle is 360°, so each category gets its percent OF 360°: Walk: 35% x 360° = 126°. Bus: 30% x 360° = 108°. Car: 25% x 360° = 90°. Bike: 10% x 360° = 36°. Step 3: Check the angles: 126 + 108 + 90 + 36 = 360°. Good. Step 4: Draw each sector with a protractor and label it with the category name AND its percent. A sector without a label is just a slice. Say it plainly: the sectors are PROPORTIONAL - Walk has 3.5 times Bike's percent (35% vs 10%), and it gets exactly 3.5 times Bike's angle (126° vs 36°). That is what makes the graph honest.",
   selfExplanation: {
@@ -19,6 +20,7 @@ export const G8U11L3_TEACHING = {
     choices: [
       "It doubles too, because the sector must stay proportional to the data",
       "Nothing - angles are fixed by the drawing",
+      "Because a bigger percent needs a bigger circle, so the angle grows with the radius",
     ],
     answer: "It doubles too, because the sector must stay proportional to the data",
   },
@@ -26,6 +28,28 @@ export const G8U11L3_TEACHING = {
     "Favourite colour in a class: Red 20%, Blue 45%, Green 25%, Yellow 10%. Find the four central angles. -> Red 72°, Blue 162°, Green 90°, Yellow 36° (sum 360°)",
   faded:
     "\"Magazines are 15% of a library's loans. The sector angle: 15% x 360° = ___.\" -> 54°",
+  visuals: {
+    workedExample: {
+      kind: "circle",
+      sectors: [
+        { angle: 126, label: "Walk 35%" },
+        { angle: 108, label: "Bus 30%" },
+        { angle: 90, label: "Car 25%" },
+        { angle: 36, label: "Bike 10%" },
+      ],
+      caption: "The finished circle graph. Each sector is PROPORTIONAL: its angle is its percent of 360° — Walk 126°, Bus 108°, Car 90°, Bike 36° — and the angles check: 126 + 108 + 90 + 36 = 360°. Walk has 3.5 times Bike's percent, and exactly 3.5 times its angle.",
+    },
+    paired: {
+      kind: "circle",
+      sectors: [
+        { angle: 72, label: "Red 20%" },
+        { angle: 162, label: "Blue 45%" },
+        { angle: 90, label: "Green 25%" },
+        { angle: 36, label: "Yellow 10%" },
+      ],
+      caption: "The four sectors drawn to size: Red 72°, Blue 162°, Green 90°, Yellow 36° — each is its percent of 360°, and they sum to 360°. Blue, at 45%, takes just under half the circle.",
+    },
+  },
 };
 
 export const G8U11L3_ITEMS: PracticeItem[] = [
@@ -135,12 +159,12 @@ export const G8U11L3_ITEMS: PracticeItem[] = [
       "37.5% x 360°: 3/8 of 360° = 3 x 45° = 135°.",
     ],
     wrongFeedback:
-      "Share first: 30 out of 80 = 30/80 = 37.5%. Percents do not have to be whole numbers. Then 37.5% of 360°: half of 270°... work it as 3/8 of 360° = 135°.",
+      "Share first: 30 out of 80 = 30/80 = 37.5%. Percents do not have to be whole numbers. Then 37.5% of 360°: work it as 3/8 of 360° = 135°.",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "A survey of 40 students asked how they get to school: Walk 14, Bus 12, Car 8, Bike 6. For a circle graph, find each category's percent and central angle, and show both checks.",
-    answer: "Walk 35% -> 126°; Bus 30% -> 108°; Car 20% -> 72°; Bike 15% -> 54°", accept: ["Walk 35% -> 126°; Bus 30% -> 108°; Car 20% -> 72°; Bike 15% -> 54°. Checks: percents 35 + 30 + 20 + 15 = 100%; angles 126 + 108 + 72 + 54 = 360°."],
+    answer: "Walk 35% -> 126°; Bus 30% -> 108°; Car 20% -> 72°; Bike 15% -> 54°", accept: ["Walk 35% -> 126°; Bus 30% -> 108°; Car 20% -> 72°; Bike 15% -> 54°. Checks: percents 35 + 30 + 20 + 15 = 100%; angles 126 + 108 + 72 + 54 = 360°.", "35%, 126°; 30%, 108°; 20%, 72°; 15%, 54°"],
     hints: [
       "What is the whole, and what two conversions does every category need?",
       "Each count / 40 gives the percent (14/40 = 35% to start you); each percent x 360° gives the angle.",

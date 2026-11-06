@@ -32,9 +32,9 @@ export const G7U08_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 5, type: "mc", gate: true, gateLabel: "Gate - construction knowledge",
-    question: "To construct the perpendicular bisector of segment PQ, the compass opening must be:",
-    choices: ["Less than half of PQ", "Exactly half of PQ", "More than half of PQ", "Equal to the full length of PQ"],
-    answer: "More than half of PQ",
+    question: "Point R lies on the perpendicular bisector of segment PQ. The distance from R to P is 9 cm. The distance from R to Q is:",
+    choices: ["9 cm", "4.5 cm", "18 cm", "It cannot be known"],
+    answer: "9 cm",
     hints: ["", "", ""],
   },
   {
@@ -70,7 +70,7 @@ export const G7U08_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 10, type: "short",
-    question: "A point moves from (4, -2) to (-4, -2). Describe the transformation fully.",
+    question: "Two points move under one transformation: (4, -2) -> (-4, -2) and (1, 3) -> (-1, 3). Describe the transformation fully.",
     answer: "A reflection over the y-axis",
     accept: ["Reflection over the y-axis", "Reflection in the y-axis"],
     hints: ["", "", ""],

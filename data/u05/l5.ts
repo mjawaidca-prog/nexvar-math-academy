@@ -1,8 +1,9 @@
 // Lesson U05 L5 - transcribed from curriculum/content/U05-L5-unit-price-and-speed.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const U05L5_GOAL =
-  "I can find a unit price to decide which of two deals is the better buy, and find a speed in kilometres per hour to compare how fast two journeys are.";
+  "I can find a unit price and use it to decide which of two deals is the better buy. I can find a speed in kilometres per hour and use it to compare how fast two journeys are.";
 
 export const U05L5_VOCAB = [
   { term: "Unit price", def: "the cost for one unit of an item: $0.80 per juice box, $3 per kilogram." },
@@ -12,18 +13,31 @@ export const U05L5_VOCAB = [
 
 export const U05L5_TEACHING = {
   workedExample:
-    "3 kg of potatoes cost $6.75. Find the unit price. Step 1: Unit price means the cost for 1 kg. Scale $6.75 : 3 kg down by 3. Step 2: 6.75 / 3 = 2.25. The unit price is $2.25 per kg. Better-buy example: Pack A is 6 pens for $4.50; Pack B is 4 pens for $3.60. Unit price A: 4.50 / 6 = $0.75 per pen. Unit price B: 3.60 / 4 = $0.90 per pen. Pack A is the better buy - each pen costs less - even though Pack A costs more in total. Never judge a deal by its sticker price or its size; judge it per 1 unit.",
+    "3 kg of potatoes cost $6.75. Find the unit price. Step 1: Unit price means the cost for 1 kg. Scale $6.75 : 3 kg down by 3. Step 2: 6.75 / 3 = 2.25. The unit price is $2.25 per kg. Better-buy example: Pack A is 6 pens for $4.50; Pack B is 4 pens for $3.60. Unit price A: 4.50 / 6 = $0.75 per pen. Unit price B: 3.60 / 4 = $0.90 per pen. Pack A is the better buy - each pen costs less - even though Pack A costs more in total. Never judge a deal by its sticker price or its size; judge it per 1 unit. Per-100 example: sometimes we compare per 100 units instead of per 1 - the move is the same. 500 g of cereal costs $4.50. 500 g holds 5 hundreds of grams, so the price per 100 g is 4.50 / 5 = $0.90 per 100 g. Count the hundreds first, then divide the price by that count.",
   selfExplanation: {
     prompt: "A unit price tells you...",
     choices: [
       "The cost for one unit of the item",
       "The total cost of the pack",
+      "The price of the biggest pack",
     ],
     answer: "The cost for one unit of the item",
   },
   paired: "8 juice boxes cost $6.40. Find the unit price -> $0.80 per juice box",
   faded:
     "\"$9 for 6 muffins is $___ per muffin\" -> $1.50",
+  visuals: {
+    workedExample: {
+      kind: "ratioTable",
+      rowLabels: ["Potatoes (kg)", "Cost ($)"],
+      columns: [
+        { top: "3", bottom: "6.75" },
+        { top: "1", bottom: "2.25" },
+      ],
+      highlightCol: 1,
+      caption: "Scale down by 3 until the second term is 1: the unit price is $2.25 per kg. Deals are judged per 1 unit — never by the sticker.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const U05L5_ITEMS: PracticeItem[] = [
@@ -36,6 +50,8 @@ export const U05L5_ITEMS: PracticeItem[] = [
       "Scale $15 : 5 kg down by 5 on the ratio table.",
       "15 / 5 = 3, so $3 per kg.",
     ],
+    wrongFeedback:
+      "Unit price means the cost for 1 kg: scale $15 : 5 kg down by 5. 15 / 5 = 3, so the unit price is $3 per kg.",
   },
   {
     n: 2, type: "short",
@@ -59,29 +75,31 @@ export const U05L5_ITEMS: PracticeItem[] = [
       "The lowest unit price is the 6-apple pack at $0.70 per apple.",
     ],
     wrongFeedback:
-      "You compared the totals, but the packs hold different amounts. A better buy is decided PER UNIT - divide each price by its count first.",
+      "Divide each price by its count before you choose: $0.80, $0.70, $1.00, $1.00 per apple. The better buy is the LOWEST price per apple - the 6-apple pack at $0.70.",
   },
   {
     n: 4, type: "short",
-    question: "A car travels 240 km in 4 hours at a steady speed. Find its speed.",
-    answer: "60 km/h", accept: ["60 km per hour", "60"],
+    question: "A truck travels 255 km in 3 hours. Find its speed.",
+    answer: "85 km/h", accept: ["85 km per hour", "85"],
     hints: [
       "Speed is distance for how many hours?",
-      "On the double number line, divide both terms by 4.",
-      "240 / 4 = 60 km/h.",
+      "Divide both terms by 3.",
+      "255 / 3 = 85 km/h.",
     ],
+    wrongFeedback:
+      "Speed is distance for ONE hour: divide both terms by 3. 255 / 3 = 85, so the truck's speed is 85 km/h.",
   },
   {
     n: 5, type: "short",
-    question: "A 250 mL bottle of shampoo costs $3.75. A 500 mL bottle costs $6.50. Which bottle is the better buy? Use the price per 100 mL to decide.",
+    question: "A 200 mL bottle of shampoo costs $3.00. A 500 mL bottle costs $6.50. Which bottle is the better buy? Use the price per 100 mL to decide.",
     answer: "The 500 mL bottle", accept: ["500 mL bottle", "The 500 mL bottle ($1.30 per 100 mL vs $1.50 per 100 mL)"],
     hints: [
       "The bottles hold different amounts, so compare the price for the SAME amount - 100 mL.",
-      "250 mL holds 2.5 hundreds of mL; 500 mL holds 5 hundreds. Divide each price by its count of 100 mL.",
+      "200 mL holds 2 hundreds of mL; 500 mL holds 5 hundreds. Divide each price by its count of 100 mL.",
       "$1.50 per 100 mL vs $1.30 per 100 mL - the 500 mL bottle is cheaper per 100 mL.",
     ],
     wrongFeedback:
-      "You compared the totals, but the packs hold different amounts. A better buy is decided PER UNIT - divide each price by its count first.",
+      "Comparing $3.00 and $6.50 compares different amounts of shampoo. Price per 100 mL first: $1.50 (200 mL bottle) vs $1.30 (500 mL bottle) - the 500 mL bottle is cheaper per 100 mL.",
   },
   {
     n: 6, type: "short",
@@ -92,6 +110,8 @@ export const U05L5_ITEMS: PracticeItem[] = [
       "Scale 330 : 3 down by 3.",
       "330 / 3 = 110 km/h.",
     ],
+    wrongFeedback:
+      "Speed is distance for one hour: scale 330 : 3 down by 3. 330 / 3 = 110, so the train's speed is 110 km/h.",
   },
   {
     n: 7, type: "mc",
@@ -116,12 +136,12 @@ export const U05L5_ITEMS: PracticeItem[] = [
       "$0.75 per bar (12-pack) beats $1.00 per bar (8-pack), so the 12-pack is the better buy despite costing more in total.",
     ],
     wrongFeedback:
-      "You compared the totals, but the packs hold different amounts. A better buy is decided PER UNIT - divide each price by its count first.",
+      "Nina compared sticker prices - $9 against $8 - but the packs hold different numbers of bars. Per bar: 12-pack $9 / 12 = $0.75; 8-pack $8 / 8 = $1.00. The 12-pack is the better buy even though it costs more in total.",
   },
   {
     n: 9, type: "short",
     question: "A bus travels 156 km in 2 hours. A car travels 200 km in 4 hours. Which vehicle is faster, and by how many kilometres per hour?",
-    answer: "The bus, by 28 km/h", accept: ["Bus, by 28 km/h", "The bus (78 km/h vs 50 km/h)", "Bus"],
+    answer: "The bus, by 28 km/h", accept: ["Bus, by 28 km/h", "The bus (78 km/h vs 50 km/h)"],
     hints: [
       "The car travelled farther - does that settle it? What must you compute for each vehicle?",
       "Bus: scale 156 : 2 down by 2. Car: scale 200 : 4 down by 4.",

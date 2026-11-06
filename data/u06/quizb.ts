@@ -38,7 +38,7 @@ export const U06_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 6, type: "short",
     question: "Simplify both sides of the equation 9 + 3n + n = 5 + 12 and write the simplified equation.",
-    answer: "4n + 9 = 17", accept: ["4n+9=17"],
+    answer: "4n + 9 = 17", accept: ["4n+9=17", "9 + 4n = 17"],
     hints: ["", "", ""],
   },
   {

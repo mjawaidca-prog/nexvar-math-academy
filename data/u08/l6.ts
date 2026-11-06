@@ -1,5 +1,6 @@
 // Lesson U08 L6 - transcribed from curriculum/content/U08-L6-volume-of-a-right-rectangular-prism.md
 import type { PracticeItem } from "../u04";
+import type { U08LessonData } from "./index";
 
 export const U08L6_GOAL =
   "I can find the volume of a right rectangular prism by multiplying the area of its base by its height (V = l x w x h) - and I can explain why the formula works with layers.";
@@ -11,7 +12,7 @@ export const U08L6_VOCAB = [
   { term: "Volume formula", def: "V = base area x height, which is the same as V = length x width x height." },
 ];
 
-export const U08L6_TEACHING = {
+export const U08L6_TEACHING: U08LessonData["teaching"] = {
   workedExample:
     "A box is 5 cm long, 3 cm wide, and 4 cm high. Step 1: The base is a 5 x 3 rectangle. Its area is 5 x 3 = 15 cm2 - so one layer holds 15 cubes. Step 2: The height is 4, so there are 4 layers: 15 x 4 = 60 cubes. Step 3: V = length x width x height = 5 x 3 x 4 = 60 cm3. Say it plainly: base area x height is the layers count from L5, written as a formula.",
   selfExplanation: {
@@ -19,12 +20,31 @@ export const U08L6_TEACHING = {
     choices: [
       "Each layer has the same number of cubes as the base area, and the height says how many layers there are",
       "Formulas always have three numbers in them",
+      "Because taller stacks always hold more, whatever the base",
     ],
     answer: "Each layer has the same number of cubes as the base area, and the height says how many layers there are",
   },
   paired: "A prism 6 cm x 2 cm x 3 cm. -> Base area 6 x 2 = 12; V = 12 x 3 = 36 cm3",
   faded:
     "\"Base 7 cm x 2 cm, height 5 cm: base area = ___ cm2; V = ___ x 5 = ___ cm3\" -> 14 cm2; 14; 70 cm3",
+  visuals: {
+    workedExample: {
+      kind: "array",
+      layout: "grid",
+      rows: 3,
+      cols: 5,
+      cell: "tile",
+      caption: "One layer of the box: the base is 5 cm by 3 cm, so each layer holds 5 × 3 = 15 cubes. The height is 4, so there are 4 layers: V = 15 × 4 = 60 cm³.",
+    },
+    paired: {
+      kind: "array",
+      layout: "grid",
+      rows: 2,
+      cols: 6,
+      cell: "tile",
+      caption: "One layer: base 6 cm by 2 cm, 12 cubes per layer. The prism stacks 3 layers: V = 12 × 3 = 36 cm³.",
+    },
+  },
 };
 
 export const U08L6_ITEMS: PracticeItem[] = [
@@ -37,6 +57,16 @@ export const U08L6_ITEMS: PracticeItem[] = [
       "One layer holds 6 x 3 = 18 cubes; there are 2 layers.",
       "V = 6 x 3 x 2 = 36 cm3.",
     ],
+    wrongFeedback:
+      "Base first: 6 x 3 = 18 cubes per layer; 2 layers: V = 36 cm3.",
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rows: 3,
+      cols: 6,
+      cell: "tile",
+      caption: "One layer: 6 cubes by 3 cubes, 18 cubes. The prism is 2 layers high — count both layers.",
+    },
   },
   {
     n: 2, type: "short",
@@ -47,6 +77,16 @@ export const U08L6_ITEMS: PracticeItem[] = [
       "Base: 9 x 4 = 36 cubes per layer; 5 layers.",
       "V = 36 x 5 = 180 cm3.",
     ],
+    wrongFeedback:
+      "Base area 9 x 4 = 36 cubes per layer; 5 layers: V = 36 x 5 = 180 cm3.",
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rows: 4,
+      cols: 9,
+      cell: "tile",
+      caption: "One layer: 9 cubes by 4 cubes, 36 cubes per layer. The prism stacks 5 layers.",
+    },
   },
   {
     n: 3, type: "mc",
@@ -59,6 +99,14 @@ export const U08L6_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Adding lengths can never give a count of cubes - and multiplying only two dimensions gives just the base area, one layer. The layers model multiplies: cubes per layer x number of layers.",
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rows: 2,
+      cols: 7,
+      cell: "tile",
+      caption: "One layer: 7 cubes by 2 cubes, 14 cubes. The prism stacks 3 layers — a volume counts every layer, not just this one, and never just the lengths added together.",
+    },
   },
   {
     n: 4, type: "short",
@@ -69,6 +117,22 @@ export const U08L6_ITEMS: PracticeItem[] = [
       "Base layer: 20 x 8 = 160 cubes; 30 layers.",
       "V = 160 x 30 = 4,800 cm3.",
     ],
+    wrongFeedback:
+      "Multiply all three dimensions: 20 x 8 = 160 per layer, x 30 layers = 4,800 cm3.",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "rectangle",
+          w: 5,
+          h: 2,
+          sideLabels: ["20 cm", "8 cm", "20 cm", "8 cm"],
+          areaLabel: "?",
+          label: "base of the cereal box",
+        },
+      ],
+      caption: "The base face of the cereal box: 20 cm by 8 cm. Its area, marked ?, is the number of cubes in one layer — and the box is 30 cm tall, so there are 30 layers. (The layer itself is too big to draw cube by cube; see §c G-F2.)",
+    },
   },
   {
     n: 5, type: "short",
@@ -79,6 +143,8 @@ export const U08L6_ITEMS: PracticeItem[] = [
       "Every layer holds 24 cubes; count 6 layers.",
       "V = 24 x 6 = 144 cm3.",
     ],
+    wrongFeedback:
+      "The base area is already the cubes per layer - no length and width needed: V = 24 x 6 = 144 cm3.",
   },
   {
     n: 6, type: "mc",
@@ -89,6 +155,8 @@ export const U08L6_ITEMS: PracticeItem[] = [
       "A) 24 x 4 = 96; B) 36 x 3 = 108; C) 20 x 4 = 80; D) 25 x 4 = 100.",
       "Only A equals 96 cm3.",
     ],
+    wrongFeedback:
+      "Compute each: 96, 108, 80, 100 - only 8 x 3 x 4 gives 96 cm3.",
   },
   {
     n: 7, type: "short",
@@ -99,20 +167,44 @@ export const U08L6_ITEMS: PracticeItem[] = [
       "One layer: 1,250 cubes; 30 layers: think 1,250 x 3 = 3,750, then x 10.",
       "V = 1,250 x 30 = 37,500 cm3.",
     ],
+    wrongFeedback:
+      "Base 50 x 25 = 1,250 cubes per layer; 30 layers: V = 37,500 cm3.",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "rectangle",
+          w: 2,
+          h: 1,
+          sideLabels: ["50 cm", "25 cm", "50 cm", "25 cm"],
+          areaLabel: "?",
+          label: "base of the fish tank",
+        },
+      ],
+      caption: "The base face of the tank: 50 cm by 25 cm. Its area, marked ?, is the number of cubes in one layer — and the tank is 30 cm high, so there are 30 layers. (The layer itself is too big to draw cube by cube; see §c G-F2.)",
+    },
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Priya measures a box 5 cm x 4 cm x 3 cm and says: \"Its volume is 20 cm3, because 5 x 4 = 20.\" Find Priya's mistake and write the correct volume.",
-    answer: "60 cm3",
-    accept: ["60 cm³", "60", "60 cubic cm", "Priya found only the base area - one layer; V = 20 x 3 = 60 cm3", "5 x 4 x 3 = 60 cm3"],
+      "Priya measures a box 6 cm x 3 cm x 2 cm and says: “Its volume is 18 cm3, because 6 x 3 = 18.” Find Priya's mistake and write the correct volume.",
+    answer: "36 cm3",
+    accept: ["36 cm³", "36", "36 cubic cm", "Priya found only the base area - one layer; V = 18 x 2 = 36 cm3", "6 x 3 x 2 = 36 cm3"],
     hints: [
-      "What does 5 x 4 actually measure - a face or the filled space?",
-      "Her 20 is the number of cubes in ONE layer. How many layers does a 3 cm height make?",
-      "V = 5 x 4 x 3 = 60 cm3.",
+      "What does 6 x 3 actually measure - a face or the filled space?",
+      "Her 18 is the number of cubes in ONE layer. How many layers does a 2 cm height make?",
+      "V = 6 x 3 x 2 = 36 cm3.",
     ],
     wrongFeedback:
       "You found the base area - one layer, measured in cm2. Volume needs every layer: multiply the base area by the height.",
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rows: 3,
+      cols: 6,
+      cell: "tile",
+      caption: "This is exactly what Priya measured: ONE layer of the box, 6 cubes by 3 cubes, 18 cubes. Her 18 counts this layer only — the box is 2 cm high, so this layer repeats.",
+    },
   },
   {
     n: 9, type: "short",
@@ -123,6 +215,16 @@ export const U08L6_ITEMS: PracticeItem[] = [
       "Layers of 4 x 4 = 16 cubes, 4 layers high.",
       "V = 16 x 4 = 64 cm3.",
     ],
+    wrongFeedback:
+      "All sides equal: layers of 4 x 4 = 16, stacked 4 high: V = 64 cm3.",
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rows: 4,
+      cols: 4,
+      cell: "tile",
+      caption: "One layer of the storage cube: 4 cubes by 4 cubes, 16 cubes. The cube stacks 4 layers exactly like this one.",
+    },
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - missing height",
@@ -134,5 +236,15 @@ export const U08L6_ITEMS: PracticeItem[] = [
       "Each layer holds 8 x 5 = 40 cubes; 240 cubes make how many layers?",
       "Height = 240 / 40 = 6 cm.",
     ],
+    wrongFeedback:
+      "Work in layers: each layer holds the base area, 8 x 5 = 40 cubes. 240 cubes / 40 per layer = 6 layers, so the height is 6 cm. Check: 40 x 6 = 240.",
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rows: 5,
+      cols: 8,
+      cell: "tile",
+      caption: "One layer: the base is 8 cubes by 5 cubes, so each layer holds 40 cubes. The prism's volume is 240 cm³ in all — the height is the number of these layers that make 240.",
+    },
   },
 ];

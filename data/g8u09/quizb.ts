@@ -7,8 +7,8 @@ import type { PracticeItem } from "../u04";
 export const G8U09_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "A right rectangular prism measures 7 cm by 3 cm by 2 cm. Find its surface area.",
-    answer: "82 cm2", accept: ["82 cm²", "82"],
+    question: "A right rectangular prism measures 6 cm by 3 cm by 2 cm. Find its surface area.",
+    answer: "72 cm2", accept: ["72 cm²", "72"],
     hints: ["", "", ""],
   },
   {
@@ -50,8 +50,8 @@ export const G8U09_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Mia's problem: \"Find the surface area of a square pyramid with base side 8 cm and slant height 5 cm.\" Mia writes: SA = 64 + 4 x (8 x 5) = 64 + 160 = 224 cm2. Find Mia's mistake and write the correct surface area.",
-    answer: "144 cm2", accept: ["144 cm²", "Mia computed each lateral face as 8 x 5 = 40, forgetting that the faces are TRIANGLES - each needs the 1/2: 1/2 x 8 x 5 = 20. Correct: SA = 64 + 4 x 20 = 144 cm2."],
+      "Omar's problem: \"Find the surface area of a rectangular prism 5 cm by 2 cm by 6 cm.\" Omar writes: SA = (5 x 2) + (5 x 6) + (2 x 6) = 10 + 30 + 12 = 52 cm2. Find Omar's mistake and write the correct surface area.",
+    answer: "104 cm2", accept: ["104 cm²", "Omar counted one of each face - 3 faces instead of 6. Each face has an identical opposite face: SA = 2 x 10 + 2 x 30 + 2 x 12 = 104 cm2."],
     hints: ["", "", ""],
   },
   {
@@ -62,8 +62,8 @@ export const G8U09_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
-    question: "A lidless box measures 6 cm by 3 cm at the base and is 4 cm tall. Cardboard is needed for the base and the four walls only. How much cardboard is needed?",
-    answer: "90 cm2", accept: ["90 cm²", "90"],
+    question: "A closed right cylinder has diameter 6 cm and height 6 cm. Find its total surface area. (Use π = 3.14.)",
+    answer: "169.56 cm2", accept: ["169.56 cm²", "169.56"],
     hints: ["", "", ""],
   },
 ];

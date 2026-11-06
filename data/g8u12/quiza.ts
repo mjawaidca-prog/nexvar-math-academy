@@ -7,8 +7,8 @@ import type { PracticeItem } from "../u04";
 export const G8U12_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "Rolling a die and then rolling it again: are the two rolls independent or dependent? Give the reason in one phrase.",
-    answer: "Independent", accept: ["Independent - the die is unchanged; the second roll's sample space is identical to the first"],
+    question: "A spinner is spun, then spun again: are the two spins independent or dependent? Give the reason in one phrase.",
+    answer: "Independent", accept: ["Independent - the spinner is unchanged; the second spin's sample space is identical to the first"],
     hints: ["", "", ""],
   },
   {
@@ -55,7 +55,7 @@ export const G8U12_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 9, type: "short", gate: true, gateLabel: "Gate - must-pass",
-    question: "A bag holds 4 red and 2 blue marbles, all labelled. A marble is drawn, REPLACED, and drawn again. Model the sample space and find P(the two marbles are the same colour). Show your counting.",
+    question: "A bag holds 4 red and 2 blue marbles, all labelled. A marble is drawn, REPLACED, and drawn again. Find P(the two marbles are the same colour).",
     answer: "5/9", accept: ["Total endpoints 6 x 6 = 36. Same colour: red-red = 4 x 4 = 16 endpoints; blue-blue = 2 x 2 = 4 endpoints. Favourable = 20. P = 20/36 = 5/9.", "20/36"],
     hints: ["", "", ""],
   },

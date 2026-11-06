@@ -1,5 +1,6 @@
 // Lesson G8U10 L2 - transcribed from curriculum/content/G8U10-linear-functions.md
 import type { PracticeItem } from "../u04";
+import type { G8U10LessonData } from "./index";
 
 export const G8U10L2_GOAL =
   "I can calculate the slope of a line from any two points on it, using m = rise/run = (y2 - y1)/(x2 - x1), and I can read a slope's sign and size: positive climbs, negative falls, zero is flat, and a vertical line's slope is undefined.";
@@ -11,7 +12,7 @@ export const G8U10L2_VOCAB = [
   { term: "Undefined slope", def: "what a vertical line has: its run is 0, and division by 0 is impossible, so no slope number exists." },
 ];
 
-export const G8U10L2_TEACHING = {
+export const G8U10L2_TEACHING: G8U10LessonData["teaching"] = {
   workedExample:
     "Find the slope of the line through (1, 2) and (4, 8). Step 1: Rise = change in y = 8 - 2 = 6. Step 2: Run = change in x, in the same order = 4 - 1 = 3. Step 3: Slope m = rise/run = 6/3 = 2. Step 4: Check by reordering: using (4, 8) first, rise = 2 - 8 = -6 and run = 1 - 4 = -3, and (-6)/(-3) = 2 - the same slope. The order of the points does not matter; what matters is that rise and run are subtracted in the same order. Say it plainly: slope 2 means \"up 2 for every 1 across\" - it is the constant difference from L1, now measured between any two points, not just neighbours.",
   selfExplanation: {
@@ -19,12 +20,37 @@ export const G8U10L2_TEACHING = {
     choices: [
       "Both the rise and the run flip sign, and (-6)/(-3) = 6/3",
       "Subtraction order never matters anywhere in mathematics",
+      "Because reversing the points also reverses the direction of the line",
     ],
     answer: "Both the rise and the run flip sign, and (-6)/(-3) = 6/3",
   },
   paired: "Find the slope through (0, 3) and (2, 9). -> Rise 9 - 3 = 6, run 2 - 0 = 2, slope 6/2 = 3.",
   faded:
     "\"A line with slope 2 passes through (2, 5) and (6, ___). The missing y is\" -> 13 (run 4, so rise 8; 5 + 8 = 13)",
+  visuals: {
+    workedExample: {
+      kind: "graph",
+      xRange: [0, 5],
+      yRange: [0, 9],
+      xStep: 1,
+      yStep: 1,
+      lines: [{ p1: [1, 2], p2: [4, 8], tone: "a" }],
+      polygons: [{ points: [[1, 2], [4, 2], [4, 8]], tone: "b" }],
+      points: [{ at: [1, 2], label: "(1, 2)" }, { at: [4, 8], label: "(4, 8)" }],
+      caption: "The line through (1, 2) and (4, 8), with the slope triangle drawn beneath it: run 3 across (from x = 1 to x = 4), then rise 6 up (from y = 2 to y = 8). Slope m = rise / run = 6 / 3 = 2 — up 2 for every 1 across.",
+    },
+    paired: {
+      kind: "graph",
+      xRange: [0, 3],
+      yRange: [0, 10],
+      xStep: 1,
+      yStep: 1,
+      lines: [{ p1: [0, 3], p2: [2, 9], tone: "a" }],
+      polygons: [{ points: [[0, 3], [2, 3], [2, 9]], tone: "b" }],
+      points: [{ at: [0, 3], label: "(0, 3)" }, { at: [2, 9], label: "(2, 9)" }],
+      caption: "The slope triangle for (0, 3) and (2, 9): run 2 across, rise 6 up. Slope = 6 / 2 = 3. Subtract in the same order — rise from the y-values, run from the x-values.",
+    },
+  },
 };
 
 export const G8U10L2_ITEMS: PracticeItem[] = [
@@ -39,6 +65,16 @@ export const G8U10L2_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Rise is 10 - 1 = 9 and run is 3 - 0 = 3. Slope is rise divided by run, not run divided by rise.",
+    visual: {
+      kind: "graph",
+      xRange: [0, 4],
+      yRange: [0, 11],
+      xStep: 1,
+      yStep: 1,
+      lines: [{ p1: [0, 1], p2: [3, 10], tone: "a" }],
+      points: [{ at: [0, 1], label: "(0, 1)" }, { at: [3, 10], label: "(3, 10)" }],
+      caption: "The line through the two given points. Read the rise off the y-values and the run off the x-values — slope is rise DIVIDED BY run, not the other way around.",
+    },
   },
   {
     n: 2, type: "short",
@@ -51,6 +87,16 @@ export const G8U10L2_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Both points have the same height. What is the rise when the y-values are equal?",
+    visual: {
+      kind: "graph",
+      xRange: [0, 6],
+      yRange: [0, 10],
+      xStep: 1,
+      yStep: 1,
+      lines: [{ p1: [2, 7], p2: [5, 7], tone: "a" }],
+      points: [{ at: [2, 7], label: "(2, 7)" }, { at: [5, 7], label: "(5, 7)" }],
+      caption: "Both points at the same height — the line runs flat. What is the rise when the y-values are equal? A rise of 0 divided by any run gives the slope.",
+    },
   },
   {
     n: 3, type: "mc",
@@ -63,6 +109,16 @@ export const G8U10L2_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Rise = 2 - 5 = -3 (the line falls), run = 4 - 1 = 3. A falling line must have a negative slope - that already removes A and C.",
+    visual: {
+      kind: "graph",
+      xRange: [0, 5],
+      yRange: [0, 6],
+      xStep: 1,
+      yStep: 1,
+      lines: [{ p1: [1, 5], p2: [4, 2], tone: "a" }],
+      points: [{ at: [1, 5], label: "(1, 5)" }, { at: [4, 2], label: "(4, 2)" }],
+      caption: "The line FALLS from (1, 5) to (4, 2) — a falling line must have a negative slope, which already rules out half the options. Rise = 2 − 5; run = 4 − 1; divide.",
+    },
   },
   {
     n: 4, type: "short",
@@ -75,6 +131,16 @@ export const G8U10L2_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Keep the order consistent: rise = -8 - 4 and run = 3 - (-1) = 4. Subtracting a negative adds.",
+    visual: {
+      kind: "graph",
+      xRange: [-2, 4],
+      yRange: [-9, 5],
+      xStep: 1,
+      yStep: 1,
+      lines: [{ p1: [-1, 4], p2: [3, -8], tone: "a" }],
+      points: [{ at: [-1, 4], label: "(−1, 4)" }, { at: [3, -8], label: "(3, −8)" }],
+      caption: "The line through (−1, 4) and (3, −8), falling steeply across both axes. Keep the subtraction order consistent — rise = −8 − 4, run = 3 − (−1) — and remember that subtracting a negative adds.",
+    },
   },
   {
     n: 5, type: "short",
@@ -87,6 +153,17 @@ export const G8U10L2_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Slope in context is change in elevation divided by change in distance: (380 - 300) over the 4 km.",
+    visual: {
+      kind: "graph",
+      xRange: [0, 5],
+      yRange: [280, 400],
+      xStep: 1,
+      yStep: 20,
+      axisLabels: { x: "distance (km)", y: "elevation (m)" },
+      lines: [{ p1: [0, 300], p2: [4, 380], tone: "a" }],
+      points: [{ at: [0, 300], label: "(0, 300)" }, { at: [4, 380], label: "(4, 380)" }],
+      caption: "The trail's climb: from 300 m at the trailhead to 380 m at 4 km. Slope in context is change in elevation divided by change in distance — 80 m of climbing spread over 4 km.",
+    },
   },
   {
     n: 6, type: "mc",
@@ -107,10 +184,20 @@ export const G8U10L2_ITEMS: PracticeItem[] = [
     hints: [
       "Compute the run first: 3 - 3.",
       "The line is vertical because every point on it has x = 3.",
-      "Rise is 6 and run is 0; 6 / 0 has no possible answer, which is exactly why this slope gets its special name.",
+      "Rise is 7 and run is 0; 7 / 0 has no possible answer, which is exactly why this slope gets its special name.",
     ],
     wrongFeedback:
       "Both points share x = 3, so the line is vertical. What is the run, and what goes wrong when you divide by it?",
+    visual: {
+      kind: "graph",
+      xRange: [0, 5],
+      yRange: [0, 10],
+      xStep: 1,
+      yStep: 1,
+      lines: [{ p1: [3, 2], p2: [3, 9], tone: "a" }],
+      points: [{ at: [3, 2], label: "(3, 2)" }, { at: [3, 9], label: "(3, 9)" }],
+      caption: "Both points share x = 3, so the line is vertical. Compute the run first — then ask what goes wrong when you try to divide the rise by it. That impossibility is exactly why this slope has a special name.",
+    },
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
@@ -124,6 +211,16 @@ export const G8U10L2_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Rise and run must be subtracted in the same order. Mixing orders flips the sign of only one of them, which flips the slope's sign.",
+    visual: {
+      kind: "graph",
+      xRange: [0, 7],
+      yRange: [0, 12],
+      xStep: 1,
+      yStep: 1,
+      lines: [{ p1: [2, 3], p2: [6, 11], tone: "a" }],
+      points: [{ at: [2, 3], label: "(2, 3)" }, { at: [6, 11], label: "(6, 11)" }],
+      caption: "The line through Maria's two points — plainly climbing, so its slope must be positive; her −2 already smells wrong. Compare the order of her subtractions: her top row ran second-point-first, her bottom row first-point-first. Redo both rows in ONE order.",
+    },
   },
   {
     n: 9, type: "short",
@@ -136,6 +233,17 @@ export const G8U10L2_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Rise = 7 - 4, run = 6 - 0. Then translate the fraction into \"height gained per metre across\".",
+    visual: {
+      kind: "graph",
+      xRange: [0, 7],
+      yRange: [0, 8],
+      xStep: 1,
+      yStep: 1,
+      axisLabels: { x: "horizontal distance (m)", y: "height (m)" },
+      lines: [{ p1: [0, 4], p2: [6, 7], tone: "a" }],
+      points: [{ at: [0, 4], label: "(0, 4)" }, { at: [6, 7], label: "(6, 7)" }],
+      caption: "The roof's slanted edge, from (0, 4) to (6, 7): rise 3 over run 6. Simplify the fraction, then read it aloud as 'that many metres up for every 1 metre across'.",
+    },
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
@@ -148,5 +256,15 @@ export const G8U10L2_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "(a) Rise = 4 - 10 is negative - the line falls. (b) x = 3 is halfway from 0 to 6, so y is halfway from 10 down to 4.",
+    visual: {
+      kind: "graph",
+      xRange: [0, 7],
+      yRange: [0, 11],
+      xStep: 1,
+      yStep: 1,
+      lines: [{ p1: [0, 10], p2: [6, 4], tone: "a" }],
+      points: [{ at: [0, 10], label: "(0, 10)" }, { at: [6, 4], label: "(6, 4)" }],
+      caption: "The falling line through (0, 10) and (6, 4). Part (a): rise = 4 − 10 over run 6. Part (b): x = 3 is halfway across, so y has fallen by half of its total fall — find the midpoint height on the line.",
+    },
   },
 ];

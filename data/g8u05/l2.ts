@@ -1,5 +1,6 @@
 // Lesson G8U05 L2 - transcribed from curriculum/content/G8U05-linear-equations.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G8U05L2_GOAL =
   "I can convert an equation with rational coefficients into an equivalent equation with integer coefficients by multiplying EVERY term by the LCM of the denominators (or by a power of 10 for decimals), then solve the integer equation and verify the solution in the original.";
@@ -17,14 +18,31 @@ export const G8U05L2_TEACHING = {
   selfExplanation: {
     prompt: "Why must the +3 be multiplied by 2 as well, when it has no fraction in it?",
     choices: [
-      "Because equivalence comes from multiplying the whole equation - every term on both sides - by the same number; skipping a term changes the equation's solution",
+      "Because equivalence needs every term on both sides multiplied by the same number; skipping one changes the solution",
       "Because whole numbers are jealous",
+      "Because every term must end up with the same denominator before solving",
     ],
-    answer: "Because equivalence comes from multiplying the whole equation - every term on both sides - by the same number; skipping a term changes the equation's solution",
+    answer: "Because equivalence needs every term on both sides multiplied by the same number; skipping one changes the solution",
   },
   paired: "Convert and solve (1/3)x + 2 = 6 -> multiply by 3: x + 6 = 18, so x = 12 (check: (1/3)(12) + 2 = 4 + 2 = 6)",
   faded:
     "\"(1/4)x + 5 = 9, multiplied through by 4, becomes x + 20 = ___\" -> 36",
+  visuals: {
+    workedExample: {
+      kind: "balance",
+      left: { groups: [{ boxes: 1, boxLabel: "x" }, { count: 6 }], label: "x + 6" },
+      right: { groups: [{ count: 10 }], label: "10" },
+      caption:
+        "The converted equation on the balance: every term of (1/2)x + 3 = 5 was stamped by 2 — the x-term, the +3 and the 5 — and the integer equation x + 6 = 10 balances on the same x. Solve it here: x = 4, and the original agrees: (1/2)(4) + 3 = 5.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "balance",
+      left: { groups: [{ boxes: 1, boxLabel: "x" }, { count: 6 }], label: "x + 6" },
+      right: { groups: [{ count: 18 }], label: "18" },
+      caption:
+        "After the stamp: multiplying every term of (1/3)x + 2 = 6 by 3 gives x + 6 = 18 on the pans. The box alone balances 12 — and (1/3)(12) + 2 = 6 checks it in the original.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G8U05L2_ITEMS: PracticeItem[] = [
@@ -37,6 +55,7 @@ export const G8U05L2_ITEMS: PracticeItem[] = [
       "Multiply every term by 4: (1/4)x becomes x; 2 becomes 8; 7 becomes 28.",
       "x + 8 = 28.",
     ],
+    wrongFeedback: "The multiplier stamps EVERY term, not just the fraction: (1/4)x x 4 = x, 2 x 4 = 8, 7 x 4 = 28. The integer equation is x + 8 = 28 - this item asks for the conversion only, not the solution.",
   },
   {
     n: 2, type: "short",
@@ -47,6 +66,7 @@ export const G8U05L2_ITEMS: PracticeItem[] = [
       "x + 15 = 30, so x = 15.",
       "Verify in the ORIGINAL: (1/5)(15) + 3 = 3 + 3 = 6.",
     ],
+    wrongFeedback: "Convert first: multiply every term by 5 to get x + 15 = 30, so x = 15. Check in the original: (1/5)(15) + 3 = 6.",
   },
   {
     n: 3, type: "mc",
@@ -57,6 +77,7 @@ export const G8U05L2_ITEMS: PracticeItem[] = [
       "(2/3)x x 3 = 2x; -1 x 3 = -3; 5 x 3 = 15.",
       "2x - 3 = 15. (The first option skipped two stamps; the third skipped the right side; the fourth stamped the x-term twice.)",
     ],
+    wrongFeedback: "Every term gets stamped by 3 - including the -1 and the 5: (2/3)x x 3 = 2x, -1 x 3 = -3, 5 x 3 = 15. The result is 2x - 3 = 15.",
   },
   {
     n: 4, type: "short",
@@ -67,6 +88,7 @@ export const G8U05L2_ITEMS: PracticeItem[] = [
       "Multiply every term by 6: 3x + 2 = 5. Then 3x = 3.",
       "x = 1. Verify: (1/2)(1) + (1/3) = 3/6 + 2/6 = 5/6.",
     ],
+    wrongFeedback: "Use the LCM 6 and stamp all three terms: 3x + 2 = 5, so 3x = 3 and x = 1. Check: 1/2 + 1/3 = 5/6.",
   },
   {
     n: 5, type: "short",
@@ -77,6 +99,7 @@ export const G8U05L2_ITEMS: PracticeItem[] = [
       "(1/2)n + (1/3)n = 10. Multiply through by 6: 3n + 2n = 60.",
       "5n = 60, so n = 12. Verify: (1/2)(12) + (1/3)(12) = 6 + 4 = 10.",
     ],
+    wrongFeedback: "Both fractions are of the SAME number: (1/2)n + (1/3)n = 10. Convert (multiply by 6): 5n = 60, so n = 12. Check: 6 + 4 = 10.",
   },
   {
     n: 6, type: "short",
@@ -87,6 +110,7 @@ export const G8U05L2_ITEMS: PracticeItem[] = [
       "Multiply by 10: 2x + 10 = 26. Subtract 10: 2x = 16.",
       "x = 8. Verify: 0.2(8) + 1 = 1.6 + 1 = 2.6.",
     ],
+    wrongFeedback: "Tenths clear with x10: 2x + 10 = 26, so 2x = 16 and x = 8. Check: 0.2(8) + 1 = 2.6.",
   },
   {
     n: 7, type: "short",
@@ -97,6 +121,7 @@ export const G8U05L2_ITEMS: PracticeItem[] = [
       "5x - 2 = 3. Add 2 to both sides: 5x = 5.",
       "x = 1. Verify: (5/6)(1) - (1/3) = 5/6 - 2/6 = 3/6 = 1/2.",
     ],
+    wrongFeedback: "LCM 6 stamps every term: 5x - 2 = 3, so 5x = 5 and x = 1. Check: 5/6 - 1/3 = 1/2.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
@@ -108,6 +133,7 @@ export const G8U05L2_ITEMS: PracticeItem[] = [
       "It equals 5, not 7 - the conversion broke equivalence. Equivalence requires the same multiplier on EVERY term of both sides.",
       "Multiply everything by 2: x + 6 = 14, so x = 8. Verify: (1/2)(8) + 3 = 7.",
     ],
+    wrongFeedback: "The multiplier must land on every term. Tom stamped only the fraction, so his new equation is not equivalent to the original - his x = 4 gives 5, not 7, in the original. Stamp all three terms by 2: x + 6 = 14, so x = 8.",
   },
   {
     n: 9, type: "short",
@@ -118,16 +144,18 @@ export const G8U05L2_ITEMS: PracticeItem[] = [
       "4x + 3 = 9, so 4x = 6. The answer need not be a whole number - divide: 6/4 and simplify.",
       "x = 3/2. Verify: (2/5)(3/2) + (3/10) = 3/5 + 3/10 = 6/10 + 3/10 = 9/10.",
     ],
+    wrongFeedback: "A fractional answer is allowed. Convert (multiply by 10): 4x + 3 = 9, so 4x = 6 and x = 3/2. Check: (2/5)(3/2) + 3/10 = 9/10.",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "Solve (3/4)x - (1/2) = (7/4) by converting to an integer equation, and verify your solution by substitution.",
+      "Solve (3/4)x - (1/2) = (7/4) by converting to an integer equation. It is given that substituting x = 3 gives (3/4)(3) - (1/2) = 7/4 on the left and 7/4 on the right.",
     answer: "x = 3", accept: ["x = 3. Conversion (x4): 3x - 2 = 7; then 3x = 9, so x = 3. Verification: (3/4)(3) - (1/2) = 9/4 - 2/4 = 7/4."],
     hints: [
       "Every denominator (4, 2, 4) divides into 4 - the multiplier is 4. Stamp every term, including the (7/4) on the right.",
       "3x - 2 = 7, so 3x = 9.",
       "x = 3. Verify in the ORIGINAL using common denominators: 9/4 - 2/4 = 7/4.",
     ],
+    wrongFeedback: "Denominators 4, 2, 4 - the clearing multiplier is 4, and it stamps every term, including the 7/4 on the right. Converted: 3x - 2 = 7, so 3x = 9 and x = 3. Verify in the original: 9/4 - 2/4 = 7/4.",
   },
 ];

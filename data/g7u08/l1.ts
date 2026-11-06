@@ -13,12 +13,13 @@ export const G7U08L1_VOCAB = [
 
 export const G7U08L1_TEACHING = {
   workedExample:
-    "Construct a line perpendicular to line l at point P on l. Step 1: Plant the compass point on P. Draw arcs that cross l on BOTH sides of P. Call the crossing points A and B. (PA = PB, because both are radii of the same arc setting.) Step 2: Open the compass wider. From A, draw an arc above the line. WITHOUT changing the opening, from B draw an arc that crosses it. Call the crossing point Q. Step 3: Draw the straight line through P and Q (straightedge). That line is perpendicular to l at P - it meets l at exactly 90°. Say it plainly: the equal arcs force Q to sit exactly over P. Equal distances are what make the right angle exact - it is built, not eyeballed.",
+    "Construct a line perpendicular to line l at point P on l. Step 1: Plant the compass point on P. Draw arcs that cross l on BOTH sides of P. Call the crossing points A and B. (PA = PB, because both are radii of the same arc setting.) Step 2: Open the compass wider. From A, draw an arc above the line. WITHOUT changing the opening, from B draw an arc that crosses it. Call the crossing point Q. Step 3: Draw the straight line through P and Q (straightedge). That line is perpendicular to l at P - it meets l at exactly 90°. Say it plainly: the equal arcs force Q to sit exactly over P. Equal distances are what make the right angle exact - it is built, not eyeballed.\n\nThere is a second construction hiding inside this one: a PARALLEL through a point. To construct a line through point P parallel to line l (P not on l), use the perpendicular build twice. Step 1: Construct a line through P perpendicular to l, with the same equal-arcs build (arcs centred at P cross l at two points; equal arcs from those points cross; the line through P and that crossing is the perpendicular). Call it m. Step 2: Construct a line through P perpendicular to m, the same way. Call it n. The line n is parallel to l. Why it works: n and l are both perpendicular to the same line m, and two lines perpendicular to the same line run in the same direction - they never meet, and they stay the same distance apart everywhere. Say it plainly: each perpendicular turns the direction by 90°, and two turns bring it back to the original direction. This two-perpendiculars construction is how parallels are BUILT - not eyeballed, not measured.",
   selfExplanation: {
     prompt: "In Step 2, the arcs from A and from B must use the same compass opening because...",
     choices: [
       "Q must be the same distance from A as from B, so that Q lands exactly above the midpoint P",
       "The compass is hard to reset",
+      "Because the compass opening must stay the same for the whole construction",
     ],
     answer: "Q must be the same distance from A as from B, so that Q lands exactly above the midpoint P",
   },
@@ -38,6 +39,8 @@ export const G7U08L1_ITEMS: PracticeItem[] = [
       "A right angle.",
       "90° - the second choice.",
     ],
+    wrongFeedback:
+      "Perpendicular is not 'roughly square' - it names exactly one angle: 90°, the corner of a page. 45° is half of that; 180° is a straight line.",
   },
   {
     n: 2, type: "mc",
@@ -64,10 +67,12 @@ export const G7U08L1_ITEMS: PracticeItem[] = [
     answer: "They are parallel to each other",
     accept: ["Parallel", "They are parallel", "s and t are parallel"],
     hints: [
-      "This is exactly the finish of the two-perpendiculars construction - what was the result called?",
+      "This is exactly the finish of the two-perpendiculars construction in the worked example - what was the result called?",
       "Both lines make 90° with m, so they run in the same direction.",
       "s and t are parallel: two lines perpendicular to the same line never meet and stay the same distance apart.",
     ],
+    wrongFeedback:
+      "Two lines perpendicular to the SAME line point in the same direction - that is the finish of the two-perpendiculars construction. Lines like that never meet: s and t are parallel.",
   },
   {
     n: 4, type: "mc",
@@ -85,14 +90,16 @@ export const G7U08L1_ITEMS: PracticeItem[] = [
   {
     n: 5, type: "short",
     question:
-      "A student is constructing a perpendicular at P. Arcs centred at P have crossed the line at A and B, and equal arcs drawn from A and from B have crossed above the line at Q. What is the next - and final - step?",
-    answer: "Draw the straight line through P and Q (with the straightedge). That line is the perpendicular.",
-    accept: ["Draw the line through P and Q", "Draw line PQ"],
+      "A student is constructing a line through P parallel to line l. She has built a line through P perpendicular to l, and then a second line through P perpendicular to the first. What is true about the second line, and why?",
+    answer: "It is parallel to l - both it and l are perpendicular to the same first line, so they never meet and stay the same distance apart",
+    accept: ["Parallel to l", "It is parallel to l because both are perpendicular to the same line"],
     hints: [
-      "All the compass work is done; which tool finishes a construction?",
-      "The straightedge joins the two points the arcs have fixed: the point P and the crossing point Q.",
-      "Draw line PQ - it meets the given line at exactly 90°.",
+      "Which construction did she just finish, and what does it guarantee about the second line and l?",
+      "Both the second line and l are perpendicular to the same first line - lines perpendicular to the same line run in the same direction.",
+      "The second line is parallel to l: same direction, never meeting, the same distance apart everywhere.",
     ],
+    wrongFeedback:
+      "Reread the build: the first line through P is perpendicular to l, and the second line is perpendicular to the FIRST line. Two lines perpendicular to the same line run in the same direction - so the second line is parallel to l, never meeting it and staying the same distance from it everywhere.",
   },
   {
     n: 6, type: "short",
@@ -104,23 +111,35 @@ export const G7U08L1_ITEMS: PracticeItem[] = [
       "4 cm at the right ends too.",
     ],
     wrongFeedback:
-      "Lines that LOOK parallel can still meet off the page. Parallels are proven by construction or by measurement: same distance apart at both ends, or both perpendicular to the same line.",
+      "Parallel segments keep ONE distance between them along their whole length - that constancy is the definition of parallel. 4 cm near the left ends means 4 cm near the right ends too; if the gap changed, the segments would not be parallel.",
+    visual: {
+      kind: "graph",
+      xRange: [0, 10],
+      yRange: [0, 7],
+      lines: [
+        { p1: [0, 1], p2: [10, 1], tone: "a" },
+        { p1: [0, 5], p2: [10, 5], tone: "b" },
+      ],
+      caption: "The two parallel segments drawn as railway tracks: the gap between them is 4 cm at the left ends, and parallel lines keep the same gap everywhere along their length.",
+    },
   },
   {
     n: 7, type: "mc",
-    question: "In the perpendicular construction, the arcs drawn from A and from B must have:",
+    question: "In the perpendicular construction, the FIRST arcs (centred at P) must be drawn so that they:",
     choices: [
-      "The same compass opening as each other",
-      "Different openings, so the crossing is interesting",
-      "An opening of exactly 1 cm",
-      "The same opening used for the arcs from P",
+      "Cross the line on both sides of P, at the same distance from P",
+      "Cross the line exactly at P",
+      "Stay on one side of P",
+      "Have an opening of exactly 1 cm",
     ],
-    answer: "The same compass opening as each other",
+    answer: "Cross the line on both sides of P, at the same distance from P",
     hints: [
-      "The crossing point Q has one job: to sit exactly over the midpoint. What keeps it centred?",
-      "Equal distances from A and from B. Different openings would pull Q toward one side. (The opening must be wide enough for the arcs to cross, but it need not match the first setting.)",
-      "The same opening as each other - the first choice.",
+      "What must the first arcs create before anything else in the construction can be built?",
+      "Two points, A and B - one on EACH side of P and the same distance from P, because both are radii of the one setting centred at P.",
+      "Cross the line on both sides of P, at the same distance from P - the first choice.",
     ],
+    wrongFeedback:
+      "The first arcs have one job: mark A and B on OPPOSITE sides of P, the same distance from P. If both crossings land on one side - or at P itself - there is no centred pair for the upper arcs to work from, and nothing later can be exact.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
@@ -128,7 +147,7 @@ export const G7U08L1_ITEMS: PracticeItem[] = [
       "Mia constructs a \"perpendicular\" at P: she draws arcs from P crossing the line at A and B, then draws the upper arcs using a WIDE opening from A but a NARROWER opening from B. The arcs cross at a point off to one side, and her finished line leans - it is not at 90°. Find Mia's mistake.",
     answer:
       "Mia changed the compass opening between the two upper arcs. The arcs from A and from B must be drawn with the SAME opening, so the crossing point Q is the same distance from A as from B and lands exactly above P. With unequal openings, Q shifts sideways and the line through P and Q is slanted, not perpendicular.",
-    accept: ["She used different openings for the two upper arcs", "The two upper arcs must use the same opening"],
+    accept: ["She used different openings for the two upper arcs", "The two upper arcs must use the same opening", "She changed the compass opening"],
     hints: [
       "Compare Mia's arcs with the worked example: one setting was not held constant. Which one?",
       "The upper arcs: wide from A, narrow from B. Equal distances are what centre Q over P.",
@@ -148,6 +167,8 @@ export const G7U08L1_ITEMS: PracticeItem[] = [
       "Each step turns the direction by 90°; two turns bring you back to the original direction - parallel.",
       "Perpendicular, then perpendicular (the second line is parallel to the given line because both are perpendicular to the first constructed line).",
     ],
+    wrongFeedback:
+      "A parallel is built out of two perpendiculars: first a perpendicular through P to the given line, then a perpendicular to THAT line, also through P. Two 90° turns bring the direction back to the original - parallel.",
   },
   {
     n: 10, type: "mc", gate: true, gateLabel: "Gate - full step sequence",
@@ -165,5 +186,7 @@ export const G7U08L1_ITEMS: PracticeItem[] = [
       "The first and fourth options use a protractor or appearance. The third joins A to B (that just redraws l) and places Q \"anywhere,\" so nothing forces 90°.",
       "Only the second: equal arcs locate Q exactly above P, and the straightedge join builds the 90°.",
     ],
+    wrongFeedback:
+      "A construction builds the angle - it never measures it or eyeballs it. Arcs centred at P cross l at A and B; one wider opening, used for BOTH upper arcs, crosses them at Q; the straightedge line through P and Q is the perpendicular.",
   },
 ];

@@ -7,26 +7,26 @@ import type { PracticeItem } from "../u04";
 export const G8U08_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "A right triangle has legs 6 cm and 8 cm. Find the hypotenuse.",
-    answer: "10 cm",
+    question: "A right triangle has legs 5 cm and 12 cm. Find the hypotenuse.",
+    answer: "13 cm", accept: ["13"],
     hints: ["", "", ""],
   },
   {
     n: 2, type: "short",
     question: "A right triangle has hypotenuse 5 cm and one leg 4 cm. Find the other leg.",
-    answer: "3 cm",
+    answer: "3 cm", accept: ["3"],
     hints: ["", "", ""],
   },
   {
     n: 3, type: "short",
-    question: "A triangle has sides 6 cm, 8 cm and 10 cm. Is it right-angled? Show the test.",
+    question: "A triangle has sides 6 cm, 8 cm and 10 cm. Is it right-angled?",
     answer: "Yes, right-angled: 6^2 + 8^2 = 100 = 10^2", accept: ["Right-angled", "Yes - 36 + 64 = 100"],
     hints: ["", "", ""],
   },
   {
     n: 4, type: "short",
     question: "Can sides of 4 cm, 5 cm and 8 cm form a triangle? Give the deciding comparison.",
-    answer: "Yes: 4 + 5 = 9 > 8",
+    answer: "Yes: 4 + 5 = 9 > 8", accept: ["Yes"],
     hints: ["", "", ""],
   },
   {
@@ -57,14 +57,14 @@ export const G8U08_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 9, type: "short",
     question: "A support cable runs from a point 8 m up a pole to an anchor in the ground. The cable is 10 m long and forms the hypotenuse of a right triangle with the pole and the ground. How far is the anchor from the base of the pole?",
-    answer: "6 m",
+    answer: "6 m", accept: ["6"],
     hints: ["", "", ""],
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "A right triangle has legs 4 cm and 7 cm. Give the hypotenuse as an exact value and to the nearest tenth.",
-    answer: "sqrt(65) cm, approx 8.1 cm", accept: ["√65 cm ≈ 8.1 cm", "sqrt(65) cm ≈ 8.1 cm", "8.1 cm"],
+    answer: "sqrt(65) cm, approx 8.1 cm", accept: ["√65 cm ≈ 8.1 cm", "sqrt(65) cm ≈ 8.1 cm", "sqrt(65), 8.1"],
     hints: ["", "", ""],
   },
 ];

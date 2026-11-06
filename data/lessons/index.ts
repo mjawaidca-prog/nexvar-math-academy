@@ -1,6 +1,7 @@
 // Registry for the complete U04 Fractions unit — every lesson f1..f11 in one place.
 // F1 reuses the data in ../u04.ts; f2..f11 come from their per-lesson files.
 import type { Lesson, PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 import { U04_LESSONS, F1_GOAL, F1_VOCAB, F1_ITEMS } from "../u04";
 import { F2_GOAL, F2_VOCAB, F2_TEACHING, F2_ITEMS } from "./f2";
 import { F3_GOAL, F3_VOCAB, F3_TEACHING, F3_ITEMS } from "./f3";
@@ -18,6 +19,27 @@ export interface Teaching {
   selfExplanation: { prompt: string; choices: string[]; answer: string };
   paired: string;
   faded: string;
+  visuals?: {
+    workedExample?: VisualSpec;
+    paired?: VisualSpec;
+    faded?: VisualSpec;
+  };
+  /**
+   * Optional SECOND teaching cycle (Wave 1: G3 U07/U08 lessons whose items
+   * 6–10 teach a second skill). Same shape as the cycle above; rendered by
+   * TeachingCycle after the first cycle's faded card, before practice.
+   */
+  teaching2?: {
+    workedExample: string;
+    selfExplanation: { prompt: string; choices: string[]; answer: string };
+    paired: string;
+    faded: string;
+    visuals?: {
+      workedExample?: VisualSpec;
+      paired?: VisualSpec;
+      faded?: VisualSpec;
+    };
+  };
 }
 
 export interface VocabTerm {

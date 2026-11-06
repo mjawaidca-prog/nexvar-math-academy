@@ -19,6 +19,7 @@ export const G9U03L1_TEACHING = {
     choices: [
       "The subtraction sign belongs to the term: the term is -3x, so its coefficient is -3",
       "Coefficients are always written as positive numbers",
+      "Because the sign belongs to the operation before the term, not to the term itself",
     ],
     answer: "The subtraction sign belongs to the term: the term is -3x, so its coefficient is -3",
   },
@@ -37,6 +38,8 @@ export const G9U03L1_ITEMS: PracticeItem[] = [
       "The terms are 7x^2, -4x, 1. The coefficient is the number part of each term, sign included.",
       "x^2 term: number part 7. x term: the term is -4x, so its number part is -4. Constant term: 1.",
     ],
+    wrongFeedback:
+      "Cut at the signs and keep each sign with its term: 7x^2, -4x, 1. So the coefficients are 7 and -4 (not 4 - the minus belongs to the term), and the constant term is 1.",
   },
   {
     n: 2, type: "short",
@@ -47,6 +50,8 @@ export const G9U03L1_ITEMS: PracticeItem[] = [
       "Degrees present: 4 (from 5x^4), 2, and 0.",
       "The greatest of 4, 2, 0 is the polynomial's degree.",
     ],
+    wrongFeedback:
+      "Degree is the greatest single term degree - never a sum. The terms have degrees 4, 2, 0, so the degree is 4.",
   },
   {
     n: 3, type: "mc",
@@ -57,6 +62,8 @@ export const G9U03L1_ITEMS: PracticeItem[] = [
       "3x^2 + 2x has two terms but degree 2; 4x^3 + x^2 + 1 has degree 3 but three terms; 5x + 3 has two terms but degree 1.",
       "Only one option passes both tests - the one whose terms are x^3 and -6.",
     ],
+    wrongFeedback:
+      "Check both conditions: two terms AND degree 3. 3x^2 + 2x fails on degree; 4x^3 + x^2 + 1 fails on term count; 5x + 3 fails on degree. Only x^3 - 6 passes both.",
   },
   {
     n: 4, type: "short",
@@ -67,6 +74,8 @@ export const G9U03L1_ITEMS: PracticeItem[] = [
       "The degree-2 term is -x^2 - keep its sign attached when you move it to the front.",
       "Order: the -x^2 term, then the 3x term, then the constant 6. Write them in that order.",
     ],
+    wrongFeedback:
+      "Descending order means highest degree first: the x^2 term leads. Write -x^2 + 3x + 6 - the terms themselves do not change, only their order.",
   },
   {
     n: 5, type: "short",
@@ -77,6 +86,8 @@ export const G9U03L1_ITEMS: PracticeItem[] = [
       "x means 1 · x^1: an unwritten coefficient is 1, and an unwritten exponent is 1.",
       "The term is +x, so the hidden number is positive 1.",
     ],
+    wrongFeedback:
+      "A bare x means x^1 with an unwritten coefficient of 1. In x^3 + x - 11 the x-term's coefficient is 1, not 0 and not 11.",
   },
   {
     n: 6, type: "mc",
@@ -87,6 +98,8 @@ export const G9U03L1_ITEMS: PracticeItem[] = [
       "Degree counts the exponent on the variable, not the size of the number.",
       "9 = 9 · x^0, and x^0 = 1, so the exponent in play is 0.",
     ],
+    wrongFeedback:
+      "A constant is a term of degree 0 - think of 9 as 9x^0. The degree of the polynomial 9 is 0, not 1.",
   },
   {
     n: 7, type: "short",
@@ -97,13 +110,15 @@ export const G9U03L1_ITEMS: PracticeItem[] = [
       "Terms: 2n^2, 3n, 1. Exponents on n: 2, 1, 0.",
       "Three terms; the greatest exponent is 2.",
     ],
+    wrongFeedback:
+      "Count the terms joined by + and -: 2n^2, 3n, 1 - three terms, a trinomial. The greatest degree is 2 (from 2n^2).",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Jae says the degree of 3x^2 + 5x^3 + 2 is 5, \"because 2 + 3 = 5.\" Find Jae's mistake and give the correct degree.",
-    answer: "Jae added the exponents of two different terms. Exponents are never added across terms. The degree is the greatest degree of any single term: the terms have degrees 2, 3, 0, so the degree is 3.",
-    accept: ["Degree 3 - exponents are never added across terms"],
+    answer: "Degree 3",
+    accept: ["Degree 3 - exponents are never added across terms", "Degree is 3 - do not add exponents"],
     hints: [
       "List the degree of each term separately before deciding anything.",
       "The terms are 3x^2 (degree 2), 5x^3 (degree 3), 2 (degree 0). Adding 2 + 3 mixes two different terms.",
@@ -121,17 +136,21 @@ export const G9U03L1_ITEMS: PracticeItem[] = [
       "6x fails on degree (1, not 2); 6x^3 fails on degree (3); 12 has no variable.",
       "The two survivors both have variable part exactly x^2 - list them.",
     ],
+    wrongFeedback:
+      "Like terms share the variable AND the degree: the term must be an x^2 term. From the list, -2x^2 and x^2 qualify; 6x and 6x^3 have the wrong degree, and 12 has no variable part.",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "For -x^2 + 8x - 3: (a) state each term together with its coefficient; (b) state the degree of the polynomial and classify it by number of terms.",
-    answer: "(a) -x^2 with coefficient -1; 8x with coefficient 8; -3 with coefficient -3. (b) Degree 2; trinomial.",
+    answer: "(a) -1, 8, -3 (b) Degree 2; trinomial",
     accept: ["(a) -1, 8, -3 (b) degree 2, trinomial"],
     hints: [
       "Cut into terms, keeping each sign with its term - then handle the first term's hidden number.",
       "The first term is -x^2: unwritten coefficient 1, with the negative sign, so -1. Terms: -x^2, 8x, -3.",
       "Degrees are 2, 1, 0; greatest is 2; three terms makes it a trinomial. Assemble (a) and (b) from those pieces.",
     ],
+    wrongFeedback:
+      "Cut into terms with their signs attached: -x^2 has coefficient -1 (the unwritten 1, with the sign), 8x has 8, -3 has -3. Degrees are 2, 1, 0 - biggest wins, so degree 2, and three terms make a trinomial.",
   },
 ];

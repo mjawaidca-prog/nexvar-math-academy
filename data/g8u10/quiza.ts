@@ -20,7 +20,7 @@ export const G8U10_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 3, type: "short",
-    question: "A table shows (0, 1), (1, 4), (2, 7), (3, 11). Is this a linear function? Justify with the outputs.",
+    question: "A table shows (0, 1), (1, 4), (2, 7), (3, 11). Is this a linear function?",
     answer: "No - the differences are 3, 3, 4: not constant, so not linear.", accept: ["No"],
     hints: ["", "", ""],
   },
@@ -57,7 +57,7 @@ export const G8U10_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 9, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "A line passes through (0, 5) and (5, 0). State (a) both intercepts as ordered pairs and (b) the slope.",
-    answer: "(a) y-intercept (0, 5); x-intercept (5, 0). (b) Slope -1", accept: ["(0, 5); (5, 0); -1", "(a) (0, 5) and (5, 0) (b) -1"],
+    answer: "(0, 5); (5, 0); -1", accept: ["(a) y-intercept (0, 5); x-intercept (5, 0). (b) Slope -1", "(a) (0, 5) and (5, 0) (b) -1"],
     hints: ["", "", ""],
   },
   {

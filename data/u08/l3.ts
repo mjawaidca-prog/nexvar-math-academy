@@ -1,5 +1,6 @@
 // Lesson U08 L3 - transcribed from curriculum/content/U08-L3-area-of-a-triangle.md
 import type { PracticeItem } from "../u04";
+import type { U08LessonData } from "./index";
 
 export const U08L3_GOAL =
   "I can find the area of a triangle by computing the area of the parallelogram with the same base and height and taking half - because two matching triangles fill it exactly.";
@@ -11,7 +12,7 @@ export const U08L3_VOCAB = [
   { term: "Height (of a triangle)", def: "the perpendicular distance from the base to the opposite vertex - still measured at a square corner, never along a slanted side." },
 ];
 
-export const U08L3_TEACHING = {
+export const U08L3_TEACHING: U08LessonData["teaching"] = {
   workedExample:
     "A triangle with base 8 cm and height 6 cm. Step 1: Complete the parallelogram: same base 8 cm, same height 6 cm. Its area is 8 x 6 = 48 cm2. Step 2: A diagonal splits that parallelogram into two congruent triangles. Step 3: Each triangle is exactly half: A = 48 / 2 = 24 cm2. Formula: A = b x h / 2. Say it plainly: the / 2 is not decoration - it is there because the triangle is half of the same-base, same-height parallelogram.",
   selfExplanation: {
@@ -19,12 +20,43 @@ export const U08L3_TEACHING = {
     choices: [
       "Two congruent triangles fill the parallelogram with the same base and height, so one triangle is half of it",
       "All area answers must be halved",
+      "Because triangles are half as tall as parallelograms",
     ],
     answer: "Two congruent triangles fill the parallelogram with the same base and height, so one triangle is half of it",
   },
   paired: "Base 10 cm, height 4 cm. -> Parallelogram would be 40 cm2, so the triangle is 40 / 2 = 20 cm2",
   faded:
     "\"Base 7 cm, height 6 cm: A = 7 x 6 / ___ = ___ cm2\" -> 2; 21 cm2",
+  visuals: {
+    workedExample: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "scaleneTriangle",
+          w: 8,
+          h: 6,
+          sideLabels: [null, "b = 8 cm", null],
+          dashedHeight: { label: "h = 6 cm" },
+          ghostParallelogram: true,
+        },
+      ],
+      caption: "The dashed outline completes the parallelogram with the same base, 8 cm, and the same height, 6 cm: 8 × 6 = 48 cm². A diagonal splits it into two matching triangles, so this triangle is exactly half: 48 ÷ 2 = 24 cm².",
+    },
+    paired: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "scaleneTriangle",
+          w: 10,
+          h: 4,
+          sideLabels: [null, "b = 10 cm", null],
+          dashedHeight: { label: "h = 4 cm" },
+          ghostParallelogram: true,
+        },
+      ],
+      caption: "The matching parallelogram would be 10 × 4 = 40 cm², so the triangle is half of it: 40 ÷ 2 = 20 cm².",
+    },
+  },
 };
 
 export const U08L3_ITEMS: PracticeItem[] = [
@@ -37,6 +69,23 @@ export const U08L3_ITEMS: PracticeItem[] = [
       "The parallelogram is 6 x 4 = 24 squares; the triangle is half of it.",
       "A = 6 x 4 / 2 = 12 cm2.",
     ],
+    wrongFeedback:
+      "Build the parallelogram first (6 x 4 = 24), then halve it: A = 12 cm2.",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "scaleneTriangle",
+          w: 6,
+          h: 4,
+          sideLabels: [null, "b = 6 cm", null],
+          dashedHeight: { label: "h = 4 cm" },
+          ghostParallelogram: true,
+          areaLabel: "?",
+        },
+      ],
+      caption: "The dashed outline is the parallelogram this triangle is half of: 6 cm by 4 cm. The ? is the triangle's share of it.",
+    },
   },
   {
     n: 2, type: "short",
@@ -47,6 +96,23 @@ export const U08L3_ITEMS: PracticeItem[] = [
       "Parallelogram: 10 x 8 = 80 squares; cut it on the diagonal.",
       "A = 80 / 2 = 40 m2.",
     ],
+    wrongFeedback:
+      "Parallelogram 10 x 8 = 80, halved: A = 40 m2.",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "scaleneTriangle",
+          w: 10,
+          h: 8,
+          sideLabels: [null, "b = 10 m", null],
+          dashedHeight: { label: "h = 8 m" },
+          ghostParallelogram: true,
+          areaLabel: "?",
+        },
+      ],
+      caption: "Complete the parallelogram first — 10 m by 8 m — then take half of it. The ? is the triangle's area.",
+    },
   },
   {
     n: 3, type: "mc",
@@ -59,6 +125,21 @@ export const U08L3_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "You found the area of the whole parallelogram. A diagonal cuts it into two congruent triangles, so the triangle is exactly half: divide by 2.",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "scaleneTriangle",
+          w: 9,
+          h: 6,
+          sideLabels: [null, "b = 9 cm", null],
+          dashedHeight: { label: "h = 6 cm" },
+          ghostParallelogram: true,
+          areaLabel: "?",
+        },
+      ],
+      caption: "The dashed parallelogram is 9 cm by 6 cm. One of the answer choices is that whole parallelogram — the triangle marked ? is only one of its two matching halves.",
+    },
   },
   {
     n: 4, type: "short",
@@ -69,6 +150,22 @@ export const U08L3_ITEMS: PracticeItem[] = [
       "The matching parallelogram is 30 x 20 = 600 squares of fabric; the flag is half of it.",
       "A = 600 / 2 = 300 cm2.",
     ],
+    wrongFeedback:
+      "The matching parallelogram is 30 x 20 = 600; the flag is half of it: 300 cm2 of fabric.",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "scaleneTriangle",
+          w: 3,
+          h: 2,
+          sideLabels: [null, "b = 30 cm", null],
+          dashedHeight: { label: "h = 20 cm" },
+          areaLabel: "?",
+        },
+      ],
+      caption: "The flag is a triangle with base 30 cm and height 20 cm. The ? is the amount of fabric in it, in square centimetres.",
+    },
   },
   {
     n: 5, type: "short",
@@ -79,6 +176,23 @@ export const U08L3_ITEMS: PracticeItem[] = [
       "7 x 5 = 35 squares; half of 35 is 17 whole squares and one half-square.",
       "A = 35 / 2 = 17.5 cm2.",
     ],
+    wrongFeedback:
+      "7 x 5 = 35 for the parallelogram; half of 35 is 17.5 - A = 17.5 cm2. (A decimal area is fine.)",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "scaleneTriangle",
+          w: 7,
+          h: 5,
+          sideLabels: [null, "b = 7 cm", null],
+          dashedHeight: { label: "h = 5 cm" },
+          ghostParallelogram: true,
+          areaLabel: "?",
+        },
+      ],
+      caption: "The matching parallelogram holds 7 × 5 = 35 squares. Half of 35 is 17 whole squares and one half-square — the ? is the triangle's area.",
+    },
   },
   {
     n: 6, type: "mc",
@@ -89,6 +203,8 @@ export const U08L3_ITEMS: PracticeItem[] = [
       "Halve each parallelogram: A) 18 / 2 = 9; B) 36 / 2 = 18; C) 32 / 2 = 16; D) 24 / 2 = 12.",
       "Only B gives 18 cm2.",
     ],
+    wrongFeedback:
+      "Halve each parallelogram: 9, 18, 16, 12 - only base 6 cm, height 6 cm gives 18 cm2.",
   },
   {
     n: 7, type: "short",
@@ -99,6 +215,22 @@ export const U08L3_ITEMS: PracticeItem[] = [
       "Parallelogram 4 x 3 = 12; the sail is one matching half.",
       "A = 12 / 2 = 6 m2.",
     ],
+    wrongFeedback:
+      "Parallelogram 4 x 3 = 12, halved: A = 6 m2.",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "scaleneTriangle",
+          w: 4,
+          h: 3,
+          sideLabels: [null, "b = 4 m", null],
+          dashedHeight: { label: "h = 3 m" },
+          areaLabel: "?",
+        },
+      ],
+      caption: "The sail is a triangle with base 4 m and height 3 m. The ? is its area, in square metres.",
+    },
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
@@ -113,6 +245,21 @@ export const U08L3_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "You found the area of the whole parallelogram. A diagonal cuts it into two congruent triangles, so the triangle is exactly half: divide by 2.",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "scaleneTriangle",
+          w: 12,
+          h: 5,
+          sideLabels: [null, "b = 12 cm", null],
+          dashedHeight: { label: "h = 5 cm" },
+          ghostParallelogram: true,
+          areaLabel: "?",
+        },
+      ],
+      caption: "Mina's 60 cm² is a real area — it is the dashed parallelogram's, 12 cm by 5 cm. The triangle in front of you is one of the two matching halves of that parallelogram, and its area is marked ?.",
+    },
   },
   {
     n: 9, type: "short",
@@ -123,6 +270,32 @@ export const U08L3_ITEMS: PracticeItem[] = [
       "Banner: 11 x 6 = 66 cm2; the diagonal makes two congruent triangles.",
       "Each flag: 66 / 2 = 33 cm2.",
     ],
+    wrongFeedback:
+      "Whole banner first: 11 x 6 = 66 cm2; the diagonal splits it into two congruent triangles - each flag is 33 cm2.",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "parallelogram",
+          w: 11,
+          h: 6,
+          sideLabels: ["b = 11 cm", null, null, null],
+          dashedHeight: { label: "h = 6 cm" },
+          areaLabel: "?",
+          label: "the banner",
+        },
+        {
+          preset: "scaleneTriangle",
+          w: 11,
+          h: 6,
+          sideLabels: [null, "b = 11 cm", null],
+          dashedHeight: { label: "h = 6 cm" },
+          areaLabel: "?",
+          label: "one flag",
+        },
+      ],
+      caption: "The banner is a parallelogram, 11 cm by 6 cm — find its area first. Cutting it along a diagonal makes two matching triangular flags, so one flag's area, also marked ?, is the banner's area shared equally.",
+    },
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - slanted side present",
@@ -135,5 +308,19 @@ export const U08L3_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "The height is the perpendicular distance from the base to the opposite vertex. The slanted side is never the height - just as with parallelograms in L1.",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "scaleneTriangle",
+          w: 14,
+          h: 9,
+          sideLabels: ["10 cm", "b = 14 cm", null],
+          dashedHeight: { label: "h = 9 cm" },
+          areaLabel: "?",
+        },
+      ],
+      caption: "Three lengths are labelled: base 14 cm, height 9 cm — the dashed drop, at a square corner — and a slanted side of 10 cm. The formula never uses the slant. The ? is the triangle's area.",
+    },
   },
 ];

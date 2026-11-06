@@ -19,6 +19,7 @@ export const G8U06L3_TEACHING = {
     choices: [
       "30 students is allowed - the boundary is included",
       "≤ is always used for people",
+      "Because the boundary value is always included in an inequality",
     ],
     answer: "30 students is allowed - the boundary is included",
   },
@@ -116,7 +117,7 @@ export const G8U06L3_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "For \"You must be at least 140 cm tall to ride,\" Priya writes h > 140 and concludes that a rider who is exactly 140 cm cannot ride. Find Priya's mistake and correct both the inequality and the conclusion.",
-    answer: "h ≥ 140; a rider of exactly 140 cm CAN ride", accept: ["\"At least\" includes the boundary, so the inequality is h ≥ 140, and a rider of exactly 140 cm CAN ride (140 ≥ 140 is true). Priya used a strict symbol for a non-strict phrase.", "Priya should have used ≥; h ≥ 140 and the 140 cm rider can ride"],
+    answer: "h ≥ 140; a rider of exactly 140 cm CAN ride", accept: ["\"At least\" includes the boundary, so the inequality is h ≥ 140, and a rider of exactly 140 cm CAN ride (140 ≥ 140 is true). Priya used a strict symbol for a non-strict phrase.", "Priya should have used ≥; h ≥ 140 and the 140 cm rider can ride", "h ≥ 140; yes - a rider of exactly 140 cm can ride", "h>=140; the 140 cm rider can ride", "h ≥ 140; can ride"],
     hints: [
       "What does \"at least 140\" promise a rider who is exactly 140?",
       "The symbol must make 140 a solution and allow taller riders.",
@@ -141,7 +142,7 @@ export const G8U06L3_ITEMS: PracticeItem[] = [
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "An airline allows carry-on bags with mass up to and including 7 kg. Let m = a bag's mass in kg. Write the inequality. Then decide, with substitution checks, whether a 7 kg bag and a 7.4 kg bag are allowed.",
-    answer: "m ≤ 7; the 7 kg bag is allowed; the 7.4 kg bag is not allowed", accept: ["m ≤ 7. The 7 kg bag is allowed: 7 ≤ 7 is true (\"up to and including\" names the boundary as legal). The 7.4 kg bag is not allowed: 7.4 ≤ 7 is false.", "m <= 7; 7 kg allowed, 7.4 kg not allowed"],
+    answer: "m ≤ 7; the 7 kg bag is allowed; the 7.4 kg bag is not allowed", accept: ["m ≤ 7. The 7 kg bag is allowed: 7 ≤ 7 is true (\"up to and including\" names the boundary as legal). The 7.4 kg bag is not allowed: 7.4 ≤ 7 is false.", "m <= 7; 7 kg allowed, 7.4 kg not allowed", "m ≤ 7; 7 kg allowed; 7.4 kg not allowed", "m<=7; the 7 kg bag is allowed, the 7.4 kg bag is not", "m ≤ 7; allowed: 7 kg; not allowed: 7.4 kg"],
     hints: [
       "The words \"and including\" settle the symbol before any numbers appear.",
       "Substitute 7: is 7 ≤ 7 true? Substitute 7.4: is 7.4 ≤ 7 true?",

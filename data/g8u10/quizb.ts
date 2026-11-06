@@ -20,7 +20,7 @@ export const G8U10_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 3, type: "short",
-    question: "A table shows (0, 2), (1, 6), (2, 10), (3, 15). Is this a linear function? Justify with the outputs.",
+    question: "A table shows (0, 2), (1, 6), (2, 10), (3, 15). Is this a linear function?",
     answer: "No - the differences are 4, 4, 5: not constant, so not linear.", accept: ["No"],
     hints: ["", "", ""],
   },
@@ -50,14 +50,14 @@ export const G8U10_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 8, type: "short",
-    question: "A student writes: \"The slope of the line through (2, 6) and (4, 14) is (4 - 2)/(14 - 6) = 2/8 = 1/4.\" Find the error and give the correct slope.",
-    answer: "4", accept: ["The student divided the run by the rise (inverted fraction). Correct: slope = (14 - 6)/(4 - 2) = 8/2 = 4."],
+    question: "A student writes: \"The x-intercept of y = 2x - 8 is (0, -8).\" Find the error and give the correct x-intercept.",
+    answer: "(4, 0)", accept: ["(0, -8) is the y-intercept, not the x-intercept. Setting y = 0: 0 = 2x - 8 gives x = 4, so the x-intercept is (4, 0)."],
     hints: ["", "", ""],
   },
   {
     n: 9, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "A line passes through (0, -2) and (4, 6). State (a) both intercepts as ordered pairs and (b) the slope.",
-    answer: "(a) y-intercept (0, -2); x-intercept (1, 0). (b) Slope 2", accept: ["(0, -2); (1, 0); 2", "(a) (0, -2) and (1, 0) (b) 2"],
+    answer: "(0, -2); (1, 0); 2", accept: ["(a) y-intercept (0, -2); x-intercept (1, 0). (b) Slope 2", "(a) (0, -2) and (1, 0) (b) 2"],
     hints: ["", "", ""],
   },
   {

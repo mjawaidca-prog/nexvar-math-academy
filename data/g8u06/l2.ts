@@ -19,6 +19,7 @@ export const G8U06L2_TEACHING = {
     choices: [
       "≤ accepts equality as well as \"less than\"",
       "Equal numbers are close enough",
+      "Because the two sides are balanced, and balanced statements count as true",
     ],
     answer: "≤ accepts equality as well as \"less than\"",
   },
@@ -30,7 +31,7 @@ export const G8U06L2_TEACHING = {
 export const G8U06L2_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "Is 7 a solution of x - 2 > 4? Show the substitution.",
+    question: "Is 7 a solution of x - 2 > 4?",
     answer: "Yes", accept: ["Yes - 7 - 2 = 5, and 5 > 4 is true"],
     hints: [
       "Replace x with 7 everywhere it appears.",
@@ -54,7 +55,7 @@ export const G8U06L2_ITEMS: PracticeItem[] = [
   },
   {
     n: 3, type: "short",
-    question: "Is 0 a solution of 4x + 1 < 1? Show the substitution.",
+    question: "Is 0 a solution of 4x + 1 < 1?",
     answer: "No", accept: ["No - 4(0) + 1 = 1, and 1 < 1 is false"],
     hints: [
       "Substitute 0: what is 4(0) + 1?",
@@ -66,7 +67,7 @@ export const G8U06L2_ITEMS: PracticeItem[] = [
   },
   {
     n: 4, type: "short",
-    question: "Is -4 a solution of x/2 ≥ -2? Show the substitution.",
+    question: "Is -4 a solution of x/2 ≥ -2?",
     answer: "Yes", accept: ["Yes - -4/2 = -2, and -2 ≥ -2 is true (equality, allowed by ≥)", "Yes, -2 >= -2 is true"],
     hints: [
       "x/2 with x = -4 means -4 / 2.",
@@ -102,7 +103,7 @@ export const G8U06L2_ITEMS: PracticeItem[] = [
   },
   {
     n: 7, type: "short",
-    question: "Is 2.5 a solution of x + 1.5 > 4? Show the substitution.",
+    question: "Is 2.5 a solution of x + 1.5 > 4?",
     answer: "No", accept: ["No - 2.5 + 1.5 = 4.0, and 4.0 > 4 is false"],
     hints: [
       "Add first: 2.5 + 1.5 = ?",

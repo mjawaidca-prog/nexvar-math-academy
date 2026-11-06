@@ -8,7 +8,8 @@ export const G9U02L2_VOCAB = [
   { term: "Zero exponent law", def: "a⁰ = 1 for any nonzero base a. (0⁰ is not defined in this course.)" },
   { term: "Negative exponent law", def: "a^(-n) = 1/a^n for a ≠ 0: a negative exponent means the reciprocal of the positive power." },
   { term: "Reciprocal", def: "the flipped fraction: the reciprocal of 4 is 1/4; of 2³ is 1/2³." },
-  { term: "Power of a product law", def: "(ab)^n = a^n · b^n: a power of a product splits onto each factor. (The power of a quotient law, (a/b)^n = a^n/b^n, is its partner in Chunk B.)" },
+  { term: "Power of a product law", def: "(ab)^n = a^n · b^n: a power of a product splits onto each factor." },
+  { term: "Power of a quotient law", def: "(a/b)^n = a^n/b^n: a power of a quotient splits onto the numerator and the denominator." },
 ];
 
 export const G9U02L2_TEACHING = {
@@ -19,6 +20,7 @@ export const G9U02L2_TEACHING = {
     choices: [
       "Because 5³ ÷ 5³ = 5⁰ and also = 125/125 = 1 - the quotient law forces it",
       "Because any number times 0 is 0",
+      "Because a zero exponent means multiply the base by zero once",
     ],
     answer: "Because 5³ ÷ 5³ = 5⁰ and also = 125/125 = 1 - the quotient law forces it",
   },
@@ -66,15 +68,15 @@ export const G9U02L2_ITEMS: PracticeItem[] = [
   },
   {
     n: 4, type: "short",
-    question: "Rewrite 3⁻² with a positive exponent, then evaluate.",
-    answer: "1/3² = 1/9", accept: ["1/9", "1/3^2 = 1/9"],
+    question: "Rewrite 4⁻³ with a positive exponent, then evaluate.",
+    answer: "1/4³ = 1/64", accept: ["1/4^3 = 1/64"],
     hints: [
       "Which law moves a power from numerator to denominator?",
-      "3⁻² = 1/3².",
-      "3² = 9, so the value is 1/9.",
+      "4⁻³ = 1/4³.",
+      "4³ = 64, so the value is 1/64.",
     ],
     wrongFeedback:
-      "Move the power to the denominator: 3⁻² = 1/3². Then evaluate the positive power: 3² = 9, so the value is 1/9.",
+      "Move the power to the denominator: 4⁻³ = 1/4³. Then evaluate the positive power: 4³ = 64, so the value is 1/64.",
   },
   {
     n: 5, type: "short",
@@ -91,7 +93,7 @@ export const G9U02L2_ITEMS: PracticeItem[] = [
   {
     n: 6, type: "short",
     question: "Use the power-of-a-product law to expand (3 × 4)², then evaluate.",
-    answer: "3² × 4² = 9 × 16 = 144", accept: ["144", "3^2 × 4^2 = 9 × 16 = 144"],
+    answer: "3² × 4² = 9 × 16 = 144", accept: ["3^2 × 4^2 = 9 × 16 = 144"],
     hints: [
       "The law splits the power onto each factor - what are the factors?",
       "3² × 4².",
@@ -116,7 +118,7 @@ export const G9U02L2_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Ruth writes 4⁻² = -16, saying: \"A negative exponent makes the answer negative.\" Find Ruth's mistake and evaluate 4⁻² correctly.",
-    answer: "Mistake: a negative exponent means RECIPROCAL, not a negative value. 4⁻² = 1/4² = 1/16 (positive)", accept: ["1/16", "4^-2 = 1/16"],
+    answer: "1/16", accept: ["4^-2 = 1/16", "1/16", "Mistake: a negative exponent means RECIPROCAL, not a negative value. 4⁻² = 1/4² = 1/16 (positive)"],
     hints: [
       "Is any value in the base-4 pattern ever negative? List 4², 4¹, 4⁰, 4⁻¹...",
       "16, 4, 1, 1/4 - the values shrink but stay positive.",

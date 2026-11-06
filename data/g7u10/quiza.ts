@@ -14,7 +14,7 @@ export const G7U10_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 2, type: "short",
     question: "A six-sided die is rolled. Find P(rolling a number greater than 4).",
-    answer: "1/3", accept: ["2/6", "0.33"],
+    answer: "1/3", accept: ["2/6"],
     hints: ["", "", ""],
   },
   {
@@ -25,14 +25,14 @@ export const G7U10_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 4, type: "short",
-    question: "A coin is flipped and a six-sided die is rolled. How many combined outcomes are in the sample space?",
-    answer: "12", accept: ["12 outcomes"],
+    question: "A coin is flipped and a spinner with 5 equal sections is spun. How many combined outcomes are in the sample space?",
+    answer: "10", accept: ["10 outcomes"],
     hints: ["", "", ""],
   },
   {
     n: 5, type: "short",
-    question: "List the complete sample space for flipping two coins.",
-    answer: "HH, HT, TH, TT", accept: ["(H,H), (H,T), (T,H), (T,T)", "HH, HT, TH, TT - 4 outcomes"],
+    question: "List the complete sample space for rolling a die with faces labelled 1 and 2 only (a two-sided die) and flipping a coin.",
+    answer: "(1,H), (1,T), (2,H), (2,T)", accept: ["(1, H), (1, T), (2, H), (2, T)"],
     hints: ["", "", ""],
   },
   {
@@ -43,27 +43,27 @@ export const G7U10_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 7, type: "short",
-    question: "Two dice are rolled. Find P(the dice add to 12).",
-    answer: "1/36",
+    question: "Two dice are rolled. Find P(the dice add to 10).",
+    answer: "1/12", accept: ["3/36"],
     hints: ["", "", ""],
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - sample space",
-    question: "List the complete sample space for flipping a coin and spinning a spinner with 3 equal sections labelled A, B, C.",
-    answer: "(H,A), (H,B), (H,C), (T,A), (T,B), (T,C)",
-    accept: ["(H, A), (H, B), (H, C), (T, A), (T, B), (T, C)", "(H,A), (H,B), (H,C), (T,A), (T,B), (T,C) - 6 outcomes"],
+    question: "List the complete sample space for flipping a coin and spinning a spinner with 4 equal sections labelled A, B, C, D.",
+    answer: "(H,A), (H,B), (H,C), (H,D), (T,A), (T,B), (T,C), (T,D)",
+    accept: ["(H, A), (H, B), (H, C), (H, D), (T, A), (T, B), (T, C), (T, D)", "(H,A), (H,B), (H,C), (H,D), (T,A), (T,B), (T,C), (T,D) - 8 outcomes"],
     hints: ["", "", ""],
   },
   {
     n: 9, type: "short", gate: true, gateLabel: "Gate - theoretical probability",
-    question: "Two coins are flipped. Find P(exactly one head).",
-    answer: "1/2", accept: ["50%", "2/4", "0.5"],
+    question: "A coin is flipped and a six-sided die is rolled. Find P(heads and a number greater than 4).",
+    answer: "1/6", accept: ["2/12"],
     hints: ["", "", ""],
   },
   {
     n: 10, type: "short",
-    question: "A spinner with 4 equal sections is spun 40 times. Section B comes up 12 times. Find the experimental P(B) as a percent.",
-    answer: "30%", accept: ["12/40", "3/10", "0.3", "30"],
+    question: "A spinner with 5 equal sections is spun 50 times. Section B comes up 8 times. Find the experimental P(B) as a percent.",
+    answer: "16%", accept: ["8/50", "4/25", "0.16", "16"],
     hints: ["", "", ""],
   },
 ];

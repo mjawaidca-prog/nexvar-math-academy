@@ -19,6 +19,7 @@ export const G9U02L5_TEACHING = {
     choices: [
       "Power of a power on (x⁴)³, because brackets are handled before the outer multiplication",
       "The product law, because multiplication is written first",
+      "The quotient law, because division is written before multiplication in the expression",
     ],
     answer: "Power of a power on (x⁴)³, because brackets are handled before the outer multiplication",
   },
@@ -42,15 +43,15 @@ export const G9U02L5_ITEMS: PracticeItem[] = [
   },
   {
     n: 2, type: "short",
-    question: "Simplify (a⁴)³ ÷ a⁵.",
-    answer: "a⁷", accept: ["a^7"],
+    question: "Simplify (b³)² ÷ b⁴.",
+    answer: "b²", accept: ["b^2"],
     hints: [
       "Which part is bracketed? That law goes first.",
-      "(a⁴)³ = a¹²; now divide by a⁵.",
-      "12 - 5 = 7: a⁷.",
+      "(b³)² = b⁶; now divide by b⁴.",
+      "6 - 4 = 2: b².",
     ],
     wrongFeedback:
-      "Brackets first: power of a power (4 × 3 = 12), then the quotient (12 - 5 = 7).",
+      "Brackets first: power of a power (3 × 2 = 6), then the quotient (6 - 4 = 2).",
   },
   {
     n: 3, type: "mc",
@@ -116,7 +117,7 @@ export const G9U02L5_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Marta simplifies (2³)² as 2⁵, saying: \"A power of a power adds the exponents.\" Find Marta's mistake and simplify correctly, checking by expansion.",
-    answer: "Mistake: a power of a power MULTIPLIES exponents: (2³)² = 2⁶ = 64. Expansion check: (2³)² = 8² = 64, while 2⁵ = 32 ≠ 64", accept: ["(2³)² = 2⁶ = 64", "(2^3)^2 = 2^6 = 64"],
+    answer: "(2³)² = 2⁶ = 64", accept: ["(2^3)^2 = 2^6 = 64", "(2³)² = 2⁶ = 64", "Mistake: a power of a power MULTIPLIES exponents: (2³)² = 2⁶ = 64. Expansion check: (2³)² = 8² = 64, while 2⁵ = 32 ≠ 64"],
     hints: [
       "Expand Marta's expression directly: (2³)² = 8 × 8 = ?",
       "64. Now which power of 2 is 64?",
@@ -140,14 +141,14 @@ export const G9U02L5_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "Evaluate completely: (3²)² ÷ 3³ × 3⁰.",
-    answer: "3", accept: ["3¹ = 3", "3^1 = 3"],
+      "Evaluate completely: (2³)² ÷ 2⁵ × 2⁰.",
+    answer: "2", accept: ["2¹ = 2", "2^1 = 2"],
     hints: [
-      "List the three moves in order: bracket, division, × 3⁰.",
-      "Exponents: (2 × 2) - 3 + 0.",
-      "The exponent is 1: answer 3 (81 ÷ 27 × 1 agrees).",
+      "List the three moves in order: bracket, division, × 2⁰.",
+      "Exponents: (3 × 2) - 5 + 0.",
+      "The exponent is 1: answer 2 (64 ÷ 32 × 1 agrees).",
     ],
     wrongFeedback:
-      "Three moves in sequence: power of a power (2 × 2 = 4), quotient (4 - 3 = 1), and × 3⁰ multiplies by 1 - it does NOT zero anything out. Values confirm: 81 ÷ 27 = 3.",
+      "Three moves in sequence: power of a power (3 × 2 = 6), quotient (6 - 5 = 1), and × 2⁰ multiplies by 1 - it does NOT zero anything out. Values confirm: 64 ÷ 32 = 2.",
   },
 ];

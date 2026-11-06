@@ -19,8 +19,8 @@ export const G7U04_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 3, type: "short",
-    question: "Add: -47 + 29 = ___",
-    answer: "-18",
+    question: "Find the missing start: ___ + (-14) = -31",
+    answer: "-17",
     hints: ["", "", ""],
   },
   {
@@ -31,8 +31,8 @@ export const G7U04_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 5, type: "short",
-    question: "Subtract: 18 - 26 = ___",
-    answer: "-8",
+    question: "Which is greater: -26 + 18, or -34 + 21?",
+    answer: "-26 + 18", accept: ["-26+18", "-26 + 18 = -8"],
     hints: ["", "", ""],
   },
   {
@@ -48,21 +48,21 @@ export const G7U04_QUIZA_ITEMS: PracticeItem[] = [
     hints: ["", "", ""],
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - subtracting a negative from a negative",
-    question: "Subtract: -31 - (-45) = ___",
+    n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    question: "Tariq computes -31 - (-45) = -76, saying: \"Two negatives - I added 31 and 45 and kept it negative.\" Explain his mistake and give the correct difference.",
     answer: "14", accept: ["+14"],
     hints: ["", "", ""],
   },
   {
-    n: 9, type: "short", gate: true, gateLabel: "Gate - combined multi-step context",
-    question: "An account starts at -$12. A deposit of $40 is made, then a withdrawal of $18, then a fee of $5 is charged. What is the final balance?",
-    answer: "$5", accept: ["5", "+$5"],
+    n: 9, type: "short",
+    question: "An account starts at -$12. A deposit of $40 is made. What is the balance?",
+    answer: "$28", accept: ["28", "+$28"],
     hints: ["", "", ""],
   },
   {
-    n: 10, type: "short",
-    question: "A mountain peak is 128 m above sea level. A mine shaft reaches -36 m. What is the vertical distance between the peak and the bottom of the shaft?",
-    answer: "164 m", accept: ["164"],
+    n: 10, type: "short", gate: true, gateLabel: "Gate - combined multi-step context",
+    question: "An account is at $28. A withdrawal of $18 and a fee of $5 are charged. What is the final balance?",
+    answer: "$5", accept: ["5", "+$5"],
     hints: ["", "", ""],
   },
 ];

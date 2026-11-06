@@ -43,8 +43,8 @@ export const G7U07_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 7, type: "short",
-    question: "A wheel's circumference is 157 cm. What is its diameter? (Use π ≈ 3.14.)",
-    answer: "50 cm", accept: ["50"],
+    question: "A triangle has base 10 cm and height 6 cm. Find its area.",
+    answer: "30 cm2", accept: ["30 cm²", "30", "30 square cm"],
     hints: ["", "", ""],
   },
   {
@@ -54,13 +54,13 @@ export const G7U07_QUIZA_ITEMS: PracticeItem[] = [
     hints: ["", "", ""],
   },
   {
-    n: 9, type: "short", gate: true, gateLabel: "Gate - circle area",
+    n: 9, type: "short",
     question: "A circular mat has diameter 12 cm. Find its area. (Use π ≈ 3.14.)",
     answer: "113.04 cm2", accept: ["113.04 cm²", "113.04", "113.04 square cm"],
     hints: ["", "", ""],
   },
   {
-    n: 10, type: "short",
+    n: 10, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Ben's problem: \"Find the circumference of a circle with radius 4 cm.\" Ben writes: C = 3.14 x 4 x 4 = 50.24 cm. Find Ben's mistake and write the correct circumference.",
     answer:

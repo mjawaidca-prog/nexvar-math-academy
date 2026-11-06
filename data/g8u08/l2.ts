@@ -1,8 +1,9 @@
 // Lesson G8U08 L2 - transcribed from curriculum/content/G8U08-pythagoras-angles.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G8U08L2_GOAL =
-  "I can find a missing LEG by rearranging a^2 + b^2 = c^2 (the hypotenuse square minus the known leg square), and I can prove whether a triangle is right-angled by testing the converse of the Pythagorean theorem.";
+  "I can find a missing leg by subtracting squares. I can test whether a triangle is right-angled using the converse.";
 
 export const G8U08L2_VOCAB = [
   { term: "Converse of the Pythagorean theorem", def: "the theorem run backwards: IF a triangle's side lengths satisfy a^2 + b^2 = c^2 (with c the longest side), THEN the triangle is right-angled, with the right angle opposite the longest side. It turns the theorem into a test." },
@@ -11,7 +12,7 @@ export const G8U08L2_VOCAB = [
 
 export const G8U08L2_TEACHING = {
   workedExample:
-    "A right triangle has hypotenuse 10 cm and one leg 6 cm. Find the other leg. Step 1: The hypotenuse square is the SUM of the two leg squares: 100 = 36 + b^2. Step 2: A part is found by subtracting: b^2 = 100 - 36 = 64. Step 3: b = sqrt(64) = 8 cm. Sanity check: a leg must be SHORTER than the hypotenuse - 8 < 10. If your \"leg\" comes out longer than the hypotenuse, you added when you should have subtracted.",
+    "A right triangle has hypotenuse 10 cm and one leg 6 cm. Find the other leg. Step 1: The hypotenuse square is the SUM of the two leg squares: 100 = 36 + b^2. Step 2: A part is found by subtracting: b^2 = 100 - 36 = 64. Step 3: b = sqrt(64) = 8 cm. Sanity check: a leg must be SHORTER than the hypotenuse - 8 < 10. If your \"leg\" comes out longer than the hypotenuse, you added when you should have subtracted. Second example (the converse test): Can a triangle with sides 6 cm, 8 cm and 10 cm be right-angled? Step 1: The longest side plays the role of c: 10^2 = 100. Step 2: Add the other two squares: 6^2 + 8^2 = 36 + 64 = 100. Step 3: The sums match exactly, so by the converse of the Pythagorean theorem the triangle IS right-angled, with the right angle opposite the 10 cm side.",
   selfExplanation: {
     prompt: "To find a leg, you subtract the squares instead of adding them because...",
     choices: [
@@ -23,36 +24,50 @@ export const G8U08L2_TEACHING = {
   paired: "Hypotenuse 5 m, leg 4 m -> b^2 = 25 - 16 = 9 -> b = 3 m",
   faded:
     "\"Hypotenuse 10 cm, leg 8 cm: b^2 = 100 - ___ = ___; b = ___ cm\" -> 64; 36; 6 cm",
+  visuals: {
+    workedExample: {
+      kind: "triangle",
+      legs: [6, 8],
+      sideLabels: ["6 cm", "10 cm", "8 cm"],
+      caption: "The leg comes from subtracting squares: b² = 100 − 36 = 64, so b = 8 cm — shorter than the hypotenuse, as a leg must be.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "triangle",
+      legs: [4, 3],
+      sideLabels: ["4 m", "5 m", "3 m"],
+      caption: "b² = 25 − 16 = 9, so b = 3 m.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G8U08L2_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "A right triangle has hypotenuse 10 cm and one leg 8 cm. Find the other leg.",
-    answer: "6 cm",
+    question: "A right triangle has hypotenuse 13 cm and one leg 5 cm. Find the other leg.",
+    answer: "12 cm",
     hints: [
       "Is the missing side a leg or the hypotenuse - and which operation finds a part of a total?",
-      "Picture the 100-square with a 64-square (8^2) removed from it.",
-      "b^2 = 100 - 64 = 36. What number squares to 36?",
+      "Picture the 169-square with a 25-square (5^2) removed from it.",
+      "b^2 = 169 - 25 = 144. What number squares to 144?",
     ],
     wrongFeedback:
-      "The hypotenuse square is the total: b^2 = 100 - 64 = 36, so b = 6. If you added (100 + 64), your leg would be longer than the hypotenuse - impossible.",
+      "The hypotenuse square is the total: b^2 = 169 - 25 = 144, so b = 12. If you added (169 + 25), your leg would be longer than the hypotenuse - impossible.",
   },
   {
     n: 2, type: "short",
-    question: "A right triangle has hypotenuse 5 m and one leg 3 m. Find the other leg.",
-    answer: "4 m",
+    question: "A right triangle has hypotenuse 17 m and one leg 8 m. Find the other leg.",
+    answer: "15 m",
     hints: [
-      "Hypotenuse 5, leg 3: the unknown is the other part of the 25-square.",
-      "b^2 = 5^2 - 3^2. Compute both squares first.",
-      "25 - 9 = 16 is b^2. Take its square root.",
+      "Hypotenuse 17, leg 8: the unknown is the other part of the 289-square.",
+      "b^2 = 17^2 - 8^2. Compute both squares first.",
+      "289 - 64 = 225 is b^2. Take its square root.",
     ],
     wrongFeedback:
-      "b^2 = 25 - 9 = 16, and sqrt(16) = 4. Subtracting is the leg move; adding belongs to finding the hypotenuse.",
+      "b^2 = 289 - 64 = 225, and sqrt(225) = 15. Subtracting is the leg move; adding belongs to finding the hypotenuse.",
   },
   {
     n: 3, type: "short",
-    question: "A triangle has sides 7 cm, 10 cm and 12 cm. Is it right-angled? Show the test.",
+    question: "A triangle has sides 7 cm, 10 cm and 12 cm. Is it right-angled?",
     answer: "No: 7^2 + 10^2 = 149, not equal to 144 = 12^2", accept: ["No - 149 ≠ 144", "Not right-angled"],
     hints: [
       "Which side must play the role of c in the test?",
@@ -78,6 +93,12 @@ export const G8U08L2_ITEMS: PracticeItem[] = [
     n: 5, type: "short",
     question: "A 10 m ladder leans against a wall, forming a right triangle with the wall and the ground. The foot of the ladder is 6 m from the wall. How high up the wall does the ladder reach?",
     answer: "8 m",
+    visual: {
+      kind: "triangle",
+      legs: [6, 8],
+      sideLabels: ["6 m", "10 m", "?"],
+      caption: "The ladder is the hypotenuse, the ground is one leg. The wall leg is what is missing.",
+    },
     hints: [
       "Which object is the hypotenuse - the ladder, the wall, or the ground gap?",
       "The ladder (10) is the total square, 100; the ground leg contributes 36. The wall's square is what is left.",
@@ -127,6 +148,12 @@ export const G8U08L2_ITEMS: PracticeItem[] = [
     n: 9, type: "short",
     question: "A tent's support rope runs from the top of a 4 m pole to a stake in the ground. The rope is 5 m long and forms the hypotenuse of a right triangle with the pole and the ground. How far is the stake from the base of the pole?",
     answer: "3 m",
+    visual: {
+      kind: "triangle",
+      legs: [3, 4],
+      sideLabels: ["?", "5 m", "4 m"],
+      caption: "Rope 5 m (hypotenuse), pole 4 m (leg). The ground distance is the missing leg.",
+    },
     hints: [
       "The rope is the longest side - what is its role? The pole is a leg; the ground distance is the other.",
       "distance^2 = 5^2 - 4^2.",
@@ -138,7 +165,7 @@ export const G8U08L2_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "A triangle has sides 4 cm, 5 cm and 8 cm. Prove, using the converse of the Pythagorean theorem, whether or not it is right-angled.",
+      "A triangle has sides 4 cm, 5 cm and 8 cm. Is it right-angled? Use the converse of the Pythagorean theorem.",
     answer: "Not right-angled: 4^2 + 5^2 = 41, not equal to 64 = 8^2", accept: ["4^2 + 5^2 = 16 + 25 = 41; 8^2 = 64; 41 is not equal to 64, so the triangle is NOT right-angled.", "Not right-angled"],
     hints: [
       "A proof here is one comparison. Which side is tested as c?",

@@ -1,5 +1,6 @@
 // Lesson F3 — transcribed from curriculum/content/U04-F3-equivalent-fractions.md
 import type { PracticeItem } from "../u04";
+import type { Teaching } from "./index";
 
 export const F3_GOAL =
   "I can rename a fraction by scaling its numerator and denominator by the same factor, and I can scale a fraction down to lowest terms — without changing its value or its place on the number line.";
@@ -11,9 +12,9 @@ export const F3_VOCAB = [
   { term: "Lowest terms", def: "a fraction whose numerator and denominator share no factor except 1." },
 ];
 
-export const F3_TEACHING = {
+export const F3_TEACHING: Teaching = {
   workedExample:
-    "Rename 2/3 with denominator 6. Step 1: 3 × 2 = 6, so the scaling factor is 2. Step 2: Scale both numbers by 2 — numerator 2 × 2 = 4, denominator 3 × 2 = 6. Step 3: 2/3 = 4/6. Nothing about the value changed — only the name. Model: a bar in thirds with 2 shaded, redrawn in sixths with 4 shaded (the shaded amount is identical), beside a 0–2 number line where 2/3 and 4/6 are the same point. Why it works: the whole is cut into twice as many parts, each part is half as big, so you need twice as many parts to make the same amount.",
+    "Rename 2/3 with denominator 6. Step 1: 3 × 2 = 6, so the scaling factor is 2. Step 2: Scale both numbers by 2 — numerator 2 × 2 = 4, denominator 3 × 2 = 6. Step 3: 2/3 = 4/6. Nothing about the value changed — only the name. Why it works: the whole is cut into twice as many parts, each part is half as big, so you need twice as many parts to make the same amount.",
   selfExplanation: {
     prompt: "Why must the numerator be scaled too?",
     choices: [
@@ -25,6 +26,25 @@ export const F3_TEACHING = {
   },
   paired: "Rename 3/4 with denominator 8. → 3/4 = 6/8",
   faded: "“2/5 renamed with denominator 20: the factor is 20 ÷ 5 = 4, so the numerator is 2 × 4 = ___.” → 8, so 2/5 = 8/20",
+  visuals: {
+    workedExample: {
+      kind: "fraction",
+      bars: [
+        { label: "2/3", parts: 3, shaded: 2 },
+        { label: "4/6", parts: 6, shaded: 4 },
+      ],
+      line: { divisions: 6, points: [{ at: { n: 2, d: 3 }, label: "2/3", sublabel: "= 4/6" }] },
+      caption: "Same shaded length, same point — only the name changed.",
+    },
+    paired: {
+      kind: "fraction",
+      bars: [
+        { label: "3/4", parts: 4, shaded: 3 },
+        { label: "6/8", parts: 8, shaded: 6 },
+      ],
+      caption: "Cut each quarter in 2: 3/4 = 6/8.",
+    },
+  },
 };
 
 export const F3_ITEMS: PracticeItem[] = [
@@ -37,6 +57,8 @@ export const F3_ITEMS: PracticeItem[] = [
       "On the bar, fifths redrawn as tenths: each fifth becomes 2 tenths, so 3 fifths become how many tenths?",
       "Factor 2: 3 × 2 = 6, so 3/5 = 6/10.",
     ],
+    wrongFeedback:
+      "The factor is 2 (5 × 2 = 10), and BOTH numbers scale by it: 3 × 2 = 6. If only the denominator changed (3/10), the value moved — renaming never moves the point on the line.",
   },
   {
     n: 2, type: "short",
@@ -47,6 +69,8 @@ export const F3_ITEMS: PracticeItem[] = [
       "Scale down step by step on the bar: 8/12 = 4/6 = 2/3.",
       "Divide both by 4: 8 ÷ 4 = 2, 12 ÷ 4 = 3, giving 2/3.",
     ],
+    wrongFeedback:
+      "Scale down by the shared factor, 4: 8 ÷ 4 = 2 and 12 ÷ 4 = 3. Stopping at 4/6 is a true rename but not lowest terms — 4 and 6 still share a factor.",
   },
   {
     n: 3, type: "short",
@@ -57,6 +81,8 @@ export const F3_ITEMS: PracticeItem[] = [
       "The line point stays past 1 — only the name changes. Scale the numerator by the same factor.",
       "Factor 5: 5 × 5 = 25, so 5/4 = 25/20.",
     ],
+    wrongFeedback:
+      "4 → 20 is a factor of 5, so the numerator scales by 5 too: 5 × 5 = 25. The renamed fraction must stay past 1 on the line — 5/20 or 9/20 would name a smaller amount.",
   },
   {
     n: 4, type: "mc",
@@ -79,6 +105,8 @@ export const F3_ITEMS: PracticeItem[] = [
       "Each eighth is cut into 4 parts on the bar, so each part counted becomes 4 parts.",
       "Factor 4: 7 × 4 = 28.",
     ],
+    wrongFeedback:
+      "8 → 32 is a factor of 4, so scale the numerator by 4: 7 × 4 = 28. Adding the factor instead (7 + 4 = 11) changes the value — a rename must keep the same point.",
   },
   {
     n: 6, type: "short",
@@ -89,6 +117,8 @@ export const F3_ITEMS: PracticeItem[] = [
       "12/18. Group the counters into groups of 6: 2 of the 3 groups are red.",
       "Scale down by 6: 12/18 = 2/3.",
     ],
+    wrongFeedback:
+      "Start with 12 out of 18: 12/18. Scale down by 6 to get 2/3. Check what each number counts: red counters on top, all the counters in the set below.",
   },
   {
     n: 7, type: "short",
@@ -99,6 +129,8 @@ export const F3_ITEMS: PracticeItem[] = [
       "On the line, 6/8 and the answer sit at the same point: three quarters.",
       "Scale down by 2: 6/8 = 3/4.",
     ],
+    wrongFeedback:
+      "6 and 8 share the factor 2: divide both by 2 to get 3/4. The amount in the jug cannot change when it is renamed — subtracting 1 from both numbers (5/7) names a different amount.",
   },
   {
     n: 8, type: "short",
@@ -109,6 +141,14 @@ export const F3_ITEMS: PracticeItem[] = [
       "Tenths redrawn as fifths on the line: every 2 tenth-steps make 1 fifth-step.",
       "Scale down by 2: 4/10 = 2/5.",
     ],
+    wrongFeedback:
+      "4 and 10 share the factor 2: 4/10 scales down to 2/5 — the same point on the line. A simpler name uses fewer, bigger parts; it never moves the point.",
+    visual: {
+      kind: "fraction",
+      bars: [],
+      line: { divisions: 10, points: [{ at: { n: 4, d: 10 }, label: "4/10", sublabel: "= 2/5" }] },
+      caption: "4/10 and 2/5 are the same point.",
+    },
   },
   {
     n: 9, type: "short", gate: true, gateLabel: "Gate — error analysis",
@@ -133,5 +173,16 @@ export const F3_ITEMS: PracticeItem[] = [
       "On the line, the answer sits halfway between 1 and 2. Scale down by 6.",
       "18 ÷ 6 = 3, 12 ÷ 6 = 2, so 18/12 = 3/2 = 1 1/2.",
     ],
+    wrongFeedback:
+      "The biggest shared factor is 6: 18/12 = 3/2, which is 1 1/2. Stopping at 9/6 or 6/4 is a true rename, but not lowest terms — both numbers still share a factor.",
+    visual: {
+      kind: "fraction",
+      bars: [
+        { label: "1 whole", parts: 12, shaded: 12 },
+        { label: "18/12", parts: 12, shaded: 6 },
+      ],
+      line: { divisions: 12, points: [{ at: { n: 18, d: 12 }, label: "18/12", sublabel: "1 1/2" }] },
+      caption: "18/12 in lowest terms is 3/2 — one and a half wholes.",
+    },
   },
 ];

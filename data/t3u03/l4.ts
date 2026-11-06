@@ -1,5 +1,6 @@
 // Lesson T3U03 L4 - transcribed from curriculum/content/T3U03-linear-measurement.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const T3U03L4_GOAL =
   "I can add, subtract, multiply and divide decimal and fractional measurements accurately, build a real situation where a fractional measurement is divided by a fraction (3.7), judge whether a measurement answer is reasonable (3.9), and isolate an unknown in the perimeter/circumference formulas (A1).";
@@ -18,12 +19,51 @@ export const T3U03L4_TEACHING = {
     choices: [
       "Fractions can only be added when their parts are the same size - eighths to eighths",
       "Bigger numerators make the sum bigger",
+      "Because eighths are bigger than quarters, so the answer must be in eighths",
     ],
     answer: "Fractions can only be added when their parts are the same size - eighths to eighths",
   },
   paired: "4 1/2 in + 1 3/8 in -> 5 7/8 in (4 4/8 + 1 3/8 = 5 7/8)",
   faded:
     "\"Trim: 5 1/4 in - 2 5/8 in. Rename: 5 2/8 - 2 5/8. The top fraction is smaller - regroup 1 whole: 4 10/8 - 2 5/8 = ___ in.\" -> 2 5/8 in",
+  visuals: {
+    workedExample: {
+      kind: "fraction",
+      bars: [
+        {
+          label: "5/8 in",
+          parts: 8,
+          shaded: 5,
+          tone: "a"
+        },
+        {
+          label: "3/4 in",
+          parts: 4,
+          shaded: 3,
+          tone: "b"
+        }
+      ],
+      caption: "The two boards' fraction parts, each bar one inch: the first board adds 5 of 8 equal parts (tone a); the second adds 3 of 4 equal parts (tone b). Quarters become eighths — 3/4 is 6/8 — so the parts can be added: the total length is 6 3/8 in."
+    } satisfies VisualSpec,
+    paired: {
+      kind: "fraction",
+      bars: [
+        {
+          label: "1/2 in",
+          parts: 2,
+          shaded: 1,
+          tone: "a"
+        },
+        {
+          label: "3/8 in",
+          parts: 8,
+          shaded: 3,
+          tone: "b"
+        }
+      ],
+      caption: "The paired sum's fraction parts, each bar one inch: 1/2 (tone a) and 3/8 (tone b). In eighths the first is 4/8, and the total is 5 7/8 in."
+    } satisfies VisualSpec,
+  },
 };
 
 export const T3U03L4_ITEMS: PracticeItem[] = [
@@ -38,6 +78,24 @@ export const T3U03L4_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "You added numerators and denominators separately - fractions never add that way. Rename 1/4 as 2/8 first, then add eighths to eighths.",
+    visual: {
+      kind: "fraction",
+      bars: [
+        {
+          label: "7/8 in",
+          parts: 8,
+          shaded: 7,
+          tone: "a"
+        },
+        {
+          label: "1/4 in",
+          parts: 4,
+          shaded: 1,
+          tone: "b"
+        }
+      ],
+      caption: "The two measurements' fraction parts, each bar one inch: 7/8 (tone a) and 1/4 (tone b); the whole inches are 2 and 3. The sum is not drawn — first rename the quarter part into eighths so both parts are the same size."
+    },
   },
   {
     n: 2, type: "short",
@@ -50,6 +108,24 @@ export const T3U03L4_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "4/8 is smaller than 7/8 - you must regroup one whole from the 6 as 8/8 before subtracting. Never subtract a bigger fraction from a smaller one by swapping them.",
+    visual: {
+      kind: "fraction",
+      bars: [
+        {
+          label: "1/2 in",
+          parts: 2,
+          shaded: 1,
+          tone: "a"
+        },
+        {
+          label: "7/8 in",
+          parts: 8,
+          shaded: 7,
+          tone: "b"
+        }
+      ],
+      caption: "The two measurements' fraction parts, each bar one inch: the amount taken from has 1/2 (tone a); the amount removed has 7/8 (tone b); the whole inches are 6 and 2. The difference is not drawn — in eighths, the first part is smaller than the second, so a whole must be regrouped."
+    },
   },
   {
     n: 3, type: "short",
@@ -62,6 +138,24 @@ export const T3U03L4_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Add the cuts first in eighths/quarters: 3 3/4 + 2 1/2 = 6 1/4, then subtract from 10. Removing the cuts one at a time without regrouping the 10 is where the extra half-foot crept in.",
+    visual: {
+      kind: "fraction",
+      bars: [
+        {
+          label: "3/4 ft",
+          parts: 4,
+          shaded: 3,
+          tone: "a"
+        },
+        {
+          label: "1/2 ft",
+          parts: 2,
+          shaded: 1,
+          tone: "b"
+        }
+      ],
+      caption: "The two cuts' fraction parts, each bar one foot: the first cut adds 3/4 ft (tone a) beyond its 3 whole feet; the second adds 1/2 ft (tone b) beyond its 2 whole feet. The board is 10 ft — how much is left is not drawn."
+    },
   },
   {
     n: 4, type: "mc",
@@ -98,6 +192,24 @@ export const T3U03L4_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "You MULTIPLIED (4 1/2 x 3/4). Filling a gap with equal pieces asks 'how many pieces fit' - that is division. Dividing by 3/4 asks how many three-quarter groups live in 4 1/2.",
+    visual: {
+      kind: "fraction",
+      bars: [
+        {
+          label: "1/2 in",
+          parts: 2,
+          shaded: 1,
+          tone: "a"
+        },
+        {
+          label: "3/4 in",
+          parts: 4,
+          shaded: 3,
+          tone: "b"
+        }
+      ],
+      caption: "Each bar is one inch. The gap is 4 1/2 inches — its fraction part, 1/2, is tone a. One shim is 3/4 inch thick — tone b. How many shim thicknesses fit into the gap is not drawn; filling a length with equal pieces is a grouping question."
+    },
   },
   {
     n: 7, type: "short",
@@ -110,24 +222,84 @@ export const T3U03L4_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Check: 6 x 7/8 means six copies of 7/8: 7 + 7 + 7 + 7 + 7 + 7 = 42 eighths = 5 1/4. (Adding 6 to 7/8 is not multiplying by 6.)",
+    visual: {
+      kind: "fraction",
+      bars: [
+        {
+          label: "7/8 in",
+          parts: 8,
+          shaded: 7,
+          tone: "a"
+        },
+        {
+          label: "7/8",
+          parts: 8,
+          shaded: 7,
+          tone: "a"
+        },
+        {
+          label: "7/8",
+          parts: 8,
+          shaded: 7,
+          tone: "a"
+        },
+        {
+          label: "7/8",
+          parts: 8,
+          shaded: 7,
+          tone: "a"
+        },
+        {
+          label: "7/8",
+          parts: 8,
+          shaded: 7,
+          tone: "a"
+        },
+        {
+          label: "7/8",
+          parts: 8,
+          shaded: 7,
+          tone: "a"
+        }
+      ],
+      caption: "The six trim pieces, drawn separately, each bar one inch: every piece is 7/8 of an inch. Their combined length is not drawn — six copies of the same length is repeated addition."
+    },
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Riley adds 4 3/4 in + 3 5/8 in and writes 7 8/12 in. Find the error(s) and write the correct sum.",
-    answer: "Riley added numerators together and denominators together to get 8/12 instead of renaming to a common denominator. Correct: 4 6/8 + 3 5/8 = 7 11/8 = 8 3/8 in.",
-    accept: ["8 3/8 in", "8 3/8"],
+    answer: "8 3/8 in",
+    accept: ["8 3/8 in", "8 3/8", "Riley added numerators together and denominators together to get 8/12 instead of renaming to a common denominator. Correct: 4 6/8 + 3 5/8 = 7 11/8 = 8 3/8 in."],
     hints: [
       "Riley's fraction is 8/12. Where could an 8 on top and a 12 on the bottom come from, given 3/4 and 5/8?",
       "He added straight across: tops with tops, bottoms with bottoms. Legal addition renames first - to eighths.",
       "Set the correction up: 4 6/8 + 3 5/8 = 7 ?/8, then rename the improper fraction part.",
     ],
     wrongFeedback:
-      "The correction matters less than the diagnosis: adding across the fraction bar is the single most common fraction error in the trades. Name it, then fix it.",
+      "Never add across the fraction bar. Rename to a common denominator first: 4 3/4 = 4 6/8, then 4 6/8 + 3 5/8 = 7 11/8 = 8 3/8 in.",
+    visual: {
+      kind: "fraction",
+      bars: [
+        {
+          label: "3/4 in",
+          parts: 4,
+          shaded: 3,
+          tone: "a"
+        },
+        {
+          label: "5/8 in",
+          parts: 8,
+          shaded: 5,
+          tone: "b"
+        }
+      ],
+      caption: "The two measurements' fraction parts, each bar one inch: 3/4 (tone a) and 5/8 (tone b); the whole inches are 4 and 3. Riley's answer, 8/12, is not drawn — no bar here has 12 parts. Rename to a common part size before adding."
+    },
   },
   {
     n: 9, type: "short",
-    question: "(A1) A rectangular garden frame has perimeter 150 cm and length 45 cm. Find its width. Show the isolation steps and verify by substitution.",
+    question: "(A1) A rectangular garden frame has perimeter 150 cm and length 45 cm. Find its width.",
     answer: "30 cm", accept: ["30 cm - 150 = 2(45 + w) so 45 + w = 75, then w = 30; verify: 2(45 + 30) = 150", "30"],
     hints: [
       "Write P = 2(l + w) with P and l filled in and w unknown. What wraps the bracket?",
@@ -136,11 +308,25 @@ export const T3U03L4_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "The x 2 wraps the WHOLE bracket (45 + w): undo it first - 150 / 2 = 75 - and only then remove the 45.",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "rectangle",
+          w: 2,
+          h: 1,
+          sideLabels: ["45 cm", "?", "45 cm", "?"],
+          label: "the garden frame",
+          areaLabel: "perimeter 150 cm"
+        }
+      ],
+      caption: "The garden frame: perimeter 150 cm, length 45 cm labelled on both long sides. The width — both short sides, marked ? — is yours to isolate, then verify by substitution. (The drawing is schematic; the labels carry the numbers.)"
+    },
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "(A1) The circumference of a pulley is 157 cm. Find its radius. Show the isolation steps and verify by substitution.",
+      "(A1) The circumference of a pulley is 157 cm. Find its radius.",
     answer: "25 cm", accept: ["25 cm - C = 2πr, 157 = 6.28 x r, so r = 157 / 6.28 = 25; verify: 2 x 3.14 x 25 = 157", "25"],
     hints: [
       "In C = 2πr, what single number multiplies r once π is 3.14?",
@@ -149,5 +335,10 @@ export const T3U03L4_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "That is the DIAMETER (157 / 3.14). The formula given is 2πr - the coefficient of r is 6.28, not 3.14. Divide by the whole coefficient that multiplies r.",
+    visual: {
+      kind: "circle",
+      circumferenceLabel: "C = 157 cm",
+      caption: "The pulley, with its circumference labelled: C = 157 cm. The radius is not drawn — in C = 2πr the whole coefficient of r is 2 × 3.14, and isolating r means dividing by all of it."
+    },
   },
 ];

@@ -1,5 +1,6 @@
 // Lesson G5U13 L1 - transcribed from curriculum/content/G5U13-frequency-mode.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G5U13L1_GOAL =
   "I can turn a pile of survey answers into a frequency table using tally marks - and I can prove my table is complete by adding the frequencies.";
@@ -19,12 +20,41 @@ export const G5U13L1_TEACHING = {
     choices: [
       "To check the total matches the number of answers, so no answer was missed or counted twice",
       "To decide which category is the nicest",
+      "To find which category has the most answers",
     ],
     answer: "To check the total matches the number of answers, so no answer was missed or counted twice",
   },
   paired: "Sixteen students chose a favourite season: Spring, Summer, Summer, Fall, Winter, Summer, Spring, Fall, Summer, Winter, Summer, Fall, Spring, Summer, Fall, Winter. Build the frequency table and check the total. -> Spring 3, Summer 6, Fall 4, Winter 3; total 3 + 6 + 4 + 3 = 16",
   faded:
     "\"A drink survey has this table so far: Juice 4, Milk 3, Water 6, Smoothie ___. Sixteen students answered. The frequencies must add to ___. 4 + 3 + 6 = ___, so the frequency of Smoothie is 16 - ___ = ___.\" -> 16; 13; 13; 3",
+  visuals: {
+    workedExample: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 10],
+      axisLabels: { y: "students" },
+      bars: [
+        { label: "Dog", value: 8, tone: "a" },
+        { label: "Cat", value: 6 },
+        { label: "Fish", value: 3 },
+        { label: "Bird", value: 3 },
+      ],
+      caption:
+        "The finished frequency table as bars: Dog 8, Cat 6, Fish 3, Bird 3. The check is the total — 8 + 6 + 3 + 3 = 20, the number of answers tallied.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 8],
+      axisLabels: { y: "students" },
+      bars: [
+        { label: "Spring", value: 3 },
+        { label: "Summer", value: 6, tone: "a" },
+        { label: "Fall", value: 4 },
+        { label: "Winter", value: 3 },
+      ],
+      caption:
+        "The seasons table as bars: Spring 3, Summer 6, Fall 4, Winter 3 — and the check holds: 3 + 6 + 4 + 3 = 16 students.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G5U13L1_ITEMS: PracticeItem[] = [
@@ -44,6 +74,18 @@ export const G5U13L1_ITEMS: PracticeItem[] = [
     n: 2, type: "short",
     question: "A frequency table shows favourite colours: Red 5, Blue 8, Green 3, Purple 4. How many students did not choose Blue?",
     answer: "12",
+    visual: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 10],
+      axisLabels: { y: "students" },
+      bars: [
+        { label: "Red", value: 5 },
+        { label: "Blue", value: 8, tone: "a" },
+        { label: "Green", value: 3 },
+        { label: "Purple", value: 4 },
+      ],
+      caption: "The colours table as bars. Blue's bar — the singled-out one — is the category to EXCLUDE: everyone else is Red, Green and Purple added together.",
+    },
     hints: [
       "Which categories count as \"not Blue\"?",
       "A table check: the frequencies of Red, Green and Purple are the ones you need - point at each row.",
@@ -56,6 +98,18 @@ export const G5U13L1_ITEMS: PracticeItem[] = [
     n: 3, type: "mc",
     question: "A table shows fruit choices: Apples 6, Bananas 6, Oranges 4, Grapes 4. Which statement is TRUE?",
     choices: ["Apples are the most frequent fruit", "Apples and Bananas have the same, highest frequency", "Oranges have a frequency of 6", "16 students answered in all"], answer: "Apples and Bananas have the same, highest frequency",
+    visual: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 8],
+      axisLabels: { y: "students" },
+      bars: [
+        { label: "Apples", value: 6, tone: "a" },
+        { label: "Bananas", value: 6, tone: "a" },
+        { label: "Oranges", value: 4 },
+        { label: "Grapes", value: 4 },
+      ],
+      caption: "Two bars reach the same top height, 6, and no bar reaches higher. Test each statement against all four heights — and against their total.",
+    },
     hints: [
       "What would make a statement about this table true or false?",
       "Compare the four frequencies in pairs: which two are equal, and are they the biggest? Then add all four.",
@@ -80,6 +134,18 @@ export const G5U13L1_ITEMS: PracticeItem[] = [
     n: 5, type: "short",
     question: "Mrs. Chen tallies the books on the returns cart: Picture books 13, Chapter books 9, Comics 7, Magazines 4. (a) How many books are on the cart in all? (b) How many more picture books than magazines are there?",
     answer: "(a) 33 (b) 9", accept: ["33; 9"],
+    visual: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 14],
+      axisLabels: { y: "books" },
+      bars: [
+        { label: "Picture books", value: 13 },
+        { label: "Chapter books", value: 9 },
+        { label: "Comics", value: 7 },
+        { label: "Magazines", value: 4 },
+      ],
+      caption: "The returns cart as bars. Part (a) adds all four heights; part (b) compares just two bars — Picture books against Magazines.",
+    },
     hints: [
       "Part (a) asks for a total; part (b) asks \"how many more\" - which operation does each need?",
       "For (a), add all four frequencies. For (b), put Picture books and Magazines side by side.",
@@ -92,6 +158,18 @@ export const G5U13L1_ITEMS: PracticeItem[] = [
     n: 6, type: "short",
     question: "Cafeteria sales on Monday: Sandwiches 14, Soup 9, Salad 6, Pasta 11. (a) How many more sandwiches than salads were sold? (b) Which category has the second-highest frequency?",
     answer: "(a) 8 (b) Pasta",
+    visual: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 16], yStep: 2,
+      axisLabels: { y: "sold" },
+      bars: [
+        { label: "Sandwiches", value: 14 },
+        { label: "Soup", value: 9 },
+        { label: "Salad", value: 6 },
+        { label: "Pasta", value: 11 },
+      ],
+      caption: "Monday's sales as bars. For part (b), order the four heights from greatest to least before naming anything — the second-tallest bar owns the second-highest frequency.",
+    },
     hints: [
       "For (b), what must you do before you can say \"second-highest\"?",
       "Write the four frequencies in order from greatest to least, keeping each category name attached.",
@@ -104,6 +182,17 @@ export const G5U13L1_ITEMS: PracticeItem[] = [
     n: 7, type: "mc",
     question: "A table shows Red 4, Yellow 7, Pink 5 - but 18 students were surveyed. What is true?",
     choices: ["The table is complete", "A category with frequency 2 is missing", "The total shown is 18", "Yellow's frequency should be 18"], answer: "A category with frequency 2 is missing",
+    visual: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 8],
+      axisLabels: { y: "students" },
+      bars: [
+        { label: "Red", value: 4 },
+        { label: "Yellow", value: 7 },
+        { label: "Pink", value: 5 },
+      ],
+      caption: "The three bars shown add to 4 + 7 + 5 = 16 students — but 18 students were surveyed. The gap between the bars' total and 18 is what is missing.",
+    },
     hints: [
       "How can you test whether a frequency table is complete?",
       "Add the three frequencies shown and compare with the number of students surveyed.",
@@ -117,6 +206,17 @@ export const G5U13L1_ITEMS: PracticeItem[] = [
     question:
       "Devon made a frequency table for 15 survey answers: Pencils 5, Pens 6, Markers 3. He says, \"My table is finished.\" Find his mistake and explain how you know.",
     answer: "The frequencies add to 14, not 15 - one answer was never counted, so the table is not finished", accept: ["14, not 15 - one answer was missed", "The table is not finished - the frequencies add to 14, not 15"],
+    visual: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 8],
+      axisLabels: { y: "answers" },
+      bars: [
+        { label: "Pencils", value: 5 },
+        { label: "Pens", value: 6 },
+        { label: "Markers", value: 3 },
+      ],
+      caption: "Devon's table as bars: 5, 6 and 3. Run the lesson's check — add the three heights and hold the sum beside the 15 answers he was given.",
+    },
     hints: [
       "What check from this lesson can you run on Devon's table?",
       "Add his three frequencies and hold the sum beside the number of answers he was given.",

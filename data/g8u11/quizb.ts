@@ -20,7 +20,7 @@ export const G8U11_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 3, type: "short",
     question: "One student's histogram, drawn with intervals of width 20, shows a uniform shape. Their partner's histogram of the SAME data, drawn with intervals of width 5, shows two peaks. Explain how both can be honest pictures of one data set.",
-    answer: "The width-20 intervals merge the two clusters (and the valley between them) into single flat-looking bars; the width-5 intervals keep the clusters separate, so both peaks show", accept: ["The width-20 intervals merge the two clusters (and the valley between them) into single flat-looking bars; the width-5 intervals keep the clusters separate, so both peaks show. Grouping changed, data didn't."],
+    answer: "The width-20 intervals merge the two clusters (and the valley between them) into single flat-looking bars; the width-5 intervals keep the clusters separate, so both peaks show", accept: ["The width-20 intervals merge the two clusters (and the valley between them) into single flat-looking bars; the width-5 intervals keep the clusters separate, so both peaks show. Grouping changed, data didn't.", "Wide intervals merge the two clusters"],
     hints: ["", "", ""],
   },
   {
@@ -49,14 +49,14 @@ export const G8U11_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
-    question: "Ravi converts 80% into a central angle like this: \"80% of 100 is 80, so the angle is 80°.\" Find Ravi's mistake and give the correct angle.",
-    answer: "288°", accept: ["Ravi took the percent of 100. A central angle is a percent OF 360° - the full circle. Correct: 80% x 360° = 288°."],
+    question: "A histogram's bars are tall at the LOW end and shrink toward the HIGH end, with one thin bar far out at the high end. Jonah says: \"It's skewed left, because the tall bars are on the left.\" Find Jonah's mistake and name the shape correctly.",
+    answer: "Skewed right", accept: ["Jonah named the skew for the PILE (where the tall bars are). Skew is named for the TAIL: the tail trails to the high values, so the distribution is skewed RIGHT.", "Skewed RIGHT"],
     hints: ["", "", ""],
   },
   {
     n: 9, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "A school has 240 students. A circle graph of how they get to school shows: Walk 50%, Bus 25%, Car 15%, Bike 10%. Find each category's central angle and the number of students in each category.",
-    answer: "Angles: Walk 180°, Bus 90°, Car 54°, Bike 36°. Counts: Walk 120, Bus 60, Car 36, Bike 24", accept: ["Angles: Walk 180°, Bus 90°, Car 54°, Bike 36° (sum 360°). Counts: Walk 120, Bus 60, Car 36, Bike 24 (sum 240)."],
+    answer: "Angles: Walk 180°, Bus 90°, Car 54°, Bike 36°. Counts: Walk 120, Bus 60, Car 36, Bike 24", accept: ["Angles: Walk 180°, Bus 90°, Car 54°, Bike 36° (sum 360°). Counts: Walk 120, Bus 60, Car 36, Bike 24 (sum 240).", "180°, 90°, 54°, 36°; 120, 60, 36, 24"],
     hints: ["", "", ""],
   },
   {

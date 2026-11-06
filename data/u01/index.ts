@@ -1,5 +1,6 @@
 // Unit U01 Integers & Number Operations — registry for lessons L1-L9 + Quizzes A/B
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 import { U01L1_GOAL, U01L1_VOCAB, U01L1_TEACHING, U01L1_ITEMS } from "./l1";
 import { U01L2_GOAL, U01L2_VOCAB, U01L2_TEACHING, U01L2_ITEMS } from "./l2";
 import { U01L3_GOAL, U01L3_VOCAB, U01L3_TEACHING, U01L3_ITEMS } from "./l3";
@@ -40,6 +41,11 @@ export interface U01LessonData {
     selfExplanation: { prompt: string; choices: string[]; answer: string };
     paired: string;
     faded: string;
+    visuals?: {
+      workedExample?: VisualSpec;
+      paired?: VisualSpec;
+      faded?: VisualSpec;
+    };
   };
   items: PracticeItem[];
 }

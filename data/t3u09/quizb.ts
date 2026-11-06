@@ -25,14 +25,14 @@ export const T3U09_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 4, type: "short",
-    question: "A price falls from $50 to $40. What is the percent decrease?",
+    question: "A price falls from $75 to $60. What is the percent decrease?",
     answer: "20%", accept: ["20 percent", "20% decrease"],
     hints: ["", "", ""],
   },
   {
     n: 5, type: "short",
     question: "You need 200 g of sliced turkey for sandwiches. Pack A holds 500 g and costs $6.00; Pack B holds exactly 200 g and costs $2.90. Your fridge is small and the extra turkey from Pack A would spoil before you could use it. Which pack is the smarter buy, and why?",
-    answer: "Pack B", accept: ["Pack B. Pack A has the lower unit price ($6.00 / 5 = $1.20 per 100 g vs $2.90 / 2 = $1.45 per 100 g), but the unused 300 g spoils, so the turkey you actually eat costs $6.00 from Pack A versus $2.90 from Pack B.", "Pack B - the turkey you actually eat costs $2.90, versus $6.00 from Pack A with 300 g spoiled"],
+    answer: "Pack B - the turkey you actually eat costs $2.90, versus $6.00 from Pack A with 300 g spoiled", accept: ["Pack B. Pack A has the lower unit price ($6.00 / 5 = $1.20 per 100 g vs $2.90 / 2 = $1.45 per 100 g), but the unused 300 g spoils, so the turkey you actually eat costs $6.00 from Pack A versus $2.90 from Pack B.", "Pack B - the turkey you actually eat costs $2.90, versus $6.00 from Pack A with 300 g spoiled"],
     hints: ["", "", ""],
   },
   {

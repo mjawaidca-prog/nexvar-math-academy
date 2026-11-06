@@ -43,8 +43,8 @@ export const G5U11_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 7, type: "short",
-    question: "A vegetable garden is 9 m long and 4 m wide. Seed is spread over the whole garden. How many square metres does the seed cover?",
-    answer: "36 m2", accept: ["36 m²", "36"],
+    question: "A vegetable garden is 11 m long and 6 m wide. Seed is spread over the whole garden. How many square metres does the seed cover?",
+    answer: "66 m2", accept: ["66 m²", "66"],
     hints: ["", "", ""],
   },
   {

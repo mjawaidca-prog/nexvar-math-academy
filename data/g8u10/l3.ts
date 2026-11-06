@@ -1,5 +1,6 @@
 // Lesson G8U10 L3 - transcribed from curriculum/content/G8U10-linear-functions.md
 import type { PracticeItem } from "../u04";
+import type { G8U10LessonData } from "./index";
 
 export const G8U10L3_GOAL =
   "I can write a linear function in slope-intercept form y = mx + b, read the slope and the y-intercept straight from the equation, find the x-intercept, and state both intercepts as ordered pairs. I can also write y = b for a horizontal line and x = a for a vertical line.";
@@ -11,7 +12,7 @@ export const G8U10L3_VOCAB = [
   { term: "Constant (b)", def: "the starting value of the function: the output when the input is 0." },
 ];
 
-export const G8U10L3_TEACHING = {
+export const G8U10L3_TEACHING: G8U10LessonData["teaching"] = {
   workedExample:
     "A graph is described: the line crosses the y-axis at (0, -2) and passes through (3, 4). Step 1: The y-intercept is b = -2, so the equation will end in \"- 2\". Step 2: Slope from the two points: rise = 4 - (-2) = 6, run = 3 - 0 = 3, m = 6/3 = 2. Step 3: The equation is y = 2x - 2. Step 4: Find the x-intercept by setting y = 0: 0 = 2x - 2, so 2x = 2 and x = 1. The x-intercept, as an ordered pair, is (1, 0). Say it plainly: m tells you how the line climbs; b tells you where it starts on the y-axis. Two facts, and the whole line is fixed.",
   selfExplanation: {
@@ -19,12 +20,35 @@ export const G8U10L3_TEACHING = {
     choices: [
       "It is the value of y when x = 0: 2(0) - 2 = -2",
       "It is the last number written in the equation",
+      "Because -2 is where the line crosses the x-axis",
     ],
     answer: "It is the value of y when x = 0: 2(0) - 2 = -2",
   },
   paired: "A line crosses the y-axis at (0, 1) and passes through (2, 5). Write its equation. -> Slope (5 - 1)/(2 - 0) = 2, b = 1: y = 2x + 1.",
   faded:
     "\"The line y = 3x + b passes through (1, 7). Substituting gives 7 = 3(1) + b, so b = ___\" -> 4",
+  visuals: {
+    workedExample: {
+      kind: "graph",
+      xRange: [-1, 4],
+      yRange: [-3, 5],
+      xStep: 1,
+      yStep: 1,
+      lines: [{ p1: [0, -2], p2: [3, 4], tone: "a", label: "y = 2x − 2" }],
+      points: [{ at: [0, -2], label: "(0, −2)" }, { at: [3, 4], label: "(3, 4)" }, { at: [1, 0], label: "(1, 0)", tone: "result" }],
+      caption: "The line fixed by two facts: it crosses the y-axis at (0, −2) — that is b — and passes through (3, 4), so the slope is (4 − (−2)) / 3 = 2. The equation is y = 2x − 2. Setting y = 0 gives x = 1: the x-intercept (1, 0), marked in green.",
+    },
+    paired: {
+      kind: "graph",
+      xRange: [-1, 3],
+      yRange: [-1, 6],
+      xStep: 1,
+      yStep: 1,
+      lines: [{ p1: [0, 1], p2: [2, 5], tone: "a", label: "y = 2x + 1" }],
+      points: [{ at: [0, 1], label: "(0, 1)" }, { at: [2, 5], label: "(2, 5)" }],
+      caption: "The y-axis crossing hands you b for free: b = 1. Slope from the two points: (5 − 1) / (2 − 0) = 2. Assembled: y = 2x + 1.",
+    },
+  },
 };
 
 export const G8U10L3_ITEMS: PracticeItem[] = [
@@ -39,6 +63,16 @@ export const G8U10L3_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "m is the coefficient of x; b is the constant - and the y-intercept is a POINT: it needs its x-coordinate, which is always 0 on the y-axis.",
+    visual: {
+      kind: "graph",
+      xRange: [-1, 3],
+      yRange: [-4, 6],
+      xStep: 1,
+      yStep: 1,
+      lines: [{ p1: [0, -3], p2: [2, 5], tone: "a", label: "y = 4x − 3" }],
+      points: [{ at: [0, -3] }],
+      caption: "The line y = 4x − 3. In y = mx + b, one position holds the slope and the constant is where the line crosses the y-axis — the marked point. State the slope, and state the intercept AS A POINT: its first coordinate is always 0.",
+    },
   },
   {
     n: 2, type: "short",
@@ -75,6 +109,16 @@ export const G8U10L3_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "An x-intercept sits ON the x-axis, so its y-coordinate is 0. Set y = 0 in the equation and solve for x.",
+    visual: {
+      kind: "graph",
+      xRange: [-1, 5],
+      yRange: [-7, 3],
+      xStep: 1,
+      yStep: 1,
+      lines: [{ p1: [0, -6], p2: [4, 2], tone: "a", label: "y = 2x − 6" }],
+      points: [{ at: [0, -6] }],
+      caption: "The line y = 2x − 6. The marked point is where it crosses the y-axis. The x-intercept — where it crosses the x-axis — is NOT marked: on the x-axis y is always 0, so set y = 0, solve, and write the point with 0 as its second coordinate.",
+    },
   },
   {
     n: 5, type: "short",
@@ -111,6 +155,15 @@ export const G8U10L3_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "b comes from the y-axis crossing. The slope comes from the two points: rise 7 - (-1) over run 4 - 0.",
+    visual: {
+      kind: "graph",
+      xRange: [-1, 5],
+      yRange: [-2, 8],
+      xStep: 1,
+      yStep: 1,
+      points: [{ at: [0, -1], label: "(0, −1)" }, { at: [4, 7], label: "(4, 7)" }],
+      caption: "The two given facts, plotted: the y-axis crossing (0, −1) and the point (4, 7). No line is drawn — building it is your work. One number is free (the crossing IS b); the slope is rise 7 − (−1) over run 4.",
+    },
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
@@ -124,6 +177,15 @@ export const G8U10L3_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Check Tom's equation at the given points: at x = 0 it gives 3, not 4 - so one of his two numbers is in the wrong job. Which one?",
+    visual: {
+      kind: "graph",
+      xRange: [-1, 3],
+      yRange: [0, 11],
+      xStep: 1,
+      yStep: 1,
+      points: [{ at: [0, 4], label: "(0, 4)" }, { at: [2, 10], label: "(2, 10)" }],
+      caption: "The two points Tom's line must pass through. Test his equation against them: at x = 0 it gives 3, but the line must pass through (0, 4) — so one of his two numbers is in the wrong job. Compute the slope from these points and take b from the point where x = 0.",
+    },
   },
   {
     n: 9, type: "short",
@@ -136,11 +198,21 @@ export const G8U10L3_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "A horizontal line keeps y constant - its equation names the y-value. A vertical line keeps x constant - its equation names the x-value.",
+    visual: {
+      kind: "graph",
+      xRange: [0, 4],
+      yRange: [-7, 0],
+      xStep: 1,
+      yStep: 1,
+      lines: [{ p1: [0, -5], p2: [4, -5], tone: "a" }, { p1: [2, -7], p2: [2, 0], tone: "b" }],
+      points: [{ at: [2, -5], label: "(2, −5)" }],
+      caption: "Both lines through (2, −5): the flat one (tone a) keeps its y-coordinate at −5 everywhere; the upright one (tone b) keeps its x-coordinate at 2. Each equation is just 'coordinate = its constant value' — write both in that form.",
+    },
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "A candle is 18 cm tall and burns down steadily by 2 cm per hour. (a) Write the equation for height h after t hours. (b) State both intercepts as ordered pairs.",
-    answer: "(a) h = -2t + 18 (b) (0, 18) and (9, 0)", accept: ["h = -2t + 18; (0, 18), (9, 0)", "(a) h=-2t+18 (b) (0,18) and (9,0)"],
+    answer: "h = -2t + 18; (0, 18), (9, 0)", accept: ["(a) h = -2t + 18 (b) (0, 18) and (9, 0)", "(a) h=-2t+18 (b) (0,18) and (9,0)"],
     hints: [
       "(a) Starting value and rate, with a sign for the rate. (b) One intercept is the start; the other is where the height reaches 0.",
       "(a) b = 18 and the height drops, so m is negative 2. (b) Set h = 0 and solve -2t + 18 = 0.",

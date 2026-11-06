@@ -18,7 +18,8 @@ export const T3U11L1_TEACHING = {
     prompt: "Solving the 2-disc version first is the strategy called 'simplify the problem' because...",
     choices: [
       "The smaller version has the same rules and structure, so its solution becomes the moving parts of the bigger solution",
-      "Smaller puzzles are worth fewer marks",
+      "Because the 2-disc version uses different moving rules from the 3-disc version",
+      "Because the bigger puzzle's rules change once the small one is solved",
     ],
     answer: "The smaller version has the same rules and structure, so its solution becomes the moving parts of the bigger solution",
   },
@@ -30,34 +31,35 @@ export const T3U11L1_TEACHING = {
 export const T3U11L1_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "mc",
-    question: "The minimum number of moves to solve Towers of Hanoi with 2 discs is:",
-    choices: ["2", "3", "4", "7"], answer: "3",
-    hints: [
-      "Replay the worked example: Small moves off, Large moves, Small lands on top. How many moves was that?",
-      "The small disc must move twice (off, then on) and the large disc once, with no wasted moves.",
-      "Count the moves in the minimal sequence: small, large, small.",
-    ],
+    question: "In the minimum 2-disc Towers of Hanoi solution, how many times does the Small disc move?",
+    choices: ["1", "2", "3", "4"], answer: "2",
+    hints: ["Replay the 2-disc solution: Small moves off, Large moves, Small lands on top.", "Count only the moves made by the Small disc, not the total.", "Small moves first and last - that is 2 of the 3 moves."],
+    wrongFeedback:
+      "Replay the 2-disc solution: Small moves off Large, Large moves to Target, Small lands on top. Small moves twice - moves 1 and 3 of the 3.",
   },
   {
     n: 2, type: "short",
-    question: "Minimum moves for 1, 2 and 3 discs are 1, 3 and 7. Following the pattern, what is the minimum for 4 discs?",
-    answer: "15", accept: ["15 moves"],
-    hints: [
-      "How did 3 become 7, and 1 become 3? Find the rule connecting neighbours.",
-      "Each value is the previous value doubled, plus 1.",
-      "Apply the double-and-add-1 step to the 3-disc count, 7.",
-    ],
+    question: "Minimum moves for 1, 2, 3 and 4 discs are 1, 3, 7 and 15. Following the pattern, what is the minimum for 6 discs?",
+    answer: "63", accept: ["63 moves"],
+    hints: ["How did 7 become 15, and 3 become 7? Find the rule connecting neighbours.", "Each value is the previous value doubled, plus 1. You will need the rule twice.", "First get 5 discs: 15 x 2 + 1 = 31. Then apply the rule once more to 31."],
+    visual: {
+      kind: "ratioTable",
+      rowLabels: ["Discs", "Minimum moves"],
+      columns: [{ top: "1", bottom: "1" }, { top: "2", bottom: "3" }, { top: "3", bottom: "7" }, { top: "4", bottom: "15" }, { top: "6", bottom: "?" }],
+      highlightCol: 4,
+      caption: "The pattern so far: 1 disc takes 1 move, 2 discs take 3 moves, 3 discs take 7 moves, and 4 discs take 15 moves. The highlighted column asks the minimum for 6 discs — find the rule that links each count to the one before it, and apply it twice.",
+    },
+    wrongFeedback:
+      "The rule is double-and-add-1: 15 x 2 + 1 = 31 for 5 discs, then 31 x 2 + 1 = 63 for 6 discs. Apply the rule once per added disc.",
   },
   {
     n: 3, type: "short",
-    question: "Work backward: in the 3-disc puzzle, the last move places Large onto the Target peg. Just before that move, where must Small and Medium be?",
-    answer: "Stacked together on the Spare peg, Medium on the bottom and Small on top",
-    accept: ["Stacked together as a tower of two on the Spare peg (Medium on the bottom, Small on top)", "Both on the Spare peg, Medium under Small"],
-    hints: [
-      "Large can move only when nothing is on top of it AND its destination is ready. What does that force on the other two discs?",
-      "Both must sit on the single peg that is neither Start nor Target - and stacked legally, larger under smaller.",
-      "Name the peg and the stacking order the backward step forces.",
-    ],
+    question: "Work backward: in the 4-disc puzzle, the last move places the largest disc onto the Target peg. Just before that move, where must the other three discs be?",
+    answer: "Stacked together as a tower of three on the Spare peg, largest of the three at the bottom and smallest on top",
+    accept: ["Stacked together as a tower of three on the Spare peg (largest of the three at the bottom, smallest on top)", "All three on the Spare peg, stacked largest to smallest"],
+    hints: ["The largest disc can move only when nothing sits on it AND its destination is clear. What does that force on the other three discs?", "All three must sit on the single peg that is neither Start nor Target - stacked legally, larger under smaller.", "Name the peg and the stacking order the backward step forces."],
+    wrongFeedback:
+      "Before the largest disc can move, nothing may sit on it and its landing peg must be clear - so all three smaller discs must be stacked as one legal tower on the single remaining peg, the Spare.",
   },
   {
     n: 4, type: "mc",
@@ -69,6 +71,8 @@ export const T3U11L1_ITEMS: PracticeItem[] = [
       "He shrank it - same rules, fewer discs - and used the small solutions as building blocks.",
       "Shrinking a problem to a same-structure smaller case is the named strategy here.",
     ],
+    wrongFeedback:
+      "Jax shrinks the problem first and lets the small solutions supply the moving parts - that is simplifying the original problem, not working backward or guessing.",
   },
   {
     n: 5, type: "short",
@@ -79,6 +83,13 @@ export const T3U11L1_ITEMS: PracticeItem[] = [
       "A quarter means divide the whole into 4 equal parts and take one.",
       "Divide the whole area by 4.",
     ],
+    visual: {
+      kind: "fraction",
+      bars: [{ label: "1/4 of the tangram square", parts: 4, shaded: 1 }],
+      caption: "The whole bar is the tangram square, in 4 equal parts. One shaded part is one large triangle — the question gives the whole square's area as 32 square centimetres, so find the value of one part.",
+    },
+    wrongFeedback:
+      "One large triangle is 1/4 of the whole square: 32 / 4 = 8 cm2.",
   },
   {
     n: 6, type: "short",
@@ -89,29 +100,36 @@ export const T3U11L1_ITEMS: PracticeItem[] = [
       "The count of pieces is the board's total squares divided by one piece's coverage.",
       "Divide 60 by the squares in one pentomino.",
     ],
+    visual: {
+      kind: "array",
+      layout: "grid", rows: 6, cols: 10, cell: "tile",
+      caption: "The board as unit squares: 6 rows of 10 squares, 60 squares in all. Each pentomino covers 5 squares — grouping the board's squares into lots of 5 is your count to make.",
+    },
+    wrongFeedback:
+      "Each pentomino covers 5 unit squares, so the count is 60 / 5 = 12 pentominoes.",
   },
   {
     n: 7, type: "short",
-    question: "Optimal 3-disc solution, first moves: 1) Small -> Target. 2) Medium -> Spare. Which disc moves third, and where does it go?",
-    answer: "The Small disc moves onto the Medium disc on the Spare peg",
-    accept: ["Small -> Spare, onto Medium", "Small onto Medium on the Spare peg"],
-    hints: [
-      "After move 2, which disc is free to move and would continue building the tower on Spare?",
-      "Large is still covered by nothing but moving it now strands the tower; the small disc shuttles onto Medium to free Large. Check the worked solution's move 3.",
-      "The disc that just moved to Target relocates onto the disc on Spare.",
-    ],
+    question: "A 3-disc solution must finish with the tower on the SPARE peg. Its first moves are: 1) Small -> Spare. 2) Medium -> Target. Which disc moves third, and where does it go?",
+    answer: "The Small disc moves onto the Medium disc on the Target peg",
+    accept: ["Small -> Target, onto Medium", "Small onto Medium on the Target peg"],
+    hints: ["After move 2, Large is still on Start, covered by nothing. What must be true before Large can move to Spare?", "Small and Medium must be stacked together on the one peg that is neither Start nor Spare.", "The disc that moved to Spare on move 1 relocates onto the disc now on Target."],
+    wrongFeedback:
+      "Small and Medium must end up stacked together on the peg that is neither Start nor Spare - the Target peg - before Large can move. So move 3 takes Small from Spare onto Medium on Target.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Ren claims to solve the 3-disc puzzle in 6 moves: 1) Small -> Target. 2) Medium -> Spare. 3) Small -> Spare (onto Medium). 4) Large -> Target. 5) Small -> Start. 6) Medium -> Target (onto Large). \"Done in 6!\" Find Ren's error.",
-    answer: "The tower is not complete: Small is still on the Start peg - a 7th move is needed, and the minimum is 7",
-    accept: ["The tower is not complete after move 6: the Small disc is still sitting alone on the Start peg. Medium landing on Large (move 6) is legal, but a seventh move - Small -> Target, onto Medium - is required. The minimum is 7 moves; Ren's list stops one move early.", "Small is left on Start; 7 moves are needed"],
+    answer: "Small is left on Start; 7 moves are needed",
+    accept: ["Small is left on Start; 7 moves are needed", "The tower is not complete: Small is still on the Start peg - a 7th move is needed, and the minimum is 7", "The tower is not complete after move 6: the Small disc is still sitting alone on the Start peg. Medium landing on Large (move 6) is legal, but a seventh move - Small -> Target, onto Medium - is required. The minimum is 7 moves; Ren's list stops one move early."],
     hints: [
       "Don't count moves - trace POSITIONS. After move 6, write down where each disc sits.",
       "Large and Medium are on Target, but which peg holds Small? It was sent to Start on move 5 and never moved again.",
       "A solution claim is verified by the final position of EVERY piece; find the disc that isn't home.",
     ],
+    wrongFeedback:
+      "Count what is left, not just what landed: after move 6 the Small disc is still alone on the Start peg, so the tower is NOT complete. One more move (Small -> Target) finishes it - the minimum for 3 discs is 7 moves.",
   },
   {
     n: 9, type: "short",
@@ -122,17 +140,31 @@ export const T3U11L1_ITEMS: PracticeItem[] = [
       "1/8 = 2/16, and each small triangle is 1/16.",
       "Count how many 1/16 pieces make 2/16.",
     ],
+    visual: {
+      kind: "fraction",
+      bars: [{ label: "1/8 of the whole — the square piece", parts: 8, shaded: 1 }, { label: "1/16 of the whole — one small triangle", parts: 16, shaded: 1 }],
+      caption: "Two pieces measured against the same whole figure: the top bar shows the square piece as 1 of 8 equal parts, and the bottom bar shows one small triangle as 1 of 16 equal parts. Compare the two shaded parts to decide how many small triangles match the square piece.",
+    },
+    wrongFeedback:
+      "The square piece (1/8) is worth two small triangles (2 x 1/16 = 1/8), so 2 small triangles cover the same area.",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "A 3 x 5 rectangle (15 unit squares) is to be tiled by pentominoes with no overlaps or gaps. (a) How many pentominoes are needed? (b) A classmate insists 4 pentominoes can tile it \"if they're placed cleverly.\" Explain why that is impossible.",
-    answer: "(a) 3 (b) Impossible - 4 pentominoes cover 20 unit squares, but the rectangle has only 15, and placement cannot change the total area covered",
-    accept: ["(a) 3 (15 / 5). (b) Four pentominoes cover 4 x 5 = 20 unit squares, but the rectangle only has 15. Placement cannot change the total area the pieces cover - 20 is not 15, so no arrangement, however clever, can tile it exactly.", "3; impossible, 20 is not equal to 15"],
+    answer: "(a) 3 (b) Impossible - 4 pentominoes cover 20 unit squares, not 15",
+    accept: ["3; impossible, 20 is not equal to 15", "(a) 3 (b) 20 squares cannot fit 15", "(a) 3 (15 / 5). (b) Four pentominoes cover 4 x 5 = 20 unit squares, but the rectangle only has 15. Placement cannot change the total area the pieces cover - 20 is not 15, so no arrangement, however clever, can tile it exactly."],
     hints: [
       "(a) Divide the board's squares by one piece's squares. (b) Compare the total coverage of 4 pieces with the board's area - can rearranging pieces change a total?",
       "(b) Totals are invariant under rearrangement: 4 pieces always cover 20 squares, and the board holds 15.",
       "(a) 15 grouped by 5s. (b) Set the two totals side by side: the mismatch itself is the proof.",
     ],
+    visual: {
+      kind: "array",
+      layout: "grid", rows: 3, cols: 5, cell: "tile",
+      caption: "The rectangle as unit squares: 3 rows of 5 squares, 15 squares in all. Each pentomino covers 5 squares — the counts in this question are decided by these totals, not by how cleverly pieces are placed.",
+    },
+    wrongFeedback:
+      "(a) Area decides: 15 unit squares / 5 squares per pentomino = 3 pentominoes. (b) Impossible - 4 pentominoes always cover 4 x 5 = 20 unit squares, and 20 cannot equal the rectangle's 15, however the pieces are placed.",
   },
 ];

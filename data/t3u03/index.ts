@@ -2,6 +2,7 @@
 // Data transcribed from curriculum/content/T3U03-linear-measurement.md
 
 import type { Lesson, PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 import { T3U03L1_GOAL, T3U03L1_ITEMS, T3U03L1_TEACHING, T3U03L1_VOCAB } from "./l1";
 import { T3U03L2_GOAL, T3U03L2_ITEMS, T3U03L2_TEACHING, T3U03L2_VOCAB } from "./l2";
 import { T3U03L3_GOAL, T3U03L3_ITEMS, T3U03L3_TEACHING, T3U03L3_VOCAB } from "./l3";
@@ -32,6 +33,10 @@ export interface T3U03LessonData {
     selfExplanation: { prompt: string; choices: string[]; answer: string };
     paired: string;
     faded: string;
+    visuals?: {
+      workedExample?: VisualSpec;
+      paired?: VisualSpec;
+    };
   };
   items: PracticeItem[];
 }

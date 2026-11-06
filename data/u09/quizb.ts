@@ -20,8 +20,8 @@ export const U09_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 3, type: "short",
-    question: "A table for the rule \"multiply by 4\" shows: input 1 -> 4, 2 -> 8, 3 -> 12, 4 -> ___. What is the missing output?",
-    answer: "16",
+    question: "A table for the rule \"multiply by 8\" shows: input 1 -> 8, 2 -> 16, 3 -> 24, 4 -> ___. What is the missing output?",
+    answer: "32",
     hints: ["", "", ""],
   },
   {

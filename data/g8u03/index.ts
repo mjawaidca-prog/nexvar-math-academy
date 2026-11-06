@@ -2,6 +2,7 @@
 // Data transcribed from curriculum/content/G8U03-proportionality.md
 
 import type { Lesson, PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 import { G8U03L1_GOAL, G8U03L1_ITEMS, G8U03L1_TEACHING, G8U03L1_VOCAB } from "./l1";
 import { G8U03L2_GOAL, G8U03L2_ITEMS, G8U03L2_TEACHING, G8U03L2_VOCAB } from "./l2";
 import { G8U03L3_GOAL, G8U03L3_ITEMS, G8U03L3_TEACHING, G8U03L3_VOCAB } from "./l3";
@@ -34,6 +35,10 @@ export interface G8U03LessonData {
     selfExplanation: { prompt: string; choices: string[]; answer: string };
     paired: string;
     faded: string;
+    visuals?: {
+      workedExample?: VisualSpec;
+      paired?: VisualSpec;
+    };
   };
   items: PracticeItem[];
 }

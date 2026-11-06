@@ -19,6 +19,7 @@ export const G9U01L1_TEACHING = {
     choices: [
       "The integers contain all the natural numbers plus 0 and the negatives; a negative integer like -3 is in Z but not in N",
       "Natural numbers are bigger than integers",
+      "Because natural numbers are a separate set that sits beside the integers",
     ],
     answer: "The integers contain all the natural numbers plus 0 and the negatives; a negative integer like -3 is in Z but not in N",
   },
@@ -78,8 +79,15 @@ export const G9U01L1_ITEMS: PracticeItem[] = [
   },
   {
     n: 5, type: "short",
-    question: "A ribbon's length is √10 m. Is this length rational or irrational? How do you know?",
+    question: "A ribbon's length is √10 m. Is this length rational or irrational?",
     answer: "Irrational", accept: ["Irrational - 10 is not a perfect square, so √10's decimal never terminates and never repeats; it cannot be written as a/b"],
+    visual: {
+      kind: "numberLine",
+      min: 2.5, max: 4.5, step: 0.5,
+      points: [{ value: 3, label: "3 (3² = 9)" }, { value: 3.16, label: "?", tone: "attention" }, { value: 4, label: "4 (4² = 16)" }],
+      caption:
+        "The bracket the hints build: 9 < 10 < 16 traps √10 between 3 and 4, nearer 3 — it never lands on a whole number. Whether a number trapped like this can be written as a/b is the classification you must state.",
+    },
     hints: [
       "Does √10 have an exact value? Which perfect squares bracket 10?",
       "9 < 10 < 16, so 3 < √10 < 4 - it never lands on a whole number, and its decimal goes on without repeating.",
@@ -90,7 +98,7 @@ export const G9U01L1_ITEMS: PracticeItem[] = [
   },
   {
     n: 6, type: "short",
-    question: "True or false: \"Every integer is a rational number.\" If true, prove it with -13.",
+    question: "True or false: \"Every integer is a rational number.\"",
     answer: "True", accept: ["True - -13 = -13/1, a ratio of two integers, so -13 ∈ Q"],
     hints: [
       "What form must a rational number take?",
@@ -116,7 +124,7 @@ export const G9U01L1_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Jae says: \"√9 is irrational because it is written with a square root sign.\" Find Jae's mistake and give the correct classification of √9.",
-    answer: "Mistake: the symbol does not decide - the value does. √9 = 3 exactly, so √9 is a natural number", accept: ["√9 = 3, a natural number (rational, real)", "Natural numbers (N)"],
+    answer: "√9 = 3, a natural number (N)", accept: ["Natural numbers (N)", "√9 = 3, a natural number (rational, real)", "Mistake: the symbol does not decide - the value does. √9 = 3 exactly, so √9 is a natural number"],
     hints: [
       "What is √9 worth, exactly?",
       "Evaluate first: √9 = 3. Now classify 3.",
@@ -140,8 +148,8 @@ export const G9U01L1_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "Give the smallest set for each, and justify ONE of them: 5/5, -0.25, √3, 0.",
-    answer: "5/5 = 1 -> natural; -0.25 -> rational; √3 -> irrational; 0 -> whole", accept: ["5/5 = 1 -> natural numbers (N); -0.25 -> rationals (Q); √3 -> irrationals (Q′); 0 -> whole numbers", "Natural; rational; irrational; whole"],
+      "Give the smallest set for each: 5/5, -0.25, √3, 0.",
+    answer: "Natural; rational; irrational; whole", accept: ["5/5 = 1 -> natural numbers (N); -0.25 -> rationals (Q); √3 -> irrationals (Q′); 0 -> whole numbers", "Natural; rational; irrational; whole"],
     hints: [
       "Evaluate each disguise first: what is 5/5 worth?",
       "-0.25 terminates; √3 does not evaluate exactly; 0 is the whole-number boundary case.",
