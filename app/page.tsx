@@ -1,7 +1,7 @@
 import Link from "next/link";
 import MarketingNav from "@/components/MarketingNav";
 import MapleLeafMark from "@/components/MapleLeafMark";
-import SubscribeButton from "@/components/SubscribeButton";
+import PricingSection from "@/components/PricingSection";
 
 const steps = [
   { n: 1, icon: "▶", title: "Learn", text: "Short, focused lessons built outcome-by-outcome from Alberta's official curriculum — a worked example first, then you try." },
@@ -10,16 +10,11 @@ const steps = [
   { n: 4, icon: "🍁", title: "Master", text: "Earn XP and badges and keep your streak going. Your best score always sticks — progress never drops." },
 ];
 
-const plans = [
-  { key: "student" as const, name: "Student", price: 19, features: ["1 child", "All 604 lessons & practice", "Quizzes & badges", "Hint ladders — help, never answers", "Progress saved on any device"], popular: false },
-  { key: "family" as const, name: "Family", price: 34, features: ["Up to 4 children", "Everything in Student", "Parent dashboard", "XP, streaks & mastery tracking"], popular: true },
-];
-
 const faqs = [
   { q: "Which curriculum does Nexvar Math follow?", a: "Lessons are built outcome-by-outcome from Alberta's official programs of study, and the full Grades 1–10 path is built and checked: the renewed K–6 curriculum for Grades 1–6, the in-force Program of Studies for Grade 7, Alberta's June 2026 draft curriculum for Grades 8–9, and the 2008 Program of Studies for Grade 10. We only claim coverage we have actually built and checked." },
-  { q: "Does the AI coach just give answers?", a: "No. Help in every lesson is hint-first by design: a guiding question, then one hint at a time up a three-rung ladder — never the final answer handed over." },
+  { q: "Does Maple just give answers?", a: "No. Help in every lesson is hint-first by design: a guiding question, then one hint at a time up a three-rung ladder — never the final answer handed over." },
   { q: "What ages is it for?", a: "Nexvar Math covers Alberta Grades 1–10, and every grade's path is complete today — younger children work through 8-question lessons with shorter mastery checks, older students through the full senior-high courses." },
-  { q: "Can I cancel anytime?", a: "Yes. Every plan begins with a free month — no card needed to start. Paid plans are monthly, billed in CAD, and cancellable anytime, and your child's progress stays saved if you cancel." },
+  { q: "Can I cancel anytime?", a: "Yes. Every plan begins with a free month — no card needed to start. Paid plans are billed in CAD — monthly, or annually at a discount — and are cancellable anytime, and your child's progress stays saved if you cancel." },
 ];
 
 export default function Home() {
@@ -37,7 +32,7 @@ export default function Home() {
               Master Canadian math, <span className="text-maple">one lesson at a time.</span>
             </h1>
             <p className="text-[18px] text-ink2 leading-relaxed mt-5 max-w-[520px]">
-              Guided lessons, practice with hint ladders and a hint-first AI coach — built outcome-by-outcome from Alberta's official curriculum, now covering Grades 1–10.
+              Guided lessons, practice with hint ladders, and Maple — a hint-first coach who never hands over the answer — built outcome-by-outcome from Alberta's official curriculum, now covering Grades 1–10.
             </p>
             <div className="flex flex-wrap gap-3 mt-7">
               <Link href="/grades" className="bg-maple hover:bg-maple-deep text-white font-bold px-7 py-3.5 rounded-[14px] text-[16px]">Explore grades</Link>
@@ -91,9 +86,9 @@ export default function Home() {
       <section className="max-w-[1240px] mx-auto px-5 pb-16">
         <div className="bg-gradient-to-br from-mblue to-[#2c5f9e] text-white rounded-[28px] p-8 md:p-10 grid md:grid-cols-2 gap-8 items-center">
           <div>
-            <h2 className="font-display font-extrabold text-[32px] leading-tight">Meet Maple, the AI Math Coach</h2>
+            <h2 className="font-display font-extrabold text-[32px] leading-tight">Meet Maple, your math coach</h2>
             <p className="text-white/85 leading-relaxed mt-3 text-[16px]">Maple never gives the final answer. It asks one guiding question, offers one hint at a time, and draws the model — a fraction bar or a number line — when that helps.</p>
-            <Link href="/ai-tutor" className="inline-block mt-6 bg-white text-mblue font-bold px-6 py-3 rounded-[13px]">Try the AI coach</Link>
+            <Link href="/ai-tutor" className="inline-block mt-6 bg-white text-mblue font-bold px-6 py-3 rounded-[13px]">Meet Maple</Link>
           </div>
           <div className="bg-white text-ink rounded-[20px] p-5 space-y-3">
             <div className="bg-cream rounded-[14px] rounded-tl-sm p-3.5 text-[14.5px] max-w-[85%]">What is being shared in your problem — and how many are sharing it? 🍁</div>
@@ -115,23 +110,7 @@ export default function Home() {
         </div>
       </section>
       {/* PRICING TEASER */}
-      <section id="pricing" className="max-w-[1240px] mx-auto px-5 pb-16">
-        <h2 className="font-display font-extrabold text-[36px] tracking-tight">Simple Canadian pricing</h2>
-        <p className="text-ink2 mt-2">Every plan starts with a 30-day free trial — no card needed. Prices in CAD, per month.</p>
-        <div className="grid md:grid-cols-2 gap-4 mt-7 items-stretch max-w-[860px]">
-          {plans.map((p) => (
-            <div key={p.name} className={p.popular ? "bg-gradient-to-b from-maple to-maple-deep text-white rounded-[22px] p-7 shadow-[0_22px_50px_rgba(200,57,43,0.32)] relative" : "bg-white border border-line rounded-[22px] p-7"}>
-              <div className="font-display font-bold text-[20px]">{p.name}</div>
-              <div className="font-display font-extrabold text-[42px] mt-2">${p.price}<span className={`text-[15px] font-sans font-semibold ${p.popular ? "text-white/75" : "text-ink2"}`}>/mo CAD</span></div>
-              <ul className={`mt-4 space-y-2 text-[14.5px] font-medium ${p.popular ? "text-white/90" : "text-ink2"}`}>
-                {p.features.map((f) => <li key={f}>✓ {f}</li>)}
-              </ul>
-              <SubscribeButton plan={p.key} className={`inline-block mt-6 font-bold px-5 py-2.5 rounded-[12px] text-[14.5px] ${p.popular ? "bg-white text-maple" : "bg-cream border border-line3 text-ink"}`} />
-            </div>
-          ))}
-        </div>
-        <p className="mt-5 font-semibold text-mblue">Live classes are planned for a later phase — they are not on sale.</p>
-      </section>
+      <PricingSection />
       {/* BUILT ON THE ALBERTA CURRICULUM */}
       <section className="max-w-[1240px] mx-auto px-5 pb-16">
         <h2 className="font-display font-extrabold text-[36px] tracking-tight">Built on the Alberta curriculum</h2>

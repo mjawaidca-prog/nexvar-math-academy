@@ -74,9 +74,9 @@ export default function ParentPage() {
         <section className="bg-white border border-line rounded-[22px] p-6">
           <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-ink3">Parent controls</div>
           <div className="mt-2 space-y-2 text-[14.5px] font-semibold">
-            <div className="flex justify-between"><span>AI hint-first mode</span><span className="text-mgreen">On</span></div>
+            <div className="flex justify-between"><span>Maple hint-first mode</span><span className="text-mgreen">On</span></div>
             <div className="flex justify-between"><span>Live classes access</span><span className="text-mgreen">On</span></div>
-            <div className="flex justify-between"><span>AI chat history review</span><span className="text-mblue">2 sessions →</span></div>
+            <div className="flex justify-between"><span>Maple chat history review</span><span className="text-mblue">2 sessions →</span></div>
           </div>
         </section>
       </div>

@@ -74,8 +74,8 @@ export default async function G9UnitLessonPage({
         <aside className="space-y-4 lg:sticky lg:top-24">
           <Link href={`/ai-tutor?unit=${encodeURIComponent(unitLabel)}&lesson=${encodeURIComponent(lesson.title)}`} className="block bg-gradient-to-br from-mblue to-[#2c5f9e] text-white rounded-[20px] p-6">
             <div className="font-display font-bold text-[18px]">Stuck? Ask Maple 🍁</div>
-            <p className="text-white/85 text-[13.5px] mt-1">The AI coach guides with hints and questions — hint first, never the answer.</p>
-            <span className="inline-block mt-3 bg-white text-mblue font-bold px-4 py-2 rounded-[11px] text-[13px]">Ask AI Tutor</span>
+            <p className="text-white/85 text-[13.5px] mt-1">Maple guides with hints and questions — hint first, never the answer.</p>
+            <span className="inline-block mt-3 bg-white text-mblue font-bold px-4 py-2 rounded-[11px] text-[13px]">Ask Maple</span>
           </Link>
           <UnitProgressRail
             unitId={unitId}

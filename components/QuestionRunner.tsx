@@ -394,7 +394,7 @@ export default function QuestionRunner({
           <p className="text-[12px] text-ink3 font-medium mt-2">Visual placeholder — drawing arrives with the interactive whiteboard phase.</p>
         </div>
         <div className="bg-mblue-soft border border-mblue/20 rounded-[20px] p-5">
-          <div className="font-display font-bold text-[16px]">Stuck? Ask AI coach</div>
+          <div className="font-display font-bold text-[16px]">Stuck? Ask Maple</div>
           <p className="text-[13.5px] text-ink2 mt-1">Maple walks this exact question's hint ladder with you.</p>
           <a
             href="/ai-tutor"

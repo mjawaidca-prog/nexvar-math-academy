@@ -6,7 +6,7 @@ import MapleLeafMark from "./MapleLeafMark";
 import { useAccess } from "@/lib/useAccess";
 
 /**
- * Maple — the live AI Math Coach (replaced the static preview 2026-11-05).
+ * Maple — the guided math coach (replaced the static preview 2026-11-05).
  *
  * Real chat against POST /api/tutor. Arriving from a practice question
  * (QuestionRunner's "Ask Maple") brings that question and its own 3-rung
@@ -313,7 +313,7 @@ export default function TutorChat() {
             <MapleLeafMark size={26} />
           </span>
           <div>
-            <div className="font-display font-bold text-[16.5px] leading-tight">Maple · AI Math Coach</div>
+            <div className="font-display font-bold text-[16.5px] leading-tight">Maple · Your Math Coach</div>
             <div className="text-[12.5px] font-semibold text-mgreen flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-mgreen inline-block" />
               {settings.hintFirst ? "Hint-first mode" : "Direct mode"}
@@ -399,7 +399,7 @@ export default function TutorChat() {
           </button>
         </form>
         <p className="px-5 pb-3.5 text-[12px] text-ink3 font-medium">
-          Maple is an AI coach — hints first, and a parent can set the controls on the right. For homework rules, your teacher&apos;s word wins.
+          Maple is an automated math coach — hints first, and a parent can set the controls on the right. For homework rules, your teacher&apos;s word wins.
         </p>
       </div>
 

@@ -69,7 +69,7 @@ export default function Dashboard() {
         </div>
         <aside className="space-y-4">
           <Link href="/ai-tutor" className="block bg-gradient-to-br from-mblue to-[#2c5f9e] text-white rounded-[20px] p-6">
-            <div className="font-display font-bold text-[19px]">Ask AI Tutor</div>
+            <div className="font-display font-bold text-[19px]">Ask Maple</div>
             <p className="text-white/85 text-[14px] mt-1">Stuck? Maple gives a hint, never the answer.</p>
             <span className="inline-block mt-3.5 bg-white text-mblue font-bold px-4 py-2 rounded-[11px] text-[13.5px]">Chat with Maple →</span>
           </Link>
