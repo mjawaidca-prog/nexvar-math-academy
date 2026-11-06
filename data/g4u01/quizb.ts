@@ -38,7 +38,7 @@ export const G4U01_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 6, type: "short",
     question: "Write these numbers from smallest to largest: 0.81, 0.18, 0.8, 0.88",
-    answer: "0.18, 0.8, 0.81, 0.88",
+    answer: "0.18, 0.8, 0.81, 0.88", accept: ["0.18,0.8,0.81,0.88"],
     hints: ["", "", ""],
   },
   {
@@ -63,8 +63,8 @@ export const G4U01_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "A number is 418,370. (a) What is the value of the digit 1? (b) What number is 10 times the value of the digit 8?",
-    answer: "(a) 10,000 (b) 80,000", accept: ["10,000; 80,000", "10000; 80000"],
+      "A number is 418,370. (a) What is the value of the digit 1? (b) Round 418,370 to the nearest thousand.",
+    answer: "(a) 10,000 (b) 418,000", accept: ["10,000; 418,000", "10000; 418000", "10,000, 418,000"],
     hints: ["", "", ""],
   },
 ];

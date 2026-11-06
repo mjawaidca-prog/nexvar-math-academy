@@ -48,11 +48,10 @@ export const G2U11_QUIZB_ITEMS: PracticeItem[] = [
     hints: ["", "", ""],
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Mia reads a tally - one bundle of five and 2 more marks - as 6. Find her mistake and give the right count.",
-    answer: "Mia counted the bundle as 4. A bundle is worth 5, so the right count is 5 + 2 = 7, not 6.",
-    accept: ["7"],
+      "Mia collects data about favourite sport by asking only her two best friends. What is Mia's mistake?",
+    choices: ["She asked only two people — class data needs answers from everyone in the class", "Mia is right — two friends speak for the class", "She should have asked her teacher instead"], answer: "She asked only two people — class data needs answers from everyone in the class",
     hints: ["", "", ""],
   },
   {
@@ -64,9 +63,9 @@ export const G2U11_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "A dot plot shows books read. Above 0 books: 2 dots. Above 1 book: 6 dots. Above 2 books: 4 dots. Above 3 books: 3 dots. (a) How many students are shown in all? (b) How many students read exactly 1 book?",
+      "A dot plot shows books read: 0 books — 2 dots; 1 book — 6 dots; 2 books — 4 dots; 3 books — 3 dots. (a) How many students are shown in all? (b) How many students read exactly 1 book?",
     answer: "(a) 15 students (b) 6 students",
-    accept: ["15 students; 6 students", "15; 6"],
+    accept: ["15 students; 6 students", "15; 6", "15 students. 6 students"],
     hints: ["", "", ""],
   },
 ];

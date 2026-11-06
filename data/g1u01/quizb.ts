@@ -36,10 +36,10 @@ export const G1U01_QUIZB_ITEMS: PracticeItem[] = [
     hints: ["", "", ""],
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Rui writes \"thirteen\" as 31. What did Rui do wrong?",
-    answer: "Rui wrote the digits the wrong way around. Thirteen is 13, not 31.", accept: ["Thirteen is 13, not 31", "Rui wrote the digits the wrong way around"],
+    choices: ["He put the digits in the wrong order", "He left out a digit", "He wrote one digit too many"], answer: "He put the digits in the wrong order",
     hints: ["", "", ""],
   },
   {

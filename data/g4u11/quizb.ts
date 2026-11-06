@@ -25,8 +25,8 @@ export const G4U11_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 4, type: "short",
-    question: "Write \"quarter past 11\" as a digital time.",
-    answer: "11:15",
+    question: "Write \"quarter to 6\" as a digital time.",
+    answer: "5:45",
     hints: ["", "", ""],
   },
   {

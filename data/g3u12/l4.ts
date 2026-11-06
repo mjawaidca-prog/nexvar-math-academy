@@ -1,5 +1,6 @@
 // Lesson G3U12 L4 - transcribed from curriculum/content/G3U12-telling-time.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G3U12L4_GOAL =
   "I can express a time of day in one 24-hour cycle: hours count 0 to 23 from midnight, so afternoon and evening times add 12 to the hour - and I can change a 24-hour time back to a.m./p.m.";
@@ -17,13 +18,39 @@ export const G3U12L4_TEACHING = {
     prompt: "Why does the 24-hour cycle not need a.m. and p.m.?",
     choices: [
       "Because every hour of the day has its own number from 0 to 23 - no hour name is used twice",
-      "Because it is used on trains",
+      "Because a.m. and p.m. are only for analog clocks",
     ],
     answer: "Because every hour of the day has its own number from 0 to 23 - no hour name is used twice",
   },
   paired: "Write 5:00 p.m. in the 24-hour cycle. -> 17:00 (5 + 12 = 17)",
   faded:
     "\"8:00 p.m. = 8 + 12 = ___:00 in the 24-hour cycle.\" -> 20",
+  visuals: {
+    workedExample: {
+      kind: "numberLine",
+      min: -2, max: 25,
+      points: [
+        { value: 0, label: "midnight — 0:00" },
+        { value: 7, label: "7:00 a.m. = 7:00" },
+        { value: 11, label: "11:00 a.m. = 11:00" },
+        { value: 12, label: "noon — 12:00" },
+        { value: 13, label: "1:00 p.m. = 13:00", tone: "a" },
+        { value: 18, label: "6:00 p.m. = 18:00", tone: "a" },
+        { value: 23, label: "11:00 p.m. = 23:00", tone: "a" },
+      ],
+      caption: "One whole day on one line, hours 0 to 23 from midnight. Morning hours keep their clock numbers; after noon the count keeps going — 13, 18, 23 — so no hour name is ever used twice and a.m./p.m. are never needed.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "numberLine",
+      min: -2, max: 25,
+      points: [
+        { value: 12, label: "noon — 12:00" },
+        { value: 17, label: "5:00 p.m. = 17:00", tone: "result" },
+      ],
+      jumps: [{ from: 12, to: 17, label: "keep counting past 12" }],
+      caption: "After noon the count does not start over: 5:00 p.m. keeps counting past 12 and lands on 17:00.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G3U12L4_ITEMS: PracticeItem[] = [
@@ -103,6 +130,15 @@ export const G3U12L4_ITEMS: PracticeItem[] = [
     n: 7, type: "mc",
     question: "0:30 in the 24-hour cycle is which a.m./p.m. time?",
     choices: ["12:30 p.m.", "12:30 a.m.", "1:30 a.m.", "11:30 p.m."], answer: "12:30 a.m.",
+    visual: {
+      kind: "numberLine",
+      min: -2, max: 25,
+      points: [
+        { value: 0, label: "0:30 — just after midnight", tone: "a" },
+        { value: 12, label: "noon — 12:00" },
+      ],
+      caption: "Hour 0 is the first hour of the day — the hour right after midnight, in the middle of the night. On a 12-hour clock that hour is called 12, with the night label.",
+    },
     hints: [
       "Hour 0 on the day line is which part of the day - midday, or the middle of the night?",
       "The cycle starts at midnight, so hour 0 is just after midnight. On a 12-hour clock, that hour is called 12 - with the night label.",
@@ -117,6 +153,16 @@ export const G3U12L4_ITEMS: PracticeItem[] = [
       "Omar changes 4:00 p.m. and writes 4:00 in the 24-hour cycle. He says, \"It is still 4 o'clock.\" Find Omar's mistake and write the correct time.",
     answer: "The count does not restart after noon. In the 24-hour cycle, p.m. hours add 12: 4 + 12 = 16, so 4:00 p.m. is 16:00.",
     accept: ["16:00", "p.m. hours keep counting past 12: 4:00 p.m. = 16:00"],
+    visual: {
+      kind: "numberLine",
+      min: -2, max: 25,
+      points: [
+        { value: 4, label: "4 — a morning hour", tone: "b" },
+        { value: 12, label: "noon — 12:00" },
+        { value: 16, label: "?", tone: "attention" },
+      ],
+      caption: "4:00 p.m. does not sit at the morning's 4 — p.m. times live in the second half of the line, past noon. Its landing there is marked ?. Omar kept the morning's number.",
+    },
     hints: [
       "Omar says the hour stays 4. On the 0–23 day line, where does 4:00 p.m. actually sit - in the first 12 hours or the second 12?",
       "p.m. times live in the second half of the line. Their hours are counted on past 12: add 12.",
@@ -142,7 +188,7 @@ export const G3U12L4_ITEMS: PracticeItem[] = [
     question:
       "(a) Write 3:25 p.m. in the 24-hour cycle. (b) A clock board shows 23:10. Write it in a.m./p.m. (c) Write 12:05 a.m. in the 24-hour cycle.",
     answer: "(a) 15:25 (b) 11:10 p.m. (c) 0:05",
-    accept: ["15:25; 11:10 p.m.; 0:05", "15:25, 11:10 pm, 00:05", "15:25; 11:10 p.m.; 00:05"],
+    accept: ["15:25; 11:10 p.m.; 0:05", "15:25, 11:10 pm, 00:05", "15:25; 11:10 p.m.; 00:05", "15:25. 11:10 p.m. 0:05", "15:25; 11:10 pm; 0:05"],
     hints: [
       "Three small conversions. (a) p.m. → add 12. (b) Hour past 12 → subtract 12 and label p.m. (c) 12 a.m. is the special one - which hour starts the cycle?",
       "(a) 3 + 12 for the hour, minutes 25 stay. (b) 23 − 12. (c) Midnight's hour is 0.",

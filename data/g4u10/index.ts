@@ -2,6 +2,7 @@
 // Data transcribed from curriculum/content/G4U10-sequences.md
 
 import type { Lesson, PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 import { G4U10L1_GOAL, G4U10L1_ITEMS, G4U10L1_TEACHING, G4U10L1_VOCAB } from "./l1";
 import { G4U10L2_GOAL, G4U10L2_ITEMS, G4U10L2_TEACHING, G4U10L2_VOCAB } from "./l2";
 import { G4U10L3_GOAL, G4U10L3_ITEMS, G4U10L3_TEACHING, G4U10L3_VOCAB } from "./l3";
@@ -32,6 +33,11 @@ export interface G4U10LessonData {
     selfExplanation: { prompt: string; choices: string[]; answer: string };
     paired: string;
     faded: string;
+    visuals?: {
+      workedExample?: VisualSpec;
+      paired?: VisualSpec;
+      faded?: VisualSpec;
+    };
   };
   items: PracticeItem[];
 }

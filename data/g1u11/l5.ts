@@ -1,5 +1,6 @@
 // Lesson G1U11 L5 - transcribed from curriculum/content/G1U11-comparing-length-size.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G1U11L5_GOAL =
   "I can talk about how far it is between places I know. I can say which place is nearer or farther.";
@@ -11,20 +12,47 @@ export const G1U11L5_VOCAB = [
   { term: "Between", def: "in the middle of two places or things." },
 ];
 
+const G1U11L5_VISUALS: {
+  workedExample?: VisualSpec;
+  paired?: VisualSpec;
+  faded?: VisualSpec;
+} = {
+  workedExample: {
+    kind: "numberLine",
+    min: 0,
+    max: 11,
+    points: [
+      {
+        value: 2,
+        label: "the door — near",
+        tone: "b",
+      },
+      {
+        value: 9,
+        label: "the window — far",
+        tone: "a",
+      },
+    ],
+    caption: "From Sam's desk: the door is a short distance (near); the window is a long distance (far).",
+  },
+};
+
 export const G1U11L5_TEACHING = {
   workedExample:
-    "Sam sits at his desk. Step 1: From Sam's desk to the door is a short way. The door is near his desk. Step 2: From Sam's desk to the window is a long way, all across the room. The window is far from his desk. Step 3: Say it: the distance from the desk to the door is shorter. The distance from the desk to the window is longer. Say it plainly: distance is the length between two places. Near means a short distance. Far means a long distance.",
+    "Sam sits at his desk. Step 1: From Sam's desk to the door is a short way. The door is near his desk. Step 2: From Sam's desk to the window is a long way, all across the room. The window is far from his desk. Step 3: Say it: the distance from the desk to the door is shorter. The distance from the desk to the window is longer. Say it plainly: distance is the length between two places. Near means a short distance. Far means a long distance. One more: a plane high in the sky looks tiny, but it is not tiny and it is not close. Far things look small.",
   selfExplanation: {
     prompt: "What does distance tell us?",
     choices: [
       "How far it is between two places",
       "How tall a thing is",
+      "How heavy a thing is",
     ],
     answer: "How far it is between two places",
   },
   paired: "The gym is far from our classroom. The library is near our classroom. Which one is closer to our classroom? -> The library",
   faded:
     "\"The park is a long way from Ana's home. The park is ___ from her home.\" -> far",
+  visuals: G1U11L5_VISUALS,
 };
 
 export const G1U11L5_ITEMS: PracticeItem[] = [
@@ -89,10 +117,10 @@ export const G1U11L5_ITEMS: PracticeItem[] = [
       "Nearer means the shorter distance. Close and near say the same thing.",
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
       "A plane flies high in the sky. It looks tiny. Jay says, \"The plane is tiny and close to us.\" Why is Jay wrong?",
-    answer: "The plane looks small because it is far away. Looking small does not mean a thing is near.", accept: ["The plane looks small because it is far away", "the plane looks small because it is far away", "It is far away"],
+    choices: ["The plane looks small because it is far away", "The plane is really tiny", "Planes are always close"], answer: "The plane looks small because it is far away",
     hints: [
       "Is the plane really small? Think of a plane at the airport.",
       "Things that are far away look small, even big things.",
@@ -114,10 +142,33 @@ export const G1U11L5_ITEMS: PracticeItem[] = [
       "The long hall goes much farther than across one room or to a chair.",
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - must-pass",
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "From home, the store is near. The farm is far. The park is farther than the store but not as far as the farm. Write the three places in order from nearest to farthest from home.",
-    answer: "Store, park, farm", accept: ["store, park, farm"],
+      "The store is near. The farm is far. The park is farther than the store, but not as far as the farm. Which order is nearest to farthest?",
+    choices: ["Store, park, farm", "Store, farm, park", "Park, store, farm"], answer: "Store, park, farm",
+    visual: {
+      kind: "numberLine",
+      min: 0,
+      max: 11,
+      points: [
+        {
+          value: 2,
+          label: "store — nearest",
+          tone: "b",
+        },
+        {
+          value: 5,
+          label: "park",
+          tone: "neutral",
+        },
+        {
+          value: 9,
+          label: "farm — farthest",
+          tone: "a",
+        },
+      ],
+      caption: "From home, nearest to farthest: the store, the park, the farm.",
+    },
     hints: [
       "Which place is near home? Which place is far?",
       "The park is in between: farther than the store, not as far as the farm.",

@@ -1,8 +1,9 @@
 // Lesson G3U07 L4 - transcribed from curriculum/content/G3U07-equality-equations.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G3U07L4_GOAL =
-  "I can find the unknown in an equation with one operation - whether the unknown is on the left or the right - by undoing the operation, and I can check my answer by putting it back into the equation. I can write and solve an equation for a problem.";
+  "I can find the unknown by undoing the operation, and check by putting it back.";
 
 export const G3U07L4_VOCAB = [
   { term: "Solve", def: "to find the value of the unknown that makes an equation true." },
@@ -13,32 +14,56 @@ export const G3U07L4_VOCAB = [
 
 export const G3U07L4_TEACHING = {
   workedExample:
-    "Solve □ - 6 = 11. Step 1: Name what happened to the box: 6 was SUBTRACTED from it. Step 2: Undo it - add 6 back: □ = 11 + 6 = 17. Step 3: Check in the ORIGINAL equation: 17 - 6 = 11. Second form: 20 = □ + 8. The unknown is on the right; undo the +8 by subtracting 8 from both sides: □ = 20 - 8 = 12. Check: 12 + 8 = 20. Balance view, in words: undoing is taking the same weight off both pans - or putting the same weight back on both pans - until the box sits alone.",
+    "Solve □ - 6 = 11. Step 1: Name what happened to the box: 6 was SUBTRACTED from it. Step 2: Undo it - add 6 back: □ = 11 + 6 = 17. Step 3: Check in the ORIGINAL equation: 17 - 6 = 11. Balance view, in words: undoing is taking the same weight off both pans - or putting the same weight back on both pans - until the box sits alone.",
   selfExplanation: {
     prompt: "In □ - 6 = 11, why do we ADD 6 to find the box?",
     choices: [
-      "Because the 6 was taken away from the box; adding it back undoes the subtraction and rebuilds what the box started with",
+      "The 6 was taken away; adding it back rebuilds what the box started with.",
       "Because addition is always the first move in solving",
     ],
-    answer: "Because the 6 was taken away from the box; adding it back undoes the subtraction and rebuilds what the box started with",
+    answer: "The 6 was taken away; adding it back rebuilds what the box started with.",
   },
   paired: "Solve and check: □ + 9 = 21 -> □ = 12; check: 12 + 9 = 21",
   faded:
-    "\"16 = □ - 4: undo by adding 4, so □ = 16 + 4 = ___\" -> 20",
+    "Another form: 20 = □ + 8. The unknown is on the right; undo the +8 by subtracting 8 from both sides: □ = 20 - 8 = 12. Check: 12 + 8 = 20.\n\n\"16 = □ - 4: undo by adding 4, so □ = 16 + 4 = ___\" -> 20",
+  visuals: {
+    paired: {
+      kind: "balance",
+      left: { groups: [{ boxes: 1, boxLabel: "□" }, { count: 9, tone: "a" }], label: "□ + 9" },
+      right: { groups: [{ count: 21, tone: "a" }], label: "21" },
+      tilt: "level",
+      caption: "□ + 9 balances 21. Undo the +9 on both pans and the box stands alone.",
+    } satisfies VisualSpec,
+  },
+  teaching2: {
+    workedExample:
+      "Solve □ / 3 = 6. Step 1: Name what happened: the box was DIVIDED into 3 equal parts, and each part is 6. Step 2: Undo it - multiply: □ = 6 x 3 = 18. Step 3: Check: 18 / 3 = 6. Second form: 5 x □ = 35. Undo the x5 by dividing: □ = 35 / 5 = 7. Check: 5 x 7 = 35.",
+    selfExplanation: {
+      prompt: "In □ / 3 = 6, why is the answer BIGGER than 6?",
+      choices: [
+        "Because division made the parts smaller than the whole box; undoing it rebuilds the whole, which must be bigger than one part",
+        "Because solving always makes numbers bigger",
+      ],
+      answer: "Because division made the parts smaller than the whole box; undoing it rebuilds the whole, which must be bigger than one part",
+    },
+    paired: "Solve and check: □ x 4 = 28 -> □ = 7; check: 7 x 4 = 28",
+    faded:
+      "\"9 = □ / 2: undo by multiplying, so □ = 9 x 2 = ___\" -> 18",
+  },
 };
 
 export const G3U07L4_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "Solve: □ + 7 = 18",
-    answer: "11", accept: ["□ = 11"],
+    question: "Solve: □ + 8 = 21",
+    answer: "13", accept: ["□ = 13"],
     hints: [
       "What is attached to the box, and by which operation?",
       "Undo it on the total: the total loses the attached amount.",
-      "Compute 18 - 7; then check by adding your answer to 7.",
+      "Compute 21 - 8; then check by adding your answer to 8.",
     ],
     wrongFeedback:
-      "Undo the +7 by subtracting 7: 18 - 7. Then check: 11 + 7 = 18.",
+      "Undo the +8 by subtracting 8: 21 - 8. Then check: 13 + 8 = 21.",
   },
   {
     n: 2, type: "short",
@@ -86,7 +111,7 @@ export const G3U07L4_ITEMS: PracticeItem[] = [
       "Add the lost 9 to the 15 that remain.",
     ],
     wrongFeedback:
-      "The box lost 9; adding 9 back undoes the loss. A) subtracts a second time - test it: 6 - 9 cannot even give 15.",
+      "The box lost 9; adding 9 back undoes the loss. A) subtracts a second time: it makes □ = 6, and 6 - 9 does not give 15. C) uses the wrong operation, and D) subtracts in the wrong order.",
   },
   {
     n: 6, type: "mc",
@@ -116,7 +141,7 @@ export const G3U07L4_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "To solve □ - 7 = 12, Kim subtracted: 12 - 7 = 5, and said □ = 5. Find Kim's error, solve correctly, and check.",
-    answer: "19", accept: ["Kim used the same operation instead of undoing it - the box had already lost 7, and subtracting again moves the wrong way. Correct: □ = 19 (undo: 12 + 7). Check: 19 - 7 = 12.", "□ = 19"],
+    answer: "Kim subtracted instead of undoing it; □ = 19; check: 19 - 7 = 12", accept: ["He used the same operation instead of undoing; □ = 19", "□ = 19; check: 19 - 7 = 12", "Kim should have added 7; □ = 19"],
     hints: [
       "Before the method - test Kim's answer: put 5 into □ - 7 = 12. Can it work?",
       "The box lost 7 BEFORE the equation; Kim subtracted AGAIN. Undoing means the opposite direction.",
@@ -139,7 +164,7 @@ export const G3U07L4_ITEMS: PracticeItem[] = [
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - solve and check",
-    question: "Solve 27 = 3 x □ and check your answer by putting it back into the equation.",
+    question: "Solve 27 = 3 x □.",
     answer: "9", accept: ["□ = 9. Check: 3 x 9 = 27.", "□ = 9"],
     hints: [
       "Which operation attaches the 3 to the box?",
@@ -147,6 +172,6 @@ export const G3U07L4_ITEMS: PracticeItem[] = [
       "Write the check exactly: replace □ with your answer in 27 = 3 x □ and confirm both sides match.",
     ],
     wrongFeedback:
-      "The gate needs both parts: undo x3 (27 / 3 = 9), then show the substitution 3 x 9 = 27 in the original.",
+      "Undo x3: 27 / 3 = 9. Check in the original: 3 x 9 = 27.",
   },
 ];

@@ -17,10 +17,11 @@ export const C10U06L4_TEACHING = {
   selfExplanation: {
     prompt: "In 6x^2 + 9x, why is the GCF 3x and not 3x^2?",
     choices: [
-      "x^2 does not divide the second term 9x - a common factor must divide EVERY term, so each variable enters at its lowest power across the terms",
+      "x^2 does not divide 9x — a common factor must divide EVERY term, so variables enter at their lowest power",
       "The GCF is never allowed to have a squared variable",
+      "Because the GCF may contain any power that appears in at least one term",
     ],
-    answer: "x^2 does not divide the second term 9x - a common factor must divide EVERY term, so each variable enters at its lowest power across the terms",
+    answer: "x^2 does not divide 9x — a common factor must divide EVERY term, so variables enter at their lowest power",
   },
   paired: "Factor 8a^2 - 12a -> 4a(2a - 3) (GCF 4a; 8a^2 / 4a = 2a; -12a / 4a = -3)",
   faded:
@@ -37,6 +38,7 @@ export const C10U06L4_ITEMS: PracticeItem[] = [
       "GCF is 4 (no variable - the second term has none). Divide each term by 4.",
       "4x / 4 = x and 12 / 4 = 3 - write the factor outside and the two quotients inside the bracket.",
     ],
+    wrongFeedback: "Factoring is distribution in reverse: both terms share 4 (4 * x and 4 * 3), so 4x + 12 = 4(x + 3). Expand your answer back - it must return the original exactly.",
   },
   {
     n: 2, type: "short",
@@ -47,6 +49,7 @@ export const C10U06L4_ITEMS: PracticeItem[] = [
       "GCF = 3x. Divide: 9x^2 / 3x and -6x / 3x.",
       "Quotients: 3x and -2. Assemble, then expand mentally to confirm.",
     ],
+    wrongFeedback: "Both terms share 3x: 9x^2 / 3x = 3x and -6x / 3x = -2. Stopping at 3 or at x alone leaves factorable material inside the bracket: 3x(3x - 2).",
   },
   {
     n: 3, type: "short",
@@ -68,6 +71,7 @@ export const C10U06L4_ITEMS: PracticeItem[] = [
       "The outside must be the GCF (number AND variable), and the bracket must be clean. Check each bracket for a leftover common factor: B's bracket shares 2; C left the x inside; D took only x.",
       "GCF of 18x^2 and 24x is 6x (6 and x to the first power); its bracket, 3x + 4, shares nothing. That is the fully factored form.",
     ],
+    wrongFeedback: "Fully factored means the GCF is the LARGEST common factor AND the bracket is clean: 18x^2 + 24x shares 6x, giving 6x(3x + 4). 3x leaves a 2 inside both bracket terms; x alone leaves the numbers untouched.",
   },
   {
     n: 5, type: "short",
@@ -78,6 +82,7 @@ export const C10U06L4_ITEMS: PracticeItem[] = [
       "GCF size 4x; divide -8x^2 and 20x by -4x.",
       "Quotients: 2x and -5. Assemble with -4x outside.",
     ],
+    wrongFeedback: "Factor out -4x (or 4x and flip the bracket): -8x^2 / -4x = 2x and 20x / -4x = -5, giving -4x(2x - 5). Check the signs by expanding back.",
   },
   {
     n: 6, type: "short",
@@ -88,16 +93,33 @@ export const C10U06L4_ITEMS: PracticeItem[] = [
       "GCF = 4xy. Quotients: 12x^2y / 4xy and -8xy / 4xy.",
       "Quotients: 3x and -2 - one y cancels completely from the second term, which is expected. Assemble.",
     ],
+    wrongFeedback: "The GCF must divide BOTH terms, y included: 12x^2y and 8xy share 4xy. Dividing: 3x and -2, so 4xy(3x - 2). Forgetting the y leaves it stranded in the bracket.",
   },
   {
     n: 7, type: "short",
     question: "The area of a rectangle is 15x^2 + 10x. One side of the rectangle is 5x. Find the other side.",
     answer: "3x + 2",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "rectangle",
+          w: 6,
+          h: 4,
+          sideLabels: ["?", "5x", "?", "5x"],
+          areaLabel: "15x² + 10x",
+          label: "the rectangle",
+        },
+      ],
+      caption:
+        "The rectangle as given: its area is 15x² + 10x and one side is 5x. The ? sides are the other side — factor 5x out of the area and read the bracket.",
+    },
     hints: [
       "Area / side = other side - or equivalently: factor out 5x and read the bracket.",
       "15x^2 / 5x = 3x; 10x / 5x = 2.",
       "The bracket (3x + 2) is the other side. Confirm: 5x(3x + 2) = 15x^2 + 10x - say the check out loud.",
     ],
+    wrongFeedback: "Divide the area by the known side: (15x^2 + 10x) / 5x = 3x + 2 - each term divided separately. Factoring out 5x is the same move in reverse.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
@@ -120,6 +142,7 @@ export const C10U06L4_ITEMS: PracticeItem[] = [
       "GCF = 4x. Divide each of the three terms.",
       "Quotients: 5x^2, -4x, 2. Assemble and check the bracket is clean (5, -4, 2 share nothing, and only two terms carry x).",
     ],
+    wrongFeedback: "Work term by term: the three terms share 4x (the lowest x power is x^1). Dividing: 5x^2, -4x, +2 - so 4x(5x^2 - 4x + 2). The last term's +2 is the one most often dropped.",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
@@ -131,5 +154,6 @@ export const C10U06L4_ITEMS: PracticeItem[] = [
       "GCF = 9ab. Quotients: 27a^2b / 9ab and 18ab^2 / 9ab.",
       "Quotients: 3a and 2b. Assemble, then run the verification expansion and compare term by term with the original.",
     ],
+    wrongFeedback: "The GCF takes the lowest power of each variable across ALL terms: 9ab. Divide every term by it: 27a^2b ÷ 9ab = 3a and 18ab^2 ÷ 9ab = 2b, so 9ab(3a + 2b). Expand back to check.",
   },
 ];

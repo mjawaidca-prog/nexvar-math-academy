@@ -19,6 +19,7 @@ export const C10U06L3_TEACHING = {
     choices: [
       "The leading partial is x * x^2 = x^3 - powers add when variables multiply",
       "Degrees always increase by 1 in any multiplication",
+      "Because the first term of each factor is the only one that can make x^3",
     ],
     answer: "The leading partial is x * x^2 = x^3 - powers add when variables multiply",
   },
@@ -37,6 +38,7 @@ export const C10U06L3_ITEMS: PracticeItem[] = [
       "x-row: x^3, x^2, 3x. 4-row: 4x^2, 4x, 12.",
       "Collect: x^2-terms 1 + 4 = 5x^2; x-terms 3 + 4 = 7x. Write all four terms in descending powers.",
     ],
+    wrongFeedback: "Six partial products - lay them out: x^3 + x^2 + 3x + 4x^2 + 4x + 12. Collect the x^2 terms (1 + 4 = 5) and the x terms (3 + 4 = 7): x^3 + 5x^2 + 7x + 12.",
   },
   {
     n: 2, type: "short",
@@ -47,6 +49,7 @@ export const C10U06L3_ITEMS: PracticeItem[] = [
       "2x-row: 2x^3, -6x^2, 4x. 1-row: x^2, -3x, 2.",
       "Collect: -6x^2 + x^2 = -5x^2; 4x - 3x = +x. Assemble the four terms.",
     ],
+    wrongFeedback: "(2x + 1)(x^2 - 3x + 2): partials 2x^3 - 6x^2 + 4x + x^2 - 3x + 2. Collect carefully: -6x^2 + x^2 = -5x^2 and 4x - 3x = +x: 2x^3 - 5x^2 + x + 2.",
   },
   {
     n: 3, type: "short",
@@ -57,6 +60,7 @@ export const C10U06L3_ITEMS: PracticeItem[] = [
       "x-row: x^3, 5x^2, -3x. (-2)-row: -2x^2, -10x, +6 - note the last one: (-2)(-3).",
       "Collect: 5x^2 - 2x^2 = 3x^2; -3x - 10x = -13x. Write the product.",
     ],
+    wrongFeedback: "(x - 2)(x^2 + 5x - 3): the -2 multiplies all three terms too: x^3 + 5x^2 - 3x - 2x^2 - 10x + 6. Collect: 3x^2 and -13x: x^3 + 3x^2 - 13x + 6.",
   },
   {
     n: 4, type: "mc",
@@ -67,6 +71,7 @@ export const C10U06L3_ITEMS: PracticeItem[] = [
       "C has constant 1 - out. Now the x^2 coefficient: partials are x*x = x^2 and 3*2x^2 = 6x^2, total 7. B has 6, D has 3 - out.",
       "Full record for the survivor: 2x^3, x^2, x, 6x^2, 3x, 3 -> 2x^3 + 7x^2 + 4x + 3. Confirm every term.",
     ],
+    wrongFeedback: "The key's partials: 2x^3 + x^2 + x + 6x^2 + 3x + 3 = 2x^3 + 7x^2 + 4x + 3. Check the x^2 collection (1 + 6 = 7) and the constant (3 * 1 = 3) - the distractors each break exactly one of them.",
   },
   {
     n: 5, type: "short",
@@ -77,6 +82,7 @@ export const C10U06L3_ITEMS: PracticeItem[] = [
       "x^2*x = x^3, x^2*3 = 3x^2; 2x*x = 2x^2, 2x*3 = 6x; 1*x = x, 1*3 = 3.",
       "Collect: 3x^2 + 2x^2 = 5x^2; 6x + x = 7x. Write the four terms.",
     ],
+    wrongFeedback: "(x^2 + 2x + 1)(x + 3): multiply in the other order if it helps - x^3 + 2x^2 + x + 3x^2 + 6x + 3. Collect: 5x^2 and 7x: x^3 + 5x^2 + 7x + 3.",
   },
   {
     n: 6, type: "short",
@@ -87,16 +93,32 @@ export const C10U06L3_ITEMS: PracticeItem[] = [
       "3x-row: 3x^3, -3x^2, 12x. 2-row: 2x^2, -2x, 8.",
       "Collect: -3x^2 + 2x^2 = -x^2; 12x - 2x = 10x. Assemble.",
     ],
+    wrongFeedback: "(3x + 2)(x^2 - x + 4): partials 3x^3 - 3x^2 + 12x + 2x^2 - 2x + 8. Collect: -3x^2 + 2x^2 = -x^2 and 12x - 2x = 10x: 3x^3 - x^2 + 10x + 8.",
   },
   {
     n: 7, type: "short",
     question: "A rectangle has length (2x + 3) and width (x^2 - x + 1). Write its area as a polynomial in descending powers.",
     answer: "2x^3 + x^2 - x + 3",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "rectangle",
+          w: 7,
+          h: 4,
+          sideLabels: ["2x + 3", "x² - x + 1", "2x + 3", "x² - x + 1"],
+          label: "the rectangle",
+        },
+      ],
+      caption:
+        "The rectangle as given: its length is 2x + 3 and its width is x² - x + 1. Its area is length times width — write the product as a polynomial in descending powers. The drawing is not to scale; the labels carry the measures.",
+    },
     hints: [
       "Area = (2x + 3)(x^2 - x + 1): a 2x3 grid. Which partials will be negative?",
       "2x-row: 2x^3, -2x^2, 2x. 3-row: 3x^2, -3x, 3.",
       "Collect: -2x^2 + 3x^2 = +x^2; 2x - 3x = -x. Write the area.",
     ],
+    wrongFeedback: "Area = (2x + 3)(x^2 - x + 1): partials 2x^3 - 2x^2 + 2x + 3x^2 - 3x + 3. Collect: +x^2, -x, +3: 2x^3 + x^2 - x + 3. Six regions - count them before collecting.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
@@ -131,5 +153,6 @@ export const C10U06L3_ITEMS: PracticeItem[] = [
       "2x-row: 2x^3, 4x^2, -2x. (-3)-row: -3x^2, -6x, +3. Then evaluate both forms at x = 1.",
       "Collect: 4x^2 - 3x^2 = x^2; -2x - 6x = -8x. At x = 1 the factors give (-1)(2) = -2 and the expansion gives 2 + 1 - 8 + 3 - finish and compare.",
     ],
+    wrongFeedback: "Six partial products - count the grid cells before collecting: 2x^3 + 4x^2 - 2x - 3x^2 - 6x + 3 = 2x^3 + x^2 - 8x + 3. Verify at x = 1: both forms give -2.",
   },
 ];

@@ -2,6 +2,7 @@
 // Data transcribed from curriculum/content/G2U04-comparing-ordering.md
 
 import type { Lesson, PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 import { G2U04L1_GOAL, G2U04L1_ITEMS, G2U04L1_TEACHING, G2U04L1_VOCAB } from "./l1";
 import { G2U04L2_GOAL, G2U04L2_ITEMS, G2U04L2_TEACHING, G2U04L2_VOCAB } from "./l2";
 import { G2U04L3_GOAL, G2U04L3_ITEMS, G2U04L3_TEACHING, G2U04L3_VOCAB } from "./l3";
@@ -34,6 +35,11 @@ export interface G2U04LessonData {
     selfExplanation: { prompt: string; choices: string[]; answer: string };
     paired: string;
     faded: string;
+    visuals?: {
+      workedExample?: VisualSpec;
+      paired?: VisualSpec;
+      faded?: VisualSpec;
+    };
   };
   items: PracticeItem[];
 }

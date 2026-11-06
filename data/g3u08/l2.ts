@@ -1,14 +1,15 @@
 // Lesson G3U08 L2 - transcribed from curriculum/content/G3U08-polygons.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G3U08L2_GOAL =
-  "I can count the vertices and angles of a polygon, and I can test an angle with the corner of a book or a piece of paper: if the corner fits exactly, the angle is a right angle. I can say whether a polygon's angles are all equal.";
+  "I can count a polygon's vertices and angles, and test an angle with a book corner.";
 
 export const G3U08L2_VOCAB = [
   { term: "Vertex", def: "a corner of a polygon, where two sides meet. (More than one are called vertices.)" },
   { term: "Angle", def: "the opening at a vertex, between the two sides that meet there." },
   { term: "Right angle", def: "an angle that matches the corner of a book or a piece of paper exactly. The capital letter L shows one." },
-  { term: "Referent", def: "a familiar object you compare against. The book corner is our referent for a right angle: we test angles against it instead of measuring." },
+  { term: "Referent", def: "a familiar object you compare against. The book corner is our referent for a right angle: we test angles against it instead of measuring. Clock hands at 3:00 show the same angle." },
 ];
 
 export const G3U08L2_TEACHING = {
@@ -17,28 +18,54 @@ export const G3U08L2_TEACHING = {
   selfExplanation: {
     prompt: "Why do we test with a book corner instead of just looking at the angle?",
     choices: [
-      "Looks can fool you - the referent gives the same exact test every time: fit means right angle, gap or overlap means not",
-      "Because books are always nearby",
+      "Looks can fool you — the corner gives the same exact test every time",
+      "Angles that look right are always right angles",
     ],
-    answer: "Looks can fool you - the referent gives the same exact test every time: fit means right angle, gap or overlap means not",
+    answer: "Looks can fool you — the corner gives the same exact test every time",
   },
   paired: "How many vertices and how many angles does a hexagon have? -> 6 vertices and 6 angles",
   faded:
     "\"An octagon has ___ vertices and ___ angles.\" -> 8; 8",
+  visuals: {
+    workedExample: {
+      kind: "polygons",
+      shapes: [
+        // points override the preset geometry (§3.5 escape hatch): a generic
+        // quadrilateral whose one tested corner (vertex 2) is a right angle.
+        { preset: "rectangle", points: [[9, 1], [9, 8], [1, 8], [1, 2]], vertexDots: true, rightAngles: [2], label: "quadrilateral" },
+      ],
+      caption: "Count the dots: 4 vertices, and where there is a vertex there is an angle — 4 angles. The squared corner is the one the book corner fits exactly: a right angle.",
+    } satisfies VisualSpec,
+  },
+  teaching2: {
+    workedExample:
+      "Test every corner of a square with the book corner: corner 1 fits, corner 2 fits, corner 3 fits, corner 4 fits. A square has 4 right angles, and because all four match the same referent, all four angles are equal. A rectangle passes the same test: 4 right angles, all equal - even though its sides are not all equal. Angles and sides are separate properties; check each on its own. A right triangle is the mixed case: exactly ONE of its angles fits the book corner. The other two openings are narrower than the corner - smaller than a right angle - so the right angle is the biggest angle in that triangle.",
+    selfExplanation: {
+      prompt: "Every angle of a rectangle is a right angle. How can you be sure without a measuring tool?",
+      choices: [
+        "Test each corner against the book-corner referent - the same known angle, used four times",
+        "Rectangles just always look square-cornered",
+      ],
+      answer: "Test each corner against the book-corner referent - the same known angle, used four times",
+    },
+    paired: "A triangle has one right angle, and its other two angles are both smaller than a right angle. Which is the biggest angle in the triangle? -> The right angle",
+    faded:
+      "\"A book corner fits exactly into every corner of a square, so all 4 angles of a square are ___ angles, and they are all ___.\" -> right; equal",
+  },
 };
 
 export const G3U08L2_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "How many vertices does a hexagon have?",
-    answer: "6", accept: ["6 vertices"],
+    question: "How many angles does a pentagon have?",
+    answer: "5", accept: ["5 angles"],
     hints: [
-      "Count the sides of a hexagon first.",
-      "Every side ends at a vertex - sides and vertices always match in count.",
-      "Six sides means six corners.",
+      "Count the sides of a pentagon first.",
+      "Every vertex holds one angle - sides, vertices and angles always match in count.",
+      "Five sides means five corners, and one angle at each corner.",
     ],
     wrongFeedback:
-      "Vertices match sides one-for-one. A hexagon has 6 sides, so count 6 corners.",
+      "Angles match vertices one-for-one. A pentagon has 5 sides and 5 vertices, so it has 5 angles.",
   },
   {
     n: 2, type: "short",
@@ -55,7 +82,14 @@ export const G3U08L2_ITEMS: PracticeItem[] = [
   {
     n: 3, type: "short",
     question: "A quadrilateral has 4 right angles, and its sides going around are 6 cm, 4 cm, 6 cm, 4 cm. Is it a square? Answer yes or no and say why.",
-    answer: "No", accept: ["No - its sides are not all equal (6, 4, 6, 4), so it is a rectangle. A square also needs all sides equal.", "no"],
+    answer: "No - its sides are not all equal (6, 4, 6, 4), so it is a rectangle", accept: ["No, it is a rectangle", "No - it is a rectangle", "No, its sides are not all equal", "No - its sides are not all equal (6, 4, 6, 4), so it is a rectangle. A square also needs all sides equal."],
+    visual: {
+      kind: "polygons",
+      shapes: [
+        { preset: "rectangle", w: 6, h: 4, sideLabels: ["6 cm", "4 cm", "6 cm", "4 cm"], rightAngles: [0, 1, 2, 3], label: "quadrilateral" },
+      ],
+      caption: "All 4 angles are right angles — but the sides go 6, 4, 6, 4, not all equal. Right angles alone do not make a square.",
+    },
     hints: [
       "What does a square require - one property or two?",
       "This shape passes the angle test. Now run the side test on 6, 4, 6, 4.",
@@ -113,10 +147,10 @@ export const G3U08L2_ITEMS: PracticeItem[] = [
       "A rectangle's corners all behave the same way: if one corner is a book-corner fit, all four are. Count them: 4.",
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Tom says: \"The angles of a rectangle cannot be equal, because its sides are not all equal.\" Find Tom's error.",
-    answer: "Tom mixed up two different properties - a rectangle's angles are all right angles, so its angles are all equal whatever its sides do", accept: ["Tom's error: he mixed up two different properties. Side lengths and angles are separate - a rectangle's sides are equal only in opposite pairs, but all 4 of its angles are right angles, so its angles ARE all equal."],
+      "Tom says: \"The angles of a rectangle cannot be equal, because its sides are not all equal.\" What is Tom's error?",
+    choices: ["He mixed up sides and angles — a rectangle's angles are all right angles, so they are all equal", "Tom is right — unequal sides mean unequal angles", "Angles are equal only when all sides are equal"], answer: "He mixed up sides and angles — a rectangle's angles are all right angles, so they are all equal",
     hints: [
       "Tom uses the SIDES to judge the ANGLES. Are those the same property?",
       "Test the angles directly: how does each corner of a rectangle do against the book corner?",
@@ -140,7 +174,7 @@ export const G3U08L2_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "A quadrilateral has these angles: right angle, right angle, right angle, and one angle narrower than a book corner. Sam says it could be a rectangle. Is Sam right? Explain.",
-    answer: "No", accept: ["No. A rectangle has 4 right angles - every corner must fit the book corner exactly. This shape has only 3 right angles, so it is not a rectangle.", "no"],
+    answer: "No - a rectangle has 4 right angles, and this shape has only 3", accept: ["No; it has only 3 right angles, not 4", "No - one angle is narrower than a book corner, so not all 4 are right angles", "No, a rectangle needs 4 right angles"],
     hints: [
       "List the rectangle's requirements: how many right angles, exactly?",
       "Count this shape's right angles: three. Compare the counts.",

@@ -36,10 +36,10 @@ export const G1U11_QUIZB_ITEMS: PracticeItem[] = [
     hints: ["", "", ""],
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Ben compares two shelves that cannot move. He holds a short string up to Shelf 1. Then he holds a long string up to Shelf 2. He says, \"Shelf 2 is taller.\" What is wrong with Ben's way of comparing?",
-    answer: "Ben used two different strings. Comparing only works when the SAME third object is used for both shelves.", accept: ["Ben used two different strings", "He used two different strings", "He must use the same string for both"],
+      "Two pencils lie on a desk. The green pencil starts farther to the right, and its end is farther right too. Leo says, \"The green pencil is longer.\" What did Leo forget?",
+    choices: ["He forgot to line up the ends", "He forgot to look at the ends", "Green pencils are longer"], answer: "He forgot to line up the ends",
     hints: ["", "", ""],
   },
   {
@@ -51,7 +51,7 @@ export const G1U11_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "A ribbon matches the height of a chair exactly. The same ribbon is too short to match the height of a table - the table reaches higher. Which is taller, the chair or the table? Tell how you know.",
+      "A ribbon matches the height of a chair. The same ribbon is too short for a table. Which is taller, the chair or the table?",
     answer: "The table is taller. The ribbon matches the chair, but the table is more than the ribbon, so table beats ribbon = chair.", accept: ["The table is taller", "the table is taller", "The table", "table"],
     hints: ["", "", ""],
   },

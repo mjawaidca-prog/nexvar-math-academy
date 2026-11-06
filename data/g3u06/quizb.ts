@@ -50,8 +50,8 @@ export const G3U06_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Mia compares fractions of the same whole. She says: \"2/6 is greater than 2/4, because 6 is greater than 4.\" Find Mia's mistake and give the correct comparison.",
-    answer: "2/4 > 2/6", accept: ["The denominators set the PART SIZE, not the count. Sixths are smaller parts than fourths, and both fractions count 2 parts, so 2/4 is greater: 2/4 > 2/6"],
+      "Omar shades all 7 parts of a shape split into 7 equal parts. He says: \"7/7 is MORE than one whole, because the numerator is 7.\" Find Omar's mistake.",
+    answer: "7/7 is exactly one whole", accept: ["7/7 is EXACTLY one whole. All 7 parts of the one whole are counted - the whole is complete, not passed. Numerator equal to denominator always means exactly one whole"],
     hints: ["", "", ""],
   },
   {
@@ -62,8 +62,8 @@ export const G3U06_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
-    question: "(a) Same whole: which is greater, 8/12 or 5/12? (b) Is 1/9 closer to 0 or to 1/2?",
-    answer: "(a) 8/12 (b) Closer to 0", accept: ["8/12; closer to 0", "8/12, closer to 0"],
+    question: "(a) Same whole: which is greater, 4/7 or 4/11? (b) Is 1/9 closer to 0 or to 1/2?",
+    answer: "(a) 4/7 (b) Closer to 0", accept: ["4/7; closer to 0", "4/7, closer to 0", "(a) 4/7 (b) closer to 0"],
     hints: ["", "", ""],
   },
 ];

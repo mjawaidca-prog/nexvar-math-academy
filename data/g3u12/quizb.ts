@@ -50,21 +50,23 @@ export const G3U12_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
+      "Sara reads a clock whose minute hand points at 8 and says, \"It is 8 minutes past the hour.\" Find Sara's mistake and give the correct minutes past.",
+    answer: "The minute hand's number is not the minutes. Each number stands for 5 minutes: 8 x 5 = 40, so it is 40 minutes past the hour.",
+    accept: ["40 minutes past the hour", "8 x 5 = 40 minutes past"],
+    hints: ["", "", ""],
+  },
+  {
+    n: 9, type: "short",
+    question:
       "Sara writes noon, 12:00 p.m., as 24:00 in the 24-hour cycle. Find Sara's mistake and write the correct time.",
     answer: "The 24-hour cycle counts hours 0 to 23 - 24 is never an hour. Noon stays 12:00.",
     accept: ["12:00", "Noon is 12:00"],
     hints: ["", "", ""],
   },
   {
-    n: 9, type: "short",
-    question: "A movie listing uses the 24-hour cycle. The movie starts at 19:30. What time is that in a.m./p.m.?",
-    answer: "7:30 p.m.", accept: ["7:30 pm", "7:30p.m."],
-    hints: ["", "", ""],
-  },
-  {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "(a) Write 5:50 p.m. in the 24-hour cycle. (b) A board shows 16:05. Write it in a.m./p.m.",
-    answer: "(a) 17:50 (b) 4:05 p.m.", accept: ["17:50; 4:05 p.m.", "17:50, 4:05 pm"],
+    answer: "(a) 17:50 (b) 4:05 p.m.", accept: ["17:50; 4:05 p.m.", "17:50, 4:05 pm", "17:50. 4:05 p.m."],
     hints: ["", "", ""],
   },
 ];

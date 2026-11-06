@@ -4,8 +4,9 @@
 // below to MC: the correct choice is the source's canonical example wondering, and
 // the distractors are the source's own non-examples (a "why" question; an
 // uncountable thing) from the lesson's misconception notes. Position (Q8) and
-// must-pass gate preserved; the source hint ladder and wrong-answer feedback are
-// carried over unchanged.
+// must-pass gate preserved. (Wave 2: the Q8 hint ladder was replaced with
+// choice-focused hints per panel finding G1U14-L1-W1; Q8 distractor lengthened
+// per G1U14-F3.)
 import type { PracticeItem } from "../u04";
 
 export const G1U14L1_GOAL =
@@ -25,7 +26,8 @@ export const G1U14L1_TEACHING = {
     prompt: "Why is this a good wondering?",
     choices: [
       "Our class can answer it, and we can count.",
-      "It is a very long question.",
+      "Every kid gives the same answer.",
+      "It is about pets.",
     ],
     answer: "Our class can answer it, and we can count.",
   },
@@ -48,9 +50,9 @@ export const G1U14L1_ITEMS: PracticeItem[] = [
       "Every kid can answer, and we can count the answers. That makes it a good data wondering.",
   },
   {
-    n: 2, type: "short",
+    n: 2, type: "mc",
     question: "Sam wonders: \"Do more kids like cats or dogs?\" What can Sam do to find out?",
-    answer: "Ask the class and count the answers", accept: ["ask the class and count the answers", "Ask everyone and count how many say cats and how many say dogs"],
+    choices: ["Ask the class and count the answers", "Guess which one wins", "Ask one friend"], answer: "Ask the class and count the answers",
     hints: [
       "How do we answer a wondering - by guessing, or by gathering data?",
       "Data means answers from people. Sam needs answers from the class.",
@@ -96,10 +98,9 @@ export const G1U14L1_ITEMS: PracticeItem[] = [
       "Data starts with asking. Ben asks the question first; then he can count the answers.",
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question: "Sofia's wondering is: \"Why do dogs bark?\" She asks her class. What is the problem?",
-    answer: "Counting her class's answers cannot tell her why dogs bark. A data wondering must ask something we can count.",
-    accept: ["A \"why\" question cannot be answered by counting class answers", "Counting guesses is not data about why dogs bark"],
+    choices: ["We cannot count our class's answers to tell why dogs bark", "Dogs do not bark", "Her class is too small"], answer: "We cannot count our class's answers to tell why dogs bark",
     hints: [
       "What kind of question is \"Why do dogs bark?\" - a counting question, or a why question?",
       "Sofia can count her friends' guesses, but guesses are not data about why dogs bark.",
@@ -127,11 +128,11 @@ export const G1U14L1_ITEMS: PracticeItem[] = [
     // misconception notes. Gate and position preserved.
     n: 8, type: "mc", gate: true, gateLabel: "Gate - must-pass",
     question: "Which of these is a wondering our class can answer by asking and counting?",
-    choices: ["How many kids in our class have a pet?", "Why do dogs bark?", "How many stars are in the sky?"], answer: "How many kids in our class have a pet?",
+    choices: ["How many kids in our class have a pet?", "Why do dogs bark at night?", "How many stars are in the sky?"], answer: "How many kids in our class have a pet?",
     hints: [
-      "Think of something about our class you want to know.",
-      "Check your wondering: can every kid answer it, and can we count the answers?",
-      "Start your wondering with words like \"How many kids...\" and name something countable.",
+      "Read all three choices. Which ones can our class answer by asking and counting?",
+      "\"Why do dogs bark?\" is a why question, and nobody can count the stars.",
+      "Only one choice asks about our own class with answers we can count.",
     ],
     wrongFeedback:
       "A must-pass wondering names something about our class (or people we can ask) with answers we can count. Questions about why things happen, or things nobody can count, do not pass.",

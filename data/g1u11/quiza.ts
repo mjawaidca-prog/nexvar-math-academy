@@ -36,22 +36,22 @@ export const G1U11_QUIZA_ITEMS: PracticeItem[] = [
     hints: ["", "", ""],
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Two ribbons lie on a table. The red ribbon starts at the edge of the table. The blue ribbon starts in the middle of the table. The blue ribbon's end is farther right. Ana says, \"The blue ribbon is longer.\" What did Ana forget?",
-    answer: "Ana forgot to line up the ends. The ribbons did not start at the same place, so reaching farther right does not prove the blue ribbon is longer.", accept: ["Ana forgot to line up the ends", "She forgot to line up the ends", "to line up the ends", "The ribbons did not start at the same place"],
+      "The red ribbon starts at the edge of the table. The blue ribbon starts in the middle of the table. The blue ribbon's end is farther right. Ana says, \"The blue ribbon is longer.\" What did Ana forget?",
+    choices: ["She forgot to line up the ends", "She forgot to look at the ends", "Blue ribbons are longer"], answer: "She forgot to line up the ends",
     hints: ["", "", ""],
   },
   {
     n: 7, type: "short",
-    question: "The gym is far from our classroom. The library is near our classroom. Which one is closer to our classroom?",
-    answer: "The library", accept: ["the library", "library"],
+    question: "The art room is near our classroom. The field is far from our classroom. Which one is closer to our classroom?",
+    answer: "The art room", accept: ["the art room", "art room"],
     hints: ["", "", ""],
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "A string is longer than Plant 1. The same string is shorter than Plant 2. Which plant is taller? Tell how you know.",
+      "A string is longer than Plant 1. The same string is shorter than Plant 2. Which plant is taller?",
     answer: "Plant 2 is taller. The string is in the middle: Plant 2 is more than the string, and the string is more than Plant 1, so Plant 2 beats string beats Plant 1.", accept: ["Plant 2 is taller", "plant 2 is taller", "Plant 2"],
     hints: ["", "", ""],
   },

@@ -7,8 +7,8 @@ import type { PracticeItem } from "../u04";
 export const G5U03_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "Is 6,284 divisible by 2? Answer yes or no, and name the digit that decides it.",
-    answer: "Yes", accept: ["Yes - the last digit, 4, is even", "Yes, the last digit 4 is even"],
+    question: "Is 6,284 divisible by 2? Answer yes or no.",
+    answer: "Yes - the last digit, 4, is even", accept: ["Yes", "Yes 4", "Yes, 4", "Yes - 4", "Yes, the last digit is 4", "Yes, the last digit 4 is even"],
     hints: ["", "", ""],
   },
   {
@@ -25,7 +25,7 @@ export const G5U03_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 4, type: "short",
-    question: "Use the digit-sum test: is 5,637 divisible by 3? Show the digit sum. Then test the investigation pattern for 9: is 5,637 divisible by 9?",
+    question: "Use the digit-sum test: is 5,637 divisible by 3? Then test the investigation pattern for 9: is 5,637 divisible by 9?",
     answer: "Divisible by 3: yes. By 9: no", accept: ["Digit sum 5 + 6 + 3 + 7 = 21, a multiple of 3, so yes, divisible by 3. For the 9-pattern: 21 is not a multiple of 9, so not divisible by 9", "Yes; no"],
     hints: ["", "", ""],
   },
@@ -43,7 +43,7 @@ export const G5U03_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 7, type: "short",
-    question: "Compute each if it can be computed: (a) 0 / 8 (b) 7 / 0. For any that cannot, write \"impossible\" and give the multiplication reason.",
+    question: "Compute each if it can be computed: (a) 0 / 8 (b) 7 / 0. For any that cannot, write \"impossible\".",
     answer: "(a) 0 (b) impossible", accept: ["0; impossible", "(a) 0 (b) Impossible - it asks \"what x 0 = 7?\", and every number x 0 = 0"],
     hints: ["", "", ""],
   },
@@ -63,7 +63,7 @@ export const G5U03_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "Find the missing digit: 2,5_5 is divisible by 3. Give one possible digit, and show the digit sum that proves it works.",
+      "Find the missing digit: 2,5_5 is divisible by 3. Give one possible digit.",
     answer: "0", accept: ["0 - digit sum 2 + 5 + 0 + 5 = 12, a multiple of 3", "0 (also 3, 6 or 9)", "3", "6", "9"],
     hints: ["", "", ""],
   },

@@ -38,7 +38,7 @@ export const G2U01_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 6, type: "short",
     question: "Write 940 in words.",
-    answer: "Nine hundred forty", accept: ["nine hundred forty"],
+    answer: "Nine hundred forty", accept: ["nine hundred forty", "nine hundred and forty"],
     hints: ["", "", ""],
   },
   {

@@ -13,8 +13,8 @@ export const G5U06_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 2, type: "short",
-    question: "Subtract: 9/14 - 4/14 = ___",
-    answer: "5/14",
+    question: "Subtract: 13/16 - 5/16 = ___ (simplest form)",
+    answer: "1/2",
     hints: ["", "", ""],
   },
   {
@@ -26,7 +26,7 @@ export const G5U06_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 4, type: "short",
     question: "Add: 8/9 + 7/9 = ___ (give a mixed number in simplest form)",
-    answer: "1 2/3", accept: ["15/9", "1 6/9"],
+    answer: "1 2/3",
     hints: ["", "", ""],
   },
   {
@@ -37,8 +37,8 @@ export const G5U06_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 6, type: "short",
-    question: "Subtract: 6 5/7 - 2 2/7 = ___",
-    answer: "4 3/7",
+    question: "Add: 3 4/9 + 2 5/9 = ___ (simplest form)",
+    answer: "6",
     hints: ["", "", ""],
   },
   {
@@ -57,7 +57,7 @@ export const G5U06_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 9, type: "short",
     question: "Subtract: 5 2/8 - 2 6/8 = ___ (simplest form)",
-    answer: "2 1/2", accept: ["2 4/8"],
+    answer: "2 1/2",
     hints: ["", "", ""],
   },
   {

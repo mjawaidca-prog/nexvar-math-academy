@@ -32,14 +32,14 @@ export const G4U09_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 5, type: "short",
-    question: "How many degrees are in 3/4 of a full circle?",
-    answer: "270°", accept: ["270"],
+    question: "What fraction of a full circle is a 270° turn?",
+    answer: "3/4",
     hints: ["", "", ""],
   },
   {
     n: 6, type: "mc",
-    question: "An angle is a bit wider than a right angle. What is the best estimate of its measure?",
-    choices: ["45°", "95°", "200°", "300°"], answer: "95°",
+    question: "About what is the area of a playing card? (A card is about 6 cm by 9 cm.)",
+    choices: ["5 cm²", "54 cm²", "540 cm²", "5,400 cm²"], answer: "54 cm²",
     hints: ["", "", ""],
   },
   {
@@ -66,9 +66,9 @@ export const G4U09_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short",
     question:
-      "Ben says: \"A 90° angle is 1/2 of a circle, because 90 is a big number.\" Find Ben's mistake.",
-    answer: "90° is 1/4 of a circle, not 1/2",
-    accept: ["Half of a circle is 360 / 2 = 180°. 90° is 360 / 4 = a QUARTER of a circle (1/4). Fractions of a circle come from dividing 360, not from how big a number feels.", "Half a circle is 180°; 90° is 1/4 of a circle"],
+      "A sheet of craft paper has area 30 cm². It is cut into pieces and the pieces are rearranged into a new shape. Leo says: \"The new shape's area is 36 cm², because it looks bigger.\" Find Leo's mistake.",
+    answer: "The area is still 30 cm²",
+    accept: ["Cutting and rearranging the same pieces adds no paper and removes none, so the area is still 30 cm². \"Looks bigger\" describes appearance, not the amount of surface.", "Still 30 cm² - rearranging the same pieces changes nothing"],
     hints: ["", "", ""],
   },
 ];

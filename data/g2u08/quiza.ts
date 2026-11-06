@@ -48,10 +48,10 @@ export const G2U08_QUIZA_ITEMS: PracticeItem[] = [
     hints: ["", "", ""],
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Ben tiles a book with cubes. Some cubes overlap each other. He counts 10 cubes and says the book is 10 cubes long. Why is his count wrong?",
-    answer: "Overlapping cubes cover the same part of the book twice, so the count is too big and does not match the length. Cubes must be end to end, with no overlaps and no gaps.",
+      "Ben measures a pencil with a ruler. He starts at the 1 mark. The pencil ends at the 10 mark. Ben says the pencil is 10 cm long. Why is Ben wrong?",
+    choices: ["He started at 1, not at 0 — the pencil covers 10 - 1 = 9 cm", "Ben is right — the end mark is the length", "Rulers cannot measure pencils"], answer: "He started at 1, not at 0 — the pencil covers 10 - 1 = 9 cm",
     hints: ["", "", ""],
   },
   {
@@ -64,7 +64,7 @@ export const G2U08_QUIZA_ITEMS: PracticeItem[] = [
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "A straw is tiled with little clips: 12 clips. The same straw is tiled with big clips: 6 clips. (a) Which clip is the smaller unit? (b) Why do the counts differ?",
-    answer: "(a) The little clips. (b) The straw never changed; little clips are smaller units, so more copies are needed to cover the same length.", accept: ["The little clips; the straw never changed - smaller units need more copies"],
+    answer: "(a) The little clips. (b) The straw never changed; little clips are smaller units, so more copies are needed to cover the same length.", accept: ["The little clips; the straw never changed - smaller units need more copies", "Little clips; smaller units need more copies", "Little clips. The straw never changed", "The little clips; same straw"],
     hints: ["", "", ""],
   },
 ];

@@ -17,7 +17,8 @@ export const G1U12L3_TEACHING = {
     prompt: "How do you find a missing part?",
     choices: [
       "Count places in the core",
-      "Guess a part I like",
+      "Look at the parts beside the gap",
+      "Copy the part before the gap",
     ],
     answer: "Count places in the core",
   },
@@ -29,15 +30,15 @@ export const G1U12L3_TEACHING = {
 export const G1U12L3_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "Pattern: red, blue, red, ___, red, blue. What is missing?",
-    answer: "Blue", accept: ["blue"],
+    question: "Pattern: sun, moon, sun, ___, sun, moon. What is missing?",
+    answer: "Moon", accept: ["moon"],
     hints: [
       "What is the core?",
-      "The core is red, blue. Count: red(1), blue(2), red(1), gap(2).",
+      "The core is sun, moon. Count: sun(1), moon(2), sun(1), gap(2).",
       "The gap is at place 2. What part lives at place 2?",
     ],
     wrongFeedback:
-      "Count places in the core: red(1), blue(2). The gap is at place 2.",
+      "Count places in the core: sun(1), moon(2). The gap is at place 2.",
   },
   {
     n: 2, type: "short",
@@ -88,10 +89,10 @@ export const G1U12L3_ITEMS: PracticeItem[] = [
       "The core is red, yellow, yellow. The missing flag is at place 3 of the core.",
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Pattern: sun, sun, rain, sun, ___, rain. Ben says the missing part is \"rain,\" because rain comes after sun. Why is Ben wrong?",
-    answer: "The core is sun, sun, rain. The gap is the second sun. After one sun comes another sun, not rain.", accept: ["The core is sun, sun, rain. The gap is the second sun", "The gap is the second sun"],
+      "Pattern: sun, sun, rain, sun, ___, rain. Ben says the missing part is \"rain.\" Why is Ben wrong?",
+    choices: ["The gap is the second sun — rain is place 3, not place 2", "Rain never comes after sun", "Ben is right — rain is missing"], answer: "The gap is the second sun — rain is place 3, not place 2",
     hints: [
       "Say the whole core out loud. How many suns are in it?",
       "The core is sun, sun, rain. The shown parts are sun(1), then the gap(2).",
@@ -113,10 +114,10 @@ export const G1U12L3_ITEMS: PracticeItem[] = [
       "The core is 2, 4. The gap is at place 2 of the core.",
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - must-pass",
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "Pattern: circle, square, triangle, circle, ___, triangle, circle, square, ___. What two parts are missing?",
-    answer: "Square, then triangle", accept: ["square, then triangle", "Square, triangle", "square, triangle"],
+      "Pattern: circle, square, triangle, circle, ___, triangle. What is missing?",
+    choices: ["Square", "Circle", "Triangle"], answer: "Square",
     hints: [
       "What is the core? How many parts?",
       "The core is circle, square, triangle. Tile it over the row and mark each gap's place.",

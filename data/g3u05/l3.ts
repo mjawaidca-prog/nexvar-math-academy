@@ -1,5 +1,6 @@
 // Lesson G3U05 L3 - transcribed from curriculum/content/G3U05-multiply-divide-facts.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G3U05L3_GOAL =
   "I can find a missing number in a multiplication or division sentence - a missing factor, a missing divisor, or a missing dividend - by using the fact family.";
@@ -25,6 +26,10 @@ export const G3U05L3_TEACHING = {
   paired: "□ × 9 = 63 -> 7 (63 ÷ 9 = 7)",
   faded:
     "\"7 × □ = 49: □ = 49 ÷ 7 = ___.\" -> 7",
+  visuals: {
+    workedExample: { kind: "array", layout: "grid", rows: 7, cols: 6, caption: "□ × 6 = 42: build 42 in rows of 6 and count the rows — there are 7. So □ = 7." } satisfies VisualSpec,
+    paired: { kind: "array", layout: "grid", rows: 7, cols: 9, caption: "□ × 9 = 63: 7 rows of 9, so □ = 7." } satisfies VisualSpec,
+  },
 };
 
 export const G3U05L3_ITEMS: PracticeItem[] = [

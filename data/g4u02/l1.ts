@@ -1,5 +1,6 @@
 // Lesson G4U02 L1 - transcribed from curriculum/content/G4U02-add-subtract.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G4U02L1_GOAL =
   "I can add whole numbers and decimals within 10 000 using the standard algorithm - lining up place values, regrouping when a place reaches 10 - and check my sum against an estimate.";
@@ -25,6 +26,22 @@ export const G4U02L1_TEACHING = {
   paired: "3,275 + 1,468 -> 4,743 (ones 5+8=13 write 3 carry 1; tens 7+6+1=14 write 4 carry 1; hundreds 2+4+1=7; thousands 3+1=4)",
   faded:
     "\"5,649 + 2,386: ones 9+6=15 write 5 carry 1; tens 4+8+1=13 write 3 carry 1; hundreds 6+3+1=10 write 0 carry 1; thousands 5+2+1 = ___\" -> 8 (sum 8,035)",
+  visuals: {
+    workedExample: {
+      kind: "placeValue",
+      variant: "algorithm",
+      algorithm: { op: "add", top: "4386", bottom: "2547", carriesAbove: { 1: 1, 2: 1 }, result: "6933" },
+      caption:
+        "Add right to left and trade as you go: 6 + 7 = 13 — write 3, carry the gold 1 ten; 8 + 4 + 1 = 13 — write 3, carry 1 hundred. Sum: 6,933, close to the estimate of about 6,900.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "placeValue",
+      variant: "algorithm",
+      algorithm: { op: "add", top: "3275", bottom: "1468", carriesAbove: { 1: 1, 2: 1 }, result: "4743" },
+      caption:
+        "Ones trade into a ten, tens trade into a hundred: 3,275 + 1,468 = 4,743.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G4U02L1_ITEMS: PracticeItem[] = [
@@ -32,6 +49,13 @@ export const G4U02L1_ITEMS: PracticeItem[] = [
     n: 1, type: "short",
     question: "2,468 + 1,375 = ___",
     answer: "3,843", accept: ["3843"],
+    visual: {
+      kind: "placeValue",
+      variant: "algorithm",
+      algorithm: { op: "add", top: "2468", bottom: "1375", result: "?" },
+      caption:
+        "Ones under ones, tens under tens: 2,468 + 1,375 lined up and ready — add right to left and trade when a column passes 9.",
+    },
     hints: [
       "Estimate first: about how big should the sum be?",
       "Start at the ones: 8 + 5 makes more than 9 - what do you write and what do you regroup?",
@@ -44,6 +68,13 @@ export const G4U02L1_ITEMS: PracticeItem[] = [
     n: 2, type: "short",
     question: "5.6 + 3.25 = ___",
     answer: "8.85",
+    visual: {
+      kind: "placeValue",
+      variant: "algorithm",
+      algorithm: { op: "add", top: "5.6", bottom: "3.25", result: "?" },
+      caption:
+        "Line up the POINTS, then pad: 5.6 is written 5.60 so the hundredths column has a partner. Hundredths first, then tenths, then ones.",
+    },
     hints: [
       "One number has hundredths and the other does not. What do you write before adding?",
       "Pad: 5.60 + 3.25, points in a column. Add hundredths first.",
@@ -68,6 +99,13 @@ export const G4U02L1_ITEMS: PracticeItem[] = [
     n: 4, type: "short",
     question: "45.37 + 28.6 = ___",
     answer: "73.97",
+    visual: {
+      kind: "placeValue",
+      variant: "algorithm",
+      algorithm: { op: "add", top: "45.37", bottom: "28.6", result: "?" },
+      caption:
+        "Pad 28.6 to 28.60 so the points line up and every column is filled. Hundredths and tenths add cleanly — the ones column is the one that regroups.",
+    },
     hints: [
       "Pad the shorter decimal, then estimate: about what?",
       "Align: 45.37 + 28.60. The ones column regroups.",
@@ -80,6 +118,13 @@ export const G4U02L1_ITEMS: PracticeItem[] = [
     n: 5, type: "short",
     question: "A school collected 1,284 bottles in May and 1,097 bottles in June. How many bottles did the school collect in all?",
     answer: "2,381 bottles", accept: ["2,381", "2381"],
+    visual: {
+      kind: "placeValue",
+      variant: "algorithm",
+      algorithm: { op: "add", top: "1284", bottom: "1097", result: "?" },
+      caption:
+        "May's 1,284 bottles over June's 1,097, place under place — one column addition finds the total collected in all.",
+    },
     hints: [
       "Two monthly amounts become one total - which operation? Estimate the total.",
       "Two columns regroup in this addition: ones and tens.",
@@ -92,6 +137,13 @@ export const G4U02L1_ITEMS: PracticeItem[] = [
     n: 6, type: "short",
     question: "0.78 + 0.56 = ___",
     answer: "1.34",
+    visual: {
+      kind: "placeValue",
+      variant: "algorithm",
+      algorithm: { op: "add", top: "0.78", bottom: "0.56", result: "?" },
+      caption:
+        "Both numbers are more than a half, so the sum passes 1: the hundredths regroup into the tenths, and the tenths regroup into the ones.",
+    },
     hints: [
       "Both numbers are over a half. Should the sum be over 1?",
       "The hundredths column makes 14 - regroup. Then the tenths column also passes 9.",
@@ -104,6 +156,13 @@ export const G4U02L1_ITEMS: PracticeItem[] = [
     n: 7, type: "short",
     question: "6,095 + 2,876 = ___",
     answer: "8,971", accept: ["8971"],
+    visual: {
+      kind: "placeValue",
+      variant: "algorithm",
+      algorithm: { op: "add", top: "6095", bottom: "2876", result: "?" },
+      caption:
+        "6,095 + 2,876 aligned by place. Watch the ones and tens columns: both will need a trade.",
+    },
     hints: [
       "Estimate: 6,100 + 2,900 is about 9,000.",
       "Two columns regroup here: the ones AND the tens. The zero in the hundreds place ends up holding a carried 1.",
@@ -117,16 +176,32 @@ export const G4U02L1_ITEMS: PracticeItem[] = [
     question:
       "Dev adds 3.4 + 2.75 and gets 5.79. He says: \"I lined up the last digits - the 4 and the 5 - and added.\" Find Dev's mistake and give the correct sum.",
     answer: "6.15", accept: ["Dev's mistake: he aligned the LAST digits instead of the decimal points, so the columns mixed different place values. Aligning the points and padding gives 3.40 + 2.75 = 6.15.", "The correct sum is 6.15"],
+    visual: {
+      kind: "placeValue",
+      variant: "algorithm",
+      algorithm: { op: "add", top: "3.4", bottom: "2.75", result: "?" },
+      caption:
+        "The fix is the setup: decimal points in one column, and 3.4 padded to 3.40. Now tenths sit over tenths and hundredths over hundredths — add, and find the true sum.",
+    },
     hints: [
       "Quick estimate: 3.4 + 2.75 - can the answer possibly be LESS than 6?",
       "When Dev lined up the last digits, the 4 of 3.4 sat under the 5 of 2.75. Which place is that column?",
       "He added tenths as hundredths. Rewrite with points aligned and 3.4 padded, then add.",
     ],
+    wrongFeedback:
+      "Line up the decimal POINTS, not the last digits. Pad 3.4 to 3.40, then add: 3.40 + 2.75 = 6.15. Dev added tenths as if they were hundredths.",
   },
   {
     n: 9, type: "short",
     question: "A bike costs $459.99 and a helmet costs $68.50. What is the total cost?",
     answer: "$528.49", accept: ["528.49"],
+    visual: {
+      kind: "placeValue",
+      variant: "algorithm",
+      algorithm: { op: "add", top: "459.99", bottom: "68.50", result: "?" },
+      caption:
+        "Points aligned: 459.99 over 68.50. Three columns regroup in a row, starting at the tenths — work right to left and trade as you go.",
+    },
     hints: [
       "Estimate: about 460 + 70 = 530.",
       "Three columns regroup in a row starting at the tenths.",

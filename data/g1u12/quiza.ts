@@ -8,7 +8,7 @@ export const G1U12_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
     question: "Pattern: bell, bell, drum, bell, bell, drum. What is the core?",
-    answer: "Bell, bell, drum", accept: ["bell, bell, drum"],
+    answer: "Bell, bell, drum", accept: ["bell, bell, drum", "bell bell drum"],
     hints: ["", "", ""],
   },
   {
@@ -25,8 +25,8 @@ export const G1U12_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 4, type: "short",
-    question: "A shape pattern goes: star, moon, star, moon. Ana makes the same pattern with sounds. A star means clap. A moon means snap. What sounds does Ana make?",
-    answer: "Clap, snap, clap, snap", accept: ["clap, snap, clap, snap"],
+    question: "A shape pattern goes: star, moon, star, moon. Ana makes the same pattern with sounds. A star means clap. A moon means snap. What sounds does Ana make? Words to use: clap, snap.",
+    answer: "Clap, snap, clap, snap", accept: ["clap, snap, clap, snap", "clap snap clap snap"],
     hints: ["", "", ""],
   },
   {
@@ -36,10 +36,10 @@ export const G1U12_QUIZA_ITEMS: PracticeItem[] = [
     hints: ["", "", ""],
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Pattern: hop, skip, skip, hop, skip, ___. Max says the next part is \"hop,\" because the core starts again. Why is Max wrong?",
-    answer: "Max is wrong because the core is hop, skip, skip. In this round only hop, skip have come - the second skip comes next. The core does not start again until both skips are done. The next part is skip.", accept: ["The core is hop, skip, skip. The next part is skip", "the second skip comes next", "The next part is skip"],
+    choices: ["The second skip comes next — the core is hop, skip, skip", "The core starts again after hop", "Max is right — hop comes next"], answer: "The second skip comes next — the core is hop, skip, skip",
     hints: ["", "", ""],
   },
   {
@@ -52,7 +52,7 @@ export const G1U12_QUIZA_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "Pattern: sun, moon, moon, star, sun, moon, moon, star, sun, ___, ___. What two parts come next?",
-    answer: "Moon, moon", accept: ["moon, moon"],
+    answer: "Moon, moon", accept: ["moon, moon", "moon moon", "Moon moon"],
     hints: ["", "", ""],
   },
 ];

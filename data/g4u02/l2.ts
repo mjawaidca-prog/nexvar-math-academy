@@ -1,5 +1,6 @@
 // Lesson G4U02 L2 - transcribed from curriculum/content/G4U02-add-subtract.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G4U02L2_GOAL =
   "I can subtract whole numbers and decimals within 10 000 using the standard algorithm - regrouping from the place to the left when a column does not have enough - and check my answer by adding it back.";
@@ -24,6 +25,22 @@ export const G4U02L2_TEACHING = {
   paired: "6,403 - 2,568 -> 3,835 (regroup chain through the 0 tens: ones 13 - 8 = 5; tens 9 - 6 = 3; hundreds needs a regroup from the thousands: 13 - 5 = 8; thousands 5 - 2 = 3)",
   faded:
     "\"8,120 - 3,475: after regrouping, ones 10 - 5 = 5; tens 11 - 7 = 4; hundreds 0 - 4 needs a trade from thousands: 10 - 4 = 6; thousands 7 - 3 = ___\" -> 4 (difference 4,645)",
+  visuals: {
+    workedExample: {
+      kind: "placeValue",
+      variant: "algorithm",
+      algorithm: { op: "sub", top: "5032", bottom: "1847", digitOverrides: { 0: "12", 1: "9", 2: "9", 3: "4" }, result: "3185" },
+      caption:
+        "The trade travels all the way from the thousands: 5 thousands become 4, the hundreds and tens fill to 9 and 9, and the ones grow to 12. Now every column can subtract: difference 3,185.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "placeValue",
+      variant: "algorithm",
+      algorithm: { op: "sub", top: "6403", bottom: "2568", digitOverrides: { 0: "13", 1: "9", 2: "13", 3: "5" }, result: "3835" },
+      caption:
+        "Two trades: the ones borrow through the empty tens from the hundreds, then the hundreds borrow from the thousands. 6,403 − 2,568 = 3,835.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G4U02L2_ITEMS: PracticeItem[] = [
@@ -31,6 +48,13 @@ export const G4U02L2_ITEMS: PracticeItem[] = [
     n: 1, type: "short",
     question: "7,650 - 2,384 = ___",
     answer: "5,266", accept: ["5266"],
+    visual: {
+      kind: "placeValue",
+      variant: "algorithm",
+      algorithm: { op: "sub", top: "7650", bottom: "2384", digitOverrides: { 0: "10", 1: "14", 2: "5" }, result: "?" },
+      caption:
+        "Two trades: the ones take a ten (tens 5 become 4, ones 0 become 10), then the tens take a hundred (hundreds 6 become 5, tens 4 become 14). Now every column can subtract.",
+    },
     hints: [
       "Estimate: about what? Then look at the ones column - can you subtract right away?",
       "Two columns need trades: ones and tens. Mark them before you compute.",
@@ -43,6 +67,13 @@ export const G4U02L2_ITEMS: PracticeItem[] = [
     n: 2, type: "short",
     question: "9.3 - 4.57 = ___",
     answer: "4.73",
+    visual: {
+      kind: "placeValue",
+      variant: "algorithm",
+      algorithm: { op: "sub", top: "9.3", bottom: "4.57", digitOverrides: { "-2": "10", "-1": "12", 0: "8" }, result: "?" },
+      caption:
+        "Pad 9.3 to 9.30 first. Both decimal columns trade: the hundredths take a tenth (tenths 3 become 2, hundredths 0 become 10), then the tenths take a one (ones 9 become 8, tenths 2 become 12). Now subtract.",
+    },
     hints: [
       "Pad 9.3 to hundredths first. What does it become?",
       "Both decimal columns need a trade; the second trade comes from the ones place.",
@@ -55,6 +86,13 @@ export const G4U02L2_ITEMS: PracticeItem[] = [
     n: 3, type: "mc",
     question: "6,000 - 2,475 = ___",
     choices: ["3,525", "3,625", "4,525", "3,475"], answer: "3,525",
+    visual: {
+      kind: "placeValue",
+      variant: "algorithm",
+      algorithm: { op: "sub", top: "6000", bottom: "2475", digitOverrides: { 0: "10", 1: "9", 2: "9", 3: "5" }, result: "?" },
+      caption:
+        "6,000 − 2,475: the trade chain runs thousands → hundreds → tens → ones, leaving 5, 9, 9, 10 across the top. Now subtract each column.",
+    },
     hints: [
       "Three columns in 6,000 are zeros. Where does the first trade come from?",
       "After the chain, every column of the top number is 9 or 10 except the thousands, which is 5.",
@@ -67,6 +105,13 @@ export const G4U02L2_ITEMS: PracticeItem[] = [
     n: 4, type: "short",
     question: "52.08 - 17.5 = ___",
     answer: "34.58",
+    visual: {
+      kind: "placeValue",
+      variant: "algorithm",
+      algorithm: { op: "sub", top: "52.08", bottom: "17.5", digitOverrides: { "-1": "10", 0: "11", 1: "4" }, result: "?" },
+      caption:
+        "Pad 17.5 to 17.50. The tenths borrow from the ones, then the ones borrow from the tens: the top row becomes 4 tens, 11 ones, 10 tenths, 8 hundredths. Subtract each column.",
+    },
     hints: [
       "Pad the shorter decimal. Which columns will need trades?",
       "The tenths column borrows from the ones; the ones then borrow from the tens.",
@@ -79,6 +124,13 @@ export const G4U02L2_ITEMS: PracticeItem[] = [
     n: 5, type: "short",
     question: "A library has 4,820 books. 1,365 are checked out. How many books are on the shelves?",
     answer: "3,455 books", accept: ["3,455", "3455"],
+    visual: {
+      kind: "placeValue",
+      variant: "algorithm",
+      algorithm: { op: "sub", top: "4820", bottom: "1365", digitOverrides: { 0: "10", 1: "11", 2: "7" }, result: "?" },
+      caption:
+        "4,820 books, 1,365 checked out. Two trades: the ones take a ten (tens 2 become 1, ones 0 become 10), then the tens take a hundred (hundreds 8 become 7, tens 1 become 11). Now subtract to find how many are on the shelves.",
+    },
     hints: [
       "Are we joining or taking away? Estimate the answer.",
       "The ones and tens columns both need trades from their left neighbours.",
@@ -91,6 +143,13 @@ export const G4U02L2_ITEMS: PracticeItem[] = [
     n: 6, type: "short",
     question: "10.00 - 6.84 = ___",
     answer: "3.16",
+    visual: {
+      kind: "placeValue",
+      variant: "algorithm",
+      algorithm: { op: "sub", top: "10.00", bottom: "6.84", digitOverrides: { 1: "0", 0: "9", "-1": "9", "-2": "10" }, result: "?" },
+      caption:
+        "The top is all zeros after the 1, so the trade chain starts at the tens: 10.00 becomes 0 tens, 9 ones, 9 tenths, 10 hundredths. Now every column can subtract.",
+    },
     hints: [
       "The top number is all zeros after the 1. Where must the trades start?",
       "Trade step by step: tens -> ones -> tenths -> hundredths, leaving 9, 9, 10.",
@@ -103,6 +162,13 @@ export const G4U02L2_ITEMS: PracticeItem[] = [
     n: 7, type: "short",
     question: "8,204 - 5,678 = ___",
     answer: "2,526", accept: ["2526"],
+    visual: {
+      kind: "placeValue",
+      variant: "algorithm",
+      algorithm: { op: "sub", top: "8204", bottom: "5678", digitOverrides: { 0: "14", 1: "9", 2: "11", 3: "7" }, result: "?" },
+      caption:
+        "8,204 − 5,678 after both trades: ones 14, tens 9, hundreds 11, thousands 7. Subtract column by column.",
+    },
     hints: [
       "Estimate first. Then find the columns that cannot subtract as written.",
       "The ones trade must travel through the empty tens place from the hundreds.",
@@ -116,16 +182,32 @@ export const G4U02L2_ITEMS: PracticeItem[] = [
     question:
       "Rosa computes 7.2 - 3.47 and gets 4.27. She padded 7.2 as 7.20, but when a column would not subtract, she just wrote the difference between the two digits (for 0 - 7 she wrote 7). Find Rosa's mistake and give the correct difference.",
     answer: "3.73", accept: ["Rosa's mistake: in the standard algorithm you may never subtract a larger digit from a smaller one by flipping them. When a column is short, you REGROUP from the place to the left. Correct difference = 3.73. Check by adding: 3.73 + 3.47 = 7.20.", "The correct difference is 3.73"],
+    visual: {
+      kind: "placeValue",
+      variant: "algorithm",
+      algorithm: { op: "sub", top: "7.2", bottom: "3.47", digitOverrides: { "-2": "10", "-1": "11", 0: "6" }, result: "?" },
+      caption:
+        "The repair, column by column: the hundredths take a tenth (tenths 2 become 1, hundredths 0 become 10), then the tenths take a one (ones 7 become 6, tenths 1 become 11). No column is ever flipped — now subtract.",
+    },
     hints: [
       "Check Rosa's answer by adding: does 4.27 + 3.47 give back 7.20? (It gives 7.74 - so something is wrong.)",
       "Look at her hundredths column: 0 - 7. What must happen BEFORE subtracting there?",
       "Trade 1 tenth for 10 hundredths and redo the column; then the tenths column needs its own trade from the ones.",
     ],
+    wrongFeedback:
+      "Never flip the digits in a column. When a column is short, regroup from the place to the left: 7.20 - 3.47 = 3.73. Check by adding: 3.73 + 3.47 = 7.20.",
   },
   {
     n: 9, type: "short",
     question: "Sam has $50.00. He buys a game for $37.85. How much money does he have left?",
     answer: "$12.15", accept: ["12.15"],
+    visual: {
+      kind: "placeValue",
+      variant: "algorithm",
+      algorithm: { op: "sub", top: "50.00", bottom: "37.85", digitOverrides: { 1: "4", 0: "9", "-1": "9", "-2": "10" }, result: "?" },
+      caption:
+        "50.00 after its trade chain: 4 tens, 9 ones, 9 tenths, 10 hundredths. Subtract the traded columns to find what Sam has left.",
+    },
     hints: [
       "Money left means subtract. Estimate: 50 - 38 is about 12.",
       "All the action is in the trading chain - rewrite 50.00 after trades as 49.9(10).",

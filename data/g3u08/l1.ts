@@ -1,8 +1,9 @@
 // Lesson G3U08 L1 - transcribed from curriculum/content/G3U08-polygons.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G3U08L1_GOAL =
-  "I can describe the sides of a polygon: which sides are equal, which sides are parallel (they stay the same distance apart and never meet), and which sides are perpendicular (they meet at a right angle, like a book corner).";
+  "I can tell which sides of a polygon are equal, which are parallel, and which are perpendicular.";
 
 export const G3U08L1_VOCAB = [
   { term: "Polygon", def: "a closed shape with straight sides: triangles, quadrilaterals, pentagons, hexagons, and octagons are polygons." },
@@ -17,14 +18,38 @@ export const G3U08L1_TEACHING = {
   selfExplanation: {
     prompt: "Can two sides of a triangle ever be parallel?",
     choices: [
-      "No - every pair of sides in a triangle meets at a corner (a vertex), and parallel sides never meet",
+      "No — a triangle's sides all meet at corners, and parallel sides never meet.",
       "Yes, if the triangle is big enough",
     ],
-    answer: "No - every pair of sides in a triangle meets at a corner (a vertex), and parallel sides never meet",
+    answer: "No — a triangle's sides all meet at corners, and parallel sides never meet.",
   },
   paired: "The cover of a book is a rectangle. Name a pair of parallel sides on the cover -> The top edge and the bottom edge (also: the left edge and the right edge)",
   faded:
     "\"The two rails of a railway track stay the same distance apart and never meet, so the rails are ___ sides.\" -> parallel",
+  visuals: {
+    workedExample: {
+      kind: "polygons",
+      shapes: [
+        { preset: "rectangle", w: 6, h: 3, parallelPairs: [[0, 2], [1, 3]], rightAngles: [0, 1, 2, 3], label: "rectangle" },
+      ],
+      caption: "Matching arrows mark the parallel pairs: top with bottom, left with right — same distance apart, never meeting. The little squares mark right angles.",
+    } satisfies VisualSpec,
+  },
+  teaching2: {
+    workedExample:
+      "Stay with the book cover. Take the top edge and the left edge: they MEET at the corner of the cover. Hold a book corner (or the corner of a piece of paper) against that meeting point - it fits exactly. Two sides that meet at a right angle like this are perpendicular. Now measure the cover's sides with a strip of paper: the top and bottom are the same length, and the left and right are the same length. Sides with the same length are equal sides. A book cover has two pairs of equal sides - the pairs facing each other. A square goes further: all four of its sides are equal, its opposite sides are parallel, and its next-door sides are perpendicular.",
+    selfExplanation: {
+      prompt: "A square's next-door (adjacent) sides: are they parallel or perpendicular - and how do you know?",
+      choices: [
+        "Perpendicular - they meet at a corner, and the book corner fits that corner exactly",
+        "Parallel - because all the sides of a square are equal",
+      ],
+      answer: "Perpendicular - they meet at a corner, and the book corner fits that corner exactly",
+    },
+    paired: "A triangle drawn on grid paper has every side 5 cm long. Are any of its sides NOT equal to the others? -> No - all three sides are equal",
+    faded:
+      "\"Opposite sides of a rectangle are equal in length and also ___ to each other.\" -> parallel",
+  },
 };
 
 export const G3U08L1_ITEMS: PracticeItem[] = [
@@ -113,10 +138,10 @@ export const G3U08L1_ITEMS: PracticeItem[] = [
       "The two long sides face each other across the bed. Facing (opposite) sides of a rectangle never meet - they are parallel. Perpendicular sides must actually meet.",
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Max says: \"Two sides of a triangle that meet at a corner can be parallel, if the triangle is drawn carefully.\" Find Max's error.",
-    answer: "Sides that meet at a corner cannot be parallel - parallel sides never meet at all, so no triangle has any parallel sides", accept: ["Max's error: sides that meet at a corner cannot be parallel, in any drawing. Parallel sides never meet at all - meeting at a vertex is exactly what rules parallelism out. No triangle has any parallel sides."],
+      "Max says: \"Two sides of a triangle that meet at a corner can be parallel, if the triangle is drawn carefully.\" What is Max's error?",
+    choices: ["Sides that meet can never be parallel — parallel sides never meet at all", "Max is right if the triangle is drawn carefully", "Only big triangles have parallel sides"], answer: "Sides that meet can never be parallel — parallel sides never meet at all",
     hints: [
       "What does parallel require - say the definition first.",
       "Max's sides MEET at a corner. Can sides that meet pass the 'never meet' test?",
@@ -127,8 +152,15 @@ export const G3U08L1_ITEMS: PracticeItem[] = [
   },
   {
     n: 9, type: "short",
-    question: "A pentagon is shaped like a house: a square bottom with a triangle roof, all in one shape. Its two wall sides stand straight up and would never meet, even if they were made much longer. What word describes those two wall sides?",
+    question: "A house-shaped pentagon has two wall sides. They stand straight up and would never meet, even if made much longer. What word describes those two wall sides?",
     answer: "Parallel", accept: ["parallel"],
+    visual: {
+      kind: "polygons",
+      shapes: [
+        { preset: "housePentagon", parallelPairs: [[1, 3]], label: "pentagon — a house shape" },
+      ],
+      caption: "The two wall sides carry the same arrow mark: they stand parallel, and would never meet however long they grew.",
+    },
     hints: [
       "Ignore the roof - what is special about the two walls?",
       "They stand in the same direction and never get closer or farther apart.",

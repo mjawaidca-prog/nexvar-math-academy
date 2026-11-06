@@ -55,7 +55,8 @@ export const G2U04_QUIZB_ITEMS: PracticeItem[] = [
     answer: "No, 25 is less than 34",
     accept: [
       "No. Max compared the ones first. The tens decide: 2 tens is less than 3 tens, so 25 is less than 34.",
-      "No",
+      "25 is less than 34",
+      "25 < 34",
     ],
     hints: ["", "", ""],
   },

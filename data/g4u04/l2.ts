@@ -1,5 +1,6 @@
 // Lesson G4U04 L2 - transcribed from curriculum/content/G4U04-multiply-divide.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G4U04L2_GOAL =
   "I can multiply a 3-digit number by a 1-digit number with my own strategy - breaking the 3-digit number into hundreds, tens and ones, multiplying each part (partial products), and adding the parts. I can show my strategy with an area model.";
@@ -24,6 +25,24 @@ export const G4U04L2_TEACHING = {
   paired: "132 x 4 -> 100 x 4 = 400; 30 x 4 = 120; 2 x 4 = 8; 400 + 120 + 8 = 528.",
   faded:
     "\"253 x 2: 200 x 2 = 400; 50 x 2 = ___; 3 x 2 = 6; total = ___.\" -> 100; 506",
+  visuals: {
+    workedExample: {
+      kind: "numberLine",
+      min: 0, max: 700, step: 100,
+      start: 0,
+      jumps: [{ from: 0, to: 600, label: "+ 600 (200 x 3)" }, { from: 600, to: 630, label: "+ 30 (10 x 3)" }, { from: 630, to: 642, label: "+ 12 (4 x 3)" }],
+      points: [{ value: 642, label: "642", tone: "result" }],
+      caption: "The partial products land one at a time: 600, then 630, then 642. The 3 met every part of 214.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "numberLine",
+      min: 0, max: 600, step: 100,
+      start: 0,
+      jumps: [{ from: 0, to: 400, label: "+ 400 (100 x 4)" }, { from: 400, to: 520, label: "+ 120 (30 x 4)" }, { from: 520, to: 528, label: "+ 8 (2 x 4)" }],
+      points: [{ value: 528, label: "528", tone: "result" }],
+      caption: "132 x 4 by parts: 400 + 120 + 8 = 528.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G4U04L2_ITEMS: PracticeItem[] = [
@@ -31,6 +50,14 @@ export const G4U04L2_ITEMS: PracticeItem[] = [
     n: 1, type: "short",
     question: "123 x 3 = ___",
     answer: "369",
+    visual: {
+      kind: "numberLine",
+      min: 0, max: 400, step: 50,
+      start: 0,
+      jumps: [{ from: 0, to: 300, label: "+ 300" }, { from: 300, to: 360, label: "+ 60" }, { from: 360, to: 369, label: "+ 9" }],
+      points: [{ value: 369, label: "?", tone: "a" }],
+      caption: "123 split into 100 + 20 + 3, each part x 3. The last landing is the product: ?",
+    },
     hints: [
       "What are the three place-value parts of 123?",
       "Multiply each part by 3: 100 x 3, 20 x 3, 3 x 3.",
@@ -58,7 +85,7 @@ export const G4U04L2_ITEMS: PracticeItem[] = [
     hints: [
       "Compute the three partial products before looking at the choices.",
       "200 x 4 = 800; 10 x 4 = 40; 4 x 4 = 16.",
-      "800 + 40 + 16 ends in a 6 - only one choice does.",
+      "800 + 40 + 16: add the parts - 800 + 40 = 840, then + 16. Only one choice equals that total.",
     ],
     wrongFeedback:
       "Partial products: 800, 40, 16. 846 drops part of the ones product (4 x 4 = 16, not 6). 816 misses the tens part entirely.",
@@ -67,6 +94,14 @@ export const G4U04L2_ITEMS: PracticeItem[] = [
     n: 4, type: "short",
     question: "A rectangle has length 231 and width 4. It is split into parts of 200, 30 and 1. What is the total area?",
     answer: "924 (800 + 120 + 4)", accept: ["924"],
+    visual: {
+      kind: "numberLine",
+      min: 0, max: 1000, step: 100,
+      start: 0,
+      jumps: [{ from: 0, to: 800, label: "+ 800 (200 x 4)" }, { from: 800, to: 920, label: "+ 120 (30 x 4)" }, { from: 920, to: 924, label: "+ 4 (1 x 4)" }],
+      points: [{ value: 924, label: "?", tone: "a" }],
+      caption: "Each strip of the rectangle is a jump: 800, then 120, then 4. The total area is the last landing: ?",
+    },
     hints: [
       "In the area model, what is each strip's area? Length part x 4.",
       "Strips: 200 x 4 = 800, 30 x 4 = 120, 1 x 4 = 4.",
@@ -116,6 +151,14 @@ export const G4U04L2_ITEMS: PracticeItem[] = [
     question:
       "Mia computes 324 x 3 like this: \"300 x 3 = 900, 24 x 3 = 62, so the total is 962.\" Find Mia's mistake and give the correct product.",
     answer: "972", accept: ["Mia's 24 x 3 is wrong: 24 x 3 = 72 (20 x 3 = 60, 4 x 3 = 12). Correct total: 900 + 72 = 972"],
+    visual: {
+      kind: "numberLine",
+      min: 0, max: 1000, step: 100,
+      start: 0,
+      jumps: [{ from: 0, to: 900, label: "+ 900 (300 x 3)" }, { from: 900, to: 962, label: "Mia's jump: + 62 (her 24 x 3)" }],
+      points: [{ value: 962, label: "Mia's 962", tone: "b" }],
+      caption: "Mia's first jump is right. Her second jump is the mistake: 24 x 3 is not 62 — rebuild that one jump and the landing moves.",
+    },
     hints: [
       "Mia's splitting was fine. Which single partial product should you re-check?",
       "Rebuild 24 x 3 as (20 x 3) + (4 x 3).",
@@ -128,6 +171,14 @@ export const G4U04L2_ITEMS: PracticeItem[] = [
     n: 9, type: "short",
     question: "A farmer packs 125 eggs in each crate. How many eggs are there in 6 crates?",
     answer: "750 eggs", accept: ["750"],
+    visual: {
+      kind: "numberLine",
+      min: 0, max: 800, step: 100,
+      start: 0,
+      jumps: [{ from: 0, to: 600, label: "+ 600" }, { from: 600, to: 720, label: "+ 120" }, { from: 720, to: 750, label: "+ 30" }],
+      points: [{ value: 750, label: "?", tone: "a" }],
+      caption: "125 x 6 by parts: 600, 120 and 30. Add every part — the last landing is the total: ?",
+    },
     hints: [
       "Break 125 into hundreds, tens, ones. Multiply each by 6.",
       "100 x 6 = 600, 20 x 6 = 120, 5 x 6 = 30.",
@@ -140,6 +191,14 @@ export const G4U04L2_ITEMS: PracticeItem[] = [
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "436 x 2 = ___ Show the three partial products.",
     answer: "872 (800 + 60 + 12)", accept: ["872"],
+    visual: {
+      kind: "numberLine",
+      min: 0, max: 900, step: 100,
+      start: 0,
+      jumps: [{ from: 0, to: 800, label: "+ 800 (400 x 2)" }, { from: 800, to: 860, label: "+ 60 (30 x 2)" }, { from: 860, to: 872, label: "+ 12 (6 x 2)" }],
+      points: [{ value: 872, label: "?", tone: "a" }],
+      caption: "Show all three partial products as jumps: 800, 60, 12. Skip a jump and the landing falls short: ?",
+    },
     hints: [
       "Show the parts - that is the whole question. 400 x 2, 30 x 2, 6 x 2.",
       "The parts are 800, 60, 12.",

@@ -1,5 +1,6 @@
 // Lesson G3U05 L2 - transcribed from curriculum/content/G3U05-multiply-divide-facts.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G3U05L2_GOAL =
   "I can multiply and divide within 100, and I can check my answer with the inverse operation - division checks multiplication, and multiplication checks division.";
@@ -25,6 +26,10 @@ export const G3U05L2_TEACHING = {
   paired: "Check 6 × 9 = 54 with a division. -> 54 ÷ 6 = 9 (or 54 ÷ 9 = 6)",
   faded:
     "\"Check 8 × 4 = 32: 32 ÷ 8 = ___\" -> 4",
+  visuals: {
+    workedExample: { kind: "array", layout: "grid", rows: 7, cols: 8, turnWith: { rows: 8, cols: 7 }, caption: "7 × 8 = 56. Undo it: 56 ÷ 7 = 8 and 56 ÷ 8 = 7 — both land exactly, so the product checks out." } satisfies VisualSpec,
+    paired: { kind: "array", layout: "grid", rows: 6, cols: 9, caption: "6 × 9 = 54. The check divides it back: 54 ÷ 6 = 9." } satisfies VisualSpec,
+  },
 };
 
 export const G3U05L2_ITEMS: PracticeItem[] = [

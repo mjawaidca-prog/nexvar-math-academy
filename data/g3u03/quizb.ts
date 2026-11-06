@@ -37,7 +37,7 @@ export const G3U03_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 6, type: "short",
-    question: "A student answers 389 + 274 = 563. Use estimation to decide whether this answer is reasonable. Show your estimate.",
+    question: "A student answers 389 + 274 = 563. Use estimation to decide whether this answer is reasonable.",
     answer: "Not reasonable", accept: ["Not reasonable. Estimate: 400 + 300 = 700. The claimed 563 is more than 100 too small. (Exact sum: 663 - a hundreds-place slip.)"],
     hints: ["", "", ""],
   },
@@ -50,8 +50,8 @@ export const G3U03_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Omar adds 478 + 356 and gets 724. He explains: \"Ones: 8 + 6 = 14, so I wrote 4. Tens: 7 + 5 = 12, so I wrote 2. Hundreds: 4 + 3 = 7.\" Find Omar's mistake and give the correct sum.",
-    answer: "834", accept: ["Omar wrote both regrouped column totals as single digits and never carried: 14 ones is 4 ones AND 1 ten; 12 tens (with the carried ten, 13) must pass a hundred on. Carrying properly: ones 8 + 6 = 14 -> write 4, carry 1; tens 7 + 5 + 1 = 13 -> write 3, carry 1; hundreds 4 + 3 + 1 = 8. Correct sum: 834."],
+      "Lena computes 634 - 278 and gets 444. She explains: \"Ones: 8 - 4 = 4. Tens: 7 - 3 = 4. Hundreds: 6 - 2 = 4.\" Find Lena's mistake and give the correct difference.",
+    answer: "356", accept: ["Lena flipped the short columns - she subtracted the smaller digit from the bigger one wherever the top digit was smaller. Subtraction never flips: columns that will not go must regroup. Ones: 4 -> 14, 14 - 8 = 6. Tens: 2 -> 12, 12 - 7 = 5. Hundreds: 5 - 2 = 3. Correct difference: 356."],
     hints: ["", "", ""],
   },
   {

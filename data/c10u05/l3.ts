@@ -16,10 +16,11 @@ export const C10U05L3_TEACHING = {
   selfExplanation: {
     prompt: "Why is 2^-3 equal to 1/8 and not to -8?",
     choices: [
-      "The pattern of powers steps down by dividing by 2 each time - 1, 1/2, 1/4, 1/8 - so a negative exponent signals the reciprocal; the value stays positive",
+      "Stepping down divides by 2 each time, so a negative exponent means take the reciprocal — the value stays positive",
       "Negative exponents give small negative numbers, and -8 is close enough to the pattern",
+      "Because a negative exponent makes the whole value negative",
     ],
-    answer: "The pattern of powers steps down by dividing by 2 each time - 1, 1/2, 1/4, 1/8 - so a negative exponent signals the reciprocal; the value stays positive",
+    answer: "Stepping down divides by 2 each time, so a negative exponent means take the reciprocal — the value stays positive",
   },
   paired: "Evaluate 3^-2 -> 1/9 (pattern: 3^0 = 1, step down twice: 1/3, then 1/9; equivalently 1/3^2)",
   faded:
@@ -74,7 +75,7 @@ export const C10U05L3_ITEMS: PracticeItem[] = [
   {
     n: 5, type: "short",
     question: "A laboratory balance can measure masses as small as 10^-3 grams. Express 10^-3 as a decimal number and as a fraction.",
-    answer: "0.001, that is, 1/1000", accept: ["1/1000 = 0.001", "0.001"],
+    answer: "0.001, that is, 1/1000", accept: ["1/1000 = 0.001"],
     hints: [
       "Is 10^-3 a big mass or a tiny one? Let that sanity check guide the decimal places.",
       "By the definition, 10^-3 = 1/10^3; the denominator is 1000.",
@@ -107,8 +108,8 @@ export const C10U05L3_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question: "Jae writes 4^-2 = -16, explaining: \"The exponent is negative, so the answer is negative, and 4^2 = 16.\" Identify both errors and give the correct value.",
-    answer: "Error 1: the sign of the exponent does not set the sign of the value - a power of a positive base is always positive. Error 2: a negative exponent means take the reciprocal, which Jae never did. Correct: 4^-2 = 1/4^2 = 1/16.",
-    accept: ["4^-2 = 1/16", "Both errors identified; the correct value is 1/16"],
+    answer: "4^-2 = 1/16",
+    accept: ["Error 1: the sign of the exponent does not set the sign of the value - a power of a positive base is always positive. Error 2: a negative exponent means take the reciprocal, which Jae never did. Correct: 4^-2 = 1/4^2 = 1/16.", "Both errors identified; the correct value is 1/16"],
     hints: [
       "Attack the claim with the pattern: step 4^0 = 1 down twice, dividing by 4 each time - can you ever land below zero?",
       "The pattern gives 1/4, then 1/16 - both positive, both fractions. Compare with Jae's -16.",

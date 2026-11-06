@@ -36,10 +36,9 @@ export const G1U13_QUIZA_ITEMS: PracticeItem[] = [
     hints: ["", "", ""],
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question: "Kim lists the seasons: summer, spring, fall, winter. What is wrong?",
-    answer: "Spring and summer are in the wrong spots. Spring comes first, before summer.",
-    accept: ["Spring comes before summer - spring is first, summer is second", "Spring and summer are swapped"],
+    choices: ["Spring and summer are swapped — spring comes first", "Nothing is wrong", "Fall should be first"], answer: "Spring and summer are swapped — spring comes first",
     hints: ["", "", ""],
   },
   {
@@ -49,10 +48,9 @@ export const G1U13_QUIZA_ITEMS: PracticeItem[] = [
     hints: ["", "", ""],
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - must-pass",
-    question: "Name the days of the week in order. Start with Sunday.",
-    answer: "Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday",
-    accept: ["sunday, monday, tuesday, wednesday, thursday, friday, saturday"],
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - must-pass",
+    question: "The days go: Sunday, Monday, Tuesday, ___, Thursday, Friday, Saturday. Which day is missing?",
+    choices: ["Wednesday", "Saturday", "Monday"], answer: "Wednesday",
     hints: ["", "", ""],
   },
 ];

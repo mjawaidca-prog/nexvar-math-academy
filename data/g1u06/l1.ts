@@ -1,8 +1,9 @@
 // Lesson G1U06 L1 - transcribed from curriculum/content/G1U06-subtracting-within-20.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G1U06L1_GOAL =
-  "I can take away to find how many are left, and compare to find how many more.";
+  "I can take away to find how many are left.";
 
 export const G1U06L1_VOCAB = [
   { term: "Subtract", def: "to take away, or to compare two groups." },
@@ -19,12 +20,17 @@ export const G1U06L1_TEACHING = {
     choices: [
       "Some dots are taken away",
       "More dots are added",
+      "The dots are moved into two groups",
     ],
     answer: "Some dots are taken away",
   },
   paired: "11 dots. Cross out 3 dots. -> 11 - 3 = 8",
   faded:
     "\"14 dots. Cross out 5 dots. Count the dots left: ___\" -> 9",
+  visuals: {
+    workedExample: { kind: "array", layout: "grid", rows: 3, cols: 4, crossedRows: 1, caption: "12 dots on the mat. The crossed-out row is the 4 dots taken away. Count the dots that are left: 8." } satisfies VisualSpec,
+    paired: { kind: "array", layout: "grid", rowCounts: [4, 4, 3], crossedRows: 1, caption: "11 dots. Cross out 3 dots — the crossed row. Count what is left." } satisfies VisualSpec,
+  },
 };
 
 export const G1U06L1_ITEMS: PracticeItem[] = [
@@ -37,6 +43,8 @@ export const G1U06L1_ITEMS: PracticeItem[] = [
       "Cross out 4 dots.",
       "Count what is left: start at 10, take away 4 - ___.",
     ],
+    wrongFeedback:
+      "Let's count back together: start at 10, take away 4. 9, 8, 7, 6. 10 - 4 = 6.",
   },
   {
     n: 2, type: "short",
@@ -47,6 +55,8 @@ export const G1U06L1_ITEMS: PracticeItem[] = [
       "Cross out 5 dots, one at a time.",
       "Count the left-over dots: ___.",
     ],
+    wrongFeedback:
+      "Cross out 5 dots, one at a time. Count the dots left, slowly: there are 8.",
   },
   {
     n: 3, type: "mc",
@@ -57,6 +67,8 @@ export const G1U06L1_ITEMS: PracticeItem[] = [
       "Count back: 10, 9, 8, 7, 6, 5.",
       "You land on ___.",
     ],
+    wrongFeedback:
+      "Count back from 11, one step at a time: 10, 9, 8, 7, 6, 5. You land on 5.",
   },
   {
     n: 4, type: "short",
@@ -67,21 +79,27 @@ export const G1U06L1_ITEMS: PracticeItem[] = [
       "Start at 14 and count back 6.",
       "Count back: 13, 12, 11, 10, 9, ___.",
     ],
+    wrongFeedback:
+      "Count back from 14: 13, 12, 11, 10, 9, 8. Sara has 8 crayons now.",
   },
   {
     n: 5, type: "short",
     question: "Tom has 15 cards. Kim has 10 cards. How many more cards does Tom have?",
     answer: "5 more cards", accept: ["5"],
+    visual: { kind: "array", layout: "grid", rowCounts: [15, 10], caption: "Tom's 15 cards in one row, Kim's 10 in the other. The part of Tom's row that sticks out past Kim's row is how many more cards he has." } satisfies VisualSpec,
     hints: [
       "Match the two rows in your head.",
       "Count Tom's extra cards past 10.",
       "From 10 to 15 is ___ more.",
     ],
+    wrongFeedback:
+      "Match the cards in two rows. Tom has 5 extra cards past 10. 15 - 10 = 5.",
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question: "Ben does 12 - 5. He counts back: 12, 11, 10, 9, 8. He says 8 are left. What did Ben do wrong?",
-    answer: "Ben counted the starting number 12 as the first step back. The 5 steps back are 11, 10, 9, 8, 7. 12 - 5 = 7", accept: ["12 - 5 = 7", "Ben counted the starting number 12 as the first step back"],
+    choices: ["He counted 12 as a step back", "He is right — 12 - 5 = 8", "He took away too many steps"], answer: "He counted 12 as a step back",
+    visual: { kind: "numberLine", min: 5, max: 13, start: 12, jumps: [{ from: 12, to: 7, hops: 5 }], caption: "Count back 5 from 12 — do not count 12 itself as a hop: 11, 10, 9, 8, 7. Ben counted the start, so he stopped one hop too soon." } satisfies VisualSpec,
     hints: [
       "Stand on 12. Do not count the 12.",
       "Each step back lands on a NEW number.",
@@ -92,13 +110,15 @@ export const G1U06L1_ITEMS: PracticeItem[] = [
   },
   {
     n: 7, type: "short",
-    question: "A full ten frame has 10 dots. 3 dots are crossed out. How many dots are not crossed out?",
+    question: "A ten frame has 10 dots. 3 dots are crossed out. How many dots are left?",
     answer: "7 dots", accept: ["7"],
     hints: [
       "The frame starts with 10 dots.",
       "3 dots are crossed out.",
       "Count the dots with no cross: ___.",
     ],
+    wrongFeedback:
+      "The frame has 10 dots. 3 are crossed out. Count the dots with no cross: 7.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - must-pass",
@@ -109,5 +129,7 @@ export const G1U06L1_ITEMS: PracticeItem[] = [
       "Start at 17 and count back 8.",
       "Count back: 16, 15, 14, 13, 12, 11, 10, ___.",
     ],
+    wrongFeedback:
+      "Let's count back together, slowly. Start at 17: 16, 15, 14, 13, 12, 11, 10, 9. There are 9 birds left.",
   },
 ];

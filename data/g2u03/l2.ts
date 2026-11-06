@@ -1,5 +1,6 @@
 // Lesson G2U03 L2 - transcribed from curriculum/content/G2U03-even-odd.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G2U03L2_GOAL =
   "I can tell if a number is even or odd by making groups of 2 and checking what is left over.";
@@ -23,6 +24,10 @@ export const G2U03L2_TEACHING = {
   paired: "Put 18 counters in groups of 2. -> 9 groups, none left over. 18 is even.",
   faded:
     "\"12 cubes in groups of 2 make ___ groups. Left over: 0. So 12 is ___.\" -> 6; even",
+  visuals: {
+    workedExample: { kind: "array", layout: "grid", rowCounts: [2, 2, 2, 2, 2, 2, 2], caption: "14 socks in pairs: 7 pairs, and every sock is in a pair. None is left over — 14 is even." } satisfies VisualSpec,
+    paired: { kind: "array", layout: "grid", rowCounts: [2, 2, 2, 2, 2, 2, 2, 2, 2], caption: "18 counters in groups of 2: 9 groups, none left over. 18 is even." } satisfies VisualSpec,
+  },
 };
 
 export const G2U03L2_ITEMS: PracticeItem[] = [
@@ -30,6 +35,7 @@ export const G2U03L2_ITEMS: PracticeItem[] = [
     n: 1, type: "short",
     question: "Make groups of 2 from 16 counters. How many groups do you make?",
     answer: "8 groups", accept: ["8"],
+    visual: { kind: "array", layout: "grid", rowCounts: [2, 2, 2, 2, 2, 2, 2, 2], caption: "16 counters in groups of 2. Count the groups." },
     hints: [
       "How will you keep track as you group the counters?",
       "Circle 2, then 2 more, then 2 more. Count the circles as you go.",
@@ -73,7 +79,8 @@ export const G2U03L2_ITEMS: PracticeItem[] = [
   {
     n: 5, type: "short",
     question: "Sam pairs up 9 shoes. How many pairs, and how many shoes left over?",
-    answer: "4 pairs, 1 shoe left over", accept: ["4 pairs, 1 left over"],
+    answer: "4 pairs, 1 shoe left over", accept: ["4 pairs, 1 left over", "4 pairs and 1 shoe left over", "4 pairs with 1 left over"],
+    visual: { kind: "array", layout: "grid", rowCounts: [2, 2, 2, 2], leftover: 1, caption: "9 shoes paired up: 4 pairs, and 1 shoe left over." },
     hints: [
       "Match the shoes two at a time.",
       "The pairs reach 4. One shoe still waits for a partner.",
@@ -109,14 +116,14 @@ export const G2U03L2_ITEMS: PracticeItem[] = [
     answer: "No, 15 is odd",
     accept: [
       "No. 15 makes 7 pairs with 1 left over, so 15 is odd.",
-      "No",
     ],
+    visual: { kind: "array", layout: "grid", rowCounts: [2, 2, 2, 2, 2, 2, 2], leftover: 1, caption: "15 counters make 7 pairs — and 1 is left over. A number with a left-over counter is odd, so Kai is wrong." },
     hints: [
       "Test Kai's claim: pair up 15 counters yourself.",
       "The pairs stop at 7, and 1 counter is still alone.",
       "A leftover of 1 means the number is ___, so Kai is not right.",
     ],
-    wrongFeedback: "Do not trust the claim - run the pairs. The single left-over counter settles it: 15 is odd.",
+    wrongFeedback: "Run the pairs yourself: 15 makes 7 pairs, and 1 counter is still alone. That leftover settles it — 15 is odd.",
   },
   {
     n: 9, type: "short",
@@ -132,7 +139,8 @@ export const G2U03L2_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "Group 17 counters in 2s. How many groups, and how many left over?",
-    answer: "8 groups, 1 left over", accept: ["8 groups and 1 left over"],
+    answer: "8 groups, 1 left over", accept: ["8 groups and 1 left over", "8 groups with 1 left over", "8 groups, 1 left"],
+    visual: { kind: "array", layout: "grid", rowCounts: [2, 2, 2, 2, 2, 2, 2, 2], leftover: 1, caption: "17 counters in 2s: count the pairs, then look at the dashed box." },
     hints: [
       "Circle groups of 2 in the 17 counters, one group at a time.",
       "The groups reach 8. Look at what remains outside the circles.",

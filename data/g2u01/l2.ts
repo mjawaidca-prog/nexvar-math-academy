@@ -1,5 +1,6 @@
 // Lesson G2U01 L2 - transcribed from curriculum/content/G2U01-place-value-1000.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G2U01L2_GOAL =
   "I can name the hundreds, tens, and ones places, and say what each digit is worth.";
@@ -26,18 +27,35 @@ export const G2U01L2_TEACHING = {
   paired: "In 835, what is the value of the digit 3? -> 30 (tens place: 3 x 10)",
   faded:
     "\"In 591, the 9 is in the tens place, so its value is 9 x 10 = ___\" -> 90",
+  visuals: {
+    workedExample: {
+      kind: "placeValue",
+      variant: "values",
+      number: "472",
+      showExpanded: true,
+      caption: "472 pulled apart: the 4 is worth 400, the 7 is worth 70, the 2 is worth 2. Check: 400 + 70 + 2 = 472.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "placeValue",
+      variant: "values",
+      number: "835",
+      highlightPlace: "tens",
+      caption: "In 835, the 3 is in the tens place, so its value is 3 × 10 = 30.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G2U01L2_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "In 472, what is the value of the digit 7?",
-    answer: "70",
+    question: "In 386, what is the value of the digit 8?",
+    answer: "80",
     hints: [
-      "Which place is the 7 sitting in?",
-      "Count the places from the right: ones, tens - the 7 is in the tens place, like 7 rods.",
-      "Value = 7 x 10. Multiply it out and write the value.",
+      "Which place is the 8 sitting in?",
+      "Count the places from the right: ones, tens - the 8 is in the tens place, like 8 rods.",
+      "Value = 8 x 10. Multiply it out and write the value.",
     ],
+    wrongFeedback: "A digit's value comes from its place. The 8 in 386 sits in the tens place, so it is worth 8 tens: 80.",
   },
   {
     n: 2, type: "short",
@@ -48,6 +66,7 @@ export const G2U01L2_ITEMS: PracticeItem[] = [
       "Picture 835 in blocks: the flats digit is the hundreds digit. Count: ones, tens, hundreds.",
       "The third digit from the right is the hundreds digit - name it.",
     ],
+    wrongFeedback: "Count the places from the right: ones, tens, hundreds. The third digit of 835 is 8, so 8 is in the hundreds place.",
   },
   {
     n: 3, type: "mc",
@@ -58,6 +77,7 @@ export const G2U01L2_ITEMS: PracticeItem[] = [
       "Check each middle digit: 2, 5, 3, 0. Only one number has 5 in the middle.",
       "Find the number whose digits are __, 5, __ and choose it.",
     ],
+    wrongFeedback: "The tens place is the middle digit. Only 352 has 5 in the middle.",
   },
   {
     n: 4, type: "short",
@@ -68,26 +88,43 @@ export const G2U01L2_ITEMS: PracticeItem[] = [
       "Line the parts up by place: 600 gives digit 6, 30 gives digit 3, 9 gives digit 9.",
       "Write the digits in place order: hundreds, tens, ones.",
     ],
+    wrongFeedback: "Line the parts up by place: 600 gives the 6, 30 gives the 3, 9 gives the 9. The number is 639.",
   },
   {
     n: 5, type: "short",
     question: "Maya builds 258 with blocks. How many hundred flats does she use?",
     answer: "2",
+    visual: {
+      kind: "placeValue",
+      variant: "read",
+      number: "258",
+      highlightPlace: "hundreds",
+      caption: "Maya's 258: the highlighted hundreds place tells how many hundred flats she uses.",
+    },
     hints: [
       "Which digit of 258 counts the flats?",
       "Flats are hundreds. Look at the hundreds place of 258.",
       "The hundreds digit tells the count of flats - say how many.",
     ],
+    wrongFeedback: "Flats are hundreds. The hundreds digit of 258 is 2, so Maya uses 2 hundred flats.",
   },
   {
     n: 6, type: "short",
     question: "What is the value of the digit 4 in 946?",
     answer: "40",
+    visual: {
+      kind: "placeValue",
+      variant: "values",
+      number: "946",
+      highlightPlace: "tens",
+      caption: "In 946, the 4 is in the tens place: its value is 40.",
+    },
     hints: [
       "Name the place of the 4 first: ones, tens, or hundreds?",
       "From the right: 6 is ones, 4 is tens, 9 is hundreds. The 4 stands for 4 rods.",
       "Value = 4 x 10. Write the product.",
     ],
+    wrongFeedback: "The 4 in 946 sits in the tens place, so it stands for 4 rods: 4 x 10 = 40.",
   },
   {
     n: 7, type: "mc",
@@ -98,19 +135,27 @@ export const G2U01L2_ITEMS: PracticeItem[] = [
       "4 is worth 400, 1 is worth 10, 7 is worth 7. Match those three parts.",
       "Choose the pull-apart with 400, then 10, then 7.",
     ],
+    wrongFeedback: "Pull 417 apart place by place: the 4 is worth 400, the 1 is worth 10, the 7 is worth 7. The parts are 400 + 10 + 7.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Sam says: \"The value of the 3 in 532 is 300, because 3 is a big digit.\" Is Sam right?",
-    answer: "30", accept: ["Sam is wrong. In 532 the 3 sits in the tens place, so its value is 30. A digit's value comes from its place, not from the digit alone."],
+      "Sam says: \"The value of the 3 in 532 is 300, because 3 is a big digit.\" Is Sam right? Write the correct value?",
+    answer: "30", accept: ["Sam is wrong. In 532 the 3 sits in the tens place, so its value is 30. A digit's value comes from its place, not from the digit alone.", "No, 30", "No - 30"],
+    visual: {
+      kind: "placeValue",
+      variant: "values",
+      number: "532",
+      highlightPlace: "tens",
+      caption: "The 3 in 532 is in the tens place, so it is worth 30 — not 300. A digit's value comes from its place, not from how big the digit looks.",
+    },
     hints: [
       "Where does the 3 sit in 532 - which place?",
       "Build 532 in your head: 5 flats, 3 rods, 2 cubes. The 3 counts rods, and each rod is worth 10.",
       "3 rods are worth 3 x 10. Say that value, then judge Sam's claim.",
     ],
     wrongFeedback:
-      "The digit does not carry the value - the place does. Show me the 3 in 532 with blocks: it is 3 rods, and rods are worth 10 each.",
+      "The place carries the value, not the digit alone. In 532 the 3 sits in the tens place — 3 rods, worth 30.",
   },
   {
     n: 9, type: "short",
@@ -121,6 +166,7 @@ export const G2U01L2_ITEMS: PracticeItem[] = [
       "4 flats give the hundreds digit 4; 9 rods give the tens digit 9; 2 cubes give the ones digit 2.",
       "Write the three digits in order: hundreds, tens, ones.",
     ],
+    wrongFeedback: "Flats, rods, and cubes fill the places in order: 4 flats, 9 rods, and 2 cubes build 492.",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
@@ -131,5 +177,6 @@ export const G2U01L2_ITEMS: PracticeItem[] = [
       "Hundreds digit 5, tens digit 6, ones digit 8 - like 5 flats, 6 rods, 8 cubes in a row.",
       "Write the digits in place order to build the number.",
     ],
+    wrongFeedback: "Stop and compare the places: 5 hundreds, 6 tens and 8 ones make the digits 5, 6, 8. The numeral is 568.",
   },
 ];

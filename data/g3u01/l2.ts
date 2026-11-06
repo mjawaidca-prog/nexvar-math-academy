@@ -1,5 +1,6 @@
 // Lesson G3U01 L2 - transcribed from curriculum/content/G3U01-place-value.md
 import type { PracticeItem } from "../u04";
+import type { G3U01LessonData } from "./index";
 
 export const G3U01L2_GOAL =
   "I can find the value of any digit in a number to 100,000 — including a zero — and write a number in expanded form.";
@@ -10,20 +11,37 @@ export const G3U01L2_VOCAB = [
   { term: "Placeholder", def: "a job the digit 0 does: in 47,306 the 0 holds the tens place so the other digits keep their places. It adds nothing, but the number would change without it." },
 ];
 
-export const G3U01L2_TEACHING = {
+export const G3U01L2_TEACHING: G3U01LessonData["teaching"] = {
   workedExample:
     "Find the value of each digit in 47,306. Step 1 (place by place): 4 -> ten-thousands -> 40,000. 7 -> thousands -> 7,000. 3 -> hundreds -> 300. 0 -> tens -> 0. 6 -> ones -> 6. Step 2 (expanded form): 47,306 = 40,000 + 7,000 + 300 + 6. The 0 adds no addend — but cross it out and the number collapses to 4,736, a different number. Zero is a placeholder: it holds the tens place. Step 3 (check): 40,000 + 7,000 + 300 + 6 = 47,306.",
   selfExplanation: {
     prompt: "The 0 in 47,306 has value 0, but it still matters because...",
     choices: [
       "Without it, the 3 would slide into the tens place and the number would change",
-      "Zero is a lucky digit",
+      "The 0 is worth 10, because it sits in the tens place",
     ],
     answer: "Without it, the 3 would slide into the tens place and the number would change",
   },
   paired: "What is the value of the digit 9 in 29,058? -> 9,000 (thousands place: 9 x 1,000)",
   faded:
     "\"In 51,240, the 1 is in the thousands place, so its value is 1 x 1,000 = ___\" -> 1,000",
+  visuals: {
+    workedExample: {
+      kind: "placeValue",
+      variant: "values",
+      number: "47,306",
+      highlightPlace: "tens",
+      showExpanded: true,
+      caption: "The 0 adds nothing to the sum — but it holds the tens place. Cross it out and 47,306 collapses to 4,736.",
+    },
+    paired: {
+      kind: "placeValue",
+      variant: "values",
+      number: "29,058",
+      highlightPlace: "thousands",
+      caption: "9 × 1,000 = 9,000.",
+    },
+  },
 };
 
 export const G3U01L2_ITEMS: PracticeItem[] = [
@@ -36,6 +54,8 @@ export const G3U01L2_ITEMS: PracticeItem[] = [
       "The 2 is in the thousands column. Value = digit x place.",
       "Write 2 x 1,000.",
     ],
+    wrongFeedback:
+      "Count in from the right: the 2 is the fourth digit, in the thousands place. A digit's value is digit times place — 2 x 1,000. Naming the bare digit, or a neighbour's place, gives the wrong value.",
   },
   {
     n: 2, type: "short",
@@ -46,6 +66,8 @@ export const G3U01L2_ITEMS: PracticeItem[] = [
       "0 x 100 = 0 — the digit adds nothing. But ask: if the 0 vanished, would 38,045 stay the same number?",
       "Write the value: zero — and remember it still holds the hundreds place.",
     ],
+    wrongFeedback:
+      "Zero times any place is still zero: 0 x 100 = 0. The 0 adds nothing — but it is not useless: it holds the hundreds place so the 8 stays worth 8,000.",
   },
   {
     n: 3, type: "mc",
@@ -56,6 +78,8 @@ export const G3U01L2_ITEMS: PracticeItem[] = [
       "Check each 6: A -> thousands, B -> thousands, D -> ten-thousands. Only one 6 sits in the hundreds column.",
       "In C the digits from the right are 5, 2, 6 — the third digit is the 6: hundreds.",
     ],
+    wrongFeedback:
+      "A value of 600 means the 6 must stand in the hundreds place. In 6,421 and 26,048 the 6 is worth 6,000, and in 60,317 it is worth 60,000. Only 31,625 puts the 6 in hundreds.",
   },
   {
     n: 4, type: "short",
@@ -66,6 +90,15 @@ export const G3U01L2_ITEMS: PracticeItem[] = [
       "5 -> 50,000; 3 -> 3,000; 0 -> nothing to add; 7 -> 70; 0 -> nothing to add.",
       "Write the three non-zero values as a sum, biggest first.",
     ],
+    wrongFeedback:
+      "Expanded form adds the value of every non-zero digit: 5 -> 50,000, 3 -> 3,000, 7 -> 70. The zeros add nothing, so they get no addend — but leave out the 70 and the sum no longer rebuilds 53,070.",
+    visual: {
+      kind: "placeValue",
+      variant: "values",
+      number: "53,070",
+      showExpanded: true,
+      caption: "53,070 = 50,000 + 3,000 + 0 + 70 + 0. The zeros hold the hundreds and ones places.",
+    },
   },
   {
     n: 5, type: "short",
@@ -76,6 +109,14 @@ export const G3U01L2_ITEMS: PracticeItem[] = [
       "7 in the ten-thousands column, 4 in the ones column, 0 in every column between.",
       "Read the columns left to right as one number, with a comma after the ten-thousands digit.",
     ],
+    wrongFeedback:
+      "Build all five places in order: ten-thousands 7, then thousands, hundreds and tens are all 0, then ones 4. Dropping a zero changes the number — 7,004 and 70,004 are not the same number.",
+    visual: {
+      kind: "placeValue",
+      variant: "read",
+      number: "70,004",
+      caption: "7 ten-thousands and 4 ones — every other place is a zero holding its spot.",
+    },
   },
   {
     n: 6, type: "short",
@@ -86,6 +127,8 @@ export const G3U01L2_ITEMS: PracticeItem[] = [
       "From the right: 3, 6, 2, 8 — the fourth digit is the thousands column.",
       "Write 8 x 1,000.",
     ],
+    wrongFeedback:
+      "Count the 8's place from the right: ones, tens, hundreds, thousands. It stands in the thousands place, so it is worth 8 x 1,000 = 8,000 — being the second digit from the left does not make it tens or hundreds.",
   },
   {
     n: 7, type: "mc",
@@ -96,6 +139,8 @@ export const G3U01L2_ITEMS: PracticeItem[] = [
       "50,000 and 500. The first 5 sits two places further left, and each place left multiplies by 10.",
       "Two steps of x10: 10 x 10 — choose that product.",
     ],
+    wrongFeedback:
+      "Find both values first: 50,000 and 500. The first 5 sits two places further left, and each place multiplies the value by 10 — two places means 10 x 10 = 100 times, not 10 times.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
@@ -119,6 +164,8 @@ export const G3U01L2_ITEMS: PracticeItem[] = [
       "Ten-thousands column: 9. Tens column: 2. Zeros everywhere else.",
       "Read the five columns left to right as one number.",
     ],
+    wrongFeedback:
+      "Worth 90,000 puts the 9 in the ten-thousands place; worth 20 puts the 2 in the tens place. Every other place is 0 — including the ones place, so the number ends in 0: 90,020.",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
@@ -130,5 +177,7 @@ export const G3U01L2_ITEMS: PracticeItem[] = [
       "First digit of five -> ten-thousands. Fourth digit -> tens. The same digit, three places apart.",
       "(a) 6 x 10,000. (b) 6 x 10. Write both products — they must not match.",
     ],
+    wrongFeedback:
+      "Same digit, different places, different values. The first 6 stands in ten-thousands (6 x 10,000 = 60,000); the fourth digit stands in tens (6 x 10 = 60). The two answers must not match.",
   },
 ];

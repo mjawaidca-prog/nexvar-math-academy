@@ -1,5 +1,6 @@
 // Lesson G3U06 L2 - transcribed from curriculum/content/G3U06-fractions.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G3U06L2_GOAL =
   "I can name a fraction of one whole: the denominator tells me the total number of equal parts, and the numerator tells me how many of those parts are counted.";
@@ -24,25 +25,62 @@ export const G3U06L2_TEACHING = {
   paired: "A circle is split into 8 equal parts, with 3 parts shaded. The shaded fraction is ___ -> 3/8",
   faded:
     "\"A strip split into 9 equal parts, 2 parts shaded: denominator ___ (all parts), numerator ___ (shaded parts), fraction ___.\" -> 9; 2; 2/9",
+  visuals: {
+    workedExample: {
+      kind: "fraction",
+      bars: [{ label: "5/6", parts: 6, shaded: 5 }],
+      caption: "Count the whole first: 6 equal parts — the denominator is 6. Then count the shaded parts: 5 — the numerator. The shaded fraction is 5/6, five sixths.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "circle",
+      sectors: [
+        { angle: 45, tone: "a" },
+        { angle: 45, tone: "a" },
+        { angle: 45, tone: "a" },
+        { angle: 45 },
+        { angle: 45 },
+        { angle: 45 },
+        { angle: 45 },
+        { angle: 45 },
+      ],
+      caption: "A circle split into 8 equal parts, with 3 parts shaded. Denominator first — all 8 parts; numerator second — the 3 shaded parts.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G3U06L2_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "A circle is split into 6 equal parts. 5 parts are shaded. What fraction is shaded?",
-    answer: "5/6",
+    question: "A circle is split into 10 equal parts. 3 parts are shaded. What fraction is shaded?",
+    answer: "3/10",
+    visual: {
+      kind: "circle",
+      sectors: [
+        { angle: 36, tone: "a" },
+        { angle: 36, tone: "a" },
+        { angle: 36, tone: "a" },
+        { angle: 36 },
+        { angle: 36 },
+        { angle: 36 },
+        { angle: 36 },
+        { angle: 36 },
+        { angle: 36 },
+        { angle: 36 },
+      ],
+      caption: "Count ALL the equal parts in the whole first. Then count only the shaded parts — shaded over total.",
+    },
     hints: [
       "Count ALL the equal parts in the whole first. What is the denominator?",
       "Now count only the shaded parts. That count is the numerator.",
-      "Write the shaded count over the total count: shaded over 6.",
+      "Write the shaded count over the total count: shaded over 10.",
     ],
     wrongFeedback:
-      "Count the whole first: 6 equal parts is the denominator. Then count the shaded parts: 5.",
+      "Count the whole first: 10 equal parts is the denominator. Then count the shaded parts: 3.",
   },
   {
     n: 2, type: "short",
     question: "In 3/8, what does the 8 tell you?",
-    answer: "The whole is split into 8 equal parts", accept: ["It tells you the whole is split into 8 equal parts", "The whole was split into 8 equal parts"],
+    answer: "The whole is split into 8 equal parts", accept: ["It tells you the whole is split into 8 equal parts", "The whole was split into 8 equal parts", "The whole has 8 equal parts", "8 equal parts in the whole", "The denominator means the whole is split into 8 equal parts"],
     hints: [
       "Which number in a fraction is the denominator - the one that names the whole's split?",
       "The denominator tells how many equal parts the WHOLE was split into.",
@@ -67,6 +105,11 @@ export const G3U06L2_ITEMS: PracticeItem[] = [
     n: 4, type: "short",
     question: "A strip is split into 9 equal parts. 4 parts are coloured. Write the fraction that is coloured.",
     answer: "4/9",
+    visual: {
+      kind: "fraction",
+      bars: [{ label: "coloured parts of 9 equal parts", parts: 9, shaded: 4 }],
+      caption: "Denominator first: every equal part in the whole strip. Numerator second: only the coloured parts.",
+    },
     hints: [
       "Denominator first: how many equal parts in the whole strip?",
       "Numerator second: how many parts are coloured?",
@@ -79,6 +122,12 @@ export const G3U06L2_ITEMS: PracticeItem[] = [
     n: 5, type: "short",
     question: "There are 10 marbles in one bag. 7 marbles are blue. What fraction of the bag is blue?",
     answer: "7/10",
+    visual: {
+      kind: "array",
+      layout: "groups",
+      clusters: [{ dots: [{ tone: "b", count: 7 }, { tone: "neutral", count: 3 }] }],
+      caption: "The whole is the whole bag: 10 marbles. The blue marbles are the counted part — write the blue count over 10.",
+    },
     hints: [
       "What is the whole here - one marble, or the whole bag?",
       "The whole bag has 10 marbles: denominator 10. Count the blue ones for the numerator.",
@@ -103,6 +152,11 @@ export const G3U06L2_ITEMS: PracticeItem[] = [
     n: 7, type: "short",
     question: "Write the fraction: a whole split into 12 equal parts, with 7 parts shaded.",
     answer: "7/12",
+    visual: {
+      kind: "fraction",
+      bars: [{ label: "shaded parts of 12 equal parts", parts: 12, shaded: 7 }],
+      caption: "The whole was split into 12 equal parts. Count the shaded parts for the top number.",
+    },
     hints: [
       "The total number of equal parts is the denominator. How many here?",
       "The shaded count is the numerator.",
@@ -116,6 +170,11 @@ export const G3U06L2_ITEMS: PracticeItem[] = [
     question:
       "Ruth looks at a strip split into 5 equal parts with 2 parts shaded. She says the shaded fraction is 2/3, because 3 parts are not shaded. Find Ruth's mistake and write the correct fraction.",
     answer: "2/5", accept: ["The denominator counts ALL the equal parts in the whole (5), not the unshaded parts. The shaded fraction is 2/5"],
+    visual: {
+      kind: "fraction",
+      bars: [{ label: "shaded parts of 5 equal parts", parts: 5, shaded: 2 }],
+      caption: "Look at the whole strip: count every equal part, shaded and unshaded together — that total is the denominator. Ruth counted only the unshaded parts.",
+    },
     hints: [
       "Ruth says 2/3. Where did her 3 come from?",
       "She counted the UNSHADED parts. The denominator must count ALL parts of the whole, shaded and unshaded.",
@@ -128,6 +187,11 @@ export const G3U06L2_ITEMS: PracticeItem[] = [
     n: 9, type: "short",
     question: "A pizza is cut into 8 equal slices. Sam eats 3 slices. What fraction of the pizza did Sam eat?",
     answer: "3/8",
+    visual: {
+      kind: "fraction",
+      bars: [{ label: "Sam's slices of 8 equal slices", parts: 8, shaded: 3 }],
+      caption: "The whole pizza has 8 equal slices. Sam's slices are the counted parts — his count over the whole pizza's count.",
+    },
     hints: [
       "How many equal slices in the whole pizza? That is the denominator.",
       "How many slices did Sam eat? That is the numerator.",
@@ -139,7 +203,7 @@ export const G3U06L2_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "Look at 11/12. (a) The numerator is ___. (b) The denominator is ___. (c) The denominator means ___.",
-    answer: "(a) 11 (b) 12 (c) The whole is split into 12 equal parts", accept: ["11; 12; the whole is split into 12 equal parts", "11, 12, the whole is split into 12 equal parts"],
+    answer: "(a) 11 (b) 12 (c) The whole is split into 12 equal parts", accept: ["11; 12; the whole is split into 12 equal parts", "11, 12, the whole is split into 12 equal parts", "11; 12; 12 equal parts", "11, 12, 12", "11; 12; split into 12 equal parts", "11; 12; the whole has 12 equal parts"],
     hints: [
       "The numerator is the number of parts counted; the denominator is the total parts. Which is which in 11/12?",
       "The denominator is the bigger job: it describes how the one whole was split.",

@@ -17,10 +17,11 @@ export const G5U03L3_TEACHING = {
   selfExplanation: {
     prompt: "Why is 5 / 0 impossible, but 0 / 5 allowed?",
     choices: [
-      "Because 5 / 0 asks \"what x 0 = 5?\", which has no answer, while 0 / 5 asks \"what x 5 = 0?\", and 0 answers it",
+      "Division counts how many divisor-groups fit; with 0 groups there is nothing to count into, so nothing can check",
       "Because zero is not allowed anywhere in division",
+      "Because you cannot share 5 things among 0 people, so the answer must be 0",
     ],
-    answer: "Because 5 / 0 asks \"what x 0 = 5?\", which has no answer, while 0 / 5 asks \"what x 5 = 0?\", and 0 answers it",
+    answer: "Division counts how many divisor-groups fit; with 0 groups there is nothing to count into, so nothing can check",
   },
   paired: "Compute if possible: 9 / 0. -> Impossible - it asks \"what x 0 = 9?\", and every number x 0 = 0.",
   faded:
@@ -66,15 +67,15 @@ export const G5U03L3_ITEMS: PracticeItem[] = [
   },
   {
     n: 4, type: "short",
-    question: "Explain with multiplication: why is 9 / 0 impossible?",
-    answer: "No number x 0 can equal 9", accept: ["9 / 0 would need a number with that number x 0 = 9, but every number x 0 = 0, so no such number exists", "Every number times 0 equals 0, never 9"],
+    question: "Explain with multiplication: why is 7 / 0 impossible?",
+    answer: "No number x 0 can equal 7", accept: ["7 / 0 would need a number with that number x 0 = 7, but every number x 0 = 0, so no such number exists", "Every number times 0 equals 0, never 7"],
     hints: [
-      "Rewrite 9 / 0 as \"what x 0 = ?\"",
-      "What is 9 x 0? What is 1,000 x 0?",
-      "Every product with 0 is 0, so nothing can make 9 - that is the whole explanation.",
+      "Rewrite 7 / 0 as \"what x 0 = ?\"",
+      "What is 5 x 0? What is 1,000 x 0?",
+      "Every product with 0 is 0, so nothing can make 7 - that is the whole explanation.",
     ],
     wrongFeedback:
-      "Start your explanation with the multiplication question 9 / 0 is asking. What does every candidate answer give when multiplied by 0?",
+      "Start your explanation with the multiplication question 7 / 0 is asking. What does every candidate answer give when multiplied by 0?",
   },
   {
     n: 5, type: "short",
@@ -92,6 +93,14 @@ export const G5U03L3_ITEMS: PracticeItem[] = [
     n: 6, type: "short",
     question: "Which of 2, 3, 5 are factors of 7,530? Use all three generalized tests.",
     answer: "All three: 2, 3 and 5", accept: ["All three", "2, 3 and 5"],
+    visual: {
+      kind: "placeValue",
+      variant: "read",
+      number: "7,530",
+      highlightPlace: "ones",
+      caption:
+        "7,530 with the last digit ringed: that 0 settles the 2-test and the 5-test at once. The 3-test remains — add every digit on the chart and judge the sum.",
+    },
     hints: [
       "Start with the last digit: which two tests does it settle?",
       "Last digit 0 settles 2 and 5. Remaining: the 3-test - add 7 + 5 + 3 + 0.",
@@ -110,7 +119,7 @@ export const G5U03L3_ITEMS: PracticeItem[] = [
       "The second option's digit sum is 4 + 2 + 1 + 8 = 15, a multiple of 3 - so it has 3 as a factor but not 5.",
     ],
     wrongFeedback:
-      "Filter with the 5-test first: cross out every option ending in 0 or 5. Then run the digit-sum test on what is left: sums are 15, 8, 13 for A, C, D.",
+      "Filter with the 5-test first: A, C and D end in 5, 0, 5, so all three have 5 as a factor and are out - whatever their digit sums (12, 8, 13). Only B is left, and its digit sum 4 + 2 + 1 + 8 = 15 confirms 3 is a factor.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
@@ -129,6 +138,14 @@ export const G5U03L3_ITEMS: PracticeItem[] = [
     n: 9, type: "short",
     question: "A school has 2,715 students. Can they be split evenly into groups of 5? Into groups of 3? Use divisibility tests.",
     answer: "Both yes", accept: ["Both yes - ends in 5 (groups of 5: 543); digit sum 2 + 7 + 1 + 5 = 15 (groups of 3: 905)", "Yes; yes"],
+    visual: {
+      kind: "placeValue",
+      variant: "read",
+      number: "2,715",
+      highlightPlace: "ones",
+      caption:
+        "2,715 with the last digit ringed: the ringed 5 is what the groups-of-5 test reads. Groups of 3 run a different test — add all four digits.",
+    },
     hints: [
       "Which test matches groups of 5? Which matches groups of 3?",
       "Last digit 5 for the first; digit sum 2 + 7 + 1 + 5 for the second.",
@@ -142,6 +159,14 @@ export const G5U03L3_ITEMS: PracticeItem[] = [
     question:
       "Is 9,405 divisible by 2, by 3, by 5? Give all three answers, naming the test you used for each.",
     answer: "By 2: no. By 3: yes. By 5: yes", accept: ["By 2: no (ends in 5, odd). By 3: yes (digit sum 9 + 4 + 0 + 5 = 18). By 5: yes (ends in 5)", "No; yes; yes"],
+    visual: {
+      kind: "placeValue",
+      variant: "read",
+      number: "9,405",
+      highlightPlace: "ones",
+      caption:
+        "9,405, three tests, three answers. The ringed last digit settles two of them; the digit sum — every digit on the chart added — settles the third. Name the test beside each verdict.",
+    },
     hints: [
       "Name the three tests you will run.",
       "Last digit 5: settle 2 and 5. Digit sum: 9 + 4 + 0 + 5.",

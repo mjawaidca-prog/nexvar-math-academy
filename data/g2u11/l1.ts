@@ -1,8 +1,9 @@
 // Lesson G2U11 L1 - transcribed from curriculum/content/G2U11-data-graphs.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G2U11L1_GOAL =
-  "I can tell a data question from a question with just one answer, and I can collect first-hand data by asking everyone in my class.";
+  "I can tell a data question from a question with just one answer.";
 
 export const G2U11L1_VOCAB = [
   { term: "Data", def: "information we collect, like answers and counts." },
@@ -18,7 +19,8 @@ export const G2U11L1_TEACHING = {
     prompt: "Why is \"Which fruit do you like best?\" a data question?",
     choices: [
       "Many people answer, and the answers can be different",
-      "It is a long question",
+      "Only one person needs to answer it",
+      "It can be answered by looking at one person",
     ],
     answer: "Many people answer, and the answers can be different",
   },
@@ -30,12 +32,12 @@ export const G2U11L1_TEACHING = {
 export const G2U11L1_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "Mia asks her class: \"Which fruit do you like best?\" Is this a data question? Tell why in a few words.",
+    question: "Mia asks her class: \"Which book do you like best?\" Is this a data question? Tell why in a few words.",
     answer: "Yes - many students answer, and the answers can be different",
     accept: ["Yes - many answers, and they can differ", "Yes"],
     hints: [
       "How many people would answer this question?",
-      "Everyone in the class can answer, and they will not all say the same fruit.",
+      "Everyone in the class can answer, and they will not all say the same book.",
       "A question answered by many people, with answers that can differ, is a ___ question.",
     ],
     wrongFeedback:
@@ -91,6 +93,13 @@ export const G2U11L1_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Add the counts: each student answered once, so the counts add up to the number asked.",
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rowCounts: [7, 5, 3],
+      rowLabels: ["dogs", "cats", "fish"],
+      caption: "Sam's results: dogs 7, cats 5, fish 3. Add the rows: 7 + 5 + 3 = 15 students asked.",
+    } satisfies VisualSpec,
   },
   {
     n: 6, type: "short",
@@ -122,7 +131,7 @@ export const G2U11L1_ITEMS: PracticeItem[] = [
     question:
       "Kai asks one friend about favourite snacks. He says: \"Now I know the class's favourite snack.\" What is Kai's mistake?",
     answer: "He asked only one person - class data needs answers from everyone (many people), not just one friend",
-    accept: ["He asked only one person; class data needs everyone", "He asked only one person"],
+    accept: ["He asked only one person; class data needs everyone", "He asked only one person", "He only asked one person", "He asked one friend only", "One person is not the whole class"],
     hints: [
       "How many answers did Kai collect?",
       "One friend's answer tells about one person, not the class.",
@@ -142,13 +151,20 @@ export const G2U11L1_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Add all three counts: 6 + 4 + 5. Each student voted once.",
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rowCounts: [6, 4, 5],
+      rowLabels: ["tag", "ball", "ropes"],
+      caption: "Votes: tag 6, ball 4, ropes 5 \u2014 15 students voted in all.",
+    } satisfies VisualSpec,
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "Lena asks everyone in class: \"Which colour do you like best?\" Results: red 8, blue 6, green 4. (a) How many students did Lena ask? (b) Was her data first-hand?",
     answer: "(a) 18 students (b) Yes",
-    accept: ["18 students; Yes", "18; yes"],
+    accept: ["18 students; Yes", "18; yes", "18 students. Yes"],
     hints: [
       "Do (a) first: add the three counts.",
       "8 + 6 = 14, then 14 + 4 gives the number asked.",
@@ -156,5 +172,12 @@ export const G2U11L1_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "(a) Add: 8 + 6 + 4. (b) Lena asked the class herself, so the data is first-hand.",
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rowCounts: [8, 6, 4],
+      rowLabels: ["red", "blue", "green"],
+      caption: "Lena's first-hand results: red 8, blue 6, green 4. She asked 8 + 6 + 4 = 18 students.",
+    } satisfies VisualSpec,
   },
 ];

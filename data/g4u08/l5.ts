@@ -1,5 +1,6 @@
 // Lesson G4U08 L5 - transcribed from curriculum/content/G4U08-shape-properties.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G4U08L5_GOAL =
   "I can use slides, flips, and turns to CHECK a shape's properties, I can tell a real polygon from a close approximation, and I can describe how the faces of a prism meet - parallel or perpendicular.";
@@ -17,14 +18,26 @@ export const G4U08L5_TEACHING = {
   selfExplanation: {
     prompt: "Why does sliding a paper copy of a side onto another side PROVE the sides are equal?",
     choices: [
-      "Slides do not change lengths, so an exact match means the lengths were truly the same",
+      "Slides never change lengths, so an exact match proves the lengths are equal",
       "Because paper copies are always accurate",
     ],
-    answer: "Slides do not change lengths, so an exact match means the lengths were truly the same",
+    answer: "Slides never change lengths, so an exact match proves the lengths are equal",
   },
   paired: "A shape with sides 3 cm, 4 cm, 5 cm is flipped over. What are its side lengths after the flip? -> 3 cm, 4 cm, 5 cm - unchanged",
   faded:
     "\"A turn can change a shape's position, but it can never change its side ___ or its angle ___\" -> lengths; sizes",
+  visuals: {
+    workedExample: {
+      kind: "polygons",
+      shapes: [{ preset: "scaleneTriangle", sideLabels: ["4 cm", "5 cm", "6 cm"], label: "paper triangle" }],
+      caption: "Slide it, flip it, turn it — the labels never change: 4 cm, 5 cm, 6 cm after every move.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "polygons",
+      shapes: [{ preset: "rightTriangle", sideLabels: ["5 cm", "3 cm", "4 cm"], label: "flipped over" }],
+      caption: "Flipped over, the triangle faces the other way — and still measures 3 cm, 4 cm, 5 cm.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G4U08L5_ITEMS: PracticeItem[] = [
@@ -32,6 +45,11 @@ export const G4U08L5_ITEMS: PracticeItem[] = [
     n: 1, type: "short",
     question: "You slide a paper triangle with sides 5 cm, 6 cm, 7 cm about 10 cm to the right. What are its side lengths after the slide?",
     answer: "Still 5 cm, 6 cm, 7 cm", accept: ["5 cm, 6 cm, 7 cm - unchanged"],
+    visual: {
+      kind: "polygons",
+      shapes: [{ preset: "scaleneTriangle", sideLabels: ["5 cm", "6 cm", "7 cm"], label: "slid to the right" }],
+      caption: "The triangle only changed its place. Its three measures are the three measures it started with.",
+    },
     hints: [
       "What does a slide change - the shape, or where the shape is?",
       "Slides never change lengths; the paper triangle is the same paper triangle, just moved.",
@@ -41,8 +59,13 @@ export const G4U08L5_ITEMS: PracticeItem[] = [
   },
   {
     n: 2, type: "short",
-    question: "A shape with sides 4 cm, 5 cm, 6 cm is flipped over like a page. What are its side lengths after the flip?",
-    answer: "Still 4 cm, 5 cm, 6 cm", accept: ["4 cm, 5 cm, 6 cm - unchanged"],
+    question: "A shape with sides 5 cm, 7 cm, 8 cm is flipped over like a page. What are its side lengths after the flip?",
+    answer: "Still 5 cm, 7 cm, 8 cm", accept: ["5 cm, 7 cm, 8 cm - unchanged"],
+    visual: {
+      kind: "polygons",
+      shapes: [{ preset: "scaleneTriangle", flip: true, sideLabels: ["5 cm", "7 cm", "8 cm"], label: "flipped over" }],
+      caption: "The mirror image faces the other way; no side grew or shrank in the flip.",
+    },
     hints: [
       "Does turning a page change the words printed on it? What does that tell you about the shape's measures?",
       "A flip makes a mirror image - same lengths, same angles, facing the other way.",
@@ -56,7 +79,7 @@ export const G4U08L5_ITEMS: PracticeItem[] = [
     choices: [
       "Colouring the two sides the same colour",
       "Sliding a paper copy of one side onto the other side to see whether they match exactly",
-      "Guessing carefully",
+      "Looking at both sides to judge whether they look the same length",
       "Drawing the shape bigger",
     ],
     answer: "Sliding a paper copy of one side onto the other side to see whether they match exactly",
@@ -71,6 +94,11 @@ export const G4U08L5_ITEMS: PracticeItem[] = [
     n: 4, type: "short",
     question: "On a rectangular prism (a box), are the front face and the back face parallel or perpendicular to each other?",
     answer: "Parallel", accept: ["Parallel - opposite faces never meet and run in the same direction"],
+    visual: {
+      kind: "polygons",
+      shapes: [{ preset: "rectangle", w: 6, h: 4, label: "front face" }, { preset: "rectangle", w: 6, h: 4, label: "back face" }],
+      caption: "The front and back faces of the prism are the same rectangle, facing each other and never meeting: parallel faces.",
+    },
     hints: [
       "Do the front and back faces ever touch each other?",
       "They are opposites: they never meet, like the two walls at either end of a hallway.",
@@ -93,6 +121,11 @@ export const G4U08L5_ITEMS: PracticeItem[] = [
     n: 6, type: "short",
     question: "A triangular prism has two triangle faces. Are those two faces parallel or perpendicular to each other?",
     answer: "Parallel", accept: ["Parallel - the two triangle faces are opposite each other, equal, and never meet"],
+    visual: {
+      kind: "polygons",
+      shapes: [{ preset: "equilateralTriangle", label: "triangle face 1" }, { preset: "equilateralTriangle", label: "triangle face 2" }],
+      caption: "A triangular prism's two triangle faces are equal copies at opposite ends — they never meet, so they are parallel.",
+    },
     hints: [
       "Where do the two triangle faces sit in a triangular prism - side by side, or at opposite ends?",
       "They cap the two ends of the prism, facing each other across the solid like a box's front and back.",
@@ -115,7 +148,12 @@ export const G4U08L5_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "A student draws a four-sided shape that looks like a square. Measuring shows its sides are 6 cm, 6 cm, 6 cm, and 5 cm. She announces: \"It is a square.\" Use the defining properties to correct her.",
-    answer: "It is a close approximation of a square, not a square", accept: ["A square's defining property is that ALL four sides are equal (with four right angles). Here one side is 5 cm and the others are 6 cm, so the sides are not all equal. The drawing is a close approximation of a square - it resembles one, but it is not one."],
+    answer: "It is a close approximation of a square, not a square", accept: ["A square's defining property is that ALL four sides are equal (with four right angles). Here one side is 5 cm and the others are 6 cm, so the sides are not all equal. The drawing is a close approximation of a square - it resembles one, but it is not one.", "Not a square", "It is not a square", "No - it is not a square, because one side is 5 cm", "Not a square - a square needs all four sides equal"],
+    visual: {
+      kind: "polygons",
+      shapes: [{ preset: "square", points: [[1, 1], [9, 1], [8, 9], [1, 9]], sideLabels: ["6 cm", "6 cm", "5 cm", "6 cm"], equalSideGroups: [[0, 1, 3]], label: "the drawing" }],
+      caption: "Three sides carry the tick; the 5 cm side does not. A square needs ALL sides equal — this is a close approximation, not a square.",
+    },
     hints: [
       "What property MUST a square have, without exception?",
       "Compare all four measurements: 6, 6, 6, 5 - one of them breaks the rule.",
@@ -126,7 +164,7 @@ export const G4U08L5_ITEMS: PracticeItem[] = [
   {
     n: 9, type: "short",
     question: "Describe how you could use a TURN to check that the two angles at opposite corners of a parallelogram are equal.",
-    answer: "Turn a paper copy half a turn (180°) and lay it over the original so one corner lands exactly on the opposite corner; if the corners match exactly, the angles are equal", accept: ["Trace the parallelogram onto paper (or use a paper copy). Turn the copy half a turn (180°) and lay it over the original so that one corner lands exactly on the opposite corner. If the two angle corners match exactly - the sides lining up along each other - the angles are equal."],
+    answer: "Turn a paper copy half a turn (180°) and lay it over the original so one corner lands exactly on the opposite corner; if the corners match exactly, the angles are equal", accept: ["Trace the parallelogram onto paper (or use a paper copy). Turn the copy half a turn (180°) and lay it over the original so that one corner lands exactly on the opposite corner. If the two angle corners match exactly - the sides lining up along each other - the angles are equal.", "Half-turn a copy onto the opposite corner", "Turn a copy half a turn onto the opposite corner - if it matches exactly, the angles are equal", "Half-turn a paper copy so one corner lands on the opposite corner; an exact match proves the angles equal"],
     hints: [
       "To compare two angles, one must be brought ONTO the other. Which move carries a corner to the OPPOSITE corner of a parallelogram?",
       "A half turn swaps opposite corners. Use a tracing or paper copy so the original stays in place.",
@@ -138,7 +176,12 @@ export const G4U08L5_ITEMS: PracticeItem[] = [
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "A rectangular prism has a front face measuring 10 cm by 6 cm. (a) The back face is parallel to the front face. What does the back face measure? (b) The bottom face meets the front face along an edge. Are those two faces parallel or perpendicular?",
-    answer: "(a) 10 cm by 6 cm (b) Perpendicular", accept: ["(a) 10 cm by 6 cm - opposite faces of a rectangular prism are parallel AND equal, so the back face matches the front exactly. (b) Perpendicular - neighbouring faces of a box meet at square corners."],
+    answer: "(a) 10 cm by 6 cm (b) Perpendicular", accept: ["(a) 10 cm by 6 cm - opposite faces of a rectangular prism are parallel AND equal, so the back face matches the front exactly. (b) Perpendicular - neighbouring faces of a box meet at square corners.", "10 cm by 6 cm; perpendicular", "10 by 6; perpendicular", "10 cm by 6 cm, perpendicular"],
+    visual: {
+      kind: "polygons",
+      shapes: [{ preset: "rectangle", w: 5, h: 3, sideLabels: ["10 cm", "6 cm", "10 cm", "6 cm"], label: "front face" }, { preset: "rectangle", w: 5, h: 3, sideLabels: ["10 cm", "6 cm", "10 cm", "6 cm"], label: "back face — same size" }],
+      caption: "Opposite faces of a rectangular prism are parallel AND equal, so the back face measures exactly what the front face measures: 10 cm by 6 cm.",
+    },
     hints: [
       "Part (a): what does this unit say about OPPOSITE faces of a prism - size as well as direction?",
       "Opposite faces are equal: the back measures the same as the front, 10 by 6. Part (b): do the front and bottom faces meet, and if so, at what kind of corner?",

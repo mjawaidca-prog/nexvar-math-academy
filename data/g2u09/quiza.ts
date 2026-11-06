@@ -44,14 +44,14 @@ export const G2U09_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 7, type: "mc",
     question: "Which pattern grows by 10?",
-    choices: ["2, 4, 6, 8", "3, 6, 9, 12", "5, 15, 25, 35", "20, 18, 16, 14"], answer: "5, 15, 25, 35",
+    choices: ["2, 4, 6, 8", "3, 6, 9, 12", "4, 14, 24, 34", "20, 18, 16, 14"], answer: "4, 14, 24, 34",
     hints: ["", "", ""],
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Eli looks at: kite, balloon, kite, balloon, kite, cup. He says, \"The core kite, balloon keeps going to the end.\" Why is Eli wrong?",
-    answer: "The pattern breaks at the last element. If the core kept going, the sixth element would be balloon; it is cup. A core must match every spot to the end.",
+      "Eli writes: 3, 7, 11, 15, 20. Eli says it grows by 4 each time. Why is Eli wrong?",
+    choices: ["The jumps are +4, +4, +4, then +5 — growing by 4 would make the last number 19, not 20", "Eli is right — the numbers get bigger by about 4", "The pattern should grow by 5 every time"], answer: "The jumps are +4, +4, +4, then +5 — growing by 4 would make the last number 19, not 20",
     hints: ["", "", ""],
   },
   {
@@ -64,7 +64,7 @@ export const G2U09_QUIZA_ITEMS: PracticeItem[] = [
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "Big dot, little dot, big dot, little dot, big dot, __. (a) What is the core? (b) What comes next? (c) What attribute changes inside the core?",
-    answer: "(a) Big dot, little dot. (b) Little dot. (c) Size (big to little).", accept: ["big dot, little dot; little dot; size"],
+    answer: "(a) Big dot, little dot. (b) Little dot. (c) Size (big to little).", accept: ["big dot, little dot; little dot; size", "Big dot, little dot; little dot; size (big to little)", "Big dot, little dot. Little dot. Size."],
     hints: ["", "", ""],
   },
 ];

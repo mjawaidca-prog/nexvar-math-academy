@@ -2,6 +2,7 @@
 // Data transcribed from curriculum/content/G2U11-data-graphs.md
 
 import type { Lesson, PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 import { G2U11L1_GOAL, G2U11L1_ITEMS, G2U11L1_TEACHING, G2U11L1_VOCAB } from "./l1";
 import { G2U11L2_GOAL, G2U11L2_ITEMS, G2U11L2_TEACHING, G2U11L2_VOCAB } from "./l2";
 import { G2U11L3_GOAL, G2U11L3_ITEMS, G2U11L3_TEACHING, G2U11L3_VOCAB } from "./l3";
@@ -32,6 +33,11 @@ export interface G2U11LessonData {
     selfExplanation: { prompt: string; choices: string[]; answer: string };
     paired: string;
     faded: string;
+    visuals?: {
+      workedExample?: VisualSpec;
+      paired?: VisualSpec;
+      faded?: VisualSpec;
+    };
   };
   items: PracticeItem[];
 }

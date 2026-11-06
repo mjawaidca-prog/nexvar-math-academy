@@ -18,15 +18,15 @@ export const G3U04_QUIZA_ITEMS: PracticeItem[] = [
     hints: ["", "", ""],
   },
   {
-    n: 3, type: "mc",
-    question: "9 x 0 = ___",
-    choices: ["9", "1", "0", "10"], answer: "0",
+    n: 3, type: "short",
+    question: "8 x 0 = ___ and 8 x 1 = ___",
+    answer: "0; 8", accept: ["0 and 8", "0, 8", "8 x 0 = 0 and 8 x 1 = 8"],
     hints: ["", "", ""],
   },
   {
     n: 4, type: "short",
-    question: "28 cookies are shared equally among 4 children. How many cookies does each child get?",
-    answer: "7 cookies", accept: ["7"],
+    question: "32 cookies are shared equally among 4 children. How many cookies does each child get?",
+    answer: "8 cookies", accept: ["8"],
     hints: ["", "", ""],
   },
   {
@@ -38,7 +38,7 @@ export const G3U04_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 6, type: "short",
     question: "36 muffins are placed on trays. Each tray holds 9 muffins. How many trays are there?",
-    answer: "4 trays", accept: ["4"],
+    answer: "4 trays", accept: ["4 - it counts the trays (the number of groups). The 9 counts the muffins on each tray."],
     hints: ["", "", ""],
   },
   {
@@ -62,7 +62,7 @@ export const G3U04_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
-    question: "Find 39 / 7. Then check your answer using multiplication and the remainder.",
+    question: "Find 39 / 7 and write it with its remainder.",
     answer: "5 r 4", accept: ["5 r 4 - check: 7 x 5 + 4 = 39, and the remainder 4 is smaller than the divisor 7"],
     hints: ["", "", ""],
   },

@@ -51,15 +51,15 @@ export const G2U10_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Ana says November 3 comes before October 28, because 3 is less than 28. Is Ana right? Tell why.",
+      "Ana says November 3 comes before October 28, because 3 is less than 28. Is Ana right?",
     answer: "No - October 28 comes first, because October comes before November",
     accept: ["No. October comes before November in the year, so October 28 comes first. Ana compared only the day numbers; the month decides first.", "No"],
     hints: ["", "", ""],
   },
   {
     n: 9, type: "short",
-    question: "A camp starts on July 6 and lasts 2 weeks (14 days). On what date does the camp end?",
-    answer: "July 20", accept: ["Jul 20"],
+    question: "A camp starts on July 6 and lasts 1 week (7 days). On what date does the camp end?",
+    answer: "July 13", accept: ["Jul 13"],
     hints: ["", "", ""],
   },
   {
@@ -67,7 +67,7 @@ export const G2U10_QUIZA_ITEMS: PracticeItem[] = [
     question:
       "Finish both: (a) 1 year = ___ months. (b) A visit lasted 9 claps and a game lasted 9 claps. Compare the two durations.",
     answer: "(a) 12 months (b) About the same - the counts are equal, so the durations are equal",
-    accept: ["12 months; about the same", "12; about the same"],
+    accept: ["12 months; about the same", "12; about the same", "12 months. About the same", "12 months; the durations are equal"],
     hints: ["", "", ""],
   },
 ];

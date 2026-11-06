@@ -50,8 +50,8 @@ export const G5U01_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Dev says: \"The value of the 8 in 1.385 is 0.8, because 8 is the biggest decimal digit.\" Find Dev's mistake and give the correct value.",
-    answer: "0.08", accept: ["A digit's value comes from its place, not its size. In 1.385 the places are tenths (3), hundredths (8), thousandths (5). The 8 is in the hundredths place, so its value is 0.08, not 0.8."],
+      "Mina says: \"7.08 is greater than 7.1 because 8 is greater than 1.\" Find Mina's mistake and write the correct comparison.",
+    answer: "7.1 > 7.08", accept: ["Mina compared the decimal parts as whole numbers (8 vs 1). Annex a zero: 7.1 = 7.10. Now the tenths place decides it - 7.1 has 1 tenth, 7.08 has 0 tenths - so 7.1 > 7.08. Mina's conclusion is backwards."],
     hints: ["", "", ""],
   },
   {

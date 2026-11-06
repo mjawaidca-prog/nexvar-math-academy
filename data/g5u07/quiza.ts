@@ -25,8 +25,8 @@ export const G5U07_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 4, type: "short",
-    question: "Write 3/4 as a decimal.",
-    answer: "0.75",
+    question: "Write 7/10 as a decimal.",
+    answer: "0.7",
     hints: ["", "", ""],
   },
   {

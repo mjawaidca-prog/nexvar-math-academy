@@ -14,7 +14,7 @@ export const C10U07_QUIZB_ITEMS: PracticeItem[] = [
     n: 2, type: "short",
     question: "Is {(-1, 3), (0, 3), (1, 4), (2, 4)} a function? Give a reason.",
     answer: "Yes - every input (-1, 0, 1, 2) appears once; repeated outputs are allowed.",
-    accept: ["Yes", "Yes - no input repeats"],
+    accept: ["Yes - no input repeats"],
     hints: ["", "", ""],
   },
   {
@@ -54,9 +54,9 @@ export const C10U07_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
-    question: "Converting y = 5x - 3 to general form, Ari writes 5x + y - 3 = 0. Find Ari's error and give the correct form, verified with the point (0, -3).",
-    answer: "Ari moved y across the equals sign without changing its sign - he added y instead of subtracting it. Correct: 5x - y - 3 = 0. Verification at (0, -3): Ari's form gives 0 + (-3) - 3 = -6, not 0; the correct form gives 0 - (-3) - 3 = 0.",
-    accept: ["Correct form 5x - y - 3 = 0", "5x - y - 3 = 0; Ari forgot to change the sign of y"],
+    question: "To find the equation through (0, 3) and (2, 9), Luis computes the slope (9 - 3) / (2 - 0) = 3 correctly, then writes y = 3x + 9, \"because the line passes through (2, 9).\" Find Luis's error and give the correct equation, verified at both points.",
+    answer: "y = 3x + 3",
+    accept: ["Luis used the y-value at x = 2 as b. b is the value at x = 0, which the given point (0, 3) states directly: b = 3. Correct equation: y = 3x + 3. Check: (0, 3): 0 + 3 = 3; (2, 9): 6 + 3 = 9. (Luis's y = 3x + 9 fails (0, 3): 9 is not 3.)", "b should be 3, not 9; correct equation y = 3x + 3"],
     hints: ["", "", ""],
   },
   {
@@ -69,8 +69,8 @@ export const C10U07_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "A candle's height graph is the line through (0, 24) and (6, 0) (height in cm, time in hours). (a) State both intercepts and what each means. (b) Find the slope and what it means. (c) State the domain restriction imposed by the context.",
-    answer: "(a) y-intercept (0, 24): the candle starts 24 cm tall. x-intercept (6, 0): it has burned away after 6 h. (b) Slope = (0 - 24) / (6 - 0) = -4 cm/h: it shrinks 4 cm per hour. (c) Domain: 0 <= t <= 6 (hours) - the model ends when the candle is gone.",
-    accept: ["(0, 24) start 24 cm; (6, 0) burned away at 6 h; slope -4 cm/h; domain 0 <= t <= 6", "(a) (0, 24), (6, 0) (b) -4 cm/h (c) 0 <= t <= 6"],
+    answer: "(0, 24), (6, 0); -4 cm/h; 0 <= t <= 6",
+    accept: ["(0, 24) start 24 cm; (6, 0) burned away at 6 h; slope -4 cm/h; domain 0 <= t <= 6", "(a) (0, 24), (6, 0) (b) -4 cm/h (c) 0 <= t <= 6", "(a) y-intercept (0, 24): the candle starts 24 cm tall. x-intercept (6, 0): it has burned away after 6 h. (b) Slope = (0 - 24) / (6 - 0) = -4 cm/h: it shrinks 4 cm per hour. (c) Domain: 0 <= t <= 6 (hours) - the model ends when the candle is gone."],
     hints: ["", "", ""],
   },
 ];

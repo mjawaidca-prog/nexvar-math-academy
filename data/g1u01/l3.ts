@@ -1,5 +1,6 @@
 // Lesson G1U01 L3 - transcribed from curriculum/content/G1U01-numbers-to-20.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G1U01L3_GOAL =
   "I can use zero to show when there are none.";
@@ -9,6 +10,18 @@ export const G1U01L3_VOCAB = [
   { term: "None", def: "not any at all." },
   { term: "Empty", def: "nothing inside." },
 ];
+
+const G1U01L3_VISUALS: {
+  workedExample?: VisualSpec;
+  paired?: VisualSpec;
+  faded?: VisualSpec;
+} = {
+  workedExample: {
+    kind: "tenFrame",
+    filledA: 0,
+    caption: "An empty frame. There is nothing to count — and 'none' has a number: 0.",
+  },
+};
 
 export const G1U01L3_TEACHING = {
   workedExample:
@@ -24,6 +37,7 @@ export const G1U01L3_TEACHING = {
   paired: "A box has no crayons in it. How many crayons are in the box? -> 0",
   faded:
     "\"A shelf has no books on it. There are ___ books on the shelf.\" -> 0",
+  visuals: G1U01L3_VISUALS,
 };
 
 export const G1U01L3_ITEMS: PracticeItem[] = [
@@ -88,14 +102,14 @@ export const G1U01L3_ITEMS: PracticeItem[] = [
       "Zero means no dots at all. B shows 2 dots - that is the number 2, not zero.",
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Kai looks in an empty box. He says: \"There is 1 in here.\" What is wrong with what Kai said?",
-    answer: "The box is empty, so there are none. The number is 0, not 1.", accept: ["The number is 0, not 1", "There are none - the number is 0"],
+    choices: ["He said 1, but there is nothing in the box", "He said 1, but there are 2 things in the box", "He counted too fast"], answer: "He said 1, but there is nothing in the box",
     hints: [
       "What can Kai see inside the box?",
       "\"1\" is the number for one thing. Is there one thing in the box?",
-      "There is nothing in the box, so the number Kai should say is ___.",
+      "There is nothing in the box. The number for nothing is 0 - pick the choice that says the box holds nothing.",
     ],
     wrongFeedback:
       "1 means one thing is there. Kai can see nothing in the box - nothing is counted as 0.",
@@ -116,6 +130,11 @@ export const G1U01L3_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "A picture shows an empty nest. The nest has no eggs. Write the numeral for how many eggs are in the nest.",
     answer: "0",
+    visual: {
+      kind: "tenFrame",
+      filledA: 0,
+      caption: "No eggs in the nest: 0.",
+    },
     hints: [
       "How many eggs can you count in the nest?",
       "The nest is empty - that means none.",

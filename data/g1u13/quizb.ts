@@ -24,9 +24,9 @@ export const G1U13_QUIZB_ITEMS: PracticeItem[] = [
     hints: ["", "", ""],
   },
   {
-    n: 4, type: "short",
-    question: "What month comes after April?",
-    answer: "May", accept: ["may"],
+    n: 4, type: "mc",
+    question: "Leo lists the months: January, March, February, April. What is wrong?",
+    choices: ["February and March are swapped — February comes before March", "Nothing is wrong", "April should be second"], answer: "February and March are swapped — February comes before March",
     hints: ["", "", ""],
   },
   {
@@ -36,10 +36,9 @@ export const G1U13_QUIZB_ITEMS: PracticeItem[] = [
     hints: ["", "", ""],
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
-    question: "Leo lists the months: January, March, February, April. What is wrong?",
-    answer: "February and March are in the wrong spots. February comes before March.",
-    accept: ["February comes before March - February is second, March is third", "February and March are swapped"],
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
+    question: "Omar says the seasons go: spring, summer, winter, fall. What is wrong?",
+    choices: ["Winter and fall are swapped — fall comes after summer, and winter is last", "Nothing is wrong", "Summer should be last"], answer: "Winter and fall are swapped — fall comes after summer, and winter is last",
     hints: ["", "", ""],
   },
   {
@@ -49,10 +48,9 @@ export const G1U13_QUIZB_ITEMS: PracticeItem[] = [
     hints: ["", "", ""],
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - must-pass",
-    question: "Name the four seasons in order. Start with winter.",
-    answer: "Winter, spring, summer, fall",
-    accept: ["winter, spring, summer, fall"],
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - must-pass",
+    question: "Which list names the four seasons in order, starting with winter?",
+    choices: ["Winter, spring, summer, fall", "Winter, summer, spring, fall", "Winter, fall, spring, summer"], answer: "Winter, spring, summer, fall",
     hints: ["", "", ""],
   },
 ];

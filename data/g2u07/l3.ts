@@ -1,8 +1,9 @@
 // Lesson G2U07 L3 - transcribed from curriculum/content/G2U07-shapes-attributes.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G2U07L3_GOAL =
-  "I can name the 2D shapes that make the faces of 3D shapes, and count the faces of a solid.";
+  "I can name the 2D shapes that make the faces of 3D shapes.";
 
 export const G2U07L3_VOCAB = [
   { term: "Solid shape", def: "a 3D shape you can hold, like a cube or a can." },
@@ -13,15 +14,15 @@ export const G2U07L3_VOCAB = [
 
 export const G2U07L3_TEACHING = {
   workedExample:
-    "What 2D shapes are the faces of a cube? Step 1: Pick one face. It is flat, and it has 4 sides, all the same length. Step 2: A flat shape with 4 equal sides is a square. Step 3: Turn the cube any way you like - every face is the same: a cube has 6 faces, and all of them are squares. A box (rectangular prism) is the cube's cousin: 6 faces, and they are rectangles.",
+    "What 2D shapes are the faces of a cube? Step 1: Pick one face. It is flat, and it has 4 sides, all the same length. Step 2: A flat shape with 4 equal sides and 4 square corners is a square. Step 3: Turn the cube any way you like - every face is the same: a cube has 6 faces, and all of them are squares. A box (rectangular prism) is the cube's cousin: 6 faces, and they are rectangles.",
   selfExplanation: {
     prompt: "Every face of a cube is a square because:",
     choices: [
-      "the cube is heavy",
-      "each face has 4 sides, all the same length",
-      "cubes are always small",
+      "each face is flat",
+      "each face has 4 equal sides and 4 square corners",
+      "the cube has 6 faces",
     ],
-    answer: "each face has 4 sides, all the same length",
+    answer: "each face has 4 equal sides and 4 square corners",
   },
   paired: "What 2D shape are the faces of a box (rectangular prism)? -> Rectangles",
   faded:
@@ -31,19 +32,19 @@ export const G2U07L3_TEACHING = {
 export const G2U07L3_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "What 2D shape are all the faces of a cube?",
-    answer: "Squares", accept: ["square", "Square"],
+    question: "A cube is turned over and over. How many square faces does it have in all?",
+    answer: "6 faces", accept: ["6"],
     hints: [
-      "What does a stamp of one cube face look like?",
-      "The print has 4 sides, all the same length. Name that shape.",
-      "All the faces of a cube are ___.",
+      "Turn the cube in your mind and count every face: top, bottom, and the faces around.",
+      "Every face of a cube is a square. Count them: 1 on top, 1 on the bottom, and 4 around.",
+      "A cube has ___ square faces in all.",
     ],
     wrongFeedback:
-      "Stamp any face of a cube: the print has 4 equal sides. Every face of a cube is a square.",
+      "Turn the cube and count: top, bottom, and 4 faces around - 6 faces in all, and every one is a square.",
   },
   {
     n: 2, type: "short",
-    question: "The faces of a box are what 2D shape?",
+    question: "The long flat faces of a box have 4 sides, with the long sides longer than the short sides. What 2D shape are they?",
     answer: "Rectangles", accept: ["rectangle", "Rectangle"],
     hints: [
       "A box is like a long cube. What shape are its long flat faces?",
@@ -81,6 +82,7 @@ export const G2U07L3_ITEMS: PracticeItem[] = [
     n: 5, type: "short",
     question: "Lee presses 1 face of a cube into clay. What shape is the print in the clay?",
     answer: "A square", accept: ["square", "Square"],
+    visual: { kind: "polygons", shapes: [{ preset: "square", label: "the print" }], caption: "Lee presses one face of the cube into clay. The print the face leaves is a square." },
     hints: [
       "A print copies the shape of the face pressed into the clay.",
       "A cube face has 4 equal sides. Name that 2D shape.",
@@ -117,7 +119,7 @@ export const G2U07L3_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Sue says: \"The flat faces of a cylinder are rectangles.\" Is Sue right?",
-    answer: "No", accept: ["No. Its flat faces are circles", "circles"],
+    answer: "No", accept: ["No. Its flat faces are circles", "circles", "No - circles", "No, circles"],
     hints: [
       "Sue says rectangles. Stamp a cylinder's end: what print do you get?",
       "The print is round. Rectangles have corners; this print has none.",
@@ -142,6 +144,7 @@ export const G2U07L3_ITEMS: PracticeItem[] = [
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "You trace around the bottom of a can. What 2D shape do you draw?",
     answer: "A circle", accept: ["circle", "Circle"],
+    visual: { kind: "circle", circumferenceLabel: "the trace of the can's bottom", caption: "Trace all the way around the bottom of the can: the line closes into a circle." },
     hints: [
       "The bottom of a can is one of its faces. Is that face flat or curved?",
       "It is flat and round. Tracing copies that shape.",

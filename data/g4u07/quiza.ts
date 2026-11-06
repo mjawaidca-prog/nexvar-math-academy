@@ -14,7 +14,7 @@ export const G4U07_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 2, type: "short",
     question: "Build an expression that uses multiplication and has value 20.",
-    answer: "4 x 5", accept: ["2 x 10", "20 x 1", "Any multiplication expression whose value is 20"],
+    answer: "4 x 5", accept: ["4 x 5", "5 x 4", "2 x 10", "10 x 2", "20 x 1", "1 x 20"],
     hints: ["", "", ""],
   },
   {
@@ -37,8 +37,8 @@ export const G4U07_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 6, type: "short",
-    question: "Solve n + 11 = 26.",
-    answer: "n = 15",
+    question: "Find the value of 36 / 6 x 2.",
+    answer: "12",
     hints: ["", "", ""],
   },
   {
@@ -50,7 +50,7 @@ export const G4U07_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Tia solves n + 6 = 19 by ADDING 6 to both sides and announces n = 25. Show that her answer fails the check, explain her mistake, and solve the equation correctly.",
+      "Tia solves n + 6 = 19 by ADDING 6 to both sides and announces n = 25. Solve the equation correctly.",
     answer: "n = 13", accept: ["Check Tia: 25 + 6 = 31, not 19 - her answer is wrong. She repeated the operation instead of undoing it: + 6 is undone by subtracting 6. Correct: subtract 6 from both sides - n = 13. Check: 13 + 6 = 19."],
     hints: ["", "", ""],
   },

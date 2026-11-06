@@ -1,5 +1,6 @@
 // Lesson G1U14 L2 - transcribed from curriculum/content/G1U14-data.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G1U14L2_GOAL =
   "I can ask a question, gather the answers, and check that my counts add up.";
@@ -11,6 +12,39 @@ export const G1U14L2_VOCAB = [
   { term: "Most", def: "the biggest count. The group with the most has the highest number." },
 ];
 
+const G1U14L2_VISUALS: {
+  workedExample?: VisualSpec;
+  paired?: VisualSpec;
+  faded?: VisualSpec;
+} = {
+  workedExample: {
+    kind: "array",
+    layout: "grid",
+    rowCounts: [
+      4,
+      6,
+    ],
+    rowLabels: [
+      "cats",
+      "dogs",
+    ],
+    caption: "Our counts: cats 4, dogs 6. Every kid answered once, and every answer got counted.",
+  },
+  paired: {
+    kind: "array",
+    layout: "grid",
+    rowCounts: [
+      3,
+      5,
+    ],
+    rowLabels: [
+      "red",
+      "blue",
+    ],
+    caption: "Votes: red 3, blue 5. In all, 3 + 5 = 8 kids voted.",
+  },
+};
+
 export const G1U14L2_TEACHING = {
   workedExample:
     "Our wondering: \"Which pet do you like best - cats or dogs?\" Step 1: We ask EVERY kid in the class. Each kid gives one answer. Step 2: We count the cat answers one by one: 4. Step 3: We count the dog answers one by one: 6. Say it plainly: every kid answers once, and every answer gets counted.",
@@ -18,13 +52,15 @@ export const G1U14L2_TEACHING = {
     prompt: "Why do we count each group one by one?",
     choices: [
       "So no answer is missed or counted twice.",
-      "Counting is just for fun.",
+      "So we can guess the total instead.",
+      "So the biggest group wins.",
     ],
     answer: "So no answer is missed or counted twice.",
   },
   paired: "Votes: red 3, blue 5. How many kids voted in all? -> 8 (3 + 5)",
   faded:
     "\"Yes: 6. No: 2. In all, ___ kids answered.\" -> 8 (6 + 2)",
+  visuals: G1U14L2_VISUALS,
 };
 
 export const G1U14L2_ITEMS: PracticeItem[] = [
@@ -68,6 +104,19 @@ export const G1U14L2_ITEMS: PracticeItem[] = [
     n: 4, type: "short",
     question: "Our class asked: \"Do you have a pet?\" Yes: 7. No: 5. How many kids answered?",
     answer: "12",
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rowCounts: [
+        7,
+        5,
+      ],
+      rowLabels: [
+        "yes",
+        "no",
+      ],
+      caption: "\"Do you have a pet?\" Yes: 7. No: 5. The rows together count everyone who answered.",
+    },
     hints: [
       "Every kid said yes or no. How do we get the total?",
       "Add the two groups: 7 + 5.",
@@ -89,10 +138,22 @@ export const G1U14L2_ITEMS: PracticeItem[] = [
       "First add the known groups: 4 + 3 = 7. Then take them away from 9: 9 - 7.",
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question: "Omar asked 10 kids. His counts are: cats 6, dogs 6. What is wrong?",
-    answer: "6 + 6 = 12, but only 10 kids answered. Omar's counts are wrong - the groups must add up to 10.",
-    accept: ["6 + 6 = 12, not 10 - the counts are wrong", "The counts add to 12 but only 10 kids answered, so a count is wrong"],
+    choices: ["6 + 6 = 12, but only 10 kids answered — a count is wrong", "Nothing is wrong", "Cats and dogs must tie"], answer: "6 + 6 = 12, but only 10 kids answered — a count is wrong",
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rowCounts: [
+        6,
+        6,
+      ],
+      rowLabels: [
+        "cats",
+        "dogs",
+      ],
+      caption: "Count Omar's dots: 6 + 6 = 12. But only 10 kids answered — Omar's counts cannot be right. The groups must add up to 10.",
+    },
     hints: [
       "Add Omar's two counts. What do you get?",
       "6 + 6 = 12 answers. But Omar asked only 10 kids.",
@@ -114,9 +175,24 @@ export const G1U14L2_ITEMS: PracticeItem[] = [
       "The two groups must add to 12. Check each pair: 5 + 7 = 12. The others add to 11 and 16.",
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - must-pass",
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - must-pass",
     question: "Our class data: apples 5, pears 3, plums 2. How many kids answered, and which fruit got the most?",
-    answer: "10 kids answered; apples got the most", accept: ["10; apples", "10 kids; apples got the most", "10, apples"],
+    choices: ["10 — apples", "8 — apples", "10 — pears"], answer: "10 — apples",
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rowCounts: [
+        5,
+        3,
+        2,
+      ],
+      rowLabels: [
+        "apples",
+        "pears",
+        "plums",
+      ],
+      caption: "Apples 5, pears 3, plums 2. The apples row is the longest — apples got the most.",
+    },
     hints: [
       "First find the total: add 5, 3, and 2.",
       "5 + 3 = 8, and 8 + 2 is the total.",

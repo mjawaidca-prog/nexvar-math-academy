@@ -38,7 +38,7 @@ export const G2U01_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 6, type: "short",
     question: "Write 275 in words.",
-    answer: "Two hundred seventy-five", accept: ["two hundred seventy-five"],
+    answer: "Two hundred seventy-five", accept: ["two hundred seventy-five", "two hundred seventy five", "two hundred and seventy-five", "two hundred and seventy five"],
     hints: ["", "", ""],
   },
   {
@@ -50,8 +50,8 @@ export const G2U01_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Ben counts: 598, 599, 500, 501. Is Ben right? What number was counted wrong?",
-    answer: "600", accept: ["Ben is wrong. After 599 comes 600, not 500. 599 is the last number of the 500s; counting on opens the 600s."],
+      "Ben says: \"The value of the 7 in 473 is 700, because 7 is a big digit.\" Is Ben right? Give the correct value.",
+    answer: "70", accept: ["Ben is wrong. In 473 the 7 sits in the tens place, so its value is 70. A digit's value comes from its place, not from the digit alone.", "No, 70", "No - 70"],
     hints: ["", "", ""],
   },
   {
@@ -62,8 +62,8 @@ export const G2U01_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
-    question: "Write as one number: 5 hundreds + 0 tens + 9 ones.",
-    answer: "509",
+    question: "Count back by 1s: 402, 401, ___, ___, ___.",
+    answer: "400, 399, 398", accept: ["400,399,398"],
     hints: ["", "", ""],
   },
 ];

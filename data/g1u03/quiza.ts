@@ -7,7 +7,7 @@ import type { PracticeItem } from "../u04";
 export const G1U03_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "A ten frame has 4 dots on top and 3 dots on the bottom. How many dots are there?",
+    question: "A ten frame has 5 dots on top and 2 dots on the bottom. How many dots are there?",
     answer: "7",
     hints: ["", "", ""],
   },
@@ -36,10 +36,10 @@ export const G1U03_QUIZA_ITEMS: PracticeItem[] = [
     hints: ["", "", ""],
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
       "A balance has 4 cubes on each pan. Zoe says: \"The sides are not equal.\" What did Zoe get wrong?",
-    answer: "Zoe is wrong. 4 and 4 are the same number, so the sides ARE equal (and the pans are level).", accept: ["The sides are equal", "4 and 4 are the same number, so the sides are equal"],
+    choices: ["The sides are equal — 4 and 4 are the same number", "Zoe is right — the sides are not equal", "The right side is more — it was counted last"], answer: "The sides are equal — 4 and 4 are the same number",
     hints: ["", "", ""],
   },
   {
@@ -51,7 +51,7 @@ export const G1U03_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "Write = or ≠: 14 ___ 9. Also say: is 14 more or less than 9?",
-    answer: "≠; 14 is more than 9", accept: ["≠, 14 is more than 9", "≠; more"],
+    answer: "≠; 14 is more than 9", accept: ["≠, 14 is more than 9", "≠; more", "≠ more", "≠, more", "not equal; more"],
     hints: ["", "", ""],
   },
 ];

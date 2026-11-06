@@ -1,5 +1,6 @@
 // Lesson G3U05 L4 - transcribed from curriculum/content/G3U05-multiply-divide-facts.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G3U05L4_GOAL =
   "I can write the whole fact family for a multiplication - two multiplications and two divisions with the same three numbers - and I can see and use patterns in the multiplication table, like the 5s endings and the 9s digit pattern.";
@@ -25,6 +26,10 @@ export const G3U05L4_TEACHING = {
   paired: "Write the two divisions in the family of 7 × 3 = 21. -> 21 ÷ 7 = 3 and 21 ÷ 3 = 7",
   faded:
     "\"Family of 8 × 2 = 16: 16 ÷ 8 = ___ and 16 ÷ 2 = ___.\" -> 2; 8",
+  visuals: {
+    workedExample: { kind: "array", layout: "grid", rows: 4, cols: 6, turnWith: { rows: 6, cols: 4 }, caption: "One array, four facts: 4 × 6 = 24, 6 × 4 = 24, 24 ÷ 4 = 6, 24 ÷ 6 = 4." } satisfies VisualSpec,
+    paired: { kind: "array", layout: "grid", rows: 7, cols: 3, caption: "7 × 3 = 21 — so 21 ÷ 7 = 3 and 21 ÷ 3 = 7." } satisfies VisualSpec,
+  },
 };
 
 export const G3U05L4_ITEMS: PracticeItem[] = [
@@ -141,6 +146,7 @@ export const G3U05L4_ITEMS: PracticeItem[] = [
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "Write the whole fact family for 5 × 8 = 40.",
     answer: "8 × 5 = 40; 40 ÷ 5 = 8; 40 ÷ 8 = 5", accept: ["8 × 5 = 40, 40 ÷ 5 = 8, 40 ÷ 8 = 5"],
+    visual: { kind: "array", layout: "grid", rows: 5, cols: 8, caption: "The family of 5 × 8 = 40: 40 ÷ 5 = 8 and 40 ÷ 8 = 5." },
     hints: [
       "Start with the turnaround: swap the factors of 5 × 8.",
       "Then split 40 by 5, and split 40 by 8.",

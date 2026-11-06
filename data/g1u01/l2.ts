@@ -1,5 +1,6 @@
 // Lesson G1U01 L2 - transcribed from curriculum/content/G1U01-numbers-to-20.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G1U01L2_GOAL =
   "I can read a number word and write its numeral. I can write the word for a numeral.";
@@ -7,9 +8,26 @@ export const G1U01L2_GOAL =
 export const G1U01L2_VOCAB = [
   { term: "Number word", def: "the word for a number, like \"seven.\"" },
   { term: "Numeral", def: "the written sign for a number, like 7." },
-  { term: "Teen number", def: "a number from 13 to 19; its word ends in \"teen.\"" },
+  { term: "Teen number", def: "a number from 11 to 19. It is 10 and some more. The words for 13 to 19 end in 'teen'. Eleven and twelve have their own special words." },
   { term: "Match", def: "two names that mean the same number." },
 ];
+
+const G1U01L2_VISUALS: {
+  workedExample?: VisualSpec;
+  paired?: VisualSpec;
+  faded?: VisualSpec;
+} = {
+  workedExample: {
+    kind: "tenFrame",
+    filledA: 8,
+    caption: "This frame matches the word 'eight'. The numeral is 8.",
+  },
+  paired: {
+    kind: "tenFrame",
+    filledA: 5,
+    caption: "'Five' is the numeral 5.",
+  },
+};
 
 export const G1U01L2_TEACHING = {
   workedExample:
@@ -18,13 +36,14 @@ export const G1U01L2_TEACHING = {
     prompt: "How can you check the word 'eight'?",
     choices: [
       "Count 8 dots",
-      "Look at the card colour",
+      "Count the letters in the word",
     ],
     answer: "Count 8 dots",
   },
   paired: "Read the word: five. Write its numeral. -> 5",
   faded:
     "\"The word is 'three.' The numeral is ___.\" -> 3",
+  visuals: G1U01L2_VISUALS,
 };
 
 export const G1U01L2_ITEMS: PracticeItem[] = [
@@ -55,14 +74,14 @@ export const G1U01L2_ITEMS: PracticeItem[] = [
   {
     n: 3, type: "mc",
     question: "Which word matches 15?",
-    choices: ["fifteen", "fifty"], answer: "fifteen",
+    choices: ["fifteen", "five"], answer: "fifteen",
     hints: [
-      "Does 15 end in \"teen\" or \"ty\" when you say it?",
-      "Say both words: \"fifteen\" is 10 and 5; \"fifty\" is 5 tens.",
-      "15 is a teen number. Pick the word that ends in \"teen.\"",
+      "Is 15 just 5? Or is it 10 and more?",
+      "15 is 10 and 5 more.",
+      "10 and 5 more is a teen word. It ends in 'teen'.",
     ],
     wrongFeedback:
-      "15 is a teen number - its word ends in 'teen.' 'Fifty' is the word for 50, a much bigger number.",
+      "5 is just five. 15 is 10 and 5 more: fifteen.",
   },
   {
     n: 4, type: "short",
@@ -102,13 +121,13 @@ export const G1U01L2_ITEMS: PracticeItem[] = [
       "Twelve is 10 and 2 more. The 1 for the ten comes first. 21 is 'twenty-one,' a different number.",
   },
   {
-    n: 7, type: "short",
-    question: "Write the word for 18.",
-    answer: "eighteen", accept: ["Eighteen"],
+    n: 7, type: "mc",
+    question: "Which word is the number 18?",
+    choices: ["eighteen", "eighty", "thirteen"], answer: "eighteen",
     hints: [
-      "Is 18 a teen number? Say it out loud.",
-      "Teen words end in \"teen\": thir-teen, four-teen...",
-      "18 said out loud is \"eight\" with \"teen\" - write that word.",
+      "Say 18 out loud. Which word sounds the same?",
+      "18 is 10 and 8 more. Its word ends in \"teen.\"",
+      "Say it: eigh-teen. The word for 18 is \"eighteen.\"",
     ],
     wrongFeedback:
       "18 is a teen number: say it - 'eighteen.' The word ends in 'teen.'",
@@ -117,6 +136,12 @@ export const G1U01L2_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "A full ten frame and 7 more dots sit beside it. The number word is \"seventeen.\" Write its numeral.",
     answer: "17",
+    visual: {
+      kind: "tenFrame",
+      filledA: 10,
+      extras: 7,
+      caption: "A full frame and 7 more: 'seventeen' is written 17.",
+    },
     hints: [
       "How many dots is a full ten frame and 7 more?",
       "Count on from 10: 11, 12, ... up to 7 more dots.",

@@ -1,5 +1,6 @@
 // Lesson G4U01 L3 - transcribed from curriculum/content/G4U01-place-value-decimals.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G4U01L3_GOAL =
   "I can compare and order whole numbers and decimals by looking at place value, and use the symbols <, > and = to write true comparisons.";
@@ -25,6 +26,24 @@ export const G4U01L3_TEACHING = {
   paired: "Compare 9,087 and 9,108 -> thousands tie (9), hundreds: 0 vs 1 -> 9,087 < 9,108",
   faded:
     "\"Compare 234,510 and 234,501: the first different place is the ___ place, so 234,510 ___ 234,501.\" -> tens; >",
+  visuals: {
+    workedExample: {
+      kind: "placeValue",
+      variant: "compare",
+      numbers: ["45,382", "45,295"],
+      highlightFirstDifference: true,
+      caption:
+        "Compare from the left: ten-thousands tie, thousands tie — the hundreds place decides it, 3 hundreds beat 2 hundreds, so 45,382 > 45,295.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "placeValue",
+      variant: "compare",
+      numbers: ["9,087", "9,108"],
+      highlightFirstDifference: true,
+      caption:
+        "Thousands tie at 9. The hundreds place is the first difference: 0 hundreds against 1 hundred, so 9,087 < 9,108.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G4U01L3_ITEMS: PracticeItem[] = [
@@ -32,6 +51,14 @@ export const G4U01L3_ITEMS: PracticeItem[] = [
     n: 1, type: "short",
     question: "Write <, > or =: 8,406 ___ 8,460",
     answer: "<", accept: ["less than"],
+    visual: {
+      kind: "placeValue",
+      variant: "compare",
+      numbers: ["8,406", "8,460"],
+      highlightFirstDifference: true,
+      caption:
+        "The numbers agree until the tens place: 0 tens against 6 tens — 8,406 < 8,460.",
+    },
     hints: [
       "Line the numbers up. Which is the first place, from the left, where the digits differ?",
       "Thousands 8 = 8; hundreds 4 = 4; look at the next place.",
@@ -44,6 +71,18 @@ export const G4U01L3_ITEMS: PracticeItem[] = [
     n: 2, type: "short",
     question: "Write <, > or =: 0.9 ___ 0.85",
     answer: ">", accept: ["greater than"],
+    visual: {
+      kind: "numberLine",
+      min: 0,
+      max: 1,
+      step: 0.1,
+      points: [
+        { value: 0.85, label: "0.85", tone: "b" },
+        { value: 0.9, label: "0.9" },
+      ],
+      caption:
+        "On the line, 0.9 sits further right than 0.85 — further right means greater: 0.9 > 0.85.",
+    },
     hints: [
       "One number has hundredths and the other does not. What can you write first?",
       "Pad: 0.90 vs 0.85. Now compare tenths.",
@@ -68,6 +107,14 @@ export const G4U01L3_ITEMS: PracticeItem[] = [
     n: 4, type: "short",
     question: "Write these numbers from smallest to largest: 125,630; 125,063; 125,603",
     answer: "125,063; 125,603; 125,630", accept: ["125,063, 125,603, 125,630"],
+    visual: {
+      kind: "placeValue",
+      variant: "compare",
+      numbers: ["125,630", "125,063", "125,603"],
+      highlightFirstDifference: true,
+      caption:
+        "All three agree until the hundreds place: 0, then 6 and 6 — and the tens place splits those two. Smallest to largest: 125,063; 125,603; 125,630.",
+    },
     hints: [
       "What part of the three numbers is identical? What part decides?",
       "Compare the endings: 063, 603, 630 - treat them as 63, 603, 630.",
@@ -80,6 +127,19 @@ export const G4U01L3_ITEMS: PracticeItem[] = [
     n: 5, type: "short",
     question: "Three jump ropes measure 2.4 m, 2.35 m and 2.45 m. Which rope is the longest?",
     answer: "The 2.45 m rope", accept: ["2.45 m", "2.45"],
+    visual: {
+      kind: "numberLine",
+      min: 2.3,
+      max: 2.5,
+      step: 0.05,
+      points: [
+        { value: 2.35, label: "2.35 m", tone: "b" },
+        { value: 2.4, label: "2.4 m" },
+        { value: 2.45, label: "2.45 m" },
+      ],
+      caption:
+        "The ropes on one line: the longest rope is the one that reaches furthest right — 2.45 m.",
+    },
     hints: [
       "The whole metres all tie at 2. What will decide it?",
       "Pad: 2.40, 2.35, 2.45. Compare the decimal parts.",
@@ -92,6 +152,15 @@ export const G4U01L3_ITEMS: PracticeItem[] = [
     n: 6, type: "short",
     question: "True or false: 0.6 = 0.60. Explain in one sentence.",
     answer: "True", accept: ["True - a zero placed to the right of the last digit in a decimal number does not change its value, so 0.6 and 0.60 name the same number", "True, 0.6 = 60 hundredths = 0.60"],
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rows: 10,
+      cols: 10,
+      filledCells: 60,
+      caption:
+        "60 of the 100 squares are shaded — that is 0.60. The same shading fills exactly 6 full rows: 6 tenths, 0.6. Same amount, so 0.6 = 0.60.",
+    },
     hints: [
       "How many hundredths is 0.6 worth?",
       "6 tenths = 60 hundredths; 0.60 = 60 hundredths.",
@@ -104,6 +173,19 @@ export const G4U01L3_ITEMS: PracticeItem[] = [
     n: 7, type: "mc",
     question: "Which number is between 5.3 and 5.4?",
     choices: ["5.29", "5.3", "5.35", "5.45"], answer: "5.35",
+    visual: {
+      kind: "numberLine",
+      min: 5.2,
+      max: 5.5,
+      step: 0.1,
+      points: [
+        { value: 5.3, label: "5.3" },
+        { value: 5.4, label: "5.4" },
+      ],
+      bracket: { from: 5.3, to: 5.4, label: "between" },
+      caption:
+        "A number between 5.3 and 5.4 must land inside the bracket — check each choice against the gap.",
+    },
     hints: [
       "Rewrite the endpoints with hundredths: 5.30 and 5.40.",
       "Each choice in hundredths: 5.29, 5.30, 5.35, 5.45. Which falls strictly inside?",
@@ -117,16 +199,38 @@ export const G4U01L3_ITEMS: PracticeItem[] = [
     question:
       "Sofia says: \"0.7 is less than 0.65, because 7 is less than 65.\" Find Sofia's mistake and write the correct comparison.",
     answer: "0.7 > 0.65", accept: ["Sofia's mistake: she compared the decimal digits as whole numbers. Decimal places must be compared place by place after padding: 0.7 = 0.70, and 0.70 > 0.65. Correct comparison: 0.7 > 0.65.", "0.70 > 0.65"],
+    visual: {
+      kind: "numberLine",
+      min: 0,
+      max: 1,
+      step: 0.1,
+      points: [
+        { value: 0.65, label: "0.65", tone: "b" },
+        { value: 0.7, label: "0.7" },
+      ],
+      caption:
+        "Line the numbers up by place, not by size of digit-string: 0.7 is 7 tenths, and 0.65 is only 6 tenths and 5 hundredths. 0.7 sits further right, so 0.7 > 0.65 — Sofia compared 7 with 65 instead of comparing places.",
+    },
     hints: [
       "Pad 0.7 so both numbers have hundredths. What do you get?",
       "Compare 0.70 and 0.65 in the tenths place first: 7 against 6.",
       "The tenths place decides it before hundredths are even reached. State the correct symbol.",
     ],
+    wrongFeedback:
+      "Pad first: 0.7 = 0.70. Compare tenths: 7 tenths beats 6 tenths, so 0.70 > 0.65. Do not compare 7 with 65 as whole numbers.",
   },
   {
     n: 9, type: "short",
     question: "Four classes collected cans: Class A 1,248; Class B 1,284; Class C 1,238; Class D 1,248. Write the classes in order from most cans to fewest cans.",
     answer: "Class B (1,284), then Class A and Class D tied (1,248 each), then Class C (1,238)", accept: ["B, A and D tied, C", "Class B, Class A and Class D tied, Class C"],
+    visual: {
+      kind: "placeValue",
+      variant: "compare",
+      numbers: ["1,248", "1,284", "1,238", "1,248"],
+      highlightFirstDifference: true,
+      caption:
+        "Class A 1,248; Class B 1,284; Class C 1,238; Class D 1,248. The tens place is the first difference: B's 8 tens lead, C's 3 tens trail, and A and D tie exactly.",
+    },
     hints: [
       "All four numbers start with 1,2. Which place decides between them?",
       "Tens digits: A 4, B 8, C 3, D 4. Biggest tens wins first place; smallest is last.",
@@ -139,7 +243,21 @@ export const G4U01L3_ITEMS: PracticeItem[] = [
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "Use the numbers 9.06, 9.6, 9.16, 9.61. (a) Which number is the greatest? (b) Write all four numbers from least to greatest.",
-    answer: "(a) 9.61 (b) 9.06, 9.16, 9.6, 9.61", accept: ["9.61; 9.06, 9.16, 9.6, 9.61"],
+    answer: "(a) 9.61 (b) 9.06, 9.16, 9.6, 9.61", accept: ["9.61; 9.06, 9.16, 9.6, 9.61", "9.06, 9.16, 9.6, 9.61", "Greatest is 9.61; order: 9.06, 9.16, 9.6, 9.61"],
+    visual: {
+      kind: "numberLine",
+      min: 9,
+      max: 9.7,
+      step: 0.1,
+      points: [
+        { value: 9.06, label: "9.06" },
+        { value: 9.16, label: "9.16" },
+        { value: 9.6, label: "9.6", labelSide: "below" },
+        { value: 9.61, label: "9.61" },
+      ],
+      caption:
+        "Read the line left to right: 9.06, 9.16, 9.6, 9.61. The greatest number sits furthest right: 9.61.",
+    },
     hints: [
       "Pad each number to hundredths. What four numbers do you have?",
       "Compare the hundredths counts: 906, 960, 916, 961.",

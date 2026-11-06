@@ -1,5 +1,6 @@
 // Lesson G2U03 L3 - transcribed from curriculum/content/G2U03-even-odd.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G2U03L3_GOAL =
   "I can split a set of objects by sharing or by grouping, and say what is left over.";
@@ -17,13 +18,17 @@ export const G2U03L3_TEACHING = {
     prompt: "Why is 1 cracker left over?",
     choices: [
       "Equal sharing stops with 1 left, and it cannot be split equally",
-      "The friends did not want it",
+      "One friend should get the last cracker, so none is left over",
     ],
     answer: "Equal sharing stops with 1 left, and it cannot be split equally",
   },
   paired: "Share 16 crackers between 2 friends. -> 8 each, none left over.",
   faded:
     "\"15 crackers shared by 2 friends: each gets 7. Left over: ___.\" -> 1",
+  visuals: {
+    workedExample: { kind: "array", layout: "grid", rows: 2, cols: 6, leftover: 1, rowLabels: ["Friend 1", "Friend 2"], caption: "13 crackers dealt one at a time: the piles stop at 6 and 6. The last cracker stays in the bowl — placing it would break the equal piles. It is left over." } satisfies VisualSpec,
+    paired: { kind: "array", layout: "grid", rows: 2, cols: 8, rowLabels: ["Friend 1", "Friend 2"], caption: "16 crackers shared between 2 friends: 8 each, none left over." } satisfies VisualSpec,
+  },
 };
 
 export const G2U03L3_ITEMS: PracticeItem[] = [
@@ -64,6 +69,7 @@ export const G2U03L3_ITEMS: PracticeItem[] = [
     n: 4, type: "short",
     question: "Share 19 stickers between 2 friends, equally. How many stickers each?",
     answer: "9",
+    visual: { kind: "array", layout: "grid", rows: 2, cols: 9, leftover: 1, caption: "19 stickers shared between 2 friends: 9 each, and 1 left over." },
     hints: [
       "Deal the stickers to the 2 friends, keeping the piles tied.",
       "The piles reach 9 and 9. One sticker cannot be placed fairly.",
@@ -75,6 +81,7 @@ export const G2U03L3_ITEMS: PracticeItem[] = [
     n: 5, type: "short",
     question: "Ella puts 11 ribbons in groups of 2 for gifts. How many groups does she make?",
     answer: "5 groups", accept: ["5"],
+    visual: { kind: "array", layout: "grid", rowCounts: [2, 2, 2, 2, 2], leftover: 1, caption: "11 ribbons in groups of 2: count Ella's groups — and the 1 ribbon left over." },
     hints: [
       "Circle the ribbons in 2s.",
       "The circles reach 5 and use 10 ribbons.",
@@ -110,8 +117,10 @@ export const G2U03L3_ITEMS: PracticeItem[] = [
     answer: "No, 6 in each group with 1 left over",
     accept: [
       "No. Two groups of 7 would need 14 counters, not 13. Sharing 13 gives 6 in each group with 1 left over.",
-      "No",
+      "6 in each group, 1 left over",
+      "6 each, 1 left over",
     ],
+    visual: { kind: "array", layout: "grid", rows: 2, cols: 6, leftover: 1, rowLabels: ["Rosa's group 1", "Rosa's group 2"], caption: "13 shared equally stops at 6 and 6 with 1 left over. Rosa's \"7 each, none left over\" would need 14 counters." },
     hints: [
       "Check Rosa's groups: what do 7 and 7 add to?",
       "7 and 7 make 14, but Rosa only had 13 to share.",
@@ -133,7 +142,8 @@ export const G2U03L3_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "Split 15 counters by grouping in 2s. How many groups, and how many left over?",
-    answer: "7 groups, 1 left over", accept: ["7 groups and 1 left over"],
+    answer: "7 groups, 1 left over", accept: ["7 groups and 1 left over", "7 groups with 1 left over", "7 groups, 1 left"],
+    visual: { kind: "array", layout: "grid", rowCounts: [2, 2, 2, 2, 2, 2, 2], leftover: 1, caption: "15 counters grouped in 2s: count the groups, then the left-over counter in the dashed box." },
     hints: [
       "Circle groups of 2 in the 15 counters.",
       "The circles reach 7 and use 14 counters.",

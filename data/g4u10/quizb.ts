@@ -53,13 +53,13 @@ export const G4U10_QUIZB_ITEMS: PracticeItem[] = [
     question:
       "Ana builds the first five terms for initial term 5 and constant change +6. She writes: 5, 11, 17, 23, 30. Find Ana's mistake and write the correct first five terms.",
     answer: "5, 11, 17, 23, 29",
-    accept: ["Ana's last step added 7 instead of 6 (23 + 7 = 30). The constant change must be the same at every step. Correct: 5, 11, 17, 23, 29."],
+    accept: ["Ana's last step added 7 instead of 6 (23 + 7 = 30). The constant change must be the same at every step. Correct: 5, 11, 17, 23, 29.", "5; 11; 17; 23; 29", "5 11 17 23 29"],
     hints: ["", "", ""],
   },
   {
     n: 9, type: "short", gate: true, gateLabel: "Gate - must-pass",
-    question: "Write the first five terms of the geometric sequence with initial term 3 and multiplier x2.",
-    answer: "3, 6, 12, 24, 48",
+    question: "Write the first five terms of the geometric sequence with initial term 6 and multiplier x2.",
+    answer: "6, 12, 24, 48, 96", accept: ["6; 12; 24; 48; 96", "6 12 24 48 96"],
     hints: ["", "", ""],
   },
   {
@@ -67,7 +67,7 @@ export const G4U10_QUIZB_ITEMS: PracticeItem[] = [
     question:
       "Omar says: \"10, 20, 30, 40 is a geometric sequence, because the terms keep growing by the same amount of tens.\" Find Omar's mistake.",
     answer: "It is arithmetic, not geometric - the gaps are a constant +10",
-    accept: ["\"Growing by the same amount\" is exactly the ARITHMETIC test - the gaps here are a constant +10, so the sequence is arithmetic. Geometric requires a constant multiplier; 20 / 10 = 2 but 30 / 20 is not 2. Omar used the arithmetic evidence to claim the geometric label."],
+    accept: ["\"Growing by the same amount\" is exactly the ARITHMETIC test - the gaps here are a constant +10, so the sequence is arithmetic. Geometric requires a constant multiplier; 20 / 10 = 2 but 30 / 20 is not 2. Omar used the arithmetic evidence to claim the geometric label.", "It is arithmetic - growing by the same amount (+10) is the arithmetic test", "Arithmetic, not geometric"],
     hints: ["", "", ""],
   },
 ];

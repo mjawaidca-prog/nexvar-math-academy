@@ -1,5 +1,6 @@
 // Lesson G5U03 L2 - transcribed from curriculum/content/G5U03-divisibility.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G5U03L2_GOAL =
   "I can decide whether a number is divisible by 3 by adding its digits - and I can use the patterns we noticed for 9, 6 and 4 while investigating, without mixing up which tests are rules.";
@@ -19,12 +20,29 @@ export const G5U03L2_TEACHING = {
     choices: [
       "Because every ten and hundred leaves 1 left over when split by 3, so the leftovers are exactly the digits added together",
       "Because 3 is an odd number",
+      "Because the last digit only works for divisors that divide 10",
     ],
     answer: "Because every ten and hundred leaves 1 left over when split by 3, so the leftovers are exactly the digits added together",
   },
   paired: "Is 5,431 divisible by 3? -> No - digit sum 5 + 4 + 3 + 1 = 13, and 13 is not a multiple of 3.",
   faded:
     "\"6,204: digit sum is 6 + 2 + 0 + 4 = ___, which ___ a multiple of 3, so 6,204 ___ divisible by 3\" -> 12; is; is",
+  visuals: {
+    workedExample: {
+      kind: "placeValue",
+      variant: "read",
+      number: "2,718",
+      caption:
+        "2,718 on the chart — for the 3-test, no digit is ringed, because EVERY digit counts: each ten and hundred leaves 1 over when split by 3, so the leftovers are the digits themselves. Digit sum: 2 + 7 + 1 + 8 = 18, a multiple of 3 — 2,718 is divisible by 3.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "placeValue",
+      variant: "read",
+      number: "5,431",
+      caption:
+        "5,431, all four digits in play. Digit sum: 5 + 4 + 3 + 1 = 13 — not a multiple of 3, so 5,431 is not divisible by 3.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G5U03L2_ITEMS: PracticeItem[] = [
@@ -32,6 +50,13 @@ export const G5U03L2_ITEMS: PracticeItem[] = [
     n: 1, type: "short",
     question: "Use the digit-sum test: is 4,215 divisible by 3? Show the digit sum.",
     answer: "Yes", accept: ["Yes - digit sum 4 + 2 + 1 + 5 = 12, a multiple of 3", "Yes, digit sum 12"],
+    visual: {
+      kind: "placeValue",
+      variant: "read",
+      number: "4,215",
+      caption:
+        "4,215 on the chart. The 3-test never reads one digit alone — add all four digits, then ask whether that sum is a multiple of 3.",
+    },
     hints: [
       "What does the 3-test add up?",
       "Write the digits of 4,215 in a row and add them one at a time.",
@@ -44,6 +69,13 @@ export const G5U03L2_ITEMS: PracticeItem[] = [
     n: 2, type: "short",
     question: "Use the digit-sum test: is 6,473 divisible by 3? Show the digit sum.",
     answer: "No", accept: ["No - digit sum 6 + 4 + 7 + 3 = 20, not a multiple of 3", "No, digit sum 20"],
+    visual: {
+      kind: "placeValue",
+      variant: "read",
+      number: "6,473",
+      caption:
+        "6,473 on the chart. Add the digits in pairs — (6 + 4) and (7 + 3) — then hold the total up against the multiples of 3: 18, 21.",
+    },
     hints: [
       "Which sum decides the 3-test?",
       "Add the digits of 6,473 in pairs: (6 + 4) and (7 + 3).",
@@ -68,6 +100,13 @@ export const G5U03L2_ITEMS: PracticeItem[] = [
     n: 4, type: "short",
     question: "Use divisibility tests to decide: is 3 a factor of 8,214? Is 5 a factor of 8,214?",
     answer: "3 is a factor; 5 is not", accept: ["3 is a factor (digit sum 15); 5 is not (ends in 4)", "3 yes; 5 no"],
+    visual: {
+      kind: "placeValue",
+      variant: "read",
+      number: "8,214",
+      caption:
+        "8,214 faces two different tests: for the factor 3, every digit on the chart is added; for the factor 5, only the last digit is read. Keep the two tests separate.",
+    },
     hints: [
       "Which test decides the factor 3? Which decides the factor 5?",
       "For 3: 8 + 2 + 1 + 4. For 5: last digit 4.",
@@ -80,6 +119,13 @@ export const G5U03L2_ITEMS: PracticeItem[] = [
     n: 5, type: "short",
     question: "A tournament organizer puts 1,248 players into teams of 3. Will every player be on a team, with no team short a player? Use the digit-sum test.",
     answer: "Yes", accept: ["Yes - digit sum 1 + 2 + 4 + 8 = 15, a multiple of 3 (416 teams)", "Yes, 416 teams"],
+    visual: {
+      kind: "placeValue",
+      variant: "read",
+      number: "1,248",
+      caption:
+        "Teams of 3 ask: is 1,248 divisible by 3? Add every digit on the chart — the sum, not the size of the number, decides.",
+    },
     hints: [
       "Which generalized test matches \"teams of 3\"?",
       "Add the digits of 1,248: 1 + 2 + 4 + 8.",
@@ -104,6 +150,13 @@ export const G5U03L2_ITEMS: PracticeItem[] = [
     n: 7, type: "short",
     question: "Our class noticed: a number divisible by both 2 and 3 seems to be divisible by 6. Test the pattern on 5,314. Does it pass both tests?",
     answer: "No", accept: ["No - 5,314 is even, but its digit sum is 13, not a multiple of 3, so it fails the 3-test and is not divisible by 6", "No, it fails the 3-test"],
+    visual: {
+      kind: "placeValue",
+      variant: "read",
+      number: "5,314",
+      caption:
+        "5,314 under the class's 6-pattern, which needs BOTH tests: the last digit for the 2-test, and every digit added for the 3-test. One pass is not enough.",
+    },
     hints: [
       "What are the two tests inside the 6-pattern?",
       "Last digit 4: even, so the 2-test passes. Now the digit sum: 5 + 3 + 1 + 4.",
@@ -117,6 +170,13 @@ export const G5U03L2_ITEMS: PracticeItem[] = [
     question:
       "Jonah says: \"4,213 is divisible by 3 because it ends in 3, and 3 is divisible by 3.\" Find Jonah's mistake and give the correct verdict for 4,213.",
     answer: "NOT divisible by 3", accept: ["Jonah used the last digit, but the 3-test uses the digit sum: 4 + 2 + 1 + 3 = 10, not a multiple of 3. 4,213 is NOT divisible by 3.", "Not divisible by 3"],
+    visual: {
+      kind: "placeValue",
+      variant: "read",
+      number: "4,213",
+      caption:
+        "4,213 on the chart. Jonah read only its last digit — that is the 2-test's and 5-test's move, not the 3-test's. Add all four digits and judge the sum.",
+    },
     hints: [
       "Jonah looked at the last digit. What should the 3-test look at instead?",
       "Add the digits of 4,213: 4 + 2 + 1 + 3.",
@@ -129,6 +189,13 @@ export const G5U03L2_ITEMS: PracticeItem[] = [
     n: 9, type: "short",
     question: "Our class noticed a pattern: a number seems to be divisible by 4 when its last two digits form a number divisible by 4. A rope 7,532 cm long is cut into 4 equal pieces. Does the pattern predict the cuts come out even? Confirm with division.",
     answer: "Yes", accept: ["Last two digits 32, and 32 / 4 = 8, so the pattern predicts yes - 7,532 / 4 = 1,883 confirms it", "Yes, confirmed (1,883)"],
+    visual: {
+      kind: "placeValue",
+      variant: "read",
+      number: "7,532",
+      caption:
+        "7,532 under the class's 4-pattern, which reads only the last TWO digits — the tens and ones at the right of the chart. Divide that two-digit number by 4, then confirm with the full division.",
+    },
     hints: [
       "For the 4-pattern, which digits do you look at?",
       "The last two digits are 32. Divide 32 by 4.",

@@ -1,5 +1,6 @@
 // Lesson G1U02 L2 - transcribed from curriculum/content/G1U02-counting-to-100.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G1U02L2_GOAL =
   "I can count backward from 20 to 0.";
@@ -12,18 +13,23 @@ export const G1U02L2_VOCAB = [
 
 export const G1U02L2_TEACHING = {
   workedExample:
-    "Count back from 10: 10, 9, 8, ___. What number comes next? Step 1: Counting back means the numbers get smaller, one at a time. Step 2: From 10, hop back: 9, then 8. Step 3: One more hop back lands on 7. Model: the 0-20 number line - the finger hops left: 10 -> 9 -> 8 -> 7.",
+    "Count back from 10: 10, 9, 8, ___. What number comes next? Step 1: Counting back means the numbers get smaller, one at a time. Step 2: From 10, hop back: 9, then 8. Step 3: One more hop back lands on 7. Say it as you hop: 10, 9, 8, 7. Each hop back says one smaller number.",
   selfExplanation: {
     prompt: "When you count back, the numbers get...",
     choices: [
       "smaller",
       "bigger",
+      "stay the same",
     ],
     answer: "smaller",
   },
   paired: "Count back from 15: 15, 14, 13, ___. -> 12",
   faded:
     "\"Count back: 20, 19, 18, ___.\" -> 17",
+  visuals: {
+    workedExample: { kind: "numberLine", min: 0, max: 20, start: 10, jumps: [{ from: 10, to: 7, hops: 3 }], caption: "Counting back, the finger hops left: 10, 9, 8, 7." } satisfies VisualSpec,
+    paired: { kind: "numberLine", min: 0, max: 20, start: 15, jumps: [{ from: 15, to: 12, hops: 3 }], caption: "Hop back from 15: 14, 13, 12." } satisfies VisualSpec,
+  },
 };
 
 export const G1U02L2_ITEMS: PracticeItem[] = [
@@ -41,20 +47,20 @@ export const G1U02L2_ITEMS: PracticeItem[] = [
   },
   {
     n: 2, type: "short",
-    question: "Count back from 10: 10, 9, ___, 7. Write the missing number.",
-    answer: "8",
+    question: "Count back from 12: 12, 11, ___, 9. Write the missing number.",
+    answer: "10",
     hints: [
-      "Count back means down. From 9, which way do you hop?",
-      "Hop back from 9 on the number line: one hop.",
-      "10, 9, ___, 7 - the middle word is \"eight.\"",
+      "Count back means down. From 11, which way do you hop?",
+      "Hop back from 11 on the number line: one hop.",
+      "12, 11, ___, 9 - the middle word is \"ten.\"",
     ],
     wrongFeedback:
-      "The numbers get smaller: 10, 9, then 8, then 7.",
+      "The numbers get smaller: 12, 11, then 10, then 9.",
   },
   {
     n: 3, type: "mc",
     question: "Which number comes next: 17, 16, 15, ___?",
-    choices: ["14", "18"], answer: "14",
+    choices: ["14", "18", "13"], answer: "14",
     hints: [
       "Is this count going up or down?",
       "The numbers shrink: 17, 16, 15 - keep shrinking by one.",
@@ -92,6 +98,7 @@ export const G1U02L2_ITEMS: PracticeItem[] = [
     question:
       "Sue counts back: 11, 10, 9, 7, 6. What number did Sue skip?",
     answer: "8",
+    visual: { kind: "numberLine", min: 4, max: 13, points: [{ value: 11, label: "11" }, { value: 10, label: "10" }, { value: 9, label: "9" }, { value: 8, label: "?", tone: "attention" }, { value: 7, label: "7" }, { value: 6, label: "6" }], caption: "Sue's count jumps from 9 straight to 7. The point marked ? is the number she skipped." } satisfies VisualSpec,
     hints: [
       "Say Sue's numbers slowly: 11, 10, 9, 7, 6.",
       "One number between 9 and 7 is missing.",
@@ -102,8 +109,8 @@ export const G1U02L2_ITEMS: PracticeItem[] = [
   },
   {
     n: 7, type: "short",
-    question: "Count back from 16. Write the next three numbers: 15, ___, ___.",
-    answer: "14, 13", accept: ["14,13"],
+    question: "Count back: 16, 15, ___, ___. Write the missing numbers.",
+    answer: "14, 13", accept: ["14,13", "14 13"],
     hints: [
       "Start at 15 and hop back twice.",
       "First hop: 14. Second hop: one more back.",
@@ -115,7 +122,8 @@ export const G1U02L2_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "Count backward from 20: 20, 19, ___, ___, 16, ___. Write the missing numbers.",
-    answer: "18, 17, 15", accept: ["18,17,15"],
+    answer: "18, 17, 15", accept: ["18,17,15", "18 17 15"],
+    visual: { kind: "numberLine", min: 13, max: 21, start: 20, jumps: [{ from: 20, to: 15, hops: 5 }], caption: "Hop back one at a time from 20: 19, 18, 17, 16, 15." } satisfies VisualSpec,
     hints: [
       "Hop back one number at a time - no skipping.",
       "From 19: hop to 18, hop to 17, then the given 16.",

@@ -1,5 +1,6 @@
 // Lesson G4U11 L1 - transcribed from curriculum/content/G4U11-time-duration.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G4U11L1_GOAL =
   "I can read an analog clock and say the time three ways: with the hands, in words like 'quarter past' and 'quarter to,' and as a digital time - and I know 'quarter to' names the hour that is coming next.";
@@ -25,6 +26,24 @@ export const G4U11L1_TEACHING = {
   paired: "A clock's minute hand points at the 6 and its hour hand is halfway between the 7 and the 8. Say the time in words and write it digitally. -> Half past 7 = 7:30",
   faded:
     "\"The minute hand points at the 3 and the hour hand is just past the 9. It is quarter past ___ , which is written ___ :15.\" -> 9; 9:15",
+  visuals: {
+    workedExample: {
+      kind: "circle",
+      sectors: [
+        { angle: 90, label: "quarter past — 15 minutes gone", tone: "a" },
+        { angle: 270, label: "the rest of the hour" },
+      ],
+      caption: "The minute hand at the 3 has covered one quarter of the full turn — 15 minutes. With the hour hand just past 4, that is quarter past 4 = 4:15.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "circle",
+      sectors: [
+        { angle: 180, label: "half past — 30 minutes gone", tone: "a" },
+        { angle: 180, label: "the rest of the hour" },
+      ],
+      caption: "The minute hand at the 6 has gone halfway around the clock — 30 of the 60 minutes. With the hour hand halfway between 7 and 8, that is half past 7 = 7:30.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G4U11L1_ITEMS: PracticeItem[] = [
@@ -32,6 +51,14 @@ export const G4U11L1_ITEMS: PracticeItem[] = [
     n: 1, type: "short",
     question: "A clock's minute hand points at the 3 and its hour hand is just past the 8. Write the time in words (using \"quarter\") and as a digital time.",
     answer: "Quarter past 8; 8:15", accept: ["quarter past 8, 8:15", "Quarter past 8, 8:15"],
+    visual: {
+      kind: "circle",
+      sectors: [
+        { angle: 90, label: "one quarter of the turn — 15 minutes", tone: "a" },
+        { angle: 270, label: "the rest of the hour" },
+      ],
+      caption: "The minute hand at the 3 has covered one quarter of the turn: 15 minutes past the hour. The hour hand has just passed 8 — name that hour after 'quarter past,' and end the digital time in :15.",
+    },
     hints: [
       "Start with the minute hand - what fraction of the clock has it covered when it points at the 3?",
       "On the clock face, the 3 is one quarter of the turn: that is 15 minutes past the hour.",
@@ -44,6 +71,14 @@ export const G4U11L1_ITEMS: PracticeItem[] = [
     n: 2, type: "short",
     question: "A clock's minute hand points at the 6 and its hour hand is halfway between the 2 and the 3. Write the time in words and as a digital time.",
     answer: "Half past 2; 2:30", accept: ["half past 2, 2:30", "Half past 2, 2:30"],
+    visual: {
+      kind: "circle",
+      sectors: [
+        { angle: 180, label: "halfway around — 30 minutes", tone: "a" },
+        { angle: 180, label: "the rest of the hour" },
+      ],
+      caption: "The minute hand at the 6 has covered half the turn: 30 minutes. The hour hand sits between 2 and 3, so it has passed 2 — name that hour after 'half past,' with digital minutes :30.",
+    },
     hints: [
       "The minute hand at the 6 has covered what fraction of the whole turn?",
       "Halfway around the clock is halfway through the hour: 30 minutes.",
@@ -92,6 +127,14 @@ export const G4U11L1_ITEMS: PracticeItem[] = [
     n: 6, type: "short",
     question: "A clock's minute hand points at the 9 and its hour hand is almost at the 10. Write the time in words and as a digital time.",
     answer: "Quarter to 10; 9:45", accept: ["quarter to 10, 9:45", "Quarter to 10, 9:45"],
+    visual: {
+      kind: "circle",
+      sectors: [
+        { angle: 270, label: "45 minutes gone", tone: "a" },
+        { angle: 90, label: "one quarter left" },
+      ],
+      caption: "The minute hand at the 9 leaves only one quarter of the turn before the next hour, 10 — so the words name the NEXT hour after 'quarter to,' while the digital time keeps the hour already passed, 9, with :45.",
+    },
     hints: [
       "The minute hand at the 9 - how much of the hour is left, and does \"quarter past\" or \"quarter to\" fit?",
       "Only one quarter of the turn is left before the next hour, 10.",
@@ -117,6 +160,14 @@ export const G4U11L1_ITEMS: PracticeItem[] = [
     question:
       "Leo looks at a clock whose minute hand points at the 9 and whose hour hand is almost at the 7. He says, \"It is quarter past 7.\" Find Leo's mistake and write the correct time in words and digitally.",
     answer: "Quarter to 7; 6:45", accept: ["The minute hand at the 9 means 45 minutes have passed and only a quarter of the hour is left, so it is quarter TO the next hour, not quarter past. Correct: quarter to 7; 6:45.", "quarter to 7, 6:45"],
+    visual: {
+      kind: "circle",
+      sectors: [
+        { angle: 270, label: "45 minutes gone", tone: "a" },
+        { angle: 90, label: "one quarter left" },
+      ],
+      caption: "At the 9, 45 minutes are gone and one quarter is LEFT — 'past' belongs to the 3, 'to' belongs to the 9. The next hour is 7, so the words are 'quarter to 7' and the digital hour is one less, with :45. Leo named the wrong side of the hour.",
+    },
     hints: [
       "What does the minute hand at the 9 tell you - minutes gone, or minutes left?",
       "At the 9, 45 minutes are gone and one quarter is left; \"past\" phrases are used at the 3, \"to\" phrases at the 9.",
@@ -129,6 +180,17 @@ export const G4U11L1_ITEMS: PracticeItem[] = [
     n: 9, type: "short",
     question: "The school bell rings at quarter to 9 in the morning. Ravi writes the bell time as a digital time. What does he write?",
     answer: "8:45",
+    visual: {
+      kind: "numberLine",
+      min: -2, max: 62, step: 5,
+      points: [
+        { value: 0, label: "8:00" },
+        { value: 45, label: "?", tone: "attention" },
+        { value: 60, label: "9:00" },
+      ],
+      bracket: { from: 45, to: 60, label: "one quarter — 15 minutes" },
+      caption: "Quarter to 9 sits one quarter — 15 minutes — before 9:00 on the timeline. Counting back from 9:00 lands in the 8 o'clock hour; that landing is marked ?.",
+    },
     hints: [
       "\"Quarter to 9\" - is the bell before or after 9:00, and by how much?",
       "It is one quarter (15 minutes) before 9:00 on the timeline.",
@@ -141,7 +203,7 @@ export const G4U11L1_ITEMS: PracticeItem[] = [
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "Write each time in words and as a digital time. (a) Minute hand at the 3, hour hand just past the 12. (b) Minute hand at the 9, hour hand almost at the 2. (c) Minute hand at the 6, hour hand halfway between the 5 and the 6.",
-    answer: "(a) Quarter past 12; 12:15 (b) Quarter to 2; 1:45 (c) Half past 5; 5:30", accept: ["quarter past 12; 12:15, quarter to 2; 1:45, half past 5; 5:30", "Quarter past 12; 12:15, Quarter to 2; 1:45, Half past 5; 5:30"],
+    answer: "(a) Quarter past 12; 12:15 (b) Quarter to 2; 1:45 (c) Half past 5; 5:30", accept: ["quarter past 12; 12:15, quarter to 2; 1:45, half past 5; 5:30", "Quarter past 12; 12:15, Quarter to 2; 1:45, Half past 5; 5:30", "Quarter past 12; 12:15. Quarter to 2; 1:45. Half past 5; 5:30", "12:15 - quarter past 12; 1:45 - quarter to 2; 5:30 - half past 5"],
     hints: [
       "Do them one at a time: minute hand first (3, 9, or 6?), then the hour hand.",
       "(a) 3 = quarter past; (b) 9 = quarter to, so look at the hour coming next; (c) 6 = half past.",

@@ -20,7 +20,7 @@ export const G1U02_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 3, type: "mc",
     question: "Which list skip counts by 10s?",
-    choices: ["20, 30, 40, 50", "20, 21, 22, 23"], answer: "20, 30, 40, 50",
+    choices: ["20, 30, 40, 50", "20, 21, 22, 23", "20, 30, 35, 40"], answer: "20, 30, 40, 50",
     hints: ["", "", ""],
   },
   {
@@ -51,7 +51,7 @@ export const G1U02_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "Count forward from 95: 95, ___, 97, ___, 99, ___. Write the missing numbers.",
-    answer: "96, 98, 100", accept: ["96,98,100"],
+    answer: "96, 98, 100", accept: ["96,98,100", "96 98 100"],
     hints: ["", "", ""],
   },
 ];

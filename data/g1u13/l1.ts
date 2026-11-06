@@ -17,7 +17,8 @@ export const G1U13L1_TEACHING = {
     prompt: "Why does afternoon come after morning?",
     choices: [
       "Lunch comes after breakfast.",
-      "Night comes after morning.",
+      "Breakfast comes after lunch.",
+      "Afternoon is the first part of the day.",
     ],
     answer: "Lunch comes after breakfast.",
   },
@@ -88,10 +89,9 @@ export const G1U13L1_ITEMS: PracticeItem[] = [
       "Waking up is first and lunch is in the middle. Going to bed ends the day, so it is last.",
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question: "Ben's cards are in this order: morning, night, afternoon. What is wrong?",
-    answer: "Night and afternoon are in the wrong spots. Afternoon comes after morning, and night comes last.",
-    accept: ["Afternoon and night are swapped - afternoon follows morning, night is last", "Night and afternoon are swapped"],
+    choices: ["Night and afternoon are swapped — afternoon comes after morning, and night is last", "Nothing is wrong", "Morning should be last"], answer: "Night and afternoon are swapped — afternoon comes after morning, and night is last",
     hints: [
       "Say the day in order: morning, afternoon, evening, night.",
       "In Ben's order, night is second. But night is the last part.",
@@ -113,9 +113,9 @@ export const G1U13L1_ITEMS: PracticeItem[] = [
       "Parties and zoo trips happen only on some days. The sun comes up every day - that is a cycle.",
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - must-pass",
-    question: "Start at evening. Name the next two parts of the day, in order.",
-    answer: "Night, then morning", accept: ["night, then morning", "Night and morning", "night, morning"],
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - must-pass",
+    question: "Start at evening. Which two parts come next, in order?",
+    choices: ["Night, then morning", "Morning, then night", "Afternoon, then night"], answer: "Night, then morning",
     hints: [
       "Start at evening. Go around the day circle from there.",
       "The order from evening is: evening, night, then the new day starts.",

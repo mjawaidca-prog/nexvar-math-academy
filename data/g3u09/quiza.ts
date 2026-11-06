@@ -51,7 +51,7 @@ export const G3U09_QUIZA_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Max finds the perimeter of a rectangle that is 9 cm by 6 cm. He writes 9 + 6 = 15, so the perimeter is 15 cm. Find Max's mistake and write the correct perimeter.",
-    answer: "30 cm", accept: ["30", "Max added only two sides. A rectangle has four sides - 9, 6, 9, 6 - so the perimeter is 9 + 6 + 9 + 6 = 30 cm."],
+    answer: "30 cm", accept: ["30", "30 cm - Max added only two sides", "Max added only two sides. A rectangle has four sides - 9, 6, 9, 6 - so the perimeter is 9 + 6 + 9 + 6 = 30 cm."],
     hints: ["", "", ""],
   },
   {

@@ -8,7 +8,7 @@ export const G4U08_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
     question: "A quadrilateral's sides are listed in order around the shape: 5 cm, 3 cm, 5 cm, 3 cm. Which sides are equal in length?",
-    answer: "Side 1 and side 3 (the two 5 cm sides) are equal, and side 2 and side 4 (the two 3 cm sides) are equal", accept: ["The two 5 cm sides are equal and the two 3 cm sides are equal - two pairs of equal opposite sides"],
+    answer: "Side 1 and side 3 (the two 5 cm sides) are equal, and side 2 and side 4 (the two 3 cm sides) are equal", accept: ["The two 5 cm sides are equal and the two 3 cm sides are equal - two pairs of equal opposite sides", "The two 5 cm sides and the two 3 cm sides", "Two pairs: sides 1 and 3 (5 cm), sides 2 and 4 (3 cm)"],
     hints: ["", "", ""],
   },
   {
@@ -51,19 +51,19 @@ export const G4U08_QUIZA_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Kim says: \"A rectangle is NOT a parallelogram, because a parallelogram slants and a rectangle does not.\" Correct Kim using the parallelogram's property list.",
-    answer: "A rectangle IS a parallelogram", accept: ["\"Slants\" is a look, not a property. The parallelogram's list is: two pairs of parallel sides, opposite sides equal. A rectangle has two pairs of parallel sides and opposite sides equal - it passes the whole list, so a rectangle IS a parallelogram (a special one, with right angles added)."],
+    answer: "A rectangle IS a parallelogram", accept: ["\"Slants\" is a look, not a property. The parallelogram's list is: two pairs of parallel sides, opposite sides equal. A rectangle has two pairs of parallel sides and opposite sides equal - it passes the whole list, so a rectangle IS a parallelogram (a special one, with right angles added).", "A rectangle is a parallelogram", "Yes - a rectangle is a parallelogram", "A rectangle is a parallelogram - it has two pairs of parallel sides"],
     hints: ["", "", ""],
   },
   {
     n: 9, type: "short",
-    question: "Two angles sit side by side on a straight line. One of them measures 78°. How big is the other angle?",
-    answer: "102°",
+    question: "A triangle with sides 6 cm, 8 cm, 9 cm is turned (rotated) on the desk. What are its side lengths after the turn?",
+    answer: "6 cm, 8 cm, 9 cm", accept: ["Still 6 cm, 8 cm, 9 cm", "6, 8, 9 - unchanged"],
     hints: ["", "", ""],
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "A quadrilateral has two pairs of parallel sides, all four sides equal in length, and no right angles. Give its most special family name AND name one other family it belongs to.",
-    answer: "Rhombus; it also belongs to the parallelogram family", accept: ["Most special name: rhombus. It also belongs to the parallelogram family (and the quadrilateral family)."],
+    answer: "Rhombus; it also belongs to the parallelogram family", accept: ["Most special name: rhombus. It also belongs to the parallelogram family (and the quadrilateral family).", "Rhombus; parallelogram", "Rhombus and parallelogram", "Rhombus - also a parallelogram"],
     hints: ["", "", ""],
   },
 ];

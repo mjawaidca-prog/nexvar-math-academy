@@ -22,7 +22,7 @@ export const C10U05_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question: "Tom simplifies (7^(1/2))^2 and writes 7^(1/4), explaining: \"The exponents multiply, and 1/2 x 1/2 = 1/4.\" Identify his error, give the correct simplification, and evaluate it.",
-    answer: "Tom multiplied the exponent 1/2 by itself instead of by the outer power 2 - the power-of-a-power law multiplies the inner exponent by the outer exponent: (7^(1/2))^2 = 7^((1/2) x 2) = 7^1 = 7", accept: ["7", "(7^(1/2))^2 = 7^1 = 7; check by roots: (sqrt(7))^2 = 7"],
+    answer: "7", accept: ["(7^(1/2))^2 = 7^1 = 7; check by roots: (sqrt(7))^2 = 7", "Tom multiplied the exponent 1/2 by itself instead of by the outer power 2 - the power-of-a-power law multiplies the inner exponent by the outer exponent: (7^(1/2))^2 = 7^((1/2) x 2) = 7^1 = 7"],
     hints: ["", "", ""],
   },
   { n: 9, type: "short", question: "A square garden has area 9^3 m^2. Find the length of one side, in metres.", answer: "27 m", accept: ["27", "(9^3)^(1/2) = 9^(3/2) = 27 m"], hints: ["", "", ""] },

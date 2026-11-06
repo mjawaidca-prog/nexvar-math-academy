@@ -2,7 +2,7 @@
 import type { PracticeItem } from "../u04";
 
 export const G1U13L2_GOAL =
-  "I can name the four seasons in order, and I can tell how the seasons help First Nations, Métis, and Inuit families know what to do.";
+  "I can name the four seasons in order. I can tell one thing families do in each season.";
 
 export const G1U13L2_VOCAB = [
   { term: "Season", def: "one part of the year. There are four: spring, summer, fall, winter." },
@@ -12,12 +12,13 @@ export const G1U13L2_VOCAB = [
 
 export const G1U13L2_TEACHING = {
   workedExample:
-    "One tree, four seasons. Step 1: In spring, the snow melts. New buds grow on the tree. Step 2: In summer, the tree is green and the days are hot. Step 3: In fall, the leaves turn red and drop to the ground. Step 4: In winter, the tree is bare and snow covers the ground. Say it plainly: the seasons go spring, summer, fall, winter - then spring again.",
+    "One tree, four seasons. Step 1: In spring, the snow melts. New buds grow on the tree. Step 2: In summer, the tree is green and the days are hot. Step 3: In fall, the leaves turn red and drop to the ground. Step 4: In winter, the tree is bare and snow covers the ground. Say it plainly: the seasons go spring, summer, fall, winter - then spring again. Step 5: People watch the seasons too. In spring, many First Nations families boil maple sap to make maple syrup. In summer, many Métis families pick ripe berries. In fall, many First Nations families gather wild rice from the lakes. In winter, families fish through the ice.",
   selfExplanation: {
     prompt: "Why does spring come after winter?",
     choices: [
       "The snow melts and new plants grow.",
       "Winter is the last season ever.",
+      "It snows again.",
     ],
     answer: "The snow melts and new plants grow.",
   },
@@ -88,10 +89,9 @@ export const G1U13L2_ITEMS: PracticeItem[] = [
       "The sap is boiled down until it is thick and sweet. That sweet food is maple syrup.",
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question: "Ana says the seasons go: spring, fall, summer, winter. What is wrong?",
-    answer: "Fall and summer are in the wrong spots. Summer comes after spring, and fall comes after summer.",
-    accept: ["Summer and fall are swapped - summer follows spring, fall follows summer", "Fall and summer are swapped"],
+    choices: ["Fall and summer are swapped — summer comes after spring, and fall comes after summer", "Nothing is wrong", "Winter should be first"], answer: "Fall and summer are swapped — summer comes after spring, and fall comes after summer",
     hints: [
       "Say the right order: spring, summer, fall, winter.",
       "Ana put fall second. But the season after spring is hot summer.",
@@ -113,9 +113,9 @@ export const G1U13L2_ITEMS: PracticeItem[] = [
       "Sap runs in spring, and ice covers the lakes in winter. Berries ripen in the hot summer.",
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - must-pass",
-    question: "Name the four seasons in order. Start with spring.",
-    answer: "Spring, summer, fall, winter", accept: ["spring, summer, fall, winter"],
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - must-pass",
+    question: "Which list names the four seasons in order, starting with spring?",
+    choices: ["Spring, summer, fall, winter", "Spring, fall, summer, winter", "Spring, summer, winter, fall"], answer: "Spring, summer, fall, winter",
     hints: [
       "Picture the year going around like a circle.",
       "The order is: spring, summer, fall, winter.",

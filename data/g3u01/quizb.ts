@@ -8,19 +8,19 @@ export const G3U01_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
     question: "In 47,825, which place is the digit 7 in?",
-    answer: "The thousands place", accept: ["thousands place"],
+    answer: "The thousands place", accept: ["thousands place", "thousands"],
     hints: ["", "", ""],
   },
   {
     n: 2, type: "short",
-    question: "Write 82,460 in expanded form.",
-    answer: "80,000 + 2,000 + 400 + 60", accept: ["80000 + 2000 + 400 + 60"],
+    question: "Write 82,406 in expanded form.",
+    answer: "80,000 + 2,000 + 400 + 6", accept: ["80000 + 2000 + 400 + 6"],
     hints: ["", "", ""],
   },
   {
     n: 3, type: "mc",
     question: "Which number has a 5 with a value of 500?",
-    choices: ["15,207", "5,431", "62,530", "71,052"], answer: "62,530",
+    choices: ["15,207", "50,314", "62,530", "71,052"], answer: "62,530",
     hints: ["", "", ""],
   },
   {
@@ -44,7 +44,7 @@ export const G3U01_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 7, type: "mc",
     question: "Which is another way to write 52,000?",
-    choices: ["52 hundreds", "520 tens", "52 thousands", "5 ten-thousands + 2 hundreds"], answer: "52 thousands",
+    choices: ["52 hundreds", "520 hundreds", "52 tens", "5 ten-thousands + 2 hundreds"], answer: "520 hundreds",
     hints: ["", "", ""],
   },
   {
@@ -56,8 +56,8 @@ export const G3U01_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 9, type: "short",
-    question: "Three farms grew 46,120, 46,210 and 46,012 kilograms of potatoes. Order the farms from least to most.",
-    answer: "46,012; 46,120; 46,210", accept: ["46,012, 46,120, 46,210"],
+    question: "Three farms grew 9,860, 10,240 and 9,608 kilograms of potatoes. Order the farms from least to most.",
+    answer: "9,608; 9,860; 10,240", accept: ["9,608, 9,860, 10,240"],
     hints: ["", "", ""],
   },
   {

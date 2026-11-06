@@ -46,7 +46,7 @@ const EXPIRED = {
 
 const SIGNUP_PRACTICE = {
   title: "This lesson is part of the full academy",
-  body: "Guests can try the first lesson of every grade free. Create a free account to unlock all 602 lessons — your first month is free, no card needed — and your child's progress will be saved to the account on any device.",
+  body: "Guests can try the first lesson of every grade free. Create a free account to unlock all 604 lessons — your first month is free, no card needed — and your child's progress will be saved to the account on any device.",
   cta: "Start your free month",
   href: "/sign-in",
 };

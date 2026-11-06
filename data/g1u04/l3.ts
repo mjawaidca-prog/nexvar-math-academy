@@ -1,5 +1,6 @@
 // Lesson G1U04 L3 - transcribed from curriculum/content/G1U04-making-10.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G1U04L3_GOAL =
   "I can make a ten first to add two numbers, and then add what is left.";
@@ -10,20 +11,42 @@ export const G1U04L3_VOCAB = [
   { term: "Left over", def: "what remains in the group after some counters move over." },
 ];
 
+const G1U04L3_VISUALS: {
+  workedExample?: VisualSpec;
+  paired?: VisualSpec;
+  faded?: VisualSpec;
+} = {
+  workedExample: {
+    kind: "tenFrame",
+    filledA: 10,
+    moved: 1,
+    extras: 3,
+    caption: "Move 1 counter over — the gold ring — and the frame is full. Now it is 10 + 3 = 13.",
+  },
+  paired: {
+    kind: "tenFrame",
+    filledA: 10,
+    moved: 1,
+    extras: 4,
+    caption: "9 + 5: move 1, then 10 + 4 = 14.",
+  },
+};
+
 export const G1U04L3_TEACHING = {
   workedExample:
-    "Add 9 + 4. Use make-a-ten. Step 1: Put 9 counters in a frame. The frame needs 1 more to be full. Step 2: Move 1 counter over from the 4. Now the frame is full: 10. The other group has 3 left. Step 3: Add: 10 + 3 = 13. So 9 + 4 = 13. Model: two groups described in words - a frame with 9, a pile of 4; one counter moves; a full ten and 3 left over.",
+    "Add 9 + 4. Use make-a-ten. Step 1: Put 9 counters in a frame. The frame needs 1 more to be full. Step 2: Move 1 counter over from the 4. Now the frame is full: 10. The other group has 3 left. Step 3: Add: 10 + 3 = 13. So 9 + 4 = 13.",
   selfExplanation: {
     prompt: "Why do we move 1 counter to the 9?",
     choices: [
       "To make a full ten.",
-      "To make the 4 bigger.",
+      "To make the two groups the same.",
     ],
     answer: "To make a full ten.",
   },
   paired: "Add 9 + 5 with make-a-ten. -> Move 1: 10 + 4 = 14",
   faded:
     "\"9 + 6: move 1. Now it is 10 + ___ = ___.\" -> 5; 15",
+  visuals: G1U04L3_VISUALS,
 };
 
 export const G1U04L3_ITEMS: PracticeItem[] = [
@@ -31,6 +54,13 @@ export const G1U04L3_ITEMS: PracticeItem[] = [
     n: 1, type: "short",
     question: "Use make-a-ten: 9 + 3. Move 1 to fill the ten. What is the sum?",
     answer: "12",
+    visual: {
+      kind: "tenFrame",
+      filledA: 10,
+      moved: 1,
+      extras: 2,
+      caption: "9 + 3: move 1 — 10 + 2 = 12.",
+    },
     hints: [
       "How many does the 9 need to fill its frame?",
       "Move 1 from the 3 to the frame. The frame is full (10) and the pile has 2 left.",
@@ -88,10 +118,17 @@ export const G1U04L3_ITEMS: PracticeItem[] = [
       "Make a ten: move 2 from one 8. Now it is 10 + 6 = 16.",
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
       "For 9 + 5, Dan moves 1 counter to the 9. Then Dan writes: 10 + 5 = 15. What did Dan do wrong?",
-    answer: "Dan forgot: after moving 1, the 5 becomes 4. It is 10 + 4 = 14.", accept: ["14", "After moving 1, the 5 becomes 4, so it is 10 + 4 = 14"],
+    choices: ["He forgot the 5 went down to 4 after the move", "He moved the counter the wrong way", "He should not move any counters"], answer: "He forgot the 5 went down to 4 after the move",
+    visual: {
+      kind: "tenFrame",
+      filledA: 10,
+      moved: 1,
+      extras: 4,
+      caption: "Dan moved 1 out of the 5, so only 4 are left: 10 + 4 = 14 — not 10 + 5.",
+    },
     hints: [
       "When a counter moves over, what happens to the pile it left?",
       "Dan's frame went UP by 1 (9 to 10), so his pile must go DOWN by 1 (5 to 4). Dan kept the pile at 5.",

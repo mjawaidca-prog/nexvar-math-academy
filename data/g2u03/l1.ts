@@ -1,5 +1,6 @@
 // Lesson G2U03 L1 - transcribed from curriculum/content/G2U03-even-odd.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G2U03L1_GOAL =
   "I can tell if a number is even or odd by sharing counters into two equal groups.";
@@ -24,6 +25,10 @@ export const G2U03L1_TEACHING = {
   paired: "Two friends share 10 counters equally. -> 5 each, none left over. 10 is even.",
   faded:
     "\"8 counters shared by two friends: each friend gets 4. Left over: ___. So 8 is ___.\" -> 0; even",
+  visuals: {
+    workedExample: { kind: "array", layout: "grid", rows: 2, cols: 6, rowLabels: ["Mia", "Sam"], caption: "12 counters dealt one at a time: Mia 6, Sam 6. The groups are equal and nothing is left over — 12 is even." } satisfies VisualSpec,
+    paired: { kind: "array", layout: "grid", rows: 2, cols: 5, rowLabels: ["Friend 1", "Friend 2"], caption: "10 counters shared equally: 5 each, none left over. 10 is even." } satisfies VisualSpec,
+  },
 };
 
 export const G2U03L1_ITEMS: PracticeItem[] = [
@@ -31,6 +36,7 @@ export const G2U03L1_ITEMS: PracticeItem[] = [
     n: 1, type: "short",
     question: "You share 14 counters with a friend, equally. Is 14 even or odd?",
     answer: "even", accept: ["Even"],
+    visual: { kind: "array", layout: "grid", rows: 2, cols: 7, caption: "14 counters shared with a friend: 7 and 7, nothing left over." },
     hints: [
       "Deal 14 counters into 2 equal groups.",
       "Each group ends with 7. Is any counter left in the middle?",
@@ -42,6 +48,7 @@ export const G2U03L1_ITEMS: PracticeItem[] = [
     n: 2, type: "short",
     question: "11 cubes are shared by 2 children, equally. How many are left over?",
     answer: "1",
+    visual: { kind: "array", layout: "grid", rows: 2, cols: 5, leftover: 1, caption: "11 cubes shared by 2 children: 5 and 5 dealt — and 1 cube sits in the dashed box, left over." },
     hints: [
       "Build 2 equal groups from 11 cubes.",
       "Each group stops at 5.",
@@ -75,6 +82,7 @@ export const G2U03L1_ITEMS: PracticeItem[] = [
     n: 5, type: "short",
     question: "Ana has 15 beads. She shares them equally with her sister. How many beads are left over?",
     answer: "1",
+    visual: { kind: "array", layout: "grid", rows: 2, cols: 7, leftover: 1, caption: "15 beads shared with her sister: 7 each, and 1 bead left over." },
     hints: [
       "Share 15 beads into 2 equal groups.",
       "Each sister's group stops at 7.",
@@ -115,8 +123,8 @@ export const G2U03L1_ITEMS: PracticeItem[] = [
     answer: "No, 17 is odd",
     accept: [
       "No. Ben's groups, 8 and 9, are not equal. Shared equally, 17 makes 8 and 8 with 1 left over, so 17 is odd.",
-      "No",
     ],
+    visual: { kind: "array", layout: "grid", rowCounts: [8, 9], rowLabels: ["Ben's pile 1", "Ben's pile 2"], caption: "Ben's piles are 8 and 9 — they do not match. Sharing 17 fairly stops at 8 and 8 with 1 left over. 17 is odd." },
     hints: [
       "Look at Ben's two groups: 8 and 9. Are they equal?",
       "Equal groups must match exactly. Share 17 again and watch the middle.",
@@ -138,7 +146,8 @@ export const G2U03L1_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "Share 13 counters into 2 equal groups. How many in each group, and how many left over?",
-    answer: "6 in each group, 1 left over", accept: ["6 each, 1 left over"],
+    answer: "6 in each group, 1 left over", accept: ["6 each, 1 left over", "6 in each group and 1 left over", "6 each with 1 left over", "6 and 6 with 1 left over"],
+    visual: { kind: "array", layout: "grid", rows: 2, cols: 6, leftover: 1, caption: "13 counters into 2 equal groups: 6 in each group, and 1 left over in the dashed box." },
     hints: [
       "Deal the 13 counters into 2 groups, one at a time.",
       "The groups climb together: 5 and 5, then 6 and 6. One counter is still in the middle.",

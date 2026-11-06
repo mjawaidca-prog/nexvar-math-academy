@@ -2,7 +2,7 @@
 import type { PracticeItem } from "../u04";
 
 export const G2U05L4_GOAL =
-  "I can add two-digit numbers with partial sums: add the tens, add the ones, then join the parts - and when the ones make more than ten, I make a new ten.";
+  "I can add two-digit numbers with partial sums: add the tens, add the ones, then join the parts.";
 
 export const G2U05L4_VOCAB = [
   { term: "Tens", def: "the groups of ten inside a number. 46 has 4 tens." },
@@ -13,14 +13,15 @@ export const G2U05L4_VOCAB = [
 
 export const G2U05L4_TEACHING = {
   workedExample:
-    "Add 34 + 25. Step 1 - TENS PART: 34 is 3 tens and 4 ones; 25 is 2 tens and 5 ones. 30 + 20 = 50. Step 2 - ONES PART: 4 + 5 = 9. Step 3 - JOIN: 50 + 9 = 59. So 34 + 25 = 59. Add the parts, then join the parts.",
+    "Add 34 + 25. Step 1 - TENS PART: 34 is 3 tens and 4 ones; 25 is 2 tens and 5 ones. 30 + 20 = 50. Step 2 - ONES PART: 4 + 5 = 9. Step 3 - JOIN: 50 + 9 = 59. So 34 + 25 = 59. Add the parts, then join the parts. Now with a new ten: Add 56 + 28. Step 1 - TENS PART: 50 + 20 = 70. Step 2 - ONES PART: 6 + 8 = 14. That is a new ten and 4 ones. Step 3 - JOIN: 70 + 14 = 84. So 56 + 28 = 84. When the ones pass ten, the new ten joins the tens part.",
   selfExplanation: {
     prompt: "Why do we add the tens first in 34 + 25?",
     choices: [
-      "The tens are the biggest part, and the two parts join at the end",
-      "Ones are never added",
+      "The tens are the biggest part; the parts join at the end.",
+      "So the ones can be skipped",
+      "The tens come first when we read the number",
     ],
-    answer: "The tens are the biggest part, and the two parts join at the end",
+    answer: "The tens are the biggest part; the parts join at the end.",
   },
   paired: "42 + 36: tens part, ones part, join. -> 70 + 8 = 78",
   faded: "53 + 24: tens 50 + 20 = 70; ones 3 + 4 = 7; sum = ___ -> 77",
@@ -106,7 +107,7 @@ export const G2U05L4_ITEMS: PracticeItem[] = [
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
-    question: "Kai adds 57 + 25. He says: \"50 + 20 = 70 and 7 + 5 = 12, so the sum is 712.\" Tell Kai's mistake.",
+    question: "Kai adds 57 + 25. He says: \"50 + 20 = 70 and 7 + 5 = 12, so the sum is 712.\" What is the correct sum?",
     answer: "82",
     accept: ["Kai wrote the two parts side by side instead of joining them. The parts must be added: 70 + 12 = 82.", "Parts must join: 70 + 12 = 82"],
     hints: [

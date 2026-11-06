@@ -36,15 +36,14 @@ export const G1U07_QUIZA_ITEMS: PracticeItem[] = [
     hints: ["", "", ""],
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question: "Kim writes: \"5 + 4 = 9, so the partner is 9 − 4 = 6.\" What went wrong?",
-    answer: "9 − 4 = 5",
-    accept: ["The partner of 5 + 4 = 9 is 9 − 4 = 5 - taking away a part gives back the other part. Kim's 6 is not in the family 4, 5, 9.", "9 - 4 = 5"],
+    choices: ["The partner gives back 5 — 9 − 4 = 5", "Kim is right — 9 − 4 = 6", "The partner should use only 4 and 6"], answer: "The partner gives back 5 — 9 − 4 = 5",
     hints: ["", "", ""],
   },
   {
     n: 7, type: "short",
-    question: "Recall the partner: 10 − 8 = ?",
+    question: "Say the partner: 10 − 8 = ?",
     answer: "2",
     hints: ["", "", ""],
   },

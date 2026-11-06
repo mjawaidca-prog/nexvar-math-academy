@@ -1,14 +1,16 @@
 // Lesson G2U10 L2 - transcribed from curriculum/content/G2U10-time-duration.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G2U10L2_GOAL =
-  "I can compare two durations and say which event took longer, which took shorter, or if they took about the same time - and I can tell how much longer.";
+  "I can compare two durations and say which took longer.";
 
 export const G2U10L2_VOCAB = [
   { term: "Duration", def: "how long an event takes, from its beginning to its end." },
   { term: "Longer", def: "a duration that takes more time. The event with the bigger count took longer." },
   { term: "Shorter", def: "a duration that takes less time. The event with the smaller count took shorter." },
   { term: "About the same", def: "two durations with equal counts, or nearly equal, took about the same time." },
+  { term: "Counting strip", def: "a strip of numbers in order, used to compare counts — the count further along the strip is the bigger count." },
 ];
 
 export const G2U10L2_TEACHING = {
@@ -17,14 +19,37 @@ export const G2U10L2_TEACHING = {
   selfExplanation: {
     prompt: "Why do we count the same steady claps for both events?",
     choices: [
-      "So the counts can be compared fairly - each clap stands for the same amount of time",
+      "Each clap stands for the same amount of time, so the counts can be compared",
       "Clapping makes the events go faster",
+      "So both events end at the same time",
     ],
-    answer: "So the counts can be compared fairly - each clap stands for the same amount of time",
+    answer: "Each clap stands for the same amount of time, so the counts can be compared",
   },
   paired: "A dance lasts 15 claps. A cheer lasts 11 claps. Which lasts longer? -> The dance (15 claps)",
   faded:
     "\"Event A lasts 6 claps. Event B lasts 10 claps. The longer event is ___.\" -> Event B",
+  visuals: {
+    workedExample: {
+      kind: "graph",
+      xRange: [0, 0],
+      yRange: [0, 14],
+      bars: [
+        { label: "song", value: 12 },
+        { label: "rhyme", value: 9 },
+      ],
+      caption: "Both events were counted in the same unit \u2014 claps. The song's bar climbs to 12, the rhyme's to 9: more claps means more time passed. The song took longer.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "graph",
+      xRange: [0, 0],
+      yRange: [0, 17],
+      bars: [
+        { label: "dance", value: 15 },
+        { label: "cheer", value: 11 },
+      ],
+      caption: "15 claps against 11 claps: the dance lasts longer.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G2U10L2_ITEMS: PracticeItem[] = [
@@ -99,6 +124,17 @@ export const G2U10L2_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Order the numbers first: 4, then 6, then 9. Keep the word \"days\" with each number.",
+    visual: {
+      kind: "graph",
+      xRange: [0, 0],
+      yRange: [0, 11],
+      bars: [
+        { label: "4 days", value: 4 },
+        { label: "9 days", value: 9 },
+        { label: "6 days", value: 6 },
+      ],
+      caption: "Shortest to longest, read off the bars: 4 days, 6 days, 9 days.",
+    } satisfies VisualSpec,
   },
   {
     n: 7, type: "mc",
@@ -143,7 +179,7 @@ export const G2U10L2_ITEMS: PracticeItem[] = [
     question:
       "Three jobs: sweeping 8 claps, tidying 12 claps, watering 10 claps. Write them from longest to shortest. Then tell how many more claps the longest took than the shortest.",
     answer: "Tidying (12), watering (10), sweeping (8); the longest took 4 more claps",
-    accept: ["Tidying, watering, sweeping; 4 more claps", "Tidying (12), watering (10), sweeping (8); 4 more claps (12 - 8)"],
+    accept: ["Tidying, watering, sweeping; 4 more claps", "Tidying (12), watering (10), sweeping (8); 4 more claps (12 - 8)", "Tidying, watering, sweeping; 4", "Tidying (12), watering (10), sweeping (8) - 4 more claps", "Tidying, watering, sweeping, 4 more claps"],
     hints: [
       "First order the three counts from biggest to smallest.",
       "The counts are 12, 10, 8 - match each count to its job.",
@@ -151,5 +187,16 @@ export const G2U10L2_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Order the counts: 12, 10, 8. Then subtract the smallest count from the biggest count: 12 - 8.",
+    visual: {
+      kind: "graph",
+      xRange: [0, 0],
+      yRange: [0, 14],
+      bars: [
+        { label: "sweeping", value: 8 },
+        { label: "tidying", value: 12 },
+        { label: "watering", value: 10 },
+      ],
+      caption: "Longest to shortest: tidying (12 claps), watering (10), sweeping (8). The longest took 12 \u2212 8 = 4 more claps than the shortest.",
+    } satisfies VisualSpec,
   },
 ];

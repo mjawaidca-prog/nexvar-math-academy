@@ -1,5 +1,6 @@
 // Lesson G3U06 L4 - transcribed from curriculum/content/G3U06-fractions.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G3U06L4_GOAL =
   "I can place fractions on a number line from 0 to 1 by counting unit-fraction steps, and I can tell whether a fraction is close to 0, close to 1/2, or close to 1.";
@@ -17,13 +18,40 @@ export const G3U06L4_TEACHING = {
     prompt: "On this line, why does the tick for 3/4 sit three spaces from 0?",
     choices: [
       "3/4 is three unit fractions (three one-fourths) from 0",
-      "Because 3 is the numerator's favourite spot",
+      "The tick is 3/4 because the line is split into 3 spaces",
     ],
     answer: "3/4 is three unit fractions (three one-fourths) from 0",
   },
   paired: "A line from 0 to 1 is split into 5 equal spaces. The third tick from 0 is ___ -> 3/5",
   faded:
     "\"A line split into 8 equal spaces: counting from 0, the ticks are 1/8, 2/8, ..., and the last tick before 1 is ___.\" -> 7/8",
+  visuals: {
+    workedExample: {
+      kind: "fraction",
+      bars: [],
+      line: {
+        max: 1,
+        divisions: 4,
+        points: [
+          { at: { n: 1, d: 4 }, label: "1/4" },
+          { at: { n: 2, d: 4 }, label: "2/4" },
+          { at: { n: 3, d: 4 }, label: "3/4" },
+          { at: { n: 1, d: 1 }, label: "1", sublabel: "= 4/4" },
+        ],
+      },
+      caption: "The line from 0 to 1 is one whole, split into 4 equal spaces. Count unit fractions from 0: the fourth space lands exactly on 1.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "fraction",
+      bars: [],
+      line: {
+        max: 1,
+        divisions: 5,
+        points: [{ at: { n: 3, d: 5 }, label: "3/5" }],
+      },
+      caption: "Split the line into 5 equal spaces and count steps of 1/5: the third tick from 0 is 3/5.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G3U06L4_ITEMS: PracticeItem[] = [
@@ -31,6 +59,16 @@ export const G3U06L4_ITEMS: PracticeItem[] = [
     n: 1, type: "short",
     question: "A number line from 0 to 1 is split into 5 equal spaces. What fraction is the first tick after 0?",
     answer: "1/5",
+    visual: {
+      kind: "fraction",
+      bars: [],
+      line: {
+        max: 1,
+        divisions: 5,
+        points: [{ at: { n: 1, d: 5 }, label: "?", tone: "attention" }],
+      },
+      caption: "Each space is one step of the unit fraction. The marked tick is ONE step from 0 — name that step.",
+    },
     hints: [
       "How many equal spaces is the line split into? Each space is one step of a unit fraction.",
       "The first tick is ONE step from 0.",
@@ -43,6 +81,16 @@ export const G3U06L4_ITEMS: PracticeItem[] = [
     n: 2, type: "short",
     question: "A number line split into 6 equal spaces has ticks at each space end. What fraction is the fourth tick from 0?",
     answer: "4/6",
+    visual: {
+      kind: "fraction",
+      bars: [],
+      line: {
+        max: 1,
+        divisions: 6,
+        points: [{ at: { n: 4, d: 6 }, label: "?", tone: "attention" }],
+      },
+      caption: "Count steps of 1/6 from 0, naming each tick. Stop at the marked tick — and do not rename it.",
+    },
     hints: [
       "Count steps from 0, naming each tick by its unit fraction 1/6.",
       "Your count goes 1/6, 2/6, 3/6, ... - stop at the fourth tick.",
@@ -55,6 +103,16 @@ export const G3U06L4_ITEMS: PracticeItem[] = [
     n: 3, type: "mc",
     question: "Which point is exactly halfway between 0 and 1?",
     choices: ["1/4", "1/2", "2/2", "1/10"], answer: "1/2",
+    visual: {
+      kind: "fraction",
+      bars: [],
+      line: {
+        max: 1,
+        divisions: 2,
+        points: [{ at: { n: 1, d: 2 }, label: "?", tone: "attention" }],
+      },
+      caption: "The marked point sits exactly in the middle between 0 and 1. That benchmark point has a fraction name — which choice is it?",
+    },
     hints: [
       "Halfway between 0 and 1 is a benchmark. Which choice IS that benchmark?",
       "Cross out the one-whole choice (numerator = denominator) - that is the point 1.",
@@ -67,6 +125,20 @@ export const G3U06L4_ITEMS: PracticeItem[] = [
     n: 4, type: "short",
     question: "Is 7/8 closer to 1/2 or to 1?",
     answer: "Closer to 1", accept: ["closer to 1", "Close to 1"],
+    visual: {
+      kind: "fraction",
+      bars: [],
+      line: {
+        max: 1,
+        divisions: 8,
+        points: [
+          { at: { n: 1, d: 2 }, label: "1/2", labelSide: "below" },
+          { at: { n: 7, d: 8 }, label: "7/8" },
+          { at: { n: 1, d: 1 }, label: "1" },
+        ],
+      },
+      caption: "On an eighths line, halfway is the 4th tick and 1 is the 8th. Count the steps from 7/8 to each benchmark.",
+    },
     hints: [
       "Put 7/8 on an eighths line: how many steps from 0?",
       "Halfway is the 4th tick; the end (1) is the 8th tick. Which is fewer steps away from the 7th tick?",
@@ -79,6 +151,19 @@ export const G3U06L4_ITEMS: PracticeItem[] = [
     n: 5, type: "short",
     question: "A trail runs from 0 to 1 on a map line. Priya has walked 3/5 of the trail. Is she more than halfway, or less than halfway?",
     answer: "More than halfway", accept: ["more than halfway"],
+    visual: {
+      kind: "fraction",
+      bars: [],
+      line: {
+        max: 1,
+        divisions: 5,
+        points: [
+          { at: { n: 1, d: 2 }, label: "halfway: 1/2", tone: "attention", labelSide: "below" },
+          { at: { n: 3, d: 5 }, label: "3/5" },
+        ],
+      },
+      caption: "Halfway falls between the 2nd and 3rd ticks of a fifths line. Priya stands AT the 3rd tick — on which side of halfway is that?",
+    },
     hints: [
       "Where is halfway on a fifths line? Between which ticks?",
       "Halfway falls between the 2nd tick (2/5) and the 3rd tick (3/5). Priya is AT the 3rd tick.",
@@ -103,6 +188,16 @@ export const G3U06L4_ITEMS: PracticeItem[] = [
     n: 7, type: "short",
     question: "On a line split into 8 equal spaces, at which tick does 5/8 sit? (Say \"the ___ tick from 0.\")",
     answer: "The 5th tick", accept: ["5th tick", "the fifth tick", "5th"],
+    visual: {
+      kind: "fraction",
+      bars: [],
+      line: {
+        max: 1,
+        divisions: 8,
+        points: [{ at: { n: 5, d: 8 }, label: "5/8" }],
+      },
+      caption: "On an eighths line each tick is one more 1/8, and the numerator counts ticks. Count the ticks from 0 to the marked point.",
+    },
     hints: [
       "On an eighths line, each tick is one more 1/8. The numerator counts ticks.",
       "Count: tick 1 is 1/8, tick 2 is 2/8... keep going to numerator 5.",
@@ -115,7 +210,17 @@ export const G3U06L4_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Ben draws a number line split into 8 equal spaces. He marks the third tick from 0 and labels it 3/4. Find Ben's mistake.",
-    answer: "The third tick is 3/8", accept: ["The line is split into eighths, so its ticks are eighths: the third tick is 3/8. 3/4 belongs on a line split into 4 equal spaces"],
+    answer: "The third tick is 3/8", accept: ["3/8", "Third tick: 3/8", "The line is split into eighths, so its ticks are eighths: the third tick is 3/8. 3/4 belongs on a line split into 4 equal spaces"],
+    visual: {
+      kind: "fraction",
+      bars: [],
+      line: {
+        max: 1,
+        divisions: 8,
+        points: [{ at: { n: 3, d: 8 }, label: "?", tone: "attention" }],
+      },
+      caption: "Ben's line is split into EIGHT equal spaces, so its ticks are eighths. The marked tick is the third from 0 — its name must use the line's own split.",
+    },
     hints: [
       "What is the line split into - fourths or eighths? Check the spaces.",
       "A tick's name must use the line's split as its denominator.",
@@ -128,6 +233,19 @@ export const G3U06L4_ITEMS: PracticeItem[] = [
     n: 9, type: "short",
     question: "Is 2/9 closer to 0 or to 1/2?",
     answer: "Closer to 0", accept: ["closer to 0", "Close to 0"],
+    visual: {
+      kind: "fraction",
+      bars: [],
+      line: {
+        max: 1,
+        divisions: 9,
+        points: [
+          { at: { n: 2, d: 9 }, label: "2/9" },
+          { at: { n: 1, d: 2 }, label: "1/2", labelSide: "below" },
+        ],
+      },
+      caption: "Halfway on a ninths line falls between the 4th and 5th ticks. 2/9 is only 2 steps from 0 — well before halfway.",
+    },
     hints: [
       "Where is halfway on a ninths line? Between which ticks?",
       "2/9 is 2 steps from 0. Is 2 steps before or after the halfway zone (between ticks 4 and 5)?",
@@ -139,7 +257,20 @@ export const G3U06L4_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "A number line from 0 to 1 is split into 10 equal spaces. (a) What fraction is the ninth tick from 0? (b) Is it closer to 1/2 or to 1?",
-    answer: "(a) 9/10 (b) Closer to 1", accept: ["9/10; closer to 1", "9/10, closer to 1"],
+    answer: "(a) 9/10 (b) Closer to 1", accept: ["9/10; closer to 1", "9/10, closer to 1", "9/10 is closer to 1", "(a) 9/10 (b) 1"],
+    visual: {
+      kind: "fraction",
+      bars: [],
+      line: {
+        max: 1,
+        divisions: 10,
+        points: [
+          { at: { n: 1, d: 2 }, label: "1/2", labelSide: "below" },
+          { at: { n: 9, d: 10 }, label: "?", tone: "attention" },
+        ],
+      },
+      caption: "Part (a): count tenths to the marked tick. Part (b): halfway is the 5th tick — count the marked tick's steps to halfway, then its steps to 1.",
+    },
     hints: [
       "Part (a): count tenths - the ninth tick.",
       "Part (b): halfway is the 5th tick. Count steps from tick 9 to tick 5, and from tick 9 to tick 10 (which is 1).",

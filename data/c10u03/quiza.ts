@@ -51,19 +51,19 @@ export const C10U03_QUIZA_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Theo's problem: \"A right triangle has a marked angle of 29° and the adjacent side is 16 cm. Find the opposite side.\" Theo writes: x = 16 ÷ tan 29° = 28.9 cm. Find Theo's mistake and write the correct length.",
-    answer: "8.9 cm", accept: ["Theo DIVIDED by tan 29°, but the unknown is on top of tan 29° = x/16, so the fix is to multiply: x = 16 × tan 29° ≈ 8.9 cm.", "8.9"],
+    answer: "8.9 cm", accept: ["Theo DIVIDED by tan 29°, but the unknown is on top of tan 29° = x/16, so the fix is to multiply: x = 16 × tan 29° ≈ 8.9 cm."],
     hints: ["", "", ""],
   },
   {
-    n: 9, type: "short", gate: true, gateLabel: "Gate - two steps",
+    n: 9, type: "short",
     question: "From the top of an 85 m cliff, the angle of depression to a boat is 24°. (a) Find the boat's distance from the base of the cliff. (b) State the angle of elevation from the boat to the top of the cliff.",
     answer: "(a) 190.9 m (b) 24°", accept: ["(a) 190.9 m (d = 85 ÷ tan 24°). (b) 24°", "190.9 m; 24°", "190.9; 24"],
     hints: ["", "", ""],
   },
   {
-    n: 10, type: "short",
-    question: "Two guy wires run from the top of a 30 m pole to anchors on opposite sides of the pole. One wire makes a 64° angle with the ground, the other 47°. How far apart are the anchors?",
-    answer: "42.6 m", accept: ["42.6"],
+    n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
+    question: "Two guy wires run from the top of a 36 m pole to anchors on opposite sides of the pole. One wire makes a 64° angle with the ground, the other 47°. How far apart are the anchors?",
+    answer: "51.1 m", accept: ["51.1"],
     hints: ["", "", ""],
   },
 ];

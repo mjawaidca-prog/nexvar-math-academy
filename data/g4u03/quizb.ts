@@ -8,13 +8,13 @@ export const G4U03_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
     question: "List all the factors of 36, in order.",
-    answer: "1, 2, 3, 4, 6, 9, 12, 18, 36",
+    answer: "1, 2, 3, 4, 6, 9, 12, 18, 36", accept: ["1,2,3,4,6,9,12,18,36"],
     hints: ["", "", ""],
   },
   {
     n: 2, type: "short",
     question: "Is 7 a factor of 63? Answer yes or no, and write the division that proves it.",
-    answer: "Yes", accept: ["Yes - 63 / 7 = 9, remainder 0"],
+    answer: "Yes - 63 / 7 = 9, remainder 0", accept: ["Yes 63/7=9", "Yes, 63/7=9", "Yes, 63 / 7 = 9 r 0"],
     hints: ["", "", ""],
   },
   {
@@ -26,7 +26,7 @@ export const G4U03_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 4, type: "short",
     question: "Write the first five multiples of 9, in order.",
-    answer: "9, 18, 27, 36, 45",
+    answer: "9, 18, 27, 36, 45", accept: ["9,18,27,36,45"],
     hints: ["", "", ""],
   },
   {
@@ -51,7 +51,7 @@ export const G4U03_QUIZB_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Emma lists the factors of 45 as: 1, 3, 5, 9, 45. Find the factor Emma missed, and write the complete list of factors of 45.",
-    answer: "1, 3, 5, 9, 15, 45", accept: ["Emma missed 15 (3 x 15 = 45). Complete list: 1, 3, 5, 9, 15, 45"],
+    answer: "1, 3, 5, 9, 15, 45", accept: ["Emma missed 15 (3 x 15 = 45). Complete list: 1, 3, 5, 9, 15, 45", "1,3,5,9,15,45"],
     hints: ["", "", ""],
   },
   {
@@ -62,7 +62,7 @@ export const G4U03_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - GCF",
-    question: "Find the GCF of 28 and 42. Show both factor lists.",
+    question: "Find the GCF of 28 and 42.",
     answer: "14", accept: ["14 (28: 1, 2, 4, 7, 14, 28; 42: 1, 2, 3, 6, 7, 14, 21, 42; common 1, 2, 7, 14)"],
     hints: ["", "", ""],
   },

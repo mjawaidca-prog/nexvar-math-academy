@@ -12,18 +12,19 @@ export const G4U07L5_VOCAB = [
 
 export const G4U07L5_TEACHING = {
   workedExample:
-    "Solve n + 8 = 20. Step 1: The 8 is ADDED to n. The inverse operation is subtraction. Step 2: Subtract 8 from BOTH sides (L4's rule): n = 20 - 8 = 12. Step 3: Check: 12 + 8 = 20. Solved and proven. Second example: m - 9 = 14. The 9 is SUBTRACTED, so add 9 to both sides: m = 14 + 9 = 23. Check: 23 - 9 = 14. Say it plainly: to free the unknown, undo the operation that is attached to it - with the inverse operation, on both sides, every time.",
+    "Solve n + 8 = 20. Step 1: The 8 is ADDED to n. The inverse operation is subtraction. Step 2: Subtract 8 from BOTH sides (L4's rule): n = 20 - 8 = 12. Step 3: Check: 12 + 8 = 20. Solved and proven. Second example: m - 9 = 14. The 9 is SUBTRACTED, so add 9 to both sides: m = 14 + 9 = 23. Check: 23 - 9 = 14. Say it plainly: to free the unknown, undo the operation that is attached to it - with the inverse operation, on both sides, every time. Worked Example 3: Solve n x 4 = 28. The 4 is MULTIPLIED onto n, so divide both sides by 4: n = 28 / 4 = 7. Check: 7 x 4 = 28.",
   selfExplanation: {
     prompt: "In m - 9 = 14, we add 9 to both sides because...",
     choices: [
       "Addition is the inverse of the subtraction attached to m",
       "Adding is easier than subtracting",
+      "Because 9 is the number attached to m, and attached numbers are always added",
     ],
     answer: "Addition is the inverse of the subtraction attached to m",
   },
   paired: "Solve n + 7 = 19 -> n = 12 (subtract 7 from both sides; check: 12 + 7 = 19)",
   faded:
-    "\"k - 6 = 15. Add 6 to both sides; then k = ___\" -> 21",
+    "\"n / 6 = 9. Multiply both sides by 6; then n = ___\" -> 54",
 };
 
 export const G4U07L5_ITEMS: PracticeItem[] = [
@@ -36,7 +37,7 @@ export const G4U07L5_ITEMS: PracticeItem[] = [
       "Subtract 9 from both sides: n is left alone, and the right side becomes 17 - 9.",
       "One subtraction is left to calculate.",
     ],
-    wrongFeedback: "If you added 9, the check will expose it: put your answer into n + 9 and see whether it lands on 17.",
+    wrongFeedback: "Stop and compare: the check tells the story - put your answer into n + 9 and see whether it lands on 17. Undo + 9 by subtracting 9 from both sides: 17 - 9 = 8.",
   },
   {
     n: 2, type: "short",
@@ -47,7 +48,7 @@ export const G4U07L5_ITEMS: PracticeItem[] = [
       "Add 7 to both sides: n = 12 + 7.",
       "One addition is left to calculate.",
     ],
-    wrongFeedback: "If you got 5, you subtracted again - that takes n further away. Undo a take-away by adding back.",
+    wrongFeedback: "Stop and compare: an answer of 5 is smaller than 12 - undo a take-away by adding back: 12 + 7.",
   },
   {
     n: 3, type: "mc",
@@ -75,7 +76,7 @@ export const G4U07L5_ITEMS: PracticeItem[] = [
       "Multiply both sides by 4: the left side becomes just n, the right side becomes 8 x 4.",
       "One multiplication is left to calculate.",
     ],
-    wrongFeedback: "If you got 2, you divided again. Undo a division by multiplying.",
+    wrongFeedback: "Stop and compare: 2 comes from dividing again. Undo a division by multiplying: 8 x 4 = 32.",
   },
   {
     n: 5, type: "short",
@@ -108,12 +109,12 @@ export const G4U07L5_ITEMS: PracticeItem[] = [
       "Subtract 14 from both sides: n = 31 - 14.",
       "One subtraction is left - borrow carefully.",
     ],
-    wrongFeedback: "Run the check: does your number + 14 land on 31? If it lands on 45, you added instead of subtracting.",
+    wrongFeedback: "If you got 45, you added 14 instead of subtracting it. Run the check on 45 to see the proof: 45 + 14 = 59, not 31. Subtract 14 from both sides: n = 31 - 14 = 17, and 17 + 14 = 31 checks.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Jay solves n x 3 = 24 by subtracting 3 from both sides and announces n = 21. Show that Jay's answer fails the check, explain his mistake, and solve the equation correctly.",
+      "Jay solves n x 3 = 24 by subtracting 3 from both sides and announces n = 21. Solve the equation correctly.",
     answer: "n = 8", accept: ["Check Jay: 21 x 3 = 63, not 24 - the answer is wrong. Jay used the wrong inverse: n x 3 is multiplication, so subtracting 3 undoes nothing. Correct: divide both sides by 3 - n = 8. Check: 8 x 3 = 24."],
     hints: [
       "Before judging the move, run Jay's answer through the check: 21 x 3 = ?",
@@ -131,7 +132,7 @@ export const G4U07L5_ITEMS: PracticeItem[] = [
       "6 x n = 48. Undo x 6 with / 6 on both sides: n = 48 / 6.",
       "One division fact is left.",
     ],
-    wrongFeedback: "If your answer is 288, you multiplied the two numbers you saw. The 48 eggs are SHARED into groups of 6 - sharing means dividing.",
+    wrongFeedback: "Stop and compare: the 48 eggs are SHARED into groups of 6, and sharing means dividing - 48 / 6, not 48 x 6.",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",

@@ -17,7 +17,8 @@ export const G1U12L2_TEACHING = {
     prompt: "How do you find what comes next?",
     choices: [
       "Walk the core part by part",
-      "Pick a part I like",
+      "Look at the last part only",
+      "Say the last part again",
     ],
     answer: "Walk the core part by part",
   },
@@ -42,7 +43,7 @@ export const G1U12L2_ITEMS: PracticeItem[] = [
   {
     n: 2, type: "short",
     question: "Pattern: 1, 2, 1, 2, 1, 2, ___, ___. What two numbers come next?",
-    answer: "1, 2",
+    answer: "1, 2", accept: ["one, two", "one two", "1,2"],
     hints: [
       "What is the core?",
       "The core is 1, 2, and it has just finished.",
@@ -88,10 +89,10 @@ export const G1U12L2_ITEMS: PracticeItem[] = [
       "The core is bead, bead, star. One bead of the new core is shown, so place 2 (bead) and place 3 (star) come next.",
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Pattern: hop, hop, skip, hop, hop, skip, hop, ___. Tom says the next part is \"skip,\" because skip comes right after hop. Why is Tom wrong?",
-    answer: "The core is hop, hop, skip. After one hop comes a second hop, not the skip. The next part is hop.", accept: ["The core is hop, hop, skip. The next part is hop", "The next part is hop"],
+      "Pattern: hop, hop, skip, hop, hop, skip, hop, ___. Tom says the next part is \"skip.\" Why is Tom wrong?",
+    choices: ["The core has two hops — after one hop comes another hop", "Skip never comes after hop", "Tom is right — skip comes next"], answer: "The core has two hops — after one hop comes another hop",
     hints: [
       "Say the whole core out loud. How many hops are in it?",
       "The core is hop, hop, skip - two hops. The shown pattern ends with just one hop.",
@@ -113,16 +114,16 @@ export const G1U12L2_ITEMS: PracticeItem[] = [
       "The core is A, A, B, B (4 parts). Three parts of the new core are shown: A, A, B - place 4 is next.",
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - must-pass",
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "Pattern: sun, star, moon, sun, star, moon, sun, ___, ___, ___. What three parts come next?",
-    answer: "Star, moon, sun", accept: ["star, moon, sun"],
+      "Pattern: sun, star, moon, sun, star, moon, sun, ___. What comes next?",
+    choices: ["Star", "Moon", "Sun"], answer: "Star",
     hints: [
       "What is the core?",
       "The core is sun, star, moon. A sun is shown at the start of a new core.",
-      "Finish this core first (two parts), then start the next core (one part). Say all three in order.",
+      "After sun (place 1) comes place 2 of the core - which part is it?",
     ],
     wrongFeedback:
-      "The core is sun, star, moon. One sun of the new core is shown, so star and moon finish this core, then sun starts the next one.",
+      "The core is sun, star, moon. One sun of the new core is shown, so the next part is star - place 2 of the core.",
   },
 ];

@@ -20,7 +20,7 @@ export const G1U10_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 3, type: "short",
     question: "How many flat faces does a cylinder have?",
-    answer: "2 flat faces", accept: ["2"],
+    answer: "2 flat faces", accept: ["2", "two flat faces", "two"],
     hints: ["", "", ""],
   },
   {
@@ -36,11 +36,10 @@ export const G1U10_QUIZA_ITEMS: PracticeItem[] = [
     hints: ["", "", ""],
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Jay says: \"A sphere has a flat face on the bottom, because it sits still on the table.\" What is Jay's mistake?",
-    answer: "A sphere has no flat faces at all. It is round all over - it only touches the table at one tiny point. Sitting still does not give it a flat face.",
-    accept: ["A sphere has no flat faces - it is round all over"],
+    choices: ["A sphere has no flat faces — it is round all over", "Jay is right — sitting still makes a flat face", "A sphere has 1 flat face"], answer: "A sphere has no flat faces — it is round all over",
     hints: ["", "", ""],
   },
   {
@@ -50,11 +49,10 @@ export const G1U10_QUIZA_ITEMS: PracticeItem[] = [
     hints: ["", "", ""],
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - must-pass",
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "A mystery object: its bottom is a circle. Its side is curved. It comes to a point at the top. Name it, and name one way it is like a pyramid.",
-    answer: "It is a cone. It is like a pyramid because it has a point at the top.",
-    accept: ["Cone - it has a point at the top, like a pyramid"],
+      "A mystery object: its bottom is a circle. Its side is curved. It comes to a point at the top. What is the object?",
+    choices: ["Cone", "Pyramid", "Cube"], answer: "Cone",
     hints: ["", "", ""],
   },
 ];

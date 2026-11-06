@@ -19,6 +19,7 @@ export const C10U06L1_TEACHING = {
     choices: [
       "Because the monomial must multiply every term inside the brackets - one region of the rectangle per term",
       "Because there is a + sign inside the brackets",
+      "Because the monomial multiplies only the first term and the sign carries the rest",
     ],
     answer: "Because the monomial must multiply every term inside the brackets - one region of the rectangle per term",
   },
@@ -54,11 +55,26 @@ export const C10U06L1_ITEMS: PracticeItem[] = [
     n: 3, type: "short",
     question: "A rectangle has width 6x and length (x + 4). Write its area as a polynomial in descending powers.",
     answer: "6x^2 + 24x",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "rectangle",
+          w: 6,
+          h: 4,
+          sideLabels: ["x + 4", "6x", "x + 4", "6x"],
+          label: "the rectangle",
+        },
+      ],
+      caption:
+        "The rectangle as given: its length is x + 4 and its width is 6x. Its area is width times length — write the product as a polynomial in descending powers.",
+    },
     hints: [
       "Area = width x length. Which factor is the monomial?",
       "6x * (x + 4): two regions, widths x and 4.",
       "6x * x = 6x^2 and 6x * 4 = 24x - write both terms.",
     ],
+    wrongFeedback: "Area is one distribution: 6x * x = 6x^2 and 6x * 4 = 24x. If a term is missing, the monomial never reached it - the width multiplies EVERY part of the length.",
   },
   {
     n: 4, type: "mc",
@@ -69,6 +85,7 @@ export const C10U06L1_ITEMS: PracticeItem[] = [
       "B lost the x in the last term; C added the coefficients 2 + 3 instead of multiplying; D lost a negative.",
       "Distribute term by term: 2x * 3x^2 = 6x^3, 2x * (-x) = -2x^2, 2x * 4 = 8x - match the option with all three.",
     ],
+    wrongFeedback: "Test each option term by term: 2x * 3x^2 = 6x^3, 2x * (-x) = -2x^2, 2x * 4 = 8x. B drops the x from the last term, C adds coefficients, D loses the middle term's sign.",
   },
   {
     n: 5, type: "short",
@@ -79,6 +96,7 @@ export const C10U06L1_ITEMS: PracticeItem[] = [
       "Multiply each by 7y, watching exponents: y * y^2, y * 3y, y * (-1).",
       "7y * y^2 = 7y^3, 7y * 3y = 21y^2, 7y * (-1) = -7y - assemble in descending powers.",
     ],
+    wrongFeedback: "Three terms inside means three products: 7y * y^2 = 7y^3, 7y * 3y = 21y^2, 7y * (-1) = -7y. Count the terms before and after - both counts are three.",
   },
   {
     n: 6, type: "short",
@@ -95,11 +113,26 @@ export const C10U06L1_ITEMS: PracticeItem[] = [
     n: 7, type: "short",
     question: "A rectangle has width 5x and length (3x - 2). Write its area as a polynomial in descending powers.",
     answer: "15x^2 - 10x",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "rectangle",
+          w: 6,
+          h: 4,
+          sideLabels: ["3x - 2", "5x", "3x - 2", "5x"],
+          label: "the rectangle",
+        },
+      ],
+      caption:
+        "The rectangle as given: its length is 3x - 2 and its width is 5x. Its area is width times length — write the product as a polynomial in descending powers.",
+    },
     hints: [
       "Area = 5x(3x - 2). What sign does the second region carry?",
       "Distribute: 5x * 3x and 5x * (-2).",
       "5x * 3x = 15x^2 and 5x * (-2) = -10x - write the pair.",
     ],
+    wrongFeedback: "Area = 5x(3x - 2): 5x * 3x = 15x^2 and 5x * (-2) = -10x. The subtracted term keeps its sign through the distribution - the second region is negative.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
@@ -122,6 +155,7 @@ export const C10U06L1_ITEMS: PracticeItem[] = [
       "Multiply term by term: (-x)(4x^2), (-x)(-3x), (-x)(6).",
       "The products are -4x^3, +3x^2, -6x - every sign flips. Assemble in descending powers.",
     ],
+    wrongFeedback: "The multiplier is -x, and it reaches all three terms: -x * 4x^2 = -4x^3, -x * (-3x) = +3x^2, -x * 6 = -6x. The middle term flips positive because two negatives meet.",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
@@ -133,5 +167,6 @@ export const C10U06L1_ITEMS: PracticeItem[] = [
       "Expand first: (-5n)(2n^2) and (-5n)(-3n) - the second product is positive. Then evaluate both forms at n = 2.",
       "Expansion terms: -10n^3 and +15n^2. At n = 2: original -10 x (8 - 6) = -20; expansion -80 + 60 - complete the sum and compare.",
     ],
+    wrongFeedback: "Distribute to EVERY term, signs included: -5n x 2n^2 = -10n^3 and -5n x (-3n) = +15n^2, giving -10n^3 + 15n^2. Then check at n = 2: both forms give -20.",
   },
 ];

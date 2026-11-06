@@ -16,7 +16,8 @@ export const G4U07L2_TEACHING = {
     prompt: "Why do 3 x 4 and 20 - 8 count as expressions for the same number?",
     choices: [
       "They work out to the same value, 12",
-      "They both use big numbers",
+      "They are built the same way - two numbers and one operation each",
+      "Because 12 can only be made one way with each operation",
     ],
     answer: "They work out to the same value, 12",
   },
@@ -25,11 +26,14 @@ export const G4U07L2_TEACHING = {
     "\"An expression worth 20 that uses x: 5 x ___\" -> 4",
 };
 
+// Teacher note (G4U07-F3): the open-build items in this lesson (n1, n2, n4, n6, n9, n10)
+// accept the enumerated likely builds below. Any other correct build still fails
+// exact-match grading - these items need expression evaluation, not string matching.
 export const G4U07L2_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
     question: "Build an expression that uses multiplication and has value 24.",
-    answer: "4 x 6", accept: ["3 x 8", "2 x 12", "24 x 1", "Any multiplication expression whose value is 24"],
+    answer: "4 x 6", accept: ["4 x 6", "3 x 8", "2 x 12", "6 x 4", "8 x 3", "12 x 2", "24 x 1", "1 x 24"],
     hints: [
       "You need two numbers whose product is 24 - which factor pairs do you know?",
       "Think of the 4 times table: 4 x 6 lands exactly on 24.",
@@ -40,7 +44,7 @@ export const G4U07L2_ITEMS: PracticeItem[] = [
   {
     n: 2, type: "short",
     question: "Build an expression that uses subtraction and has value 7.",
-    answer: "15 - 8", accept: ["10 - 3", "20 - 13", "Any subtraction expression whose value is 7"],
+    answer: "15 - 8", accept: ["10 - 3", "20 - 13", "15 - 8", "8 - 1", "9 - 2", "12 - 5", "14 - 7", "11 - 4"],
     hints: [
       "Start from the target: you need a bigger number minus a smaller one, landing on 7.",
       "Pick a start number, say 15 - you must take away enough to leave 7.",
@@ -62,7 +66,7 @@ export const G4U07L2_ITEMS: PracticeItem[] = [
   {
     n: 4, type: "short",
     question: "Build an expression that uses BOTH x and + and has value 18.",
-    answer: "4 x 4 + 2", accept: ["3 x 5 + 3", "Any expression using both x and + whose value is 18"],
+    answer: "4 x 4 + 2", accept: ["3 x 5 + 3", "4 x 4 + 2", "2 x 8 + 2", "3 x 4 + 6", "2 x 6 + 6", "5 x 3 + 3", "2 x 7 + 4", "6 x 2 + 6"],
     hints: [
       "Use L1's rule: the x part will be done first, so choose a product a little below 18, then add the rest.",
       "Try 4 x 4 = 16. You are 2 short of 18.",
@@ -79,12 +83,12 @@ export const G4U07L2_ITEMS: PracticeItem[] = [
       "Both values separately: the division first, then the multiplication.",
       "Both values land on the same number, 6 - so the statement is...",
     ],
-    wrongFeedback: "If you said false, you compared the looks (/ against x). Compare the values instead.",
+    wrongFeedback: "Stop and compare the values, not the looks: 30 / 5 = 6 and 2 x 3 = 6.",
   },
   {
     n: 6, type: "short",
     question: "In a board game you need exactly 36 points to finish. Tom scores 36 with 4 x 9. Write a DIFFERENT expression that also makes exactly 36.",
-    answer: "6 x 6", accept: ["40 - 4", "30 + 6", "72 / 2", "Any correct expression for 36 that is not 4 x 9"],
+    answer: "6 x 6", accept: ["40 - 4", "30 + 6", "72 / 2", "6 x 6", "3 x 12", "12 x 3", "2 x 18", "18 x 2"],
     hints: [
       "Tom used a factor pair of 36 - is there another factor pair?",
       "36 is also 6 x 6, or you can build it with + or - from a nearby round number.",
@@ -101,24 +105,29 @@ export const G4U07L2_ITEMS: PracticeItem[] = [
       "A, B and D each land on 16. The odd one out is a subtraction.",
       "Work out 20 - 6 and compare it with 16.",
     ],
-    wrongFeedback: "If you picked B or D, you skipped the calculation - both land on 16. Only one option misses.",
+    wrongFeedback: "Stop and compare every value: 8 + 8, 2 x 8, and 32 / 2 all land on 16. Only one option misses - work out 20 - 6.",
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Priya says 3 x 6 and 20 - 4 are expressions for the same number \"because both are about big numbers.\" Check the values, explain her mistake, and give the correct verdict.",
-    answer: "Not equal - 3 x 6 = 18 and 20 - 4 = 16", accept: ["3 x 6 = 18 and 20 - 4 = 16. The values are different, so the expressions are NOT worth the same number. Priya matched the looks; only calculated values can decide a match."],
+      "Priya says 3 x 6 and 20 - 4 are expressions for the same number \"because they are built the same way - two numbers and one operation each.\" What is the correct verdict?",
+    choices: [
+      "Not equal - 3 x 6 = 18 and 20 - 4 = 16",
+      "Equal - both are built the same way",
+      "Equal - both values are even numbers",
+    ],
+    answer: "Not equal - 3 x 6 = 18 and 20 - 4 = 16",
     hints: [
       "What is the only fair test for \"same number\"?",
       "Calculate each expression on its own: the multiplication and the subtraction.",
       "One lands on 18 and the other on 16 - so your verdict is...",
     ],
-    wrongFeedback: "Big-number looks prove nothing. If the two values differ, the expressions differ - say so and show both values.",
+    wrongFeedback: "How an expression is built proves nothing about its value. If the two values differ, the expressions differ - say so and show both values.",
   },
   {
     n: 9, type: "short",
     question: "A class party needs exactly 28 cups. Write TWO different expressions that each give 28.",
-    answer: "4 x 7 and 35 - 7", accept: ["20 + 8 and 56 / 2", "Any two correct, genuinely different expressions for 28"],
+    answer: "4 x 7 and 35 - 7", accept: ["4 x 7 and 35 - 7", "20 + 8 and 56 / 2", "35 - 7 and 4 x 7", "56 / 2 and 20 + 8", "4 x 7 and 20 + 8", "35 - 7 and 56 / 2", "2 x 14 and 30 - 2"],
     hints: [
       "Pick one operation for your first road - which numbers land on 28 with it?",
       "28 is in the 4 and 7 times tables, or you can come down from 35 by subtracting.",
@@ -129,8 +138,8 @@ export const G4U07L2_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "Build an expression with value 40 that uses x, +, AND -. Show the calculation that proves its value is 40.",
-    answer: "6 x 5 + 14 - 4 = 40", accept: ["6 x 5 + 14 - 4 (proof: 6 x 5 = 30 first, then 30 + 14 = 44, then 44 - 4 = 40)", "Any expression using all three operations whose value, calculated by the order of operations, is 40"],
+      "Build an expression with value 40 that uses x, +, AND -.",
+    answer: "6 x 5 + 14 - 4 = 40", accept: ["6 x 5 + 14 - 4", "8 x 4 + 10 - 2", "5 x 6 + 12 - 2", "4 x 8 + 9 - 1", "7 x 5 + 8 - 3", "9 x 4 + 6 - 2", "10 x 3 + 15 - 5", "3 x 9 + 15 - 2"],
     hints: [
       "Plan backwards from 40: start with a x part, then adjust with + and - (which are done last, left to right).",
       "Try 6 x 5 = 30 as your base. You need + and - steps that take 30 up to 40 and use both signs.",

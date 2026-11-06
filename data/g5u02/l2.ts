@@ -1,5 +1,6 @@
 // Lesson G5U02 L2 - transcribed from curriculum/content/G5U02-add-subtract.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G5U02L2_GOAL =
   "I can subtract whole numbers and decimals within 1,000,000 with the standard algorithm - regrouping across zeros when I must - and check every difference by adding it back.";
@@ -19,12 +20,41 @@ export const G5U02L2_TEACHING = {
     choices: [
       "Each zero place keeps 9 for itself and passes 10 of the next smaller place down the chain",
       "9 is the borrowing digit by rule",
+      "A zero in the middle is treated as a 9 from the start",
     ],
     answer: "Each zero place keeps 9 for itself and passes 10 of the next smaller place down the chain",
   },
   paired: "500,000 - 186,742 = ___ -> 313,258",
   faded:
     "\"400,000 - 123,579: after the chain, the columns read 3 | 9 | 9 | 9 | 9 | 10; subtracting gives 2 | 7 | 6 | 4 | 2 | ___\" -> 1 (difference 276,421)",
+  visuals: {
+    workedExample: {
+      kind: "placeValue",
+      variant: "algorithm",
+      algorithm: {
+        op: "sub",
+        top: "600000",
+        bottom: "274836",
+        digitOverrides: { 0: "10", 1: "9", 2: "9", 3: "9", 4: "9", 5: "5" },
+        result: "325164",
+      },
+      caption:
+        "600,000 − 274,836 after the regrouping chain: the top number reads 5 | 9 | 9 | 9 | 9 | 10 — each zero kept 9 and passed 10 down the chain. Difference: 325,164, and 325,164 + 274,836 rebuilds 600,000.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "placeValue",
+      variant: "algorithm",
+      algorithm: {
+        op: "sub",
+        top: "500000",
+        bottom: "186742",
+        digitOverrides: { 0: "10", 1: "9", 2: "9", 3: "9", 4: "9", 5: "4" },
+        result: "313258",
+      },
+      caption:
+        "500,000 − 186,742: the chain turns the top into 4 | 9 | 9 | 9 | 9 | 10 before any column is subtracted. Difference: 313,258.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G5U02L2_ITEMS: PracticeItem[] = [
@@ -37,6 +67,8 @@ export const G5U02L2_ITEMS: PracticeItem[] = [
       "Regrouping is needed at the ones (7 - 8 won't go; the tens holds 0, so the chain runs back to the hundreds) and again at the thousands (2 - 6 won't go). Work slowly, one column at a time.",
       "Run each column with its regrouped values, then inverse-check by adding your difference to 436,218.",
     ],
+    wrongFeedback:
+      "Two chains hide here: the ones column borrows through the empty tens from the hundreds, and the thousands column borrows again. Inverse-check at the end: your difference + 436,218 must rebuild 852,407.",
   },
   {
     n: 2, type: "short",
@@ -47,6 +79,8 @@ export const G5U02L2_ITEMS: PracticeItem[] = [
       "Hundredths 0 - 5 won't go - regroup from the tenths (5 becomes 4, hundredths becomes 10). Tenths then reads 4 - 7 - regroup again from the ones.",
       "After the full chain (the ones place itself must borrow from the tens), the top number reads: tens 2, ones 9, tenths 14, hundredths 10. Subtract each column from those values, then inverse-check with 12.75.",
     ],
+    wrongFeedback:
+      "Annex to hundredths: 30.50 - 12.75. The chain runs hundredths <- tenths <- ones <- tens, so the top reads tens 2, ones 9, tenths 14, hundredths 10 before you subtract. Any column subtracted from its ORIGINAL digit gives a wrong difference.",
   },
   {
     n: 3, type: "mc",
@@ -57,16 +91,20 @@ export const G5U02L2_ITEMS: PracticeItem[] = [
       "The regrouping chain runs from the ones through tenths and hundredths to the thousandths.",
       "C steals the 485 without regrouping the ones place correctly (9 - 3 = 6 belongs to option B/D thinking). Subtract 9.000 - 3.485 column by column and match.",
     ],
+    wrongFeedback:
+      "Write the 9 as 9.000 and run the chain: every decimal column borrows from its left neighbour. Options B and D keep 6 ones - they subtracted 3 from 9 without paying for the thousandths the chain borrowed.",
   },
   {
     n: 4, type: "short",
-    question: "500,000 - 186,742 = ___",
-    answer: "313,258", accept: ["313258"],
+    question: "700,000 - 245,836 = ___",
+    answer: "454,164", accept: ["454164"],
     hints: [
-      "Four zeros in a row - where does the regrouping chain have to start? Estimate: about 500,000 - 187,000 = 313,000.",
-      "The chain turns 500,000 into 4 | 9 | 9 | 9 | 9 | 10 before a single subtraction happens.",
-      "Subtract each column from its regrouped value, then inverse-check: your answer + 186,742 must rebuild 500,000.",
+      "Five zeros in a row - where does the regrouping chain have to start? Estimate: about 700,000 - 246,000 = 454,000.",
+      "The chain turns 700,000 into 6 | 9 | 9 | 9 | 9 | 10 before a single subtraction happens.",
+      "Subtract each column from its regrouped value, then inverse-check: your answer + 245,836 must rebuild 700,000.",
     ],
+    wrongFeedback:
+      "Five zeros means one long chain: 700,000 becomes 6 | 9 | 9 | 9 | 9 | 10 before any subtracting happens. Subtract from the REGROUPED digits, then inverse-check: 454,164 + 245,836 must rebuild 700,000.",
   },
   {
     n: 5, type: "short",
@@ -77,6 +115,8 @@ export const G5U02L2_ITEMS: PracticeItem[] = [
       "250.00 - 187.65: hundredths 0 - 5 starts a regrouping chain through the tenths and ones.",
       "Subtract column by column, then inverse-check by adding your change to $187.65 - it must total $250.00.",
     ],
+    wrongFeedback:
+      "Change = 250.00 - 187.65. The hundredths start the chain (0 - 5 won't go) through the tenths and ones. Inverse-check: your change + $187.65 must total exactly $250.00.",
   },
   {
     n: 6, type: "short",
@@ -87,6 +127,8 @@ export const G5U02L2_ITEMS: PracticeItem[] = [
       "Regrouping is needed at the ones (0 - 5, chain into the tens and hundreds), the thousands (4 - 8 after settling) and the ten-thousands. Work right to left.",
       "Finish the hundred-thousands column (7 - 2), then inverse-check against 745,000.",
     ],
+    wrongFeedback:
+      "'Remains' means subtract: 745,000 - 268,475. Regroup at the ones (through the zeros), the thousands and the ten-thousands, then inverse-check against 745,000.",
   },
   {
     n: 7, type: "short",
@@ -97,6 +139,8 @@ export const G5U02L2_ITEMS: PracticeItem[] = [
       "Thousandths 0 - 5 and hundredths 0 - 7 both need the chain from the tenths: tenths 6 -> 5, hundredths 0 -> 9, thousandths 0 -> 10.",
       "Subtract the three decimal columns from those regrouped values, regroup once more at the ones (2 - 8 trades a ten), and inverse-check with 18.275.",
     ],
+    wrongFeedback:
+      "Annex to thousandths: 42.600 - 18.275. The tenths feed both small columns (6 -> 5, then 9 and 10), and the ones borrow once more. If your thousandths digit is 5, the chain stopped one step early.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
@@ -120,6 +164,8 @@ export const G5U02L2_ITEMS: PracticeItem[] = [
       "3.500 - 1.275: the thousandths and hundredths columns both regroup through the chain from the tenths.",
       "Subtract, then inverse-check: your answer + 1.275 must equal 3.500.",
     ],
+    wrongFeedback:
+      "Annex: 3.500 - 1.275. Both small columns regroup through the tenths. Subtract, then inverse-check: your answer + 1.275 must give back 3.500.",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
@@ -130,5 +176,7 @@ export const G5U02L2_ITEMS: PracticeItem[] = [
       "After the chain, the top reads 0 | 9 | 9 | 9 | 9 | 9 | 10 (millions lent down to nothing, every middle place holding 9).",
       "Subtract 648,375 column by column from the regrouped values, then inverse-check: your difference + 648,375 must rebuild exactly 1,000,000.",
     ],
+    wrongFeedback:
+      "A million minus a six-digit number stays in the hundred-thousands. Feed the chain from the millions digit until every zero place holds 9 and the ones hold 10, then subtract - and inverse-check: your answer + 648,375 must rebuild exactly 1,000,000. It gives 351,625.",
   },
 ];

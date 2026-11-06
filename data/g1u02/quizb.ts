@@ -20,7 +20,7 @@ export const G1U02_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 3, type: "mc",
     question: "Which list skip counts by 10s?",
-    choices: ["5, 15, 25, 35", "10, 20, 30, 40"], answer: "10, 20, 30, 40",
+    choices: ["5, 10, 15, 20", "10, 20, 30, 40", "10, 20, 30, 35"], answer: "10, 20, 30, 40",
     hints: ["", "", ""],
   },
   {
@@ -36,10 +36,14 @@ export const G1U02_QUIZB_ITEMS: PracticeItem[] = [
     hints: ["", "", ""],
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
-    question:
-      "Tom skip counts by 5s: 30, 35, 40, 50, 55. What went wrong?",
-    answer: "Tom skipped 45. After 40 comes 45.", accept: ["Tom skipped 45", "He skipped 45"],
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
+    question: "Tom counts forward: 72, 73, 74, 76, 77. What went wrong?",
+    choices: [
+      "Tom skipped 75. After 74 comes 75.",
+      "Tom skipped 76. After 74 comes 76.",
+      "Nothing went wrong. Tom counted forward.",
+    ],
+    answer: "Tom skipped 75. After 74 comes 75.",
     hints: ["", "", ""],
   },
   {
@@ -50,8 +54,8 @@ export const G1U02_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - must-pass",
-    question: "Skip count by 5s from 0: 0, 5, ___, 15, 20, ___, 30. Write the missing numbers.",
-    answer: "10, 25", accept: ["10,25"],
+    question: "Count forward from 88: 88, ___, 90, ___, 92, ___. Write the missing numbers.",
+    answer: "89, 91, 93", accept: ["89,91,93", "89 91 93"],
     hints: ["", "", ""],
   },
 ];

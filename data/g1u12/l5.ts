@@ -19,6 +19,7 @@ export const G1U12L5_TEACHING = {
     choices: [
       "Spring - the cycle starts again",
       "Nothing - the year is done",
+      "Winter again",
     ],
     answer: "Spring - the cycle starts again",
   },
@@ -31,7 +32,7 @@ export const G1U12L5_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
     question: "Name the four seasons in order, starting with spring.",
-    answer: "Spring, summer, fall, winter", accept: ["spring, summer, fall, winter"],
+    answer: "Spring, summer, fall, winter", accept: ["spring, summer, fall, winter", "spring summer fall winter"],
     hints: [
       "Which season is first in the question?",
       "The wheel goes: spring, then the hot season, then the leaf-falling season, then the cold season.",
@@ -89,10 +90,10 @@ export const G1U12L5_ITEMS: PracticeItem[] = [
       "The season right after summer is the one with falling leaves.",
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Sam's plant grew from a seed into a tall plant. Sam says, \"Now the plant will turn back into a seed, because it is a cycle.\" Why is Sam wrong?",
-    answer: "The plant does not turn back into a seed. It makes new seeds, and the cycle starts again with the new seeds.", accept: ["The plant makes new seeds; it does not turn back into a seed", "the plant makes new seeds", "It makes new seeds"],
+    choices: ["The plant makes new seeds — it does not turn back into a seed", "Plants never make seeds", "Sam is right — the plant turns back"], answer: "The plant makes new seeds — it does not turn back into a seed",
     hints: [
       "Does a cycle run backwards, or forwards into new seeds?",
       "The tall plant makes seeds. Those seeds are new - they were not the plant turning back.",
@@ -114,10 +115,10 @@ export const G1U12L5_ITEMS: PracticeItem[] = [
       "Go around the wheel: spring, summer, fall, then the cold season.",
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - must-pass",
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "Write the seasons in order, starting from summer. Keep going until you get back to summer.",
-    answer: "Summer, fall, winter, spring, summer", accept: ["summer, fall, winter, spring, summer"],
+      "Start at summer. Go around the seasons. Which season comes just before you get back to summer?",
+    choices: ["Spring", "Fall", "Winter"], answer: "Spring",
     hints: [
       "Start where the question starts: summer.",
       "Walk the wheel: summer, fall, winter, spring.",

@@ -14,7 +14,7 @@ export const G4U07_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 2, type: "short",
     question: "Build an expression that uses multiplication and has value 30.",
-    answer: "5 x 6", accept: ["3 x 10", "30 x 1", "Any multiplication expression whose value is 30"],
+    answer: "5 x 6", accept: ["5 x 6", "6 x 5", "3 x 10", "10 x 3", "30 x 1", "1 x 30"],
     hints: ["", "", ""],
   },
   {
@@ -37,8 +37,8 @@ export const G4U07_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 6, type: "short",
-    question: "Solve n - 9 = 18.",
-    answer: "n = 27",
+    question: "Find the value of 28 / 7 x 3.",
+    answer: "12",
     hints: ["", "", ""],
   },
   {
@@ -50,7 +50,7 @@ export const G4U07_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Omar solves n - 8 = 15 by SUBTRACTING 8 from both sides and announces n = 7. Show that his answer fails the check, explain his mistake, and solve the equation correctly.",
+      "Omar solves n - 8 = 15 by SUBTRACTING 8 from both sides and announces n = 7. Solve the equation correctly.",
     answer: "n = 23", accept: ["Check Omar: 7 - 8 cannot equal 15 - his answer is wrong. He repeated the operation instead of undoing it: - 8 is undone by adding 8. Correct: add 8 to both sides - n = 23. Check: 23 - 8 = 15."],
     hints: ["", "", ""],
   },

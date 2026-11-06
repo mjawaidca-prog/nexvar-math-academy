@@ -1,5 +1,6 @@
 // Lesson G5U05 L3 - transcribed from curriculum/content/G5U05-improper-mixed.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G5U05L3_GOAL =
   "I can compare and order fractions - including improper fractions and mixed numbers - by testing them against the benchmarks 0, 1/2, and 1, and by counting parts when the denominator is the same.";
@@ -13,18 +14,23 @@ export const G5U05L3_VOCAB = [
 
 export const G5U05L3_TEACHING = {
   workedExample:
-    "Compare 5/12 with 1/2. Step 1: Half of the whole means half of the parts. The whole has 12 parts, so half the whole is 6 parts: 6/12 = 1/2. Step 2: 5/12 counts only 5 parts - fewer than 6. So 5/12 < 1/2. Step 3: The equal case matters too: with denominator 8, half the whole is 4 parts, so 4/8 = 1/2 exactly. The test, said plainly: compare the numerator with HALF the denominator. Less than half -> less than 1/2. Equal to half -> equal to 1/2. More than half -> greater than 1/2. Model both ways: a bar in twelfths with the halfway line drawn at 6/12 and 5/12 shaded, AND a 0-2 number line in twelfths with 1/2 marked as the benchmark post and 5/12 just before it.",
+    "Compare 5/12 with 1/2. Step 1: Half of the whole means half of the parts. The whole has 12 parts, so half the whole is 6 parts: 6/12 = 1/2. Step 2: 5/12 counts only 5 parts - fewer than 6. So 5/12 < 1/2. Step 3: The equal case matters too: with denominator 8, half the whole is 4 parts, so 4/8 = 1/2 exactly. The test, said plainly: compare the numerator with HALF the denominator. Less than half -> less than 1/2. Equal to half -> equal to 1/2. More than half -> greater than 1/2. On the number line, 5/12 stops just before the 1/2 post - the picture and the test agree.",
   selfExplanation: {
     prompt: "To test 7/10 against 1/2, what do you compare?",
     choices: [
-      "The numerator 7 with half of 10, which is 5 - 7 is more than 5, so 7/10 > 1/2",
+      "The numerator 7 against half the denominator: half of 10 is 5, and 7 > 5",
       "The numerator 7 with the denominator 10 - 7 is less than 10, so 7/10 < 1/2",
+      "The denominator 10 with half of the numerator, which is 3.5 - 10 is more, so 7/10 < 1/2",
     ],
-    answer: "The numerator 7 with half of 10, which is 5 - 7 is more than 5, so 7/10 > 1/2",
+    answer: "The numerator 7 against half the denominator: half of 10 is 5, and 7 > 5",
   },
   paired: "Compare 3/8 with 1/2 -> half of 8 is 4; 3 < 4, so 3/8 < 1/2",
   faded:
-    "\"5/6 against 1/2: half of 6 is 3; 5 ___ 3, so 5/6 ___ 1/2.\" -> > ; >",
+    "\"7/8 against 1/2: half of 8 is ___, and 7 is ___ than that, so 7/8 ___ 1/2.\" -> 4; more; >\n\nTwo more comparison moves. Against 1: a fraction is greater than 1 exactly when its numerator is greater than its denominator - 13/6 counts 13 parts where only 6 make a whole, so 13/6 > 1. Same denominator: the parts are the same size, so count them - 6/4 counts more quarters than 3/4, so 6/4 > 3/4, on either side of 1. Mixed numbers: compare the whole-number parts first - 2 1/5 is past 2, while 1 4/5 has not reached 2, so 2 1/5 > 1 4/5 no matter what the fraction parts say.",
+  visuals: {
+    workedExample: { kind: "fraction", bars: [{ label: "5/12", parts: 12, shaded: 5, benchmark: { at: { n: 6, d: 12 }, label: "1/2" } }], line: { divisions: 12, points: [{ at: { n: 1, d: 2 }, label: "1/2" }, { at: { n: 5, d: 12 }, label: "5/12" }] }, caption: "Half of 12 parts is 6 parts. 5/12 stops one part short of the halfway line — so 5/12 < 1/2." } satisfies VisualSpec,
+    paired: { kind: "fraction", bars: [{ label: "3/8", parts: 8, shaded: 3, benchmark: { at: { n: 1, d: 2 }, label: "1/2" } }], caption: "Half of 8 parts is 4 parts; 3/8 has shaded only 3 — less than half." } satisfies VisualSpec,
+  },
 };
 
 export const G5U05L3_ITEMS: PracticeItem[] = [
@@ -140,8 +146,8 @@ export const G5U05L3_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "Three ribbons are measured against a 1 m stick: 4/8 m, 7/8 m, and 9/8 m. (a) Order the ribbons from shortest to longest. (b) Which ribbons are longer than half a metre? (c) Which ribbons are longer than a full metre?",
-    answer: "(a) 4/8 m, 7/8 m, 9/8 m (b) 7/8 m and 9/8 m (c) Only 9/8 m", accept: ["(a) 4/8, 7/8, 9/8 (b) 7/8 and 9/8 - 4/8 m is exactly half a metre, not longer (c) 9/8 only"],
+      "Three ribbons are measured against a 1 m stick: 4/8 m, 7/8 m, and 9/8 m. (a) Order the ribbons from shortest to longest. (b) Which ribbons are longer than half a metre?",
+    answer: "(a) 4/8 m, 7/8 m, 9/8 m (b) 7/8 m and 9/8 m", accept: ["(a) 4/8, 7/8, 9/8 (b) 7/8 and 9/8 - 4/8 m is exactly half a metre, not longer"],
     hints: [
       "All three share a denominator - order by the counts. Then test each against 4/8 (half) and 8/8 (the whole metre).",
       "On the line in eighths, mark the posts 4/8 and 8/8; see where each ribbon lands relative to the posts.",

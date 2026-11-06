@@ -1,5 +1,6 @@
 // Lesson G1U07 L2 - transcribed from curriculum/content/G1U07-missing-numbers.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G1U07L2_GOAL =
   "I can find the missing start in a subtraction sentence.";
@@ -10,6 +11,33 @@ export const G1U07L2_VOCAB = [
   { term: "Left", def: "the part that stays after the take away." },
 ];
 
+const G1U07L2_VISUALS: {
+  workedExample?: VisualSpec;
+  paired?: VisualSpec;
+  faded?: VisualSpec;
+} = {
+  workedExample: {
+    kind: "array",
+    layout: "grid",
+    rowCounts: [
+      5,
+      3,
+    ],
+    crossedRows: 1,
+    caption: "The crossed row is the 3 that were taken away; 5 are left. The start was 5 + 3 = 8, so • − 3 = 5 starts at 8.",
+  },
+  paired: {
+    kind: "array",
+    layout: "grid",
+    rowCounts: [
+      6,
+      2,
+    ],
+    crossedRows: 1,
+    caption: "6 left, 2 taken away (crossed). The start was 6 + 2 = 8.",
+  },
+};
+
 export const G1U07L2_TEACHING = {
   workedExample:
     "Find • in • − 3 = 5. The start is the whole. It was split into the part taken away (3) and the part left (5). Add the parts back: 5 + 3 = 8. The start is 8. Check: 8 − 3 = 5 - taking 3 from 8 leaves 5, just like the sentence says.",
@@ -17,13 +45,15 @@ export const G1U07L2_TEACHING = {
     prompt: "How does adding help us here?",
     choices: [
       "Adding puts back what was taken",
-      "Adding hides the start",
+      "Adding makes every number bigger, so it cannot find a start",
+      "Adding is easier than taking away",
     ],
     answer: "Adding puts back what was taken",
   },
   paired: "Find • in • − 2 = 6 -> 8 (add back: 6 + 2 = 8; check: 8 − 2 = 6)",
   faded:
     "\"• − 4 = 3. Add the parts back: 3 + 4 = ___. That number is the start.\" -> 7",
+  visuals: G1U07L2_VISUALS,
 };
 
 export const G1U07L2_ITEMS: PracticeItem[] = [
@@ -36,7 +66,7 @@ export const G1U07L2_ITEMS: PracticeItem[] = [
       "Add the parts back: 4 + 2.",
       "4 + 2 = 6, and 6 − 2 = 4.",
     ],
-    wrongFeedback: "If you said 2, you took away again. The start is found by adding the parts back.",
+    wrongFeedback: "The start is bigger than both parts. Add the parts back: 4 + 2 = 6.",
   },
   {
     n: 2, type: "short",
@@ -64,12 +94,22 @@ export const G1U07L2_ITEMS: PracticeItem[] = [
     n: 4, type: "short",
     question: "Some birds sat on a fence. 4 flew away. Now 6 birds are left: • − 4 = 6. How many birds at the start?",
     answer: "10",
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rowCounts: [
+        6,
+        4,
+      ],
+      crossedRows: 1,
+      caption: "6 birds are still on the fence and 4 flew away (crossed). The birds started at 6 + 4 = 10.",
+    },
     hints: [
       "The left part is 6 birds. The flown part is 4 birds. The start holds both.",
       "Add them: 6 + 4.",
       "6 + 4 = 10 birds at the start.",
     ],
-    wrongFeedback: "If you said 2, you took away. All the birds were there at the start - add the two parts.",
+    wrongFeedback: "All the birds were there at the start. Add the two parts: 6 + 4 = 10.",
   },
   {
     n: 5, type: "short",
@@ -84,7 +124,7 @@ export const G1U07L2_ITEMS: PracticeItem[] = [
   },
   {
     n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
-    question: "Jay solves • − 4 = 7. He says the start is 3, because 7 − 4 = 3. What went wrong?",
+    question: "Jay solves • − 4 = 7. He says the start is 3, because 7 − 4 = 3. What is the start really?",
     answer: "11",
     accept: ["Jay subtracted. The start is the whole, so we add the parts back: 7 + 4 = 11. Check: 11 − 4 = 7."],
     hints: [

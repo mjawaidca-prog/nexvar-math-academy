@@ -1,8 +1,9 @@
 // Lesson G1U11 L2 - transcribed from curriculum/content/G1U11-comparing-length-size.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G1U11L2_GOAL =
-  "I can put three things in order by length. I can name height, width and depth.";
+  "I can put three things in order by length.";
 
 export const G1U11L2_VOCAB = [
   { term: "Order", def: "putting things in a line, like longest to shortest." },
@@ -10,6 +11,36 @@ export const G1U11L2_VOCAB = [
   { term: "Width", def: "how wide a thing is, from one side to the other side." },
   { term: "Depth", def: "how deep a thing is, from the front to the back." },
 ];
+
+const G1U11L2_VISUALS: {
+  workedExample?: VisualSpec;
+  paired?: VisualSpec;
+  faded?: VisualSpec;
+} = {
+  workedExample: {
+    kind: "numberLine",
+    min: 0,
+    max: 11,
+    points: [
+      {
+        value: 9,
+        label: "red — longest",
+        tone: "a",
+      },
+      {
+        value: 7,
+        label: "green — middle",
+        tone: "neutral",
+      },
+      {
+        value: 5,
+        label: "blue — shortest",
+        tone: "b",
+      },
+    ],
+    caption: "All three left ends line up. From longest to shortest: red, green, blue.",
+  },
+};
 
 export const G1U11L2_TEACHING = {
   workedExample:
@@ -19,19 +50,21 @@ export const G1U11L2_TEACHING = {
     choices: [
       "In the middle",
       "At the front",
+      "At the end",
     ],
     answer: "In the middle",
   },
   paired: "Three strings line up at the left. String A reaches farthest. String C stops first. String B stops in the middle. Write the order from longest to shortest. -> A, B, C",
   faded:
     "\"Three scarves hang from one rail. Ana's hangs lowest. Ben's hangs least. Lucy's hangs in the middle. Longest to shortest: ___, ___, ___.\" -> Ana's, Lucy's, Ben's",
+  visuals: G1U11L2_VISUALS,
 };
 
 export const G1U11L2_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "Three ribbons line up at the left. The red ribbon reaches farthest. The blue ribbon stops first. The green ribbon stops in the middle. Which ribbon is the longest?",
-    answer: "The red ribbon", accept: ["the red ribbon", "red ribbon"],
+    question: "Three ribbons line up at the left. The yellow ribbon reaches farthest. The purple ribbon stops first. The orange ribbon stops in the middle. Which ribbon is the longest?",
+    answer: "The yellow ribbon", accept: ["the yellow ribbon", "yellow ribbon"],
     hints: [
       "Look at the far ends of the three ribbons.",
       "One ribbon reaches farthest of all.",
@@ -43,7 +76,7 @@ export const G1U11L2_ITEMS: PracticeItem[] = [
   {
     n: 2, type: "short",
     question: "Three crayons line up at the left. The pink crayon stops first. The black crayon goes farthest. The white crayon stops in the middle. Write the crayons in order from shortest to longest.",
-    answer: "Pink, white, black", accept: ["pink, white, black"],
+    answer: "Pink, white, black", accept: ["pink, white, black", "pink white black"],
     hints: [
       "Who stops first? Who goes farthest?",
       "Shortest first: the one that stops first. Longest last: the one that goes farthest.",
@@ -54,7 +87,7 @@ export const G1U11L2_ITEMS: PracticeItem[] = [
   },
   {
     n: 3, type: "short",
-    question: "Three strings are in order. String M is the longest. String K is the shortest. String J is the one left. In longest-first order, where does String J go: first, middle, or last?",
+    question: "String M is the longest. String K is the shortest. Where does String J go: first, middle, or last?",
     answer: "Middle", accept: ["middle"],
     hints: [
       "Which string is first in longest-first order?",
@@ -89,10 +122,33 @@ export const G1U11L2_ITEMS: PracticeItem[] = [
       "Bottom to top is height. Width goes side to side, and depth goes front to back.",
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Three strings line up at the left. String A reaches farthest. String B stops in the middle. String C stops first. Kim writes: \"Longest first: B, A, C.\" What is Kim's mistake?",
-    answer: "A reaches farthest, so A is the longest, not B. The order should be A, B, C.", accept: ["A is the longest; the order should be A, B, C", "The order should be A, B, C"],
+      "String A reaches farthest. String B stops in the middle. String C stops first. Kim writes: \"Longest first: B, A, C.\" What is Kim's mistake?",
+    choices: ["A is the longest, so A goes first: A, B, C", "C goes first because it stops first", "B is the longest"], answer: "A is the longest, so A goes first: A, B, C",
+    visual: {
+      kind: "numberLine",
+      min: 0,
+      max: 11,
+      points: [
+        {
+          value: 9,
+          label: "String A — longest",
+          tone: "a",
+        },
+        {
+          value: 7,
+          label: "String B — middle",
+          tone: "neutral",
+        },
+        {
+          value: 5,
+          label: "String C — shortest",
+          tone: "b",
+        },
+      ],
+      caption: "A reaches farthest, so A is the longest — not B. The order is A, B, C.",
+    },
     hints: [
       "Who reaches farthest - A, B, or C?",
       "Longest first means the farthest-reaching string goes first. Kim put B first.",
@@ -114,10 +170,10 @@ export const G1U11L2_ITEMS: PracticeItem[] = [
       "Left to right across the front is width. Height goes bottom to top.",
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - must-pass",
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "Three scarves hang from the same rail. Sara's scarf hangs lowest. Ben's scarf hangs the least. Lucy's scarf hangs in the middle. Write the scarves in order from longest to shortest.",
-    answer: "Sara's, Lucy's, Ben's", accept: ["sara's, lucy's, ben's"],
+      "Sara's scarf hangs lowest. Ben's scarf hangs the least. Lucy's scarf hangs in the middle. Which order is longest to shortest?",
+    choices: ["Sara's, Lucy's, Ben's", "Ben's, Lucy's, Sara's", "Lucy's, Sara's, Ben's"], answer: "Sara's, Lucy's, Ben's",
     hints: [
       "The scarves hang down. Which scarf reaches lowest?",
       "Reaching lowest means it hangs farthest - that scarf is the longest.",

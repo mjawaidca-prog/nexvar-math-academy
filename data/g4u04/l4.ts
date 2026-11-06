@@ -1,5 +1,6 @@
 // Lesson G4U04 L4 - transcribed from curriculum/content/G4U04-multiply-divide.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G4U04L4_GOAL =
   "I can divide a 3-digit number by a 1-digit number one place at a time, write the quotient with a remainder when the sharing is not exact (like 41 r 4), and check every division by multiplying: quotient x divisor + remainder = the number I started with.";
@@ -25,6 +26,23 @@ export const G4U04L4_TEACHING = {
   paired: "525 / 5 -> hundreds: 5 / 5 = 1; tens: 2 / 5 cannot make a whole ten each - write 0, trade 2 tens with the 5 ones -> 25 ones; ones: 25 / 5 = 5 -> 105. (Notice the 0 in the quotient - it holds the tens place!)",
   faded:
     "\"693 / 3: hundreds 6 / 3 = 2; tens 9 / 3 = ___; ones 3 / 3 = 1. Quotient: ___.\" -> 3; 231",
+  visuals: {
+    workedExample: {
+      kind: "placeValue",
+      variant: "values",
+      number: "468",
+      showExpanded: true,
+      caption: "Share place by place: 4 hundreds / 4 = 1 hundred each; 6 tens / 4 = 1 ten each with 2 tens traded down to make 28 ones; 28 / 4 = 7. Quotient: 117.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "placeValue",
+      variant: "values",
+      number: "525",
+      highlightPlace: "tens",
+      showExpanded: true,
+      caption: "The tens place is the trap: 2 tens cannot make a whole ten each, so the quotient's tens digit is 0 — and the 2 tens trade down to make 25 ones. Quotient: 105.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G4U04L4_ITEMS: PracticeItem[] = [
@@ -32,6 +50,13 @@ export const G4U04L4_ITEMS: PracticeItem[] = [
     n: 1, type: "short",
     question: "848 / 4 = ___",
     answer: "212",
+    visual: {
+      kind: "placeValue",
+      variant: "values",
+      number: "848",
+      showExpanded: true,
+      caption: "848 pulled apart: share the hundreds, then the tens, then the ones, each by 4: ?",
+    },
     hints: [
       "Share place by place, starting at the hundreds: 8 / 4?",
       "Each place divides cleanly here: 8, then 4, then 8, each by 4.",
@@ -56,6 +81,14 @@ export const G4U04L4_ITEMS: PracticeItem[] = [
     n: 3, type: "mc",
     question: "612 / 3 =",
     choices: ["24", "204", "214", "240"], answer: "204",
+    visual: {
+      kind: "placeValue",
+      variant: "values",
+      number: "612",
+      highlightPlace: "tens",
+      showExpanded: true,
+      caption: "Watch the highlighted tens place: 1 ten cannot be shared among 3, so it trades down — the quotient needs a 0 to hold this place: ?",
+    },
     hints: [
       "Estimate: 612 / 3 is about 600 / 3 = 200. Which choices are near 200?",
       "The trap is the tens: 1 ten cannot be shared among 3 - the tens digit of the quotient is 0, and the ten trades down to make 12 ones.",

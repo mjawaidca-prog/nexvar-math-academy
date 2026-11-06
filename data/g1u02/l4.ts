@@ -1,5 +1,6 @@
 // Lesson G1U02 L4 - transcribed from curriculum/content/G1U02-counting-to-100.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G1U02L4_GOAL =
   "I can skip count by fives to 100.";
@@ -19,12 +20,17 @@ export const G1U02L4_TEACHING = {
     choices: [
       "5",
       "10",
+      "1",
     ],
     answer: "5",
   },
   paired: "Skip count by 5s: 25, 30, ___. -> 35",
   faded:
     "\"Skip count by 5s: 40, 45, ___.\" -> 50",
+  visuals: {
+    workedExample: { kind: "numberLine", min: 0, max: 25, step: 5, start: 0, jumps: [{ from: 0, to: 5 }, { from: 5, to: 10 }, { from: 10, to: 15 }, { from: 15, to: 20 }], caption: "Each hop adds 5 — one more hand of fingers: 5, 10, 15, 20." } satisfies VisualSpec,
+    paired: { kind: "numberLine", min: 20, max: 40, step: 5, start: 25, jumps: [{ from: 25, to: 30 }, { from: 30, to: 35 }], caption: "Keep hopping by 5s: 25, 30, 35." } satisfies VisualSpec,
+  },
 };
 
 export const G1U02L4_ITEMS: PracticeItem[] = [
@@ -55,31 +61,32 @@ export const G1U02L4_ITEMS: PracticeItem[] = [
   {
     n: 3, type: "mc",
     question: "Which list skip counts by 5s?",
-    choices: ["5, 10, 15, 20", "5, 6, 7, 8"], answer: "5, 10, 15, 20",
+    choices: ["5, 10, 15, 20", "5, 6, 7, 8", "5, 10, 20, 25"], answer: "5, 10, 15, 20",
     hints: [
       "In which list does every jump add the same amount?",
       "Check list B: 5 to 6 adds 1, not 5.",
       "The list where each jump adds a whole hand of 5 is your answer.",
     ],
     wrongFeedback:
-      "In A each jump adds 5. B counts by ones - those are not jumps of 5.",
+      "5, 10, 15, 20 jumps by 5 each time. 5, 6, 7, 8 counts by ones — those are not jumps of 5.",
   },
   {
     n: 4, type: "short",
-    question: "Skip count by 5s: 60, 65, 70, ___. Write the next number.",
-    answer: "75",
+    question: "Skip count by 5s: 80, 85, 90, ___. Write the next number.",
+    answer: "95",
     hints: [
-      "Look at the endings: 60 ends in 0, 65 ends in 5. What ending comes next?",
-      "The landings take turns: 0, 5, 0, 5. After 70 (ends in 0) comes a landing that ends in 5.",
-      "One jump of 5 past 70 lands on ___.",
+      "Look at the endings: 80 ends in 0, 85 ends in 5. What ending comes next?",
+      "The landings take turns: 0, 5, 0, 5. After 90 (ends in 0) comes a landing that ends in 5.",
+      "One jump of 5 past 90 lands on ___.",
     ],
     wrongFeedback:
-      "Keep jumping by fives: 60, 65, 70, then 75.",
+      "Keep jumping by fives: 80, 85, 90, then 95.",
   },
   {
     n: 5, type: "short",
-    question: "There are 6 groups of 5 dots. Skip count by 5s to find how many dots there are: 5, 10, 15, 20, 25, ___.",
+    question: "6 groups of 5 dots. Skip count by 5s: 5, 10, 15, 20, 25, ___. How many dots in all?",
     answer: "30",
+    visual: { kind: "array", layout: "grid", rowCounts: [5, 5, 5, 5, 5, 5], caption: "6 groups of 5 dots. Skip count the groups: 5, 10, 15, 20, 25, 30." } satisfies VisualSpec,
     hints: [
       "How many jumps do you make - one for each what?",
       "Six groups means six jumps. You are given five landings; make one more jump.",
@@ -89,10 +96,11 @@ export const G1U02L4_ITEMS: PracticeItem[] = [
       "One jump for each group: the sixth landing is 30. Count the landings: 5, 10, 15, 20, 25, 30.",
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Nia skip counts by 5s: 5, 10, 15, 25, 30. What went wrong?",
-    answer: "Nia skipped 20. After 15 comes 20.", accept: ["Nia skipped 20", "She skipped 20"],
+    choices: ["20 is missing. After 15 comes 20.", "Nothing is wrong. 25 comes after 15.", "30 is wrong. It should be 20."], answer: "20 is missing. After 15 comes 20.",
+    visual: { kind: "numberLine", min: 0, max: 35, step: 5, start: 5, jumps: [{ from: 5, to: 20, hops: 3 }], caption: "Hop by 5s from 5: 10, 15, 20. After 15 comes 20 — Nia jumped right over it." } satisfies VisualSpec,
     hints: [
       "Check each of Nia's jumps: does each one add 5?",
       "5 to 10 adds 5. 10 to 15 adds 5. 15 to 25 adds 10.",
@@ -116,7 +124,7 @@ export const G1U02L4_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "Skip count by 5s from 0: 0, 5, ___, 15, ___, 25, 30, ___, 40. Write the missing numbers.",
-    answer: "10, 20, 35", accept: ["10,20,35"],
+    answer: "10, 20, 35", accept: ["10,20,35", "10 20 35"],
     hints: [
       "Jump by fives and say every landing out loud.",
       "The landings are: 5, a gap, 15, a gap, 25, 30, a gap, 40.",

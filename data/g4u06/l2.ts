@@ -1,5 +1,6 @@
 // Lesson G4U06 L2 - transcribed from curriculum/content/G4U06-percentages.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G4U06L2_GOAL =
   "I can name the same part-whole relationship as a fraction, a decimal, and a percent - and switch between the three names.";
@@ -17,13 +18,31 @@ export const G4U06L2_TEACHING = {
     prompt: "When 7/10 was renamed as 70%, did the amount change?",
     choices: [
       "Yes, 70 is bigger than 7",
-      "No - the parts got smaller (hundredths instead of tenths) and we count more of them; the amount is the same",
+      "No - smaller parts (hundredths), more of them; the amount stays the same",
     ],
-    answer: "No - the parts got smaller (hundredths instead of tenths) and we count more of them; the amount is the same",
+    answer: "No - smaller parts (hundredths), more of them; the amount stays the same",
   },
   paired: "Name 40/100 as a decimal and as a percent. -> 0.4 (0.40); 40%",
   faded:
     "\"3/10 in hundredths: 3 x 10 = 30, so 3/10 = 30/100 = 0.3 = ___%.\" -> 30%",
+  visuals: {
+    workedExample: {
+      kind: "array",
+      layout: "grid",
+      rows: 10, cols: 10,
+      cell: "tile",
+      filledCells: 70,
+      caption: "70 small squares of the hundred grid: one relationship, three names — 7/10 = 0.7 = 70%. The point never moves.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "array",
+      layout: "grid",
+      rows: 10, cols: 10,
+      cell: "tile",
+      filledCells: 40,
+      caption: "40 small squares shaded: 40/100 = 0.4 = 40%.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G4U06L2_ITEMS: PracticeItem[] = [
@@ -43,6 +62,11 @@ export const G4U06L2_ITEMS: PracticeItem[] = [
     n: 2, type: "short",
     question: "Write 0.6 as a percent.",
     answer: "60%",
+    visual: {
+      kind: "fraction",
+      bars: [{ label: "0.6 = 6/10", parts: 10, shaded: 6 }],
+      caption: "6 tenths shaded. Rename the tenths as hundredths — each tenth is 10 small squares — and the percent is ?",
+    },
     hints: [
       "0.6 counts tenths. A percent counts which parts?",
       "Shade 0.6 on the grid: 6 full rows. Count the small squares.",
@@ -55,6 +79,14 @@ export const G4U06L2_ITEMS: PracticeItem[] = [
     n: 3, type: "short",
     question: "Write 35% as a decimal.",
     answer: "0.35",
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rows: 10, cols: 10,
+      cell: "tile",
+      filledCells: 35,
+      caption: "35% shades 35 small squares of the hundred grid. Written as a decimal, 35 hundredths is ?",
+    },
     hints: [
       "First write 35% as a fraction out of 100.",
       "Hundredths are written with the last digit in the hundredths place.",
@@ -79,6 +111,11 @@ export const G4U06L2_ITEMS: PracticeItem[] = [
     n: 5, type: "short",
     question: "Write 3/10 as a percent.",
     answer: "30%",
+    visual: {
+      kind: "fraction",
+      bars: [{ label: "3/10", parts: 10, shaded: 3 }],
+      caption: "3 tenths shaded. Each tenth renames as 10 hundredths, so the percent counts ? hundredths.",
+    },
     hints: [
       "Rename 3/10 with denominator 100 - what is the factor?",
       "Each tenth becomes 10 hundredths on the grid: 3 tenths shade how many small squares?",
@@ -103,6 +140,11 @@ export const G4U06L2_ITEMS: PracticeItem[] = [
     n: 7, type: "short",
     question: "Write 1/4 as a percent.",
     answer: "25%",
+    visual: {
+      kind: "fraction",
+      bars: [{ label: "1/4", parts: 4, shaded: 1 }],
+      caption: "One quarter of the bar. Renamed with denominator 100, one quarter covers ? small squares — and that count is the percent.",
+    },
     hints: [
       "Rename 1/4 with denominator 100. What factor turns 4 into 100?",
       "Cut each quarter into 25 hundredths on the grid: one quarter covers how many small squares?",
@@ -116,6 +158,11 @@ export const G4U06L2_ITEMS: PracticeItem[] = [
     question:
       "Rita writes: \"0.8 = 8%.\" Find Rita's mistake and write 0.8 correctly as a percent.",
     answer: "80%", accept: ["Rita renamed 0.8 as if it were 8 hundredths. 0.8 is eight TENTHS = 80/100, so 0.8 = 80%. (8% is 0.08.)"],
+    visual: {
+      kind: "fraction",
+      bars: [{ label: "0.8 = 8/10", parts: 10, shaded: 8 }],
+      caption: "8 full tenths are shaded — nearly the whole bar. Rita's 8% would shade only 8 hundredths, a tiny corner: 0.8 as a percent is ?",
+    },
     hints: [
       "Is 0.8 closer to a whole or to a tiny amount? Can 8% - 8 squares of the grid - match it?",
       "Shade 0.8: eight tenth-rows. Count the small squares that covers.",
@@ -140,6 +187,11 @@ export const G4U06L2_ITEMS: PracticeItem[] = [
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "A water tank is 3/4 full. What percent of the tank is full?",
     answer: "75%",
+    visual: {
+      kind: "fraction",
+      bars: [{ label: "3/4", parts: 4, shaded: 3 }],
+      caption: "3 quarters of the tank. Rename quarters with denominator 100 — the factor is 25 — and the percent full is ?",
+    },
     hints: [
       "Which benchmark family does 3/4 belong to?",
       "Rename 3/4 with denominator 100: the factor is 25.",

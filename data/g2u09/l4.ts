@@ -1,5 +1,6 @@
 // Lesson G2U09 L4 - transcribed from curriculum/content/G2U09-patterns.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G2U09L4_GOAL =
   "I can find and continue patterns in the hundred chart: across a row, down a column, and by skip counting.";
@@ -18,39 +19,64 @@ export const G2U09L4_TEACHING = {
     prompt: "Why does moving down one row add exactly 10?",
     choices: [
       "Each row holds 10 numbers, so the number below is 10 numbers later",
-      "Columns are magic",
+      "Because the chart is drawn in columns",
+      "Each row holds 100 numbers",
     ],
     answer: "Each row holds 10 numbers, so the number below is 10 numbers later",
   },
   paired: "What number is right below 26 in the chart? -> 36",
   faded:
     "\"The number above 48 is 48 - 10 = ___.\" -> 38",
+  visuals: {
+    workedExample: {
+      kind: "numberLine",
+      orientation: "vertical",
+      min: 0, max: 40,
+      points: [
+        { value: 3, label: "3" },
+        { value: 13, label: "13" },
+        { value: 23, label: "23" },
+        { value: 33, label: "33" },
+      ],
+      caption: "One column of the hundred chart: 3, 13, 23, 33. Going down adds 10 each step \u2014 and every number in the column ends in 3.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "numberLine",
+      orientation: "vertical",
+      min: 20, max: 42,
+      points: [
+        { value: 26, label: "26", tone: "b" },
+        { value: 36, label: "36 \u2014 right below", tone: "a" },
+      ],
+      caption: "The number right below 26 sits one row down: 26 + 10 = 36.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G2U09L4_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "In the hundred chart, what number is right below 26?",
-    answer: "36",
+    question: "In the hundred chart, what number is right below 43?",
+    answer: "53",
     hints: [
       "\"Below\" - which direction on the chart, and what does it add?",
       "Down one row adds 10.",
-      "Add 10 to 26.",
+      "Add 10 to 43.",
     ],
     wrongFeedback:
-      "Below means the next row down: add 10. 26 + 10.",
+      "Below means the next row down: add 10. 43 + 10.",
   },
   {
     n: 2, type: "short",
-    question: "In the hundred chart, what number is right above 57?",
-    answer: "47",
+    question: "In the hundred chart, what number is right above 88?",
+    answer: "78",
     hints: [
       "\"Above\" is the opposite move of \"below.\" What does it do to the number?",
       "Up one row takes away 10.",
-      "Subtract 10 from 57.",
+      "Subtract 10 from 88.",
     ],
     wrongFeedback:
-      "Above means one row up: take away 10. 57 - 10.",
+      "Above means one row up: take away 10. 88 - 10.",
   },
   {
     n: 3, type: "mc",
@@ -99,6 +125,17 @@ export const G2U09L4_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Each row down adds 10. Two rows down adds 10 twice: 45 + 10 + 10.",
+    visual: {
+      kind: "numberLine",
+      orientation: "vertical",
+      min: 40, max: 70,
+      points: [
+        { value: 45, label: "45" },
+        { value: 55, label: "55" },
+        { value: 65, label: "65" },
+      ],
+      caption: "Down the column from 45: one row down is 55, two rows down is 65.",
+    } satisfies VisualSpec,
   },
   {
     n: 7, type: "mc",
@@ -113,10 +150,10 @@ export const G2U09L4_ITEMS: PracticeItem[] = [
       "A column keeps the same ones digit (8) and grows by 10s: 18, 28, 38 all end in 8.",
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Max says the number below 34 in the hundred chart is 35. Why is Max wrong?",
-    answer: "35 is beside 34 - one row step to the right adds 1. Below means the next row down, which adds 10: the number below 34 is 44.", accept: ["35 is beside 34 (+1); below is +10, so 44"],
+    choices: ["35 is beside 34 — below means the next row down, which adds 10, so the number below 34 is 44", "Max is right — 35 comes after 34", "The number below 34 is 24"], answer: "35 is beside 34 — below means the next row down, which adds 10, so the number below 34 is 44",
     hints: [
       "Is 35 below 34, or beside 34?",
       "Beside means +1 (same row). Below means +10 (next row).",
@@ -124,6 +161,16 @@ export const G2U09L4_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Keep the two moves apart: right adds 1; down adds 10. Max used the \"right\" move for a \"down\" question.",
+    visual: {
+      kind: "numberLine",
+      orientation: "vertical",
+      min: 28, max: 48,
+      points: [
+        { value: 34, label: "34", tone: "b" },
+        { value: 44, label: "44 \u2014 right below", tone: "a" },
+      ],
+      caption: "Below means the next row DOWN: 34 + 10 = 44. The number 35 sits BESIDE 34 \u2014 one step right adds 1, not 10. Max mixed up beside and below.",
+    } satisfies VisualSpec,
   },
   {
     n: 9, type: "short",
@@ -136,12 +183,25 @@ export const G2U09L4_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "This is one column of the chart: each step down adds 10. Continue with one more +10 step.",
+    visual: {
+      kind: "numberLine",
+      orientation: "vertical",
+      min: 20, max: 70,
+      points: [
+        { value: 25, label: "25" },
+        { value: 35, label: "35" },
+        { value: 45, label: "45" },
+        { value: 55, label: "55" },
+        { value: 65, label: "65" },
+      ],
+      caption: "25, 35, 45, 55: the column grows by 10. Next is 65.",
+    } satisfies VisualSpec,
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "(a) What number is right below 72 in the chart? (b) Continue the column pattern: 15, 25, 35, __, __.",
-    answer: "(a) 82 (b) 45, 55", accept: ["82; 45, 55"],
+    answer: "(a) 82 (b) 45, 55", accept: ["82; 45, 55", "82. 45, 55", "82, 45, 55"],
     hints: [
       "(a) Below adds how much? (b) What is the step in 15, 25, 35?",
       "(a) +10 from 72. (b) +10 each time.",

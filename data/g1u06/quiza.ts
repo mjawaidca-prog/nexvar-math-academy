@@ -37,9 +37,9 @@ export const G1U06_QUIZA_ITEMS: PracticeItem[] = [
     hints: ["", "", ""],
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question: "Leo does 16 - 7. He counts back: 16, 15, 14, 13, 12, 11, 10. He says the answer is 10. What did Leo do wrong?",
-    answer: "Leo counted 16 as the first hop back, so he only hopped 6 times; 16 - 7 = 9", accept: ["16 - 7 = 9", "Leo counted 16 as the first hop back"],
+    choices: ["He counted 16 as a hop back", "He is right — 16 - 7 = 10", "He counted back too many times"], answer: "He counted 16 as a hop back",
     hints: ["", "", ""],
   },
   {

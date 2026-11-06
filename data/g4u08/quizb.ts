@@ -50,20 +50,20 @@ export const G4U08_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Raj says 45° and 45° are supplementary \"because there are two of them.\" Show the sum, explain Raj's mistake, and give the correct name for this pair.",
-    answer: "Complementary", accept: ["45 + 45 = 90°, not 180°. Supplementary pairs must compose exactly 180°; the NUMBER of angles (two) is not the test - the SUM is. This pair composes 90°, so the angles are complementary."],
+      "Zoe says: \"A square is NOT a rhombus, because a rhombus slants and a square does not.\" Correct Zoe using the rhombus's property list.",
+    answer: "A square IS a rhombus", accept: ["\"Slants\" is a look, not a property. The rhombus's list is: a parallelogram with all four sides equal. A square has two pairs of parallel sides and all four sides equal - it passes the whole list, so a square IS a rhombus (a special one, with right angles added).", "A square is a rhombus", "Yes - a square is a rhombus", "A square is a rhombus - it has all four sides equal"],
     hints: ["", "", ""],
   },
   {
     n: 9, type: "short",
-    question: "Two angles together fill the corner of a page exactly (a right angle). One of them measures 41°. How big is the other angle?",
-    answer: "49°",
+    question: "A quadrilateral with sides 4 cm, 7 cm, 9 cm, 11 cm is flipped over. What are its side lengths after the flip?",
+    answer: "4 cm, 7 cm, 9 cm, 11 cm", accept: ["Still 4 cm, 7 cm, 9 cm, 11 cm", "Unchanged: 4, 7, 9, 11"],
     hints: ["", "", ""],
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
-    question: "A triangle with sides 5 cm, 6 cm, 7 cm is flipped over (reflected). What are its side lengths after the flip, and what is its side name - before and after?",
-    answer: "Still 5 cm, 6 cm, 7 cm; scalene before and after", accept: ["After the flip the sides are still 5 cm, 6 cm, 7 cm - flips never change lengths. The side name is scalene (no sides equal), and it stays scalene after the flip."],
+    question: "A quadrilateral has two pairs of parallel sides, four right angles, and sides 9 cm, 5 cm, 9 cm, 5 cm. Give its most special family name AND name one other family it belongs to.",
+    answer: "Rectangle; it also belongs to the parallelogram family", accept: ["Most special name: rectangle. It also belongs to the parallelogram family (and the quadrilateral family).", "Rectangle; parallelogram", "Rectangle and parallelogram", "Rectangle - also a parallelogram"],
     hints: ["", "", ""],
   },
 ];

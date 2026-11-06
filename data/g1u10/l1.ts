@@ -19,6 +19,7 @@ export const G1U10L1_TEACHING = {
     choices: [
       "It is round all over.",
       "It has flat faces.",
+      "It has no flat faces.",
     ],
     answer: "It is round all over.",
   },
@@ -37,7 +38,7 @@ export const G1U10L1_ITEMS: PracticeItem[] = [
       "Now ask the flat-or-curved question: are they flat or curved?",
       "Six flat faces, all squares - that object is a...",
     ],
-    wrongFeedback: "A sphere has no flat faces at all, and a cylinder has only 2. Six flat square faces make a cube.",
+    wrongFeedback: "A sphere has no flat faces at all, and a cylinder has only 2 flat faces. Six flat square faces make a cube.",
   },
   {
     n: 2, type: "mc",
@@ -53,7 +54,7 @@ export const G1U10L1_ITEMS: PracticeItem[] = [
   {
     n: 3, type: "short",
     question: "How many faces does a cube have?",
-    answer: "6 faces", accept: ["6"],
+    answer: "6 faces", accept: ["6", "six faces", "six"],
     hints: [
       "Think of a cube: top, bottom, and the sides around.",
       "Top and bottom: 2. Sides around: 4 more.",
@@ -75,7 +76,7 @@ export const G1U10L1_ITEMS: PracticeItem[] = [
   {
     n: 5, type: "short",
     question: "Three objects sit on a table: a cube, a sphere, and a cylinder lying on its side. Which ones can roll?",
-    answer: "The sphere and the cylinder", accept: ["sphere and cylinder"],
+    answer: "The sphere and the cylinder", accept: ["sphere and cylinder", "cylinder and sphere", "the cylinder and the sphere"],
     hints: [
       "Rolling needs a round or curved part. Check each object.",
       "Sphere: round all over - rolls. Cube: all flat - no. Cylinder on its side: curved part touches the table - rolls.",
@@ -84,11 +85,10 @@ export const G1U10L1_ITEMS: PracticeItem[] = [
     wrongFeedback: "The cube is all flat faces, so it can only slide. The sphere is round, and the lying-down cylinder rolls on its curved side.",
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Leo says: \"A cube can roll like a ball, because it is a shape too.\" A cube has 6 flat faces and no curved parts. What is Leo's mistake?",
-    answer: "Rolling needs a round or curved part. A cube has only flat faces, so it cannot roll - it slides.",
-    accept: ["A cube has only flat faces and no curved part, so it cannot roll"],
+    choices: ["A cube has only flat faces, so it cannot roll — it slides", "Leo is right — every shape can roll", "A cube can roll on its corners"], answer: "A cube has only flat faces, so it cannot roll — it slides",
     hints: [
       "What does an object need so it can roll?",
       "Balls roll because they are round. Check the cube: does it have any round or curved part?",
@@ -108,16 +108,15 @@ export const G1U10L1_ITEMS: PracticeItem[] = [
     wrongFeedback: "A ball is round everywhere you touch it. A sphere has zero flat faces, so the sentence is false.",
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - must-pass",
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "In a feely bag there is an object. It feels curved on the side, and it has 2 flat ends that are circles. Name the object, and tell if it can roll.",
-    answer: "It is a cylinder. Yes, it can roll - on its curved side.",
-    accept: ["Cylinder; yes, it can roll on its curved side", "A cylinder - yes, it can roll"],
+      "In a feely bag there is an object. It feels curved on the side. It has 2 flat ends that are circles. What is the object?",
+    choices: ["Cylinder", "Cube", "Sphere"], answer: "Cylinder",
     hints: [
       "List the feels: curved side, 2 flat circle ends. Which object is that mix?",
       "Not a sphere (it has flat ends) and not a cube (it has a curved side).",
       "Name it, then decide: its curved side means it can...",
     ],
-    wrongFeedback: "Flat circle ends plus a curved side is the cylinder. And a curved side can roll.",
+    wrongFeedback: "A cylinder can roll — on its curved side.",
   },
 ];

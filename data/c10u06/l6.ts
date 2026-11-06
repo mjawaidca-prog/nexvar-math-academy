@@ -17,10 +17,11 @@ export const C10U06L6_TEACHING = {
   selfExplanation: {
     prompt: "Why must the two grouped brackets be identical?",
     choices: [
-      "Because the whole expression is (something)(x + 3): the matching bracket is the shared factor being pulled out - if they differ, the split pair was wrong",
+      "Both groups must produce the same bracket (x + 3): that matching bracket is the shared factor being pulled out",
       "It is a coincidence that happens with small numbers",
+      "Because matching brackets happen automatically once the ac pair is right",
     ],
-    answer: "Because the whole expression is (something)(x + 3): the matching bracket is the shared factor being pulled out - if they differ, the split pair was wrong",
+    answer: "Both groups must produce the same bracket (x + 3): that matching bracket is the shared factor being pulled out",
   },
   paired: "Factor 3x^2 + 10x + 8 -> (3x + 4)(x + 2) (ac = 24; pair 6, 4: 3x^2 + 6x + 4x + 8 = 3x(x + 2) + 4(x + 2))",
   faded:
@@ -48,6 +49,7 @@ export const C10U06L6_ITEMS: PracticeItem[] = [
       "Pair: -6 and +1 (product -6, sum -5). Split: 3x^2 - 6x + x - 2.",
       "Group: 3x(x - 2) + 1(x - 2). Write the factors.",
     ],
+    wrongFeedback: "ac = -6; the pair multiplying to -6 and adding to -5 is -6 and +1. Split: 3x^2 - 6x + x - 2 = 3x(x - 2) + (x - 2) = (3x + 1)(x - 2). A pair that only multiplies right (like -3 and 2) fails the sum.",
   },
   {
     n: 3, type: "short",
@@ -58,16 +60,18 @@ export const C10U06L6_ITEMS: PracticeItem[] = [
       "The roots: sqrt(x^2) = x, sqrt(49) = 7. The pair is +7, -7.",
       "Write (root - root)(root + root) with 7.",
     ],
+    wrongFeedback: "Difference of squares: both terms are perfect squares (x^2 and 49 = 7^2) joined by a minus. The factors are the roots, once with + and once with -: (x - 7)(x + 7).",
   },
   {
     n: 4, type: "mc",
-    question: "5x^2 + 13x + 6 factors as:",
-    choices: ["(5x + 3)(x + 2)", "(5x + 2)(x + 3)", "(5x + 6)(x + 1)", "(5x + 1)(x + 6)"], answer: "(5x + 3)(x + 2)",
+    question: "3x^2 + 14x + 8 factors as:",
+    choices: ["(3x + 2)(x + 4)", "(3x + 4)(x + 2)", "(3x + 8)(x + 1)", "(3x + 1)(x + 8)"], answer: "(3x + 2)(x + 4)",
     hints: [
-      "All four options have constants multiplying to 6 (3*2, 2*3, 6*1, 1*6), so the constant cannot decide it - test the middle instead: you need a split pair of ac = 30 adding to b = 13.",
-      "The constant pairs give middle splits: A -> 10x and 3x (sum 13); B -> 15x and 2x (17); C -> 5x and 6x (11); D -> 30x and x (31). Only one sums to b.",
-      "A: 5x^2 + 10x + 3x + 6 groups to (5x + 3)(x + 2). Confirm by expanding.",
+      "All four options have constants multiplying to 8 (2*4, 4*2, 8*1, 1*8), so the constant cannot decide it - test the middle instead: you need a split pair of ac = 24 adding to b = 14.",
+      "The constant pairs give middle splits: A -> 12x and 2x (sum 14); B -> 6x and 4x (10); C -> 3x and 8x (11); D -> 24x and x (25). Only one sums to b.",
+      "A: 3x^2 + 12x + 2x + 8 groups to (3x + 2)(x + 4). Confirm by expanding.",
     ],
+    wrongFeedback: "Every option's constants multiply to 8, so the constant test cannot separate them - the middle term must. Only (3x + 2)(x + 4) expands with 12x + 2x = 14x; the others give 10x, 11x and 25x.",
   },
   {
     n: 5, type: "short",
@@ -89,16 +93,33 @@ export const C10U06L6_ITEMS: PracticeItem[] = [
       "Pair 9 and 2. Split: 6x^2 + 9x + 2x + 3.",
       "Group: 3x(2x + 3) + 1(2x + 3). Write the factors.",
     ],
+    wrongFeedback: "ac = 18; the pair multiplying to 18 and adding to 11 is 9 and 2. Split: 6x^2 + 9x + 2x + 3 = 3x(2x + 3) + (2x + 3) = (2x + 3)(3x + 1).",
   },
   {
     n: 7, type: "short",
     question: "A rectangle's area is 2x^2 + 5x - 12. Find expressions for its two side lengths.",
     answer: "(2x - 3) and (x + 4)", accept: ["(2x - 3)(x + 4)"],
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "rectangle",
+          w: 6,
+          h: 4,
+          sideLabels: ["?", "?", "?", "?"],
+          areaLabel: "2x² + 5x - 12",
+          label: "the rectangle",
+        },
+      ],
+      caption:
+        "The rectangle as given: its area is 2x² + 5x - 12, and the ? sides are its two side lengths. The sides are the factors — run the ac hunt, split the middle term, and group.",
+    },
     hints: [
       "Sides are factors. ac = -24, b = +5: opposite signs, bigger one positive.",
       "Pair: +8 and -3. Split: 2x^2 + 8x - 3x - 12.",
       "Group: 2x(x + 4) - 3(x + 4). Write the two sides.",
     ],
+    wrongFeedback: "The sides are the factors: ac = -24; the pair adding to +5 is +8 and -3. Split: 2x^2 + 8x - 3x - 12 = 2x(x + 4) - 3(x + 4) = (2x - 3)(x + 4).",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
@@ -110,6 +131,7 @@ export const C10U06L6_ITEMS: PracticeItem[] = [
       "Two disagree. The constant alone convicts her: (+5)(+1) = +5, but c = -5 - so one constant MUST be negative. Now run the ac method: pair of -10 adding to +3.",
       "Pair: +5, -2. Split 2x^2 + 5x - 2x - 5 and group - the shared bracket is (2x + 5). Write the factors and expand to confirm all three coefficients.",
     ],
+    wrongFeedback: "Expand Ana's answer first: (2x + 5)(x + 1) = 2x^2 + 7x + 5 - the middle coefficient AND the constant both disagree, and with c negative the constants cannot both be positive. The ac pair is +5 and -2: (2x + 5)(x - 1).",
   },
   {
     n: 9, type: "short",
@@ -120,6 +142,7 @@ export const C10U06L6_ITEMS: PracticeItem[] = [
       "Roots: 3x and 4.",
       "Write (root - root)(root + root).",
     ],
+    wrongFeedback: "Difference of squares with coefficients: 9x^2 = (3x)^2 and 16 = 4^2. The factors are the roots with opposite signs: (3x - 4)(3x + 4). Do not forget the 3 travels with the x.",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
@@ -131,5 +154,6 @@ export const C10U06L6_ITEMS: PracticeItem[] = [
       "ac = 12, b = 8: pair 6 and 2. Split: 4x^2 + 6x + 2x + 3.",
       "Group: 2x(2x + 3) + 1(2x + 3). Write the factors, then expand all four partials and match coefficients.",
     ],
+    wrongFeedback: "ac = 12; the pair multiplying to 12 and adding to 8 is 2 and 6. Split: 4x^2 + 2x + 6x + 3 = 2x(2x + 1) + 3(2x + 1) = (2x + 1)(2x + 3).",
   },
 ];

@@ -37,9 +37,14 @@ export const G1U06_QUIZB_ITEMS: PracticeItem[] = [
     hints: ["", "", ""],
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
-    question: "Sara does 19 - 7. She counts back: 18, 17, 16, 15, 14, 13. She says the answer is 13. What did Sara do wrong?",
-    answer: "Sara only hopped back 6 times, not 7; one more hop lands on 12, so 19 - 7 = 12", accept: ["19 - 7 = 12", "Sara only hopped back 6 times, not 7"],
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
+    question: "Sara does 18 - 6. She counts back: 18, 17, 16, 15, 14, 13. She says the answer is 13. What did Sara do wrong?",
+    choices: [
+      "Sara counted the starting number 18 as a hop, so she only hopped 5 times. 18 - 6 = 12.",
+      "Sara hopped the wrong way. 18 - 6 = 13.",
+      "Sara did nothing wrong. 18 - 6 = 13.",
+    ],
+    answer: "Sara counted the starting number 18 as a hop, so she only hopped 5 times. 18 - 6 = 12.",
     hints: ["", "", ""],
   },
   {

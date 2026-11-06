@@ -2,6 +2,7 @@
 // Data transcribed from curriculum/content/G3U12-telling-time.md
 
 import type { Lesson, PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 import { G3U12L1_GOAL, G3U12L1_ITEMS, G3U12L1_TEACHING, G3U12L1_VOCAB } from "./l1";
 import { G3U12L2_GOAL, G3U12L2_ITEMS, G3U12L2_TEACHING, G3U12L2_VOCAB } from "./l2";
 import { G3U12L3_GOAL, G3U12L3_ITEMS, G3U12L3_TEACHING, G3U12L3_VOCAB } from "./l3";
@@ -32,6 +33,11 @@ export interface G3U12LessonData {
     selfExplanation: { prompt: string; choices: string[]; answer: string };
     paired: string;
     faded: string;
+    visuals?: {
+      workedExample?: VisualSpec;
+      paired?: VisualSpec;
+      faded?: VisualSpec;
+    };
   };
   items: PracticeItem[];
 }

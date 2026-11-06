@@ -20,13 +20,13 @@ export const G3U07_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 3, type: "short",
     question: "Write the equation: \"16 is the same as twenty take away four.\"",
-    answer: "16 = 20 - 4",
+    answer: "16 = 20 - 4", accept: ["20 - 4 = 16"],
     hints: ["", "", ""],
   },
   {
     n: 4, type: "short",
     question: "Write the equation: \"Four plus nine is the same as six plus seven.\"",
-    answer: "4 + 9 = 6 + 7",
+    answer: "4 + 9 = 6 + 7", accept: ["6 + 7 = 4 + 9"],
     hints: ["", "", ""],
   },
   {
@@ -50,8 +50,8 @@ export const G3U07_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "To solve □ x 3 = 21, Ben multiplied the wrong way: he did 21 + 3 and said □ = 24. Find Ben's error and solve correctly.",
-    answer: "7", accept: ["Ben added instead of undoing the multiplication by dividing. Correct: □ = 7. Check: 3 x 7 = 21.", "□ = 7"],
+      "To solve □ x 3 = 21, Ben used the wrong move: he did 21 + 3 and said □ = 24. Find Ben's error and solve correctly.",
+    answer: "Ben added instead of undoing the multiplication by dividing; □ = 7; check: 3 x 7 = 21", accept: ["He should have divided; □ = 7", "□ = 7; check: 3 x 7 = 21"],
     hints: ["", "", ""],
   },
   {
@@ -62,7 +62,7 @@ export const G3U07_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - solve and check",
-    question: "Solve □ / 4 = 7 and check by putting your answer back into the equation.",
+    question: "Solve □ / 4 = 7. A check puts your answer back in place of □ to test the equation.",
     answer: "28", accept: ["□ = 28. Check: 28 / 4 = 7.", "□ = 28"],
     hints: ["", "", ""],
   },

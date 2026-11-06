@@ -2,6 +2,7 @@
 // Data transcribed from curriculum/content/G1U14-data.md
 
 import type { Lesson, PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 import { G1U14L1_GOAL, G1U14L1_ITEMS, G1U14L1_TEACHING, G1U14L1_VOCAB } from "./l1";
 import { G1U14L2_GOAL, G1U14L2_ITEMS, G1U14L2_TEACHING, G1U14L2_VOCAB } from "./l2";
 import { G1U14L3_GOAL, G1U14L3_ITEMS, G1U14L3_TEACHING, G1U14L3_VOCAB } from "./l3";
@@ -32,6 +33,11 @@ export interface G1U14LessonData {
     selfExplanation: { prompt: string; choices: string[]; answer: string };
     paired: string;
     faded: string;
+    visuals?: {
+      workedExample?: VisualSpec;
+      paired?: VisualSpec;
+      faded?: VisualSpec;
+    };
   };
   items: PracticeItem[];
 }

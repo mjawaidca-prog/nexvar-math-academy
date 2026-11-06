@@ -1,5 +1,6 @@
 // Lesson G5U04 L4 - transcribed from curriculum/content/G5U04-multiply-divide.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G5U04L4_GOAL =
   "I can compute a division with a remainder and decide - from the story - whether the answer rounds up, drops the remainder, or shares it out.";
@@ -19,12 +20,24 @@ export const G5U04L4_TEACHING = {
     choices: [
       "Because 3 students would be left behind - the question asks for cars to carry everyone",
       "Because answers must always round up",
+      "Because each car in the answer must be completely full before it counts",
     ],
     answer: "Because 3 students would be left behind - the question asks for cars to carry everyone",
   },
   paired: "178 students, vans that hold 8. How many vans are needed? -> 178 / 8 = 22 r 2, so round up: 23 vans.",
   faded:
     "\"95 / 8 = 11 r 7. For a trip where everyone must go, the answer is ___ groups\" -> 12",
+  visuals: {
+    workedExample: {
+      kind: "array",
+      layout: "grid",
+      rows: 5,
+      cols: 4,
+      leftover: 3,
+      caption:
+        "23 students dealt into cars of 4: 5 full rows of 4, and the 3 in the gold box left over. The question asks for cars to carry EVERYONE, so the leftovers need one more car: 6 cars.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G5U04L4_ITEMS: PracticeItem[] = [
@@ -42,20 +55,29 @@ export const G5U04L4_ITEMS: PracticeItem[] = [
   },
   {
     n: 2, type: "short",
-    question: "178 students are taking vans that hold 8 students each. How many vans are needed to carry everyone?",
-    answer: "23 vans", accept: ["23"],
+    question: "195 students are taking vans that hold 9 students each. How many vans are needed to carry everyone?",
+    answer: "22 vans", accept: ["22"],
     hints: [
-      "Do the division first: 178 / 8.",
-      "You get 22 r 2. Now - do the 2 leftover students need a van?",
+      "Do the division first: 195 / 9.",
+      "You get 21 r 6. Now - do the 6 leftover students need a van?",
       "Everyone must be carried, so the answer is one more than the quotient.",
     ],
     wrongFeedback:
-      "The division is 22 r 2 - but 2 students are still standing there. 'Needed to carry everyone' means the leftovers get a van too.",
+      "The division is 21 r 6 - but 6 students are still standing there. 'Needed to carry everyone' means the leftovers get a van too.",
   },
   {
     n: 3, type: "short",
     question: "A ribbon 95 cm long is cut into pieces of 7 cm. How many full pieces can be cut, and how much ribbon is left over?",
     answer: "13 full pieces, 4 cm left over", accept: ["13 full pieces; 4 cm left over", "13 pieces, 4 cm left"],
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rows: 13,
+      cols: 7,
+      leftover: 4,
+      caption:
+        "13 full pieces of 7 cm use 91 cm of the ribbon. The 4 cm in the gold box is left over — too short for a fourteenth full piece.",
+    },
     hints: [
       "Divide 95 by 7.",
       "13 x 7 = 91. How much ribbon remains after 13 pieces?",
@@ -68,6 +90,15 @@ export const G5U04L4_ITEMS: PracticeItem[] = [
     n: 4, type: "short",
     question: "Muffins come out of the oven 29 at a time and are packed into boxes of 6. How many full boxes, and how many muffins are left over?",
     answer: "4 full boxes, 5 left over", accept: ["4 full boxes; 5 left over"],
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rows: 4,
+      cols: 6,
+      leftover: 5,
+      caption:
+        "29 muffins packed into boxes of 6: 4 full boxes, and the 5 in the gold box left over. Only the full boxes count.",
+    },
     hints: [
       "How many 6s fit in 29?",
       "4 x 6 = 24. Subtract to find what is left over.",

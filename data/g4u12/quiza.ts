@@ -57,7 +57,7 @@ export const G4U12_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 9, type: "short",
     question: "Two classes collected bottles: Class A - 30 bottles, Class B - 50 bottles. Graph 1's axis starts at 0. Graph 2's axis starts at 25. In which graph does Class B's bar look MUCH taller than Class A's bar, and why is that graph unfair?",
-    answer: "Graph 2 - starting the axis at 25 hides the bottom 25 bottles of both bars, so B's bar looks 5 times taller even though the real counts are only 20 apart", accept: ["Graph 2 is the unfair one. Starting the axis at 25 hides the bottom 25 bottles of both bars: the visible heights are 30 - 25 = 5 units (Class A) and 50 - 25 = 25 units (Class B), so B's bar looks 5 times taller even though the real counts are 50 and 30 (only 20 apart). A fair axis starts at 0."],
+    answer: "Graph 2 - starting the axis at 25 hides the bottom 25 bottles of both bars, so B's bar looks 5 times taller even though the real counts are only 20 apart", accept: ["Graph 2 is the unfair one. Starting the axis at 25 hides the bottom 25 bottles of both bars: the visible heights are 30 - 25 = 5 units (Class A) and 50 - 25 = 25 units (Class B), so B's bar looks 5 times taller even though the real counts are 50 and 30 (only 20 apart). A fair axis starts at 0.", "Graph 2 - its axis starts at 25, not 0"],
     hints: ["", "", ""],
   },
   {

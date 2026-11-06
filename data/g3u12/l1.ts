@@ -1,5 +1,6 @@
 // Lesson G3U12 L1 - transcribed from curriculum/content/G3U12-telling-time.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G3U12L1_GOAL =
   "I can explain how seconds, minutes, and hours fit together on an analog clock: the second hand's full turn is 60 seconds = 1 minute, and the minute hand's full turn is 60 minutes = 1 hour.";
@@ -18,13 +19,31 @@ export const G3U12L1_TEACHING = {
     prompt: "Why does the second hand make a full turn so much faster than the minute hand?",
     choices: [
       "Because a minute holds 60 seconds - the second hand must fit 60 ticks into the time the minute hand moves one mark",
-      "Because it is thinner",
+      "Because seconds are smaller units than minutes",
     ],
     answer: "Because a minute holds 60 seconds - the second hand must fit 60 ticks into the time the minute hand moves one mark",
   },
   paired: "The second hand makes 3 full turns. How many seconds is that? How many minutes? -> 180 seconds - and 180 seconds is 3 minutes, because each turn of 60 seconds is 1 minute",
   faded:
     "\"One full turn of the second hand is 60 seconds, and 60 seconds = ___ minute.\" -> 1",
+  visuals: {
+    workedExample: {
+      kind: "circle",
+      sectors: [{ angle: 360, label: "one full turn — 60 seconds", tone: "a" }],
+      caption: "One full turn of the second hand passes all 60 marks on the face: 60 seconds = 1 minute. In that same turn, the minute hand creeps forward just one mark.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "numberLine",
+      min: -10, max: 190, step: 30, start: 0,
+      points: [{ value: 180, label: "180 seconds = 3 minutes", tone: "result" }],
+      jumps: [
+        { from: 0, to: 60, label: "turn 1 — 60 seconds" },
+        { from: 60, to: 120, label: "turn 2 — 60 seconds" },
+        { from: 120, to: 180, label: "turn 3 — 60 seconds" },
+      ],
+      caption: "Three full turns of the second hand: 60 + 60 + 60 = 180 seconds — and each turn is 1 minute, so that is 3 minutes.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G3U12L1_ITEMS: PracticeItem[] = [
@@ -68,6 +87,13 @@ export const G3U12L1_ITEMS: PracticeItem[] = [
     n: 4, type: "short",
     question: "The second hand makes 2 full turns. How many seconds is that?",
     answer: "120 seconds", accept: ["120"],
+    visual: {
+      kind: "numberLine",
+      min: -10, max: 130, step: 30, start: 0,
+      points: [{ value: 120, label: "?", tone: "attention" }],
+      jumps: [{ from: 0, to: 120, hops: 2 }],
+      caption: "Two full turns of the second hand. Each turn is worth the same number of seconds — the total is marked ?.",
+    },
     hints: [
       "How many seconds is ONE full turn of the second hand?",
       "One turn = 60 seconds. This question has two turns.",
@@ -80,6 +106,11 @@ export const G3U12L1_ITEMS: PracticeItem[] = [
     n: 5, type: "short",
     question: "A song plays while the minute hand makes one full turn. How many minutes is the song? Write it as minutes and as hours.",
     answer: "60 minutes = 1 hour", accept: ["60 minutes; 1 hour", "60 minutes (1 hour)"],
+    visual: {
+      kind: "circle",
+      sectors: [{ angle: 360, label: "one full turn — 60 minutes = 1 hour", tone: "a" }],
+      caption: "One full turn of the minute hand measures 60 minutes — and 60 minutes is the same amount of time as 1 hour.",
+    },
     hints: [
       "What does one full turn of the minute hand measure?",
       "One full turn = 60 minutes. And 60 minutes is the same amount as one whole hour.",
@@ -92,6 +123,11 @@ export const G3U12L1_ITEMS: PracticeItem[] = [
     n: 6, type: "short",
     question: "The hour hand points at 8 and the minute hand points straight up at 12. What time does the clock show?",
     answer: "8:00",
+    visual: {
+      kind: "clock",
+      hour: 8, minute: 0,
+      caption: "The clock face: the short hour hand points at 8, and the long minute hand points straight up at 12. A minute hand at 12 means the time is exactly on the hour.",
+    },
     hints: [
       "When the minute hand points at 12, how many extra minutes past the hour are there?",
       "Zero extra minutes - the time is exactly on the hour, so the minutes part is :00.",
@@ -130,6 +166,13 @@ export const G3U12L1_ITEMS: PracticeItem[] = [
     n: 9, type: "short",
     question: "During art class, the minute hand makes 3 full turns. For how many hours was the class painting?",
     answer: "3 hours", accept: ["3"],
+    visual: {
+      kind: "numberLine",
+      min: -10, max: 190, step: 30, start: 0,
+      points: [{ value: 180, label: "?", tone: "attention" }],
+      jumps: [{ from: 0, to: 180, hops: 3 }],
+      caption: "Three full turns of the minute hand during art class. Each turn is worth 1 hour — the total, in hours, is marked ?.",
+    },
     hints: [
       "What is one full turn of the minute hand worth, in hours?",
       "One turn = 60 minutes = 1 hour. The class lasted 3 turns.",
@@ -143,7 +186,7 @@ export const G3U12L1_ITEMS: PracticeItem[] = [
     question:
       "Answer all three parts. (a) Which hand counts the hours on an analog clock? (b) The minute hand makes 2 full turns. How many hours is that? (c) The second hand makes 1 full turn. How many seconds is that?",
     answer: "(a) The hour hand (the short hand) (b) 2 hours (c) 60 seconds",
-    accept: ["Hour hand; 2 hours; 60 seconds", "the hour hand, 2 hours, 60 seconds"],
+    accept: ["Hour hand; 2 hours; 60 seconds", "the hour hand, 2 hours, 60 seconds", "Hour hand. 2 hours. 60 seconds", "Hour hand, 2, 60"],
     hints: [
       "Take the parts one at a time. Which hand is short and points at the hour number?",
       "(b) Each minute-hand turn is worth 1 hour - there are 2 turns. (c) One second-hand turn passes 60 marks.",

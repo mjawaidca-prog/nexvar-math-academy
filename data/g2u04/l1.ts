@@ -1,5 +1,6 @@
 // Lesson G2U04 L1 - transcribed from curriculum/content/G2U04-comparing-ordering.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G2U04L1_GOAL =
   "I can estimate how many by comparing a set with a benchmark I know.";
@@ -17,13 +18,17 @@ export const G2U04L1_TEACHING = {
     prompt: "Why is 'about 30' a good estimate here?",
     choices: [
       "3 frames of 10 make about 30",
-      "30 is an easy number to say",
+      "Any round ten is a good estimate",
     ],
     answer: "3 frames of 10 make about 30",
   },
   paired: "A tray shows about 5 full ten frames. About how many counters? -> About 50.",
   faded:
     "\"About 2 full ten frames of counters is about ___ counters.\" -> 20",
+  visuals: {
+    workedExample: { kind: "array", layout: "grid", rows: 3, cols: 10, caption: "About 3 full rows of 10. Count the rows by 10s: 10, 20, 30 — the tray holds about 30 counters." } satisfies VisualSpec,
+    paired: { kind: "array", layout: "grid", rows: 5, cols: 10, caption: "About 5 full rows of 10: about 50 counters." } satisfies VisualSpec,
+  },
 };
 
 export const G2U04L1_ITEMS: PracticeItem[] = [
@@ -31,12 +36,13 @@ export const G2U04L1_ITEMS: PracticeItem[] = [
     n: 1, type: "short",
     question: "A tray shows about 4 full ten frames of cubes. About how many cubes?",
     answer: "about 40", accept: ["40"],
+    visual: { kind: "array", layout: "grid", rows: 4, cols: 10, caption: "About 4 full rows of 10 cubes: about 40 cubes." },
     hints: [
       "What is the benchmark for one full ten frame?",
       "Count the frames by 10s: 10, 20, 30...",
       "Four frames counted by 10s land on about ___.",
     ],
-    wrongFeedback: "If you said about 4, you counted frames, not cubes. Each frame holds 10 cubes.",
+    wrongFeedback: "Stop and compare: about 4 counts the frames. Each frame holds 10 cubes, so count the frames by 10s: about 40.",
   },
   {
     n: 2, type: "mc",
@@ -76,6 +82,7 @@ export const G2U04L1_ITEMS: PracticeItem[] = [
     n: 5, type: "short",
     question: "A full box holds 100 crayons. Leo's box looks about half full. About how many crayons?",
     answer: "about 50", accept: ["50"],
+    visual: { kind: "array", layout: "grid", rows: 10, cols: 10, filledCells: 50, caption: "The full box holds 100 crayons. Leo's box is about half full — about half of the grid is filled: about 50 crayons." },
     hints: [
       "What is the benchmark for a full box?",
       "Half of the 100 mark is the halfway point.",
@@ -98,6 +105,7 @@ export const G2U04L1_ITEMS: PracticeItem[] = [
     n: 7, type: "short",
     question: "A page shows about 9 rows of 10 dots. About how many dots?",
     answer: "about 90", accept: ["90"],
+    visual: { kind: "array", layout: "grid", rows: 9, cols: 10, caption: "The page in the question: about 9 rows of 10 dots." },
     hints: [
       "How many dots in one row?",
       "Count the rows by 10s: 10, 20, 30...",
@@ -111,7 +119,6 @@ export const G2U04L1_ITEMS: PracticeItem[] = [
     answer: "No, about 30",
     accept: [
       "No. Each full ten frame holds 10, so 3 frames are about 30 counters, not 13.",
-      "No",
       "about 30",
     ],
     hints: [
@@ -125,17 +132,19 @@ export const G2U04L1_ITEMS: PracticeItem[] = [
     n: 9, type: "short",
     question: "A farmer plants about 6 rows, with 10 seeds in each row. About how many seeds?",
     answer: "about 60", accept: ["60"],
+    visual: { kind: "array", layout: "grid", rows: 6, cols: 10, caption: "About 6 rows with 10 seeds in each row: count by 10s — about 60 seeds." },
     hints: [
       "How many seeds in one row?",
       "Count the rows by 10s: 10, 20, 30...",
       "Six rows counted by 10s land on about ___.",
     ],
-    wrongFeedback: "If you said 16, you joined 6 and 10. Count the rows in 10s instead.",
+    wrongFeedback: "Stop and compare: 16 puts the two numbers together. Six rows counted by 10s land on about 60.",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "A full jar holds 100 shells. Ana's jar is a bit more than half full. Best estimate: 20, 60, or 95?",
     answer: "about 60", accept: ["60"],
+    visual: { kind: "array", layout: "grid", rows: 10, cols: 10, filledCells: 60, caption: "A full jar holds 100 shells. Ana's jar is a bit more than half full — a bit more than half of the grid: about 60." },
     hints: [
       "Where is the half-full mark of the jar?",
       "Half of 100 is 50, and Ana's jar is a bit past that mark.",

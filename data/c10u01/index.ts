@@ -2,6 +2,7 @@
 // Data transcribed from curriculum/content/C10U01-measurement-systems.md
 
 import type { Lesson, PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 import { C10U01L1_GOAL, C10U01L1_ITEMS, C10U01L1_TEACHING, C10U01L1_VOCAB } from "./l1";
 import { C10U01L2_GOAL, C10U01L2_ITEMS, C10U01L2_TEACHING, C10U01L2_VOCAB } from "./l2";
 import { C10U01L3_GOAL, C10U01L3_ITEMS, C10U01L3_TEACHING, C10U01L3_VOCAB } from "./l3";
@@ -38,6 +39,11 @@ export interface C10U01LessonData {
     selfExplanation: { prompt: string; choices: string[]; answer: string };
     paired: string;
     faded: string;
+    visuals?: {
+      workedExample?: VisualSpec;
+      paired?: VisualSpec;
+      faded?: VisualSpec;
+    };
   };
   items: PracticeItem[];
 }

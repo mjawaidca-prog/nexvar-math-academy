@@ -37,7 +37,7 @@ export const G3U03_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 6, type: "short",
-    question: "A student answers 714 - 326 = 488. Use estimation to decide whether this answer is reasonable. Show your estimate.",
+    question: "A student answers 714 - 326 = 488. Use estimation to decide whether this answer is reasonable.",
     answer: "Not reasonable", accept: ["Not reasonable. Estimate: 700 - 300 = 400. The claimed 488 is nearly 100 too big, beyond what rounding explains. (Exact difference: 388 - a hundreds-place slip.)"],
     hints: ["", "", ""],
   },

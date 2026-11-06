@@ -64,7 +64,7 @@ export const G3U12_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "(a) Write 9:15 p.m. in the 24-hour cycle. (b) A board shows 14:40. Write it in a.m./p.m.",
-    answer: "(a) 21:15 (b) 2:40 p.m.", accept: ["21:15; 2:40 p.m.", "21:15, 2:40 pm"],
+    answer: "(a) 21:15 (b) 2:40 p.m.", accept: ["21:15; 2:40 p.m.", "21:15, 2:40 pm", "21:15. 2:40 p.m."],
     hints: ["", "", ""],
   },
 ];

@@ -50,8 +50,8 @@ export const G4U02_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Ben subtracts 6.1 - 2.48 and gets 4.38. He wrote 6.1 as 6.10, but in each column he subtracted the smaller digit from the larger digit (for 0 - 8 he wrote 8). Find Ben's mistake and give the correct difference.",
-    answer: "3.62", accept: ["Ben flipped the digits in columns where the top digit was smaller instead of regrouping. Correct difference = 3.62. Check by adding: 3.62 + 2.48 = 6.10.", "The correct difference is 3.62"],
+      "Tara adds 6.4 + 2.75 and gets 3.39. She says: \"I lined up the last digits - the 4 and the 5 - and added.\" Find Tara's mistake and give the correct sum.",
+    answer: "9.15", accept: ["Tara aligned the last digits instead of the decimal points, so the 4 (tenths) was added as hundredths. Aligning the points and padding gives 6.40 + 2.75 = 9.15.", "The correct sum is 9.15"],
     hints: ["", "", ""],
   },
   {

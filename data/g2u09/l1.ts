@@ -1,8 +1,9 @@
 // Lesson G2U09 L1 - transcribed from curriculum/content/G2U09-patterns.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G2U09L1_GOAL =
-  "I can find patterns around me - in art, in buildings, and in nature - and I can say what repeats or how the pattern changes.";
+  "I can find repeating patterns around me and say what part repeats.";
 
 export const G2U09L1_VOCAB = [
   { term: "Pattern", def: "something that repeats or changes in a regular way, so you can tell what comes next." },
@@ -19,6 +20,7 @@ export const G2U09L1_TEACHING = {
     choices: [
       "Look for the part that happens again in the same order",
       "Count all the beads and stop",
+      "Look for the longest colour in the row",
     ],
     answer: "Look for the part that happens again in the same order",
   },
@@ -99,6 +101,15 @@ export const G2U09L1_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Compare neighbours: 3 -> 6 and 6 -> 9. The count goes up by the same amount both times.",
+    visual: {
+      kind: "numberLine",
+      min: 0, max: 12, start: 3,
+      jumps: [
+        { from: 3, to: 6, label: "+3" },
+        { from: 6, to: 9, label: "+3" },
+      ],
+      caption: "The plant's leaf count each week: 3, 6, 9. Each week it grows by the same step: +3.",
+    } satisfies VisualSpec,
   },
   {
     n: 7, type: "mc",
@@ -116,7 +127,7 @@ export const G2U09L1_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Zoe lists beads: red, blue, green, red, blue, yellow. Zoe says, \"The part red, blue repeats.\" Why is Zoe wrong?",
-    answer: "The groups do not match. The first group is red, blue, green and the second is red, blue, yellow. A repeating part must be the same every time.", accept: ["The groups differ (green vs yellow), so \"red, blue\" is not a repeating part"],
+    answer: "The groups do not match. The first group is red, blue, green and the second is red, blue, yellow. A repeating part must be the same every time.", accept: ["The groups differ (green vs yellow), so \"red, blue\" is not a repeating part", "The two groups do not match"],
     hints: [
       "Write Zoe's two groups one over the other. Are they the same?",
       "Group 1 ends in green. Group 2 ends in yellow.",
@@ -141,7 +152,7 @@ export const G2U09L1_ITEMS: PracticeItem[] = [
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "A scarf pattern goes: stripe, dot, stripe, dot, stripe, dot. (a) What part repeats? (b) What are the next 2 parts of the scarf?",
-    answer: "(a) Stripe, dot. (b) Stripe, dot.", accept: ["Stripe, dot; stripe, dot"],
+    answer: "(a) Stripe, dot. (b) Stripe, dot.", accept: ["Stripe, dot; stripe, dot", "Stripe, dot"],
     hints: [
       "(a) What 2 elements come back in order? (b) The row ends on dot - what starts the part again?",
       "(a) The part is the first pair. (b) Restart the part.",

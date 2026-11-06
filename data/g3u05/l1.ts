@@ -1,18 +1,21 @@
 // Lesson G3U05 L1 - transcribed from curriculum/content/G3U05-multiply-divide-facts.md
+// Stage D split (2026-11-04): the original L1 taught three strategies in one
+// lesson. It is now the multiply-in-parts lesson only; compensation lives in
+// l6.ts (g3u05-6) and partitioning the dividend in l7.ts (g3u05-7).
+// See panel/stage-d-g3u05-split.md for the full item mapping.
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G3U05L1_GOAL =
-  "I can multiply by breaking one number into parts, use compensation to turn a hard fact into a friendly one, and divide by partitioning the dividend into easy parts.";
+  "Stretch goal: I can use a fact I know to build a bigger one - I can multiply by breaking one number into parts: 6 × 14 is 6 × 10 and 6 × 4, then add the parts.";
 
 export const G3U05L1_VOCAB = [
   { term: "Multiply in parts", def: "break one factor into parts, multiply each part, then add: 6 × 14 is 6 × 10 and 6 × 4." },
-  { term: "Compensation", def: "change a number to a friendly one, multiply, then fix the change: 9 × 6 is 10 × 6, then take away the extra 6." },
-  { term: "Partition the dividend", def: "split the number being divided into easy parts: 84 ÷ 4 is 80 ÷ 4 and 4 ÷ 4." },
 ];
 
 export const G3U05L1_TEACHING = {
   workedExample:
-    "6 × 14. Step 1 (break 14 into parts): 14 = 10 + 4. Step 2 (multiply each part by 6): 6 × 10 = 60; 6 × 4 = 24. Step 3 (add the parts): 60 + 24 = 84. So 6 × 14 = 84. Picture it: an array with 6 rows and 14 columns. A line after the 10th column makes two small arrays - one is 6 × 10, the other is 6 × 4. No dots were lost. The parts add back to the whole array.",
+    "6 × 14. Step 1 (break 14 into parts): 14 = 10 + 4. Step 2 (multiply each part by 6): 6 × 10 = 60; 6 × 4 = 24. Step 3 (add the parts): 60 + 24 = 84. So 6 × 14 = 84.",
   selfExplanation: {
     prompt: "Why do we add 60 and 24?",
     choices: [
@@ -24,6 +27,11 @@ export const G3U05L1_TEACHING = {
   paired: "7 × 12 -> 7 × 10 = 70; 7 × 2 = 14; 70 + 14 = 84",
   faded:
     "\"5 × 16: 5 × 10 = 50; 5 × 6 = ___; total = ___.\" -> 30; 80",
+  visuals: {
+    workedExample: { kind: "array", layout: "grid", rows: 6, cols: 14, splitCol: 10, caption: "The array splits after the 10th column: 6 × 10 = 60 and 6 × 4 = 24. No dots were lost: 60 + 24 = 84." } satisfies VisualSpec,
+    paired: { kind: "array", layout: "grid", rows: 7, cols: 12, splitCol: 10, caption: "7 × 12 splits into 7 × 10 = 70 and 7 × 2 = 14: 84." } satisfies VisualSpec,
+    faded: { kind: "array", layout: "grid", rows: 5, cols: 16, splitCol: 10, caption: "5 × 16 splits into 5 × 10 and 5 × 6." } satisfies VisualSpec,
+  },
 };
 
 export const G3U05L1_ITEMS: PracticeItem[] = [
@@ -31,6 +39,7 @@ export const G3U05L1_ITEMS: PracticeItem[] = [
     n: 1, type: "short",
     question: "Multiply in parts: 6 × 15 = ___",
     answer: "90",
+    visual: { kind: "array", layout: "grid", rows: 6, cols: 15, splitCol: 10, caption: "6 × 15 = 6 × 10 + 6 × 5 = 60 + 30 = 90." },
     hints: [
       "Which number is easier to break into parts, 6 or 15?",
       "15 = 10 + 5. Multiply 6 by each part: 6 × 10 and 6 × 5.",
@@ -41,31 +50,67 @@ export const G3U05L1_ITEMS: PracticeItem[] = [
   },
   {
     n: 2, type: "short",
-    question: "Partition the dividend: 96 ÷ 4 = ___",
-    answer: "24",
+    question: "Multiply in parts: 3 × 14 = ___",
+    answer: "42",
     hints: [
-      "Can you split 96 into two parts that both divide by 4?",
-      "Try 80 + 16: 80 ÷ 4 = 20 and 16 ÷ 4 = 4.",
-      "Add the two small quotients: 20 + 4.",
+      "Break 14 into 10 + 4.",
+      "3 × 10 = 30 and 3 × 4 = 12.",
+      "Add the parts: 30 + 12.",
     ],
     wrongFeedback:
-      "Split 96 into 80 + 16. Both parts divide by 4: 20 and 4.",
+      "14 is 10 + 4: 3 × 10 = 30 and 3 × 4 = 12. Both parts count.",
   },
   {
-    n: 3, type: "mc",
-    question: "Use compensation. 9 × 7 = ___",
-    choices: ["56", "63", "72", "81"], answer: "63",
+    n: 3, type: "short",
+    question: "Multiply in parts: 5 × 13 = ___",
+    answer: "65",
     hints: [
-      "Compensation starts with a friendly number. What is 10 × 7?",
-      "10 groups of 7 is 70 - that is one group too many.",
-      "Take one group of 7 away from 70.",
+      "Which number is easier to break into parts, 5 or 13?",
+      "13 = 10 + 3. Multiply 5 by each part: 5 × 10 and 5 × 3.",
+      "The parts are 50 and 15 - now put them back together.",
     ],
     wrongFeedback:
-      "10 × 7 = 70, then take back one group of 7: 70 - 7 = 63. 56 is 8 × 7. 72 is 9 × 8.",
+      "Break 13 into 10 + 3: 5 × 10 = 50 and 5 × 3 = 15. Both parts count.",
   },
   {
-    n: 4, type: "short",
-    question: "Multiply in parts: 4 × 19 = ___",
+    n: 4, type: "mc",
+    question: "6 × 13 is easiest to compute as...",
+    choices: ["6 × 10 + 6 × 3", "6 × 13 + 13", "60 × 3", "13 + 6"], answer: "6 × 10 + 6 × 3",
+    hints: [
+      "Multiplying in parts breaks ONE factor. Which choice breaks 13 and keeps the 6?",
+      "13 splits into 10 + 3 - both parts still get multiplied by 6.",
+      "Look for 6 × 10 and 6 × 3 together.",
+    ],
+    wrongFeedback:
+      "Break 13 into 10 + 3, and multiply BOTH parts by 6: 6 × 10 + 6 × 3. The other choices change the problem.",
+  },
+  {
+    n: 5, type: "short",
+    question: "A baker packs muffins in boxes of 12. She fills 4 boxes. How many muffins are there?",
+    answer: "48 muffins", accept: ["48"],
+    hints: [
+      "Boxes of equal size - is this adding or multiplying?",
+      "4 × 12: break 12 into 10 + 2.",
+      "4 × 10 = 40 and 4 × 2 = 8 - add them.",
+    ],
+    wrongFeedback:
+      "Equal boxes mean multiply: 4 × 12. Break 12 into 10 + 2: 40 + 8.",
+  },
+  {
+    n: 6, type: "short",
+    question: "Multiply in parts: 6 × 16 = ___",
+    answer: "96",
+    hints: [
+      "Break 16 into 10 + 6.",
+      "6 × 10 = 60 and 6 × 6 = 36.",
+      "Add the parts: 60 + 36.",
+    ],
+    wrongFeedback:
+      "16 is 10 + 6: 6 × 10 = 60 and 6 × 6 = 36. Both parts count.",
+  },
+  {
+    n: 7, type: "short",
+    question: "(Challenge) Multiply in parts: 4 × 19 = ___",
     answer: "76",
     hints: [
       "Break 19 into 10 and one more part. What is the other part?",
@@ -74,42 +119,6 @@ export const G3U05L1_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "19 is 10 + 9: 4 × 10 = 40 and 4 × 9 = 36. Or use compensation: 4 × 20 - 4.",
-  },
-  {
-    n: 5, type: "short",
-    question: "A gardener plants 6 rows of tomato plants. Each row has 13 plants. How many plants are there?",
-    answer: "78 plants", accept: ["78"],
-    hints: [
-      "Rows of equal size - is this adding or multiplying?",
-      "6 × 13: break 13 into 10 + 3.",
-      "6 × 10 = 60 and 6 × 3 = 18 - add them.",
-    ],
-    wrongFeedback:
-      "Equal rows mean multiply: 6 × 13. Break 13 into 10 + 3: 60 + 18.",
-  },
-  {
-    n: 6, type: "mc",
-    question: "Partition to divide. 84 ÷ 6 = ___",
-    choices: ["12", "13", "14", "16"], answer: "14",
-    hints: [
-      "Split 84 into a big part divisible by 6 and a small part divisible by 6.",
-      "60 + 24 works: 60 ÷ 6 = 10 and 24 ÷ 6 = 4.",
-      "Add the parts: 10 + 4.",
-    ],
-    wrongFeedback:
-      "Split 84 into 60 + 24: 60 ÷ 6 = 10 and 24 ÷ 6 = 4. 10 + 4 = 14.",
-  },
-  {
-    n: 7, type: "short",
-    question: "Use compensation: 9 × 5 = ___",
-    answer: "45",
-    hints: [
-      "What friendly multiplication is one step away from 9 × 5?",
-      "10 × 5 = 50 - one group too many.",
-      "Take one group of 5 away from 50.",
-    ],
-    wrongFeedback:
-      "Start at 10 × 5 = 50. Take back one group of 5.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
@@ -126,26 +135,27 @@ export const G3U05L1_ITEMS: PracticeItem[] = [
   },
   {
     n: 9, type: "short",
-    question: "95 counters are packed into groups of 5. How many groups are there?",
-    answer: "19 groups", accept: ["19"],
+    question: "(Challenge) A gardener plants 6 rows of tomato plants. Each row has 13 plants. How many plants are there?",
+    answer: "78 plants", accept: ["78"],
+    visual: { kind: "array", layout: "grid", rows: 6, cols: 13, splitCol: 10, caption: "6 rows of 13 plants: 6 × 10 + 6 × 3 = 78 plants." },
     hints: [
-      "Split 95 into two parts that divide by 5. Both parts should end in 0 or 5.",
-      "50 + 45 works: 50 ÷ 5 = 10 and 45 ÷ 5 = 9.",
-      "Add the parts: 10 + 9.",
+      "13 plants in every row, 6 rows. Name the parts: groups = 6, in each group = 13. Which operation joins equal groups into a total?",
+      "6 × 13: break 13 into 10 + 3.",
+      "6 × 10 = 60 and 6 × 3 = 18 - add them.",
     ],
     wrongFeedback:
-      "Partition 95 into 50 + 45: 50 ÷ 5 = 10 and 45 ÷ 5 = 9. 10 + 9 = 19.",
+      "Equal rows mean multiply: 6 × 13. Break 13 into 10 + 3: 60 + 18.",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
-    question: "Use any strategy: 8 × 12 = ___ and 72 ÷ 6 = ___",
-    answer: "96; 12", accept: ["96 and 12", "96, 12"],
+    question: "Multiply in parts: 7 × 14 = ___",
+    answer: "98",
     hints: [
-      "For 8 × 12, break 12 into 10 + 2. For 72 ÷ 6, split 72 into 60 + 12.",
-      "Parts: 80 and 16 for the first; 10 and 2 for the second.",
-      "Combine each pair of parts to finish.",
+      "Break 14 into 10 + 4.",
+      "7 × 10 = 70 and 7 × 4 = 28.",
+      "Add the parts: 70 + 28.",
     ],
     wrongFeedback:
-      "Both halves must be right. 8 × 12: 8 × 10 + 8 × 2 = 80 + 16. 72 ÷ 6: partition 60 + 12 -> 10 + 2.",
+      "14 is 10 + 4: 7 × 10 = 70 and 7 × 4 = 28. A must-pass answer needs both parts AND their sum.",
   },
 ];

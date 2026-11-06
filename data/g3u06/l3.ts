@@ -1,5 +1,6 @@
 // Lesson G3U06 L3 - transcribed from curriculum/content/G3U06-fractions.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G3U06L3_GOAL =
   "I can build any fraction by counting unit fractions - 3/4 is three one-fourths - and I can recognize exactly one whole, written with the same numerator and denominator.";
@@ -24,6 +25,18 @@ export const G3U06L3_TEACHING = {
   paired: "Write 5/6 as a count of unit fractions: 5/6 = 1/6 + 1/6 + ___ -> three more 1/6s (five 1/6s in all)",
   faded:
     "\"Four one-eighths make ___.\" -> 4/8",
+  visuals: {
+    workedExample: {
+      kind: "fraction",
+      bars: [{ label: "3/4", parts: 4, shaded: 3 }],
+      caption: "Shade and count by unit fractions: 1/4, 2/4, 3/4. A fraction is a NUMBER of unit fractions — the numerator is the count.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "fraction",
+      bars: [{ label: "5/6", parts: 6, shaded: 5 }],
+      caption: "5/6 is five copies of the unit fraction 1/6, counted one at a time.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G3U06L3_ITEMS: PracticeItem[] = [
@@ -31,6 +44,11 @@ export const G3U06L3_ITEMS: PracticeItem[] = [
     n: 1, type: "short",
     question: "Write 4/5 as a sum of unit fractions: 4/5 = 1/5 + ___",
     answer: "1/5 + 1/5 + 1/5", accept: ["1/5 + 1/5 + 1/5 (four 1/5s in all)", "three more 1/5s"],
+    visual: {
+      kind: "fraction",
+      bars: [{ label: "4/5", parts: 5, shaded: 4 }],
+      caption: "4/5 is built from copies of 1/5. One copy is already written — count how many copies the numerator asks for in all.",
+    },
     hints: [
       "What is the unit fraction here - one part of a whole split into 5?",
       "The numerator tells you how many copies to write. One copy is already there.",
@@ -43,6 +61,11 @@ export const G3U06L3_ITEMS: PracticeItem[] = [
     n: 2, type: "short",
     question: "Five one-sixths make what fraction?",
     answer: "5/6",
+    visual: {
+      kind: "fraction",
+      bars: [{ label: "five one-sixths", parts: 6, shaded: 5 }],
+      caption: "Count up by 1/6 five times, saying each landing: the fifth landing is the fraction five one-sixths make.",
+    },
     hints: [
       "Count up by the unit fraction 1/6, five times, saying each landing.",
       "Your landings are 1/6, 2/6, 3/6, 4/6, and one more.",
@@ -67,6 +90,11 @@ export const G3U06L3_ITEMS: PracticeItem[] = [
     n: 4, type: "short",
     question: "Count by thirds out loud: 1/3, 2/3, ___. What comes next, and what is it?",
     answer: "3/3 - exactly one whole", accept: ["3/3", "3/3, exactly one whole"],
+    visual: {
+      kind: "fraction",
+      bars: [{ label: "three one-thirds", parts: 3, shaded: 3 }],
+      caption: "Count by thirds: 1/3, 2/3, and one more landing fills the bar. When the count reaches the denominator, all parts of the whole are counted.",
+    },
     hints: [
       "Keep counting by the unit fraction 1/3. What is the third landing?",
       "When the count reaches the denominator 3, all parts of the whole are counted.",
@@ -79,6 +107,11 @@ export const G3U06L3_ITEMS: PracticeItem[] = [
     n: 5, type: "short",
     question: "A baker cuts one tray into 10 equal pieces. Ana takes 4 pieces. What fraction of the tray did Ana take, written as a count of unit fractions?",
     answer: "4/10 = four one-tenths (1/10 + 1/10 + 1/10 + 1/10)", accept: ["4/10", "four one-tenths", "1/10 + 1/10 + 1/10 + 1/10"],
+    visual: {
+      kind: "fraction",
+      bars: [{ label: "Ana's pieces of 10 equal pieces", parts: 10, shaded: 4 }],
+      caption: "One piece of the 10-piece tray is the unit fraction. Ana took 4 pieces — 4 copies of it.",
+    },
     hints: [
       "What is the unit fraction for one piece of a 10-piece tray?",
       "Ana took 4 pieces: 4 copies of the unit fraction.",
@@ -91,6 +124,14 @@ export const G3U06L3_ITEMS: PracticeItem[] = [
     n: 6, type: "short",
     question: "Which is more of the same whole: 10/10 or 9/10?",
     answer: "10/10 (it is one whole)", accept: ["10/10"],
+    visual: {
+      kind: "fraction",
+      bars: [
+        { label: "10/10", parts: 10, shaded: 10 },
+        { label: "9/10", parts: 10, shaded: 9, tone: "b" },
+      ],
+      caption: "One bar is shaded to its very end — every part counted. The other stops one part short of the whole.",
+    },
     hints: [
       "Which fraction counts ALL the parts of its whole?",
       "10/10 is one whole. 9/10 is one part short of the whole.",
@@ -115,7 +156,12 @@ export const G3U06L3_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Omar shades all 4 parts of a shape split into 4 equal parts. He says: \"4/4 is MORE than one whole, because 4 is a lot.\" Find Omar's mistake.",
-    answer: "4/4 is exactly one whole", accept: ["4/4 is exactly one whole: all 4 parts of the ONE whole are counted, and no parts outside the whole exist. Numerator equal to denominator always means exactly one whole"],
+    answer: "4/4 is exactly one whole", accept: ["4/4 is exactly one whole: all 4 parts of the ONE whole are counted, and no parts outside the whole exist. Numerator equal to denominator always means exactly one whole", "Exactly one whole", "One whole", "4/4 = 1"],
+    visual: {
+      kind: "fraction",
+      bars: [{ label: "4/4", parts: 4, shaded: 4 }],
+      caption: "Omar shaded ALL 4 parts of his one whole — the shading stops exactly at the end of the bar. There are no parts outside the whole to count.",
+    },
     hints: [
       "How many parts does Omar's whole have, and how many did he shade?",
       "He shaded ALL of them. All the parts of one whole make... what?",
@@ -128,6 +174,11 @@ export const G3U06L3_ITEMS: PracticeItem[] = [
     n: 9, type: "short",
     question: "Count by sevenths: 1/7, 2/7, ..., 6/7. What fraction comes next?",
     answer: "7/7 (exactly one whole)", accept: ["7/7"],
+    visual: {
+      kind: "fraction",
+      bars: [{ label: "seven one-sevenths", parts: 7, shaded: 7 }],
+      caption: "Count by sevenths from 6/7: one more step fills the bar — every part of the whole counted.",
+    },
     hints: [
       "Count by one-sevenths from 6/7: one more step.",
       "The next numerator is 7, and the denominator stays 7.",
@@ -139,7 +190,12 @@ export const G3U06L3_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "(a) Write 5/8 as a count of unit fractions. (b) Is 5/8 less than one whole, or exactly one whole? Explain with the parts.",
-    answer: "(a) Five one-eighths: 1/8 + 1/8 + 1/8 + 1/8 + 1/8 (b) Less than one whole - only 5 of the whole's 8 equal parts are counted", accept: ["Five one-eighths; less than one whole", "1/8 + 1/8 + 1/8 + 1/8 + 1/8; less than one whole"],
+    answer: "(a) Five one-eighths: 1/8 + 1/8 + 1/8 + 1/8 + 1/8 (b) Less than one whole - only 5 of the whole's 8 equal parts are counted", accept: ["Five one-eighths; less than one whole", "1/8 + 1/8 + 1/8 + 1/8 + 1/8; less than one whole", "Five one-eighths; less than a whole", "Five 1/8s; less than one whole", "5/8; less than one whole"],
+    visual: {
+      kind: "fraction",
+      bars: [{ label: "5/8", parts: 8, shaded: 5 }],
+      caption: "5/8 is five copies of 1/8. Now compare the count, 5, with the whole's parts, 8: is the count all of the parts, or only some?",
+    },
     hints: [
       "Part (a): the unit fraction is 1/8. How many copies does the numerator ask for?",
       "Part (b): compare the count 5 with the whole's 8 parts. Is the count all of the parts, or only some?",

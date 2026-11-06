@@ -2,6 +2,7 @@
 // Data transcribed from curriculum/content/G4U03-factors-primes.md
 
 import type { Lesson, PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 import { G4U03L1_GOAL, G4U03L1_ITEMS, G4U03L1_TEACHING, G4U03L1_VOCAB } from "./l1";
 import { G4U03L2_GOAL, G4U03L2_ITEMS, G4U03L2_TEACHING, G4U03L2_VOCAB } from "./l2";
 import { G4U03L3_GOAL, G4U03L3_ITEMS, G4U03L3_TEACHING, G4U03L3_VOCAB } from "./l3";
@@ -32,6 +33,10 @@ export interface G4U03LessonData {
     selfExplanation: { prompt: string; choices: string[]; answer: string };
     paired: string;
     faded: string;
+    visuals?: {
+      workedExample?: VisualSpec;
+      paired?: VisualSpec;
+    };
   };
   items: PracticeItem[];
 }

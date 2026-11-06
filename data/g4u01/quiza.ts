@@ -38,7 +38,7 @@ export const G4U01_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 6, type: "short",
     question: "Write these numbers from smallest to largest: 0.42, 0.4, 0.24, 0.44",
-    answer: "0.24, 0.4, 0.42, 0.44",
+    answer: "0.24, 0.4, 0.42, 0.44", accept: ["0.24,0.4,0.42,0.44"],
     hints: ["", "", ""],
   },
   {
@@ -63,8 +63,8 @@ export const G4U01_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "A number is 205,916. (a) What is the value of the digit 5? (b) What number is 10 times the value of the digit 5?",
-    answer: "(a) 5,000 (b) 50,000", accept: ["5,000; 50,000", "5000; 50000"],
+      "A number is 205,916. (a) What is the value of the digit 5? (b) Round 205,916 to the nearest thousand.",
+    answer: "(a) 5,000 (b) 206,000", accept: ["5,000; 206,000", "5000; 206000", "5,000, 206,000"],
     hints: ["", "", ""],
   },
 ];

@@ -8,7 +8,7 @@ export const G2U06_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
     question: "A rectangle is split into 7 equal parts. 1 part is shaded. What fraction is shaded?",
-    answer: "1/7",
+    answer: "1/7", accept: ["one seventh"],
     hints: ["", "", ""],
   },
   {
@@ -32,13 +32,13 @@ export const G2U06_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 5, type: "short",
     question: "2 friends share a sandwich fairly. It is cut into 2 parts, the same size. What fraction does each friend get?",
-    answer: "1/2",
+    answer: "1/2", accept: ["one half"],
     hints: ["", "", ""],
   },
   {
     n: 6, type: "short",
     question: "2 bars are the same size. One is in 3 parts. One is in 6 parts. Which part is bigger: 1/3 or 1/6?",
-    answer: "1/3",
+    answer: "1/3", accept: ["one third"],
     hints: ["", "", ""],
   },
   {
@@ -50,8 +50,8 @@ export const G2U06_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Pam says: \"1 part of a whole cut into 4 parts is 1/3, because 1 part is taken and 3 parts are left.\" Is Pam right?",
-    answer: "No", accept: ["No. The fraction counts all the equal parts in the whole - 4 parts - so 1 part is 1/4", "No - 1/4", "1/4"],
+      "Sue says: \"1/6 is bigger than 1/3, because 6 is bigger than 3. The parts are from same-size wholes.\" Is Sue right?",
+    answer: "No - 1/3 is bigger", accept: ["No. More equal parts in the same whole means smaller parts, so 1/3 is bigger than 1/6", "1/3 is bigger", "No, 1/3"],
     hints: ["", "", ""],
   },
   {

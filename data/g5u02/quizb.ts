@@ -37,7 +37,7 @@ export const G5U02_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 6, type: "short",
-    question: "A student answers 128.6 + 59.75 = 178.35. Use estimation to decide whether this answer is reasonable. Show your estimate.",
+    question: "A student answers 128.6 + 59.75 = 178.35. Use estimation to decide whether this answer is reasonable.",
     answer: "Not reasonable", accept: ["Not reasonable. Estimate: 129 + 60 = 189 (or to tenths: 128.6 + 59.8 is about 188.4). The claimed 178.35 is about 10 too small. (Exact sum: 188.35 - a tens-place slip.)"],
     hints: ["", "", ""],
   },
@@ -50,8 +50,8 @@ export const G5U02_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Jon adds 8.45 + 6.7 and gets 9.12. He explains: \"I lined up the last digits - the 5 under the 7 - and added.\" Find Jon's mistake and give the correct sum.",
-    answer: "15.15", accept: ["Jon aligned the last digits instead of the decimal points, so he actually added 8.45 + 0.67 = 9.12. Aligning the points and annexing (8.45 + 6.70) gives the correct sum, 15.15. His estimate should have caught it: 8.45 + 6.7 must be more than 8.45 + 6 = 14.45, and 9.12 is far less."],
+      "Sami computes 5.24 - 2.67 and gets 3.43. He explains: \"In each column I subtracted the smaller digit from the bigger digit.\" Find Sami's mistake and give the correct difference.",
+    answer: "2.57", accept: ["Subtraction is not \"smaller from bigger\" per column - the top number stays on top and short columns regroup. In 5.24 - 2.67 the hundredths (4 - 7) won't go, so regroup from the tenths: hundredths becomes 14 and tenths drops to 1. The tenths (1 - 6) won't go either, so regroup from the ones: tenths becomes 11 and ones drops to 4. Then: hundredths 14 - 7 = 7; tenths 11 - 6 = 5; ones 4 - 2 = 2. Correct difference: 2.57. Inverse check: 2.57 + 2.67 = 5.24."],
     hints: ["", "", ""],
   },
   {

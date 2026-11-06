@@ -2,6 +2,7 @@
 // Data transcribed from curriculum/content/G4U08-shape-properties.md
 
 import type { Lesson, PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 import { G4U08L1_GOAL, G4U08L1_ITEMS, G4U08L1_TEACHING, G4U08L1_VOCAB } from "./l1";
 import { G4U08L2_GOAL, G4U08L2_ITEMS, G4U08L2_TEACHING, G4U08L2_VOCAB } from "./l2";
 import { G4U08L3_GOAL, G4U08L3_ITEMS, G4U08L3_TEACHING, G4U08L3_VOCAB } from "./l3";
@@ -34,6 +35,7 @@ export interface G4U08LessonData {
     selfExplanation: { prompt: string; choices: string[]; answer: string };
     paired: string;
     faded: string;
+    visuals?: { workedExample?: VisualSpec; paired?: VisualSpec };
   };
   items: PracticeItem[];
 }

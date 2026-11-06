@@ -1,8 +1,9 @@
 // Lesson G5U06 L4 - transcribed from curriculum/content/G5U06-fraction-add-subtract.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G5U06L4_GOAL =
-  "I can subtract mixed numbers with common denominators - by wholes and parts, or by converting to improper fractions - and when the fraction part is too small to subtract, I regroup by trading 1 whole for its parts without changing the amount. I check by adding the answer back.";
+  "I can subtract mixed numbers with common denominators, by wholes and parts or by converting to improper fractions. When the fraction part is too small to subtract, I regroup - trading 1 whole for its parts without changing the amount - and I check by adding the answer back.";
 
 export const G5U06L4_VOCAB = [
   { term: "Regroup", def: "trade 1 whole for denominator-many unit parts (3 1/4 becomes 2 5/4) so a subtraction becomes possible. The amount does not change; only its dress does. (Deepening the L3 term.)" },
@@ -13,25 +14,28 @@ export const G5U06L4_VOCAB = [
 
 export const G5U06L4_TEACHING = {
   workedExample:
-    "4 5/7 - 2 2/7. Wholes and parts: wholes 4 - 2 = 2. Parts: 5/7 - 2/7 = 3/7. Difference: 2 3/7. Convert strategy: 4 5/7 = 33/7 and 2 2/7 = 16/7. 33/7 - 16/7 = 17/7 = 2 3/7. The strategies agree, as they must - and adding back checks it too: 2 3/7 + 2 2/7 = 4 5/7. Model both ways: bars in sevenths with 2 wholes and 2 sevenths crossed out, AND a number line in sevenths (extended to 5): start at 4 5/7, jump back 2 wholes, then back 2/7, land on 2 3/7.",
+    "4 5/7 - 2 2/7. Wholes and parts: wholes 4 - 2 = 2. Parts: 5/7 - 2/7 = 3/7. Difference: 2 3/7. Convert strategy: 4 5/7 = 33/7 and 2 2/7 = 16/7. 33/7 - 16/7 = 17/7 = 2 3/7. The strategies agree, as they must - and adding back checks it too: 2 3/7 + 2 2/7 = 4 5/7.\n\nWorked example - when the part is too small: 4 2/7 - 2 5/7. Step 1: Try the parts: 2/7 cannot give away 5/7 - the part we have is too small. Do NOT swap the parts; that would change the question. Step 2: Trade 1 whole for its parts. One whole is 7 sevenths, so 4 2/7 is the same amount as 3 9/7 (3 wholes left, and 2 + 7 = 9 sevenths). The amount did not change - only its dress. Step 3: Now subtract. Wholes: 3 - 2 = 1. Parts: 9/7 - 5/7 = 4/7. Difference: 1 4/7. Step 4: Check by adding back: 1 4/7 + 2 5/7 = 3 9/7 = 4 2/7 ✓ - the check lands on the starting amount. Model both ways: bars in sevenths with one whole bar re-cut into 7 sevenths, AND a number line in sevenths (extended to 5): start at 4 2/7, jump back 2 wholes, then back 5/7, land on 1 4/7. Say it plainly: regrouping is a trade, not a change - you hand over 1 whole and receive exactly its parts in return.",
   selfExplanation: {
     prompt: "Why do both strategies give 2 3/7?",
     choices: [
       "Both count the same starting amount and remove the same amount - only the grouping differs",
-      "Subtraction answers are always the same no matter the method",
+      "Converting changes the numbers, so the two strategies agreeing is a coincidence",
     ],
     answer: "Both count the same starting amount and remove the same amount - only the grouping differs",
   },
-  paired: "5 6/8 - 3 2/8 -> wholes 2, parts 4/8 -> 2 1/2",
+  paired: "3 1/5 - 1 3/5 -> trade: 3 1/5 = 2 6/5; wholes 1, parts 3/5 -> 1 3/5",
   faded:
-    "\"6 4/5 - 2 1/5: wholes 4, parts 3/5, so the difference is ___.\" -> 4 3/5",
+    "\"5 2/9 - 2 7/9: the parts are too small, so trade first: 5 2/9 = 4 ___/9. Wholes: 4 - 2 = ___. Parts: ___/9 - 7/9 = ___/9. Difference: ___.\" -> 11; 2; 11; 4; 2 4/9",
+  visuals: {
+    workedExample: { kind: "fraction", bars: [{ label: "4 5/7 — whole", parts: 7, shaded: 7 }, { label: "whole", parts: 7, shaded: 7 }, { label: "whole", parts: 7, shaded: 7 }, { label: "whole", parts: 7, shaded: 7 }, { label: "4 5/7 — part", parts: 7, shaded: 5 }], line: { max: 5, divisions: 7, points: [{ at: { n: 33, d: 7 }, label: "4 5/7" }, { at: { n: 17, d: 7 }, label: "2 3/7", tone: "result" }], jumps: [{ from: { n: 33, d: 7 }, to: { n: 17, d: 7 }, label: "− 2 2/7" }] }, caption: "Start at 4 5/7 and jump back 2 wholes and 2 sevenths: 2 3/7 is left." } satisfies VisualSpec,
+  },
 };
 
 export const G5U06L4_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
     question: "5 4/6 - 2 1/6 = ___ (simplest form)",
-    answer: "3 1/2", accept: ["3 3/6"],
+    answer: "3 1/2",
     hints: [
       "Can the parts be subtracted directly? Compare 4/6 and 1/6.",
       "Wholes 5 - 2 on the bars; parts 4 sixths take away 1 sixth.",
@@ -43,7 +47,7 @@ export const G5U06L4_ITEMS: PracticeItem[] = [
   {
     n: 2, type: "short",
     question: "6 7/9 - 3 4/9 = ___ (simplest form)",
-    answer: "3 1/3", accept: ["3 3/9"],
+    answer: "3 1/3",
     hints: [
       "Wholes first, then ninths - is any trade needed?",
       "On the line in ninths (extended to 7), jump back 3 wholes, then 4 ninths.",
@@ -68,6 +72,7 @@ export const G5U06L4_ITEMS: PracticeItem[] = [
     n: 4, type: "short",
     question: "3 2/5 - 1 4/5 = ___",
     answer: "1 3/5",
+    visual: { kind: "fraction", bars: [], line: { max: 4, divisions: 5, points: [{ at: { n: 17, d: 5 }, label: "3 2/5" }, { at: { n: 8, d: 5 }, label: "1 3/5", tone: "result" }], jumps: [{ from: { n: 17, d: 5 }, to: { n: 8, d: 5 }, label: "− 1 4/5" }] }, caption: "Back 1 whole, then back 4 more fifths — crossing the whole is what makes this one regroup." },
     hints: [
       "Try the parts: can 4/5 be taken from 2/5? What must happen first?",
       "Trade on the bar: 3 2/5 = 2 7/5. Now the parts are big enough - subtract wholes, then parts.",
@@ -78,20 +83,20 @@ export const G5U06L4_ITEMS: PracticeItem[] = [
   },
   {
     n: 5, type: "short",
-    question: "A rope is 5 1/2 m long. A piece 2 1/2 m long is cut off. How much rope is left?",
+    question: "A rope is 5 1/2 m long. A piece 2 1/2 m long is cut off. How much rope is left? Solve by converting both lengths to improper fractions first.",
     answer: "3 m", accept: ["3"],
     hints: [
-      "Left = start minus cut - which operation, and can the parts be subtracted directly?",
-      "On the line in halves (extended to 6), jump back 2 wholes and 1 half from 5 1/2.",
-      "The halves cancel exactly - write the leftover length as a whole number of metres.",
+      "Unpack each length into halves: wholes x 2, plus the part.",
+      "5 1/2 = 11/2 and 2 1/2 = 5/2 - count the halves that remain.",
+      "The remaining halves group into whole metres - write the leftover length.",
     ],
     wrongFeedback:
-      "Wholes: 5 - 2 = 3. Parts: 1/2 - 1/2 = 0. Nothing fractional remains.",
+      "In halves: 11/2 - 5/2 = 6/2 = 3 whole metres. (Wholes-and-parts agrees: 5 - 2 wholes, 1/2 - 1/2 = 0 parts.)",
   },
   {
     n: 6, type: "short",
     question: "7 1/8 - 2 5/8 = ___ (simplest form)",
-    answer: "4 1/2", accept: ["4 4/8"],
+    answer: "4 1/2",
     hints: [
       "Compare the parts: 1/8 against 5/8 - what must happen before subtracting?",
       "Trade: 7 1/8 = 6 9/8 on the bar. Subtract the wholes, then the eighths.",
@@ -128,19 +133,19 @@ export const G5U06L4_ITEMS: PracticeItem[] = [
   {
     n: 9, type: "short",
     question: "A jug holds 3 3/4 L of water. 1 1/4 L is poured out. How much water is left in the jug? Give the answer in simplest form.",
-    answer: "2 1/2 L", accept: ["2 2/4 L", "2 1/2"],
+    answer: "2 1/2 L", accept: ["2 1/2"],
     hints: [
       "Left = start minus poured - can the parts be subtracted directly?",
       "Wholes 3 - 1; parts on the bar in quarters: 3 quarters take away 1 quarter.",
       "Write the amount left, then simplify the fraction part by dividing by 2.",
     ],
     wrongFeedback:
-      "2 2/4 L is the right amount but not the finished form: 2/4 simplifies to 1/2.",
+      "Subtract wholes, then parts: 2 wholes and 2/4 L. Stop and compare: 2/4 simplifies to 1/2 - finish the form.",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "Subtract: 6 2/9 - 2 7/9. Then check your answer by adding it back to 2 7/9 - you should arrive at 6 2/9 again.",
+      "Subtract: 6 2/9 - 2 7/9. Give the difference in simplest form.",
     answer: "3 4/9", accept: ["3 4/9. Check: 3 4/9 + 2 7/9 = 5 11/9 = 6 2/9"],
     hints: [
       "Compare the parts: 2/9 against 7/9. What trade is needed before anything is subtracted?",

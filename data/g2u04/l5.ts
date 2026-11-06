@@ -1,5 +1,6 @@
 // Lesson G2U04 L5 - transcribed from curriculum/content/G2U04-comparing-ordering.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G2U04L5_GOAL =
   "I can put numbers in order from least to greatest and from greatest to least.";
@@ -18,12 +19,17 @@ export const G2U04L5_TEACHING = {
     choices: [
       "It has the fewest tens",
       "It was written last in the list",
+      "The ones digit decides which number is smallest",
     ],
     answer: "It has the fewest tens",
   },
   paired: "Order 51, 38, 45 from least to greatest. -> 38, 45, 51.",
   faded:
     "\"Order 62, 26, 60: the least is 26, next is ___, greatest is ___.\" -> 60; 62",
+  visuals: {
+    workedExample: { kind: "numberLine", min: 25, max: 47, points: [{ value: 29, label: "29" }, { value: 34, label: "34" }, { value: 43, label: "43" }], caption: "On the line, least sits left: 29, then 34, then 43." } satisfies VisualSpec,
+    paired: { kind: "numberLine", min: 35, max: 55, points: [{ value: 38, label: "38" }, { value: 45, label: "45" }, { value: 51, label: "51" }], caption: "Least to greatest: 38, 45, 51." } satisfies VisualSpec,
+  },
 };
 
 export const G2U04L5_ITEMS: PracticeItem[] = [
@@ -64,6 +70,7 @@ export const G2U04L5_ITEMS: PracticeItem[] = [
     n: 4, type: "short",
     question: "Order from least to greatest: 128, 182, 118.",
     answer: "118, 128, 182", accept: ["118,128,182"],
+    visual: { kind: "numberLine", min: 110, max: 190, points: [{ value: 118, label: "118" }, { value: 128, label: "128" }, { value: 182, label: "182" }], caption: "The line lays the numbers in order: 118, 128, 182." },
     hints: [
       "The hundreds all tie at 1. Which place decides?",
       "Compare the tens: 2, 8, 1.",
@@ -110,8 +117,10 @@ export const G2U04L5_ITEMS: PracticeItem[] = [
     answer: "No, 17, 70, 71",
     accept: [
       "No. 70 is less than 71 (the tens tie, and 0 ones is less than 1 one). The correct order is 17, 70, 71.",
-      "No",
+      "17, 70, 71",
+      "17,70,71",
     ],
+    visual: { kind: "numberLine", min: 10, max: 76, points: [{ value: 17, label: "17" }, { value: 70, label: "70" }, { value: 71, label: "71" }], caption: "The line shows the true order: 17, 70, 71. Tim wrote 71 before 70." },
     hints: [
       "Check Tim's last two numbers against each other.",
       "71 and 70 tie on tens. Compare their ones: 1 and 0.",
@@ -132,12 +141,13 @@ export const G2U04L5_ITEMS: PracticeItem[] = [
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
-    question: "Order from least to greatest: 236, 263, 226. Say the rule you used.",
+    question: "Order from least to greatest: 236, 263, 226.",
     answer: "226, 236, 263",
     accept: [
       "226, 236, 263. The hundreds tie at 2, so the tens decide: 2 tens, 3 tens, 6 tens.",
       "226,236,263",
     ],
+    visual: { kind: "numberLine", min: 220, max: 270, points: [{ value: 226, label: "226" }, { value: 236, label: "236" }, { value: 263, label: "263" }], caption: "Least to greatest: 226, 236, 263. The rule: compare hundreds first, then tens, then ones." },
     hints: [
       "Do the hundreds tie? What place decides next?",
       "Line the numbers up by tens: 3, 6, 2.",

@@ -64,7 +64,7 @@ export const G3U02_QUIZA_ITEMS: PracticeItem[] = [
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "Count this mixed collection and write its value as dollars and cents: two $10 bills, 1 toonie, 3 quarters and 1 dime.",
-    answer: "22 dollars and 85 cents", accept: ["22 dollars and 85¢", "$22 and 85 cents"],
+    answer: "22 dollars and 85 cents", accept: ["22 dollars and 85¢", "$22 and 85 cents", "$22.85", "22 dollars 85 cents"],
     hints: ["", "", ""],
   },
 ];

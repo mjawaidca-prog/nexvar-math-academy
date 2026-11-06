@@ -49,20 +49,20 @@ export const C10U04_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
-    question: "Nia simplifies √72 and writes: \"72 = 36 × 2, and 36 is a perfect square, so √72 = 36√2.\" Find Nia's mistake and give the correct simplest form.",
-    answer: "√72 = 6√2", accept: ["Nia brought the perfect-square factor itself outside the radical instead of its square root. What comes out is √36 = 6, so √72 = 6√2.", "6√2", "sqrt(72) = 6sqrt(2)", "6sqrt(2)"],
+    question: "Tara writes the prime factorization of 225 as 9 × 25. Find Tara's mistake and give the correct prime factorization of 225.",
+    answer: "225 = 3² × 5²", accept: ["Both 9 and 25 are composite — a prime factorization may contain primes only. Splitting 9 = 3 × 3 and 25 = 5 × 5 gives 225 = 3² × 5².", "9 and 25 are composite; 225 = 3² × 5²", "9 and 25 are composite; 225 = 3^2 x 5^2"],
     hints: ["", "", ""],
   },
   {
     n: 9, type: "short",
     question: "A caterer has 120 juice boxes and 168 granola bars. She packs identical snack packs with nothing left over. What is the greatest number of packs she can make, and what does each pack contain?",
-    answer: "24 packs, each with 5 juice boxes and 7 granola bars", accept: ["24 packs; 5 juice boxes and 7 granola bars per pack", "24"],
+    answer: "24 packs, each with 5 juice boxes and 7 granola bars", accept: ["24 packs; 5 juice boxes and 7 granola bars per pack"],
     hints: ["", "", ""],
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - explain and decide",
-    question: "(a) Solve x² = 324, giving all solutions. (b) Evaluate √324, and explain in one sentence why its answer differs from part (a).",
-    answer: "(a) x = 18 and x = −18 (x = ±18) (b) √324 = 18", accept: ["(a) x = 18 and x = −18 (x = ±18). (b) √324 = 18. The radical symbol asks only for the principal (non-negative) root — one number — while the equation x² = 324 asks for every number whose square is 324, and there are two.", "x = ±18; √324 = 18", "x = +/-18; sqrt(324) = 18"],
+    question: "(a) Explain why the number 0 has no prime factors. (b) A number has prime factorization 2⁶ × 3². Is it a perfect square? If so, give its square root.",
+    answer: "(a) 0 has no prime factorization (b) Yes - perfect square; square root 24", accept: ["(a) Every whole number divides 0 (5 × 0 = 0, 7 × 0 = 0, …), so 0 has infinitely many divisors — and any product of primes is a positive number, never 0 — so no prime factorization of 0 exists. (b) Yes: the exponents 6 and 2 are both even, so it is a perfect square; its root takes half of each exponent: 2³ × 3 = 24 (the number is 576, and 24² = 576).", "(a) No prime factorization of 0 exists (b) Yes; 24"],
     hints: ["", "", ""],
   },
 ];

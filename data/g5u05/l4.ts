@@ -1,8 +1,11 @@
 // Lesson G5U05 L4 - transcribed from curriculum/content/G5U05-improper-mixed.md
+// Note: this lesson and Quiz B item 7 deliberately extend the number line to 3
+// (values like 11/4 and 8/3 need it) - do not "correct" them back to 0-2.
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G5U05L4_GOAL =
-  "I can place fractions, improper fractions, and mixed numbers on a number line, read a point's value in both forms, count along the line past whole numbers, and use positions on the line to compare.";
+  "I can place fractions, improper fractions, and mixed numbers on a number line, and read any point in both forms. Numbers at the same position are the same amount.";
 
 export const G5U05L4_VOCAB = [
   { term: "Interval", def: "the space between two neighbouring marks on a number line; in this unit each interval is one unit fraction." },
@@ -17,13 +20,17 @@ export const G5U05L4_TEACHING = {
     prompt: "Why do 11/4 and 2 3/4 share one position on the line?",
     choices: [
       "They are the same amount - 11 quarters is 2 wholes and 3 quarters",
-      "Mixed numbers are always placed one mark to the right of improper fractions",
+      "11/4 and 2 3/4 are different amounts that happen to use the same mark",
     ],
     answer: "They are the same amount - 11 quarters is 2 wholes and 3 quarters",
   },
   paired: "Place 7/3 on a line marked in thirds from 0 to 3: which mark, and between which wholes? -> The 7th third mark; between 2 and 3 (7/3 = 2 1/3)",
   faded:
     "\"On a line in fifths, the mark at 2 2/5 is the ___th fifth mark, because 2 wholes = ___ fifths and 2 more fifths make ___.\" -> 12; 10; 12 (2 2/5 = 12/5)",
+  visuals: {
+    workedExample: { kind: "fraction", bars: [], line: { max: 3, divisions: 4, points: [{ at: { n: 11, d: 4 }, label: "11/4", sublabel: "2 3/4" }] }, caption: "Count quarters from 0: the 11th quarter mark is 11/4, between 2 and 3." } satisfies VisualSpec,
+    paired: { kind: "fraction", bars: [], line: { max: 3, divisions: 3, points: [{ at: { n: 7, d: 3 }, label: "7/3", sublabel: "2 1/3" }] }, caption: "Count thirds from 0: the 7th third mark is 7/3, between 2 and 3." } satisfies VisualSpec,
+  },
 };
 
 export const G5U05L4_ITEMS: PracticeItem[] = [
@@ -31,6 +38,7 @@ export const G5U05L4_ITEMS: PracticeItem[] = [
     n: 1, type: "short",
     question: "On a 0-2 number line marked in fifths, 8/5 lands on which mark (counting from 0), and between which two whole numbers?",
     answer: "The 8th fifth mark; between 1 and 2", accept: ["8th mark; between 1 and 2"],
+    visual: { kind: "fraction", bars: [], line: { max: 3, divisions: 6, points: [{ at: { n: 17, d: 6 }, label: "17/6", sublabel: "2 5/6" }] }, caption: "17 sixths: past 2 wholes, 5 sixths into the third." },
     hints: [
       "How many fifths make 1 whole? Does 8/5 pass it?",
       "Count fifth marks from 0: 5/5 = 1, then keep counting.",
@@ -139,7 +147,7 @@ export const G5U05L4_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "A frog hops in quarter-steps along a number line from 0 to 3. After 11 hops it stops. (a) Write where it stopped as a fraction and as a mixed number. (b) Is the frog closer to 2 or to 3? Explain using the line.",
+      "A frog hops in quarter-steps along a number line from 0 to 3. After 11 hops it stops. (a) Write where it stopped as a fraction and as a mixed number. (b) Is the frog closer to 2 or to 3?",
     answer: "(a) 11/4 = 2 3/4 (b) Closer to 3", accept: ["(a) 11/4 = 2 3/4 (b) Closer to 3: it is 3/4 past 2 but only 1/4 before 3", "11/4; 2 3/4; closer to 3"],
     hints: [
       "Each hop is one quarter - 11 hops is how many quarters? Which whole posts does that pass?",

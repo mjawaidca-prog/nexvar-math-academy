@@ -31,8 +31,8 @@ export const G4U11_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 5, type: "short",
-    question: "Write 150 minutes in hours and minutes.",
-    answer: "2 hours 30 minutes", accept: ["2 hours and 30 minutes"],
+    question: "Write 170 minutes in hours and minutes.",
+    answer: "2 hours 50 minutes", accept: ["2 hours and 50 minutes"],
     hints: ["", "", ""],
   },
   {

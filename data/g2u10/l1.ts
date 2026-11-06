@@ -1,8 +1,9 @@
 // Lesson G2U10 L1 - transcribed from curriculum/content/G2U10-time-duration.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G2U10L1_GOAL =
-  "I can read a calendar date - month, day, year - find events on a calendar, and tell which event comes first and how many days away an event is.";
+  "I can read a calendar date and tell which of two dates comes first.";
 
 export const G2U10L1_VOCAB = [
   { term: "Calendar", def: "a chart that shows the days, weeks, and months of a year in order." },
@@ -17,14 +18,40 @@ export const G2U10L1_TEACHING = {
   selfExplanation: {
     prompt: "Why do we say the month first when we read a date?",
     choices: [
-      "The month tells where the day sits in the year; the day number only counts inside one month",
-      "The month is the longest word",
+      "The month comes first in the year — the day number only counts inside its month",
+      "Because September is the 9th month",
+      "The day number tells where the month sits in the year",
     ],
-    answer: "The month tells where the day sits in the year; the day number only counts inside one month",
+    answer: "The month comes first in the year — the day number only counts inside its month",
   },
   paired: "The Tuesdays are 1, 8, 15, 22, 29. What is the date of the third Tuesday? -> September 15",
   faded:
     "\"The Mondays are 7, 14, 21, 28. The second Monday is September ___.\" -> 14",
+  visuals: {
+    workedExample: {
+      kind: "numberLine",
+      min: 0, max: 31,
+      points: [
+        { value: 1, label: "Tue 1" },
+        { value: 8, label: "Tue 8" },
+        { value: 15, label: "Tue 15", tone: "a" },
+        { value: 22, label: "Tue 22" },
+        { value: 29, label: "Tue 29" },
+      ],
+      caption: "The Tuesdays of September: 1, 8, 15, 22, 29. The highlighted 15th is the third Tuesday \u2014 September 15, 2026 is a Tuesday.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "numberLine",
+      min: 0, max: 31,
+      points: [
+        { value: 7, label: "Mon 7" },
+        { value: 14, label: "Mon 14", tone: "a" },
+        { value: 21, label: "Mon 21" },
+        { value: 28, label: "Mon 28" },
+      ],
+      caption: "The Mondays are 7, 14, 21, 28. The second Monday is September 14.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G2U10L1_ITEMS: PracticeItem[] = [
@@ -87,6 +114,12 @@ export const G2U10L1_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Count on from 8 to 15, or subtract: 15 - 8. Do not count today.",
+    visual: {
+      kind: "numberLine",
+      min: 5, max: 17, start: 8,
+      jumps: [{ from: 8, to: 15, hops: 7 }],
+      caption: "From Tuesday, September 8, count the days to September 15: 7 hops \u2014 7 days until the Book Fair.",
+    } satisfies VisualSpec,
   },
   {
     n: 6, type: "short",
@@ -115,7 +148,7 @@ export const G2U10L1_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Kai says October 2 comes before September 29, because 2 is less than 29. Is Kai right? Tell why.",
+      "Kai says October 2 comes before September 29, because 2 is less than 29. Is Kai right?",
     answer: "No - September 29 comes first, because September comes before October",
     accept: ["No. September comes before October in the year, so September 29 comes first. The month decides first, not the day number.", "No"],
     hints: [
@@ -137,6 +170,12 @@ export const G2U10L1_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Count on from 18 to 25: that is 7 days. Both dates are in December, so only the day numbers change.",
+    visual: {
+      kind: "numberLine",
+      min: 15, max: 27, start: 18,
+      jumps: [{ from: 18, to: 25, hops: 7 }],
+      caption: "From December 18 to December 25: 7 hops \u2014 7 days until the holiday show.",
+    } satisfies VisualSpec,
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",

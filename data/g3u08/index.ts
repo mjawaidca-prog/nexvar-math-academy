@@ -2,6 +2,7 @@
 // Data transcribed from curriculum/content/G3U08-polygons.md
 
 import type { Lesson, PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 import { G3U08L1_GOAL, G3U08L1_ITEMS, G3U08L1_TEACHING, G3U08L1_VOCAB } from "./l1";
 import { G3U08L2_GOAL, G3U08L2_ITEMS, G3U08L2_TEACHING, G3U08L2_VOCAB } from "./l2";
 import { G3U08L3_GOAL, G3U08L3_ITEMS, G3U08L3_TEACHING, G3U08L3_VOCAB } from "./l3";
@@ -34,6 +35,22 @@ export interface G3U08LessonData {
     selfExplanation: { prompt: string; choices: string[]; answer: string };
     paired: string;
     faded: string;
+    visuals?: {
+      workedExample?: VisualSpec;
+      paired?: VisualSpec;
+      faded?: VisualSpec;
+    };
+    teaching2?: {
+      workedExample: string;
+      selfExplanation: { prompt: string; choices: string[]; answer: string };
+      paired: string;
+      faded: string;
+      visuals?: {
+        workedExample?: VisualSpec;
+        paired?: VisualSpec;
+        faded?: VisualSpec;
+      };
+    };
   };
   items: PracticeItem[];
 }

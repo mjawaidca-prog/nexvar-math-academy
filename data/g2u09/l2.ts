@@ -1,8 +1,9 @@
 // Lesson G2U09 L2 - transcribed from curriculum/content/G2U09-patterns.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G2U09L2_GOAL =
-  "I can continue a pattern that increases by the same amount each time, and I can tell if a pattern increases or decreases.";
+  "I can continue a pattern that grows by the same amount each time.";
 
 export const G2U09L2_VOCAB = [
   { term: "Increasing pattern", def: "a pattern whose numbers get bigger by the same amount each time." },
@@ -19,12 +20,37 @@ export const G2U09L2_TEACHING = {
     choices: [
       "The step must be the same for EVERY jump, or it is a different pattern",
       "Checking is faster",
+      "Checking the first jump is enough, because the rest always match",
     ],
     answer: "The step must be the same for EVERY jump, or it is a different pattern",
   },
   paired: "Numbers: 5, 15, 25, 35. What is the step, and what comes next? -> Step +10; next 45",
   faded:
     "\"A pattern grows by 3: 2, 5, 8, ___. The step is ___, and the next number is ___.\" -> +3; 11",
+  visuals: {
+    workedExample: {
+      kind: "numberLine",
+      min: 0, max: 14, start: 4,
+      jumps: [
+        { from: 4, to: 6, label: "+2" },
+        { from: 6, to: 8, label: "+2" },
+        { from: 8, to: 10, label: "+2" },
+        { from: 10, to: 12, label: "+2" },
+      ],
+      caption: "The towers grow 4, 6, 8, 10. Every jump is +2 \u2014 an increasing pattern with a steady step. Day 5: 10 + 2 = 12 cubes.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "numberLine",
+      min: 0, max: 50, start: 5,
+      jumps: [
+        { from: 5, to: 15, label: "+10" },
+        { from: 15, to: 25, label: "+10" },
+        { from: 25, to: 35, label: "+10" },
+        { from: 35, to: 45, label: "+10" },
+      ],
+      caption: "Step +10 every time: 5, 15, 25, 35 \u2014 next is 45.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G2U09L2_ITEMS: PracticeItem[] = [
@@ -42,15 +68,15 @@ export const G2U09L2_ITEMS: PracticeItem[] = [
   },
   {
     n: 2, type: "short",
-    question: "5, 15, 25, 35, __. What number comes next?",
-    answer: "45",
+    question: "6, 16, 26, 36, __. What number comes next?",
+    answer: "46",
     hints: [
-      "Look at the jump from 5 to 15. How big is it?",
-      "The step is +10, and it repeats: 15 -> 25 -> 35.",
-      "Add 10 to 35.",
+      "Look at the jump from 6 to 16. How big is it?",
+      "The step is +10, and it repeats: 16 -> 26 -> 36.",
+      "Add 10 to 36.",
     ],
     wrongFeedback:
-      "The jumps are +10 each time. Continue by adding 10 to 35.",
+      "The jumps are +10 each time. Continue by adding 10 to 36.",
   },
   {
     n: 3, type: "mc",
@@ -75,6 +101,17 @@ export const G2U09L2_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "This pattern steps down: each number is 2 less. Subtract the step from 14.",
+    visual: {
+      kind: "numberLine",
+      min: 8, max: 22, start: 20,
+      jumps: [
+        { from: 20, to: 18, label: "\u22122" },
+        { from: 18, to: 16, label: "\u22122" },
+        { from: 16, to: 14, label: "\u22122" },
+        { from: 14, to: 12, label: "\u22122" },
+      ],
+      caption: "20, 18, 16, 14: the jumps go backward by 2 \u2014 a decreasing pattern. Next: 12.",
+    } satisfies VisualSpec,
   },
   {
     n: 5, type: "short",
@@ -99,6 +136,18 @@ export const G2U09L2_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "The step is +3. Add 3 to 16, then add 3 again.",
+    visual: {
+      kind: "numberLine",
+      min: 5, max: 24, start: 7,
+      jumps: [
+        { from: 7, to: 10, label: "+3" },
+        { from: 10, to: 13, label: "+3" },
+        { from: 13, to: 16, label: "+3" },
+        { from: 16, to: 19, label: "+3" },
+        { from: 19, to: 22, label: "+3" },
+      ],
+      caption: "Jumps of +3: 7, 10, 13, 16, 19, 22.",
+    } satisfies VisualSpec,
   },
   {
     n: 7, type: "mc",
@@ -113,10 +162,10 @@ export const G2U09L2_ITEMS: PracticeItem[] = [
       "Decreasing means the numbers get smaller by the same step: only C steps down (-2).",
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Ana writes: 4, 8, 12, 15. She says it grows by the same amount each time. Why is Ana wrong?",
-    answer: "The jumps are +4, +4, then +3. The last jump breaks the pattern: growing by 4 would make the last number 16, not 15.", accept: ["The jumps are +4, +4, +3 - the last jump breaks the pattern (16 would keep it)"],
+    choices: ["The jumps are +4, +4, then +3 — growing by 4 would make the last number 16, not 15", "Ana is right — the numbers get bigger", "The pattern should grow by 3 every time"], answer: "The jumps are +4, +4, then +3 — growing by 4 would make the last number 16, not 15",
     hints: [
       "Write the 3 jumps: 4 -> 8, 8 -> 12, 12 -> 15.",
       "Two jumps are +4. The third jump is not.",
@@ -124,6 +173,16 @@ export const G2U09L2_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Check every jump, not just the first: 4 -> 8, 8 -> 12, 12 -> 15. One jump is a different size.",
+    visual: {
+      kind: "numberLine",
+      min: 2, max: 18, start: 4,
+      jumps: [
+        { from: 4, to: 8, label: "+4" },
+        { from: 8, to: 12, label: "+4" },
+        { from: 12, to: 15, label: "+3" },
+      ],
+      caption: "Read the jump labels: +4, +4, then only +3. The last jump breaks the pattern \u2014 growing by 4 would land on 16, not 15.",
+    } satisfies VisualSpec,
   },
   {
     n: 9, type: "short",
@@ -136,12 +195,18 @@ export const G2U09L2_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "The step is +2. Keep going: Row 4 is 9, and Row 5 is one more step.",
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rowCounts: [3, 5, 7, 9, 11],
+      caption: "The rows of counters grow by 2 each time: 3, 5, 7, 9, 11. Row 5 has 11 counters.",
+    } satisfies VisualSpec,
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "(a) In 12, 22, 32, 42, by how much does the pattern grow? (b) Write the next 2 numbers. (c) Is 50, 40, 30 increasing or decreasing?",
-    answer: "(a) By 10 (b) 52, 62 (c) Decreasing", accept: ["by 10; 52, 62; decreasing", "10; 52, 62; Decreasing"],
+    answer: "(a) By 10 (b) 52, 62 (c) Decreasing", accept: ["by 10; 52, 62; decreasing", "10; 52, 62; Decreasing", "10; 52, 62; decreasing", "By 10. 52, 62. Decreasing."],
     hints: [
       "(a) Subtract: 22 - 12. (b) Add that step to 42, twice. (c) Compare 50 and 30 - which way is the pattern heading?",
       "(a) The step is a round number. (b) 42 + step, then + step again. (c) Numbers shrink -> the pattern's name matches.",

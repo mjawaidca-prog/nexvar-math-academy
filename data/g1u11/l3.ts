@@ -24,6 +24,7 @@ export const G1U11L3_TEACHING = {
     choices: [
       "See which one hides more of the mat",
       "See which one is longer",
+      "See which one is taller",
     ],
     answer: "See which one hides more of the mat",
   },
@@ -48,7 +49,7 @@ export const G1U11L3_ITEMS: PracticeItem[] = [
   {
     n: 2, type: "mc",
     question: "Which thing covers more area?",
-    choices: ["A stamp on a letter", "A blanket on a bed", "A dot on a page"], answer: "A blanket on a bed",
+    choices: ["A stamp that covers a tiny corner of a letter", "A blanket that covers a whole bed", "A dot that covers a tiny spot on a page"], answer: "A blanket that covers a whole bed",
     hints: [
       "Think about the size of the spot each thing covers.",
       "A stamp and a dot cover tiny spots. A blanket covers a whole bed.",
@@ -58,31 +59,7 @@ export const G1U11L3_ITEMS: PracticeItem[] = [
       "A blanket spreads over a whole bed. A stamp and a dot cover only tiny spots.",
   },
   {
-    n: 3, type: "short",
-    question: "Water from the red jug fills the blue jug, and some water is left in the red jug. Which jug holds more?",
-    answer: "The red jug", accept: ["the red jug", "red jug"],
-    hints: [
-      "Where did the water end up?",
-      "The blue jug filled up, but water was still left in the red jug.",
-      "If a jug still has water left after filling the other, that jug holds ___.",
-    ],
-    wrongFeedback:
-      "The blue jug could not hold all the water. Left-over water means the first jug holds more.",
-  },
-  {
-    n: 4, type: "short",
-    question: "Sam pours all the water from his full cup into Mia's empty cup. Mia's cup is not full. Whose cup holds more?",
-    answer: "Mia's cup", accept: ["mia's cup"],
-    hints: [
-      "Did Sam's water fill Mia's cup?",
-      "No - there is room left in Mia's cup.",
-      "A cup with room left after holding all of Sam's water holds ___ than Sam's cup.",
-    ],
-    wrongFeedback:
-      "Sam's water did not fill Mia's cup, so Mia's cup can hold more than Sam's.",
-  },
-  {
-    n: 5, type: "mc",
+    n: 3, type: "mc",
     question: "Two boxes sit on the floor. The green box has a wide top that covers lots of floor. The red box has a small top that covers a little floor. Which box covers more area?",
     choices: ["The green box", "The red box", "They cover the same"], answer: "The green box",
     hints: [
@@ -92,6 +69,30 @@ export const G1U11L3_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Covering the floor is area. The wide top covers more floor.",
+  },
+  {
+    n: 4, type: "short",
+    question: "A leaf covers part of a stone. A big leaf covers the whole stone. Which leaf covers more of the stone?",
+    answer: "The big leaf", accept: ["the big leaf", "big leaf"],
+    hints: [
+      "How much of the stone does each leaf hide?",
+      "One leaf hides part. One leaf hides the whole stone.",
+      "Hiding the whole stone means covering ___.",
+    ],
+    wrongFeedback:
+      "The leaf that hides the whole stone covers more than the leaf that hides only part.",
+  },
+  {
+    n: 5, type: "short",
+    question: "Water from the red jug fills the blue jug, and some water is left in the red jug. Which jug holds more?",
+    answer: "The red jug", accept: ["the red jug", "red jug"],
+    hints: [
+      "Where did the water end up?",
+      "The blue jug filled up, but water was still left in the red jug.",
+      "If a jug still has water left after filling the other, that jug holds ___.",
+    ],
+    wrongFeedback:
+      "The blue jug could not hold all the water. Left-over water means the first jug holds more.",
   },
   {
     n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
@@ -113,15 +114,15 @@ export const G1U11L3_ITEMS: PracticeItem[] = [
   },
   {
     n: 7, type: "short",
-    question: "A leaf covers part of a stone. A big leaf covers the whole stone. Which leaf covers more of the stone?",
-    answer: "The big leaf", accept: ["the big leaf", "big leaf"],
+    question: "Sam pours all the water from his full cup into Mia's empty cup. Mia's cup is not full. Whose cup holds more?",
+    answer: "Mia's cup", accept: ["mia's cup"],
     hints: [
-      "How much of the stone does each leaf hide?",
-      "One leaf hides part. One leaf hides the whole stone.",
-      "Hiding the whole stone means covering ___.",
+      "Did Sam's water fill Mia's cup?",
+      "No - there is room left in Mia's cup.",
+      "A cup with room left after holding all of Sam's water holds ___ than Sam's cup.",
     ],
     wrongFeedback:
-      "The leaf that hides the whole stone covers more than the leaf that hides only part.",
+      "Sam's water did not fill Mia's cup, so Mia's cup can hold more than Sam's.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - must-pass",
@@ -136,4 +137,5 @@ export const G1U11L3_ITEMS: PracticeItem[] = [
     wrongFeedback:
       "All of the bottle's water went in, and the bucket is not full. The bucket can hold much more.",
   },
+
 ];

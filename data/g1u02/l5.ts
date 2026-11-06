@@ -1,5 +1,6 @@
 // Lesson G1U02 L5 - transcribed from curriculum/content/G1U02-counting-to-100.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G1U02L5_GOAL =
   "I can skip count by twos to 20.";
@@ -19,12 +20,17 @@ export const G1U02L5_TEACHING = {
     choices: [
       "2",
       "5",
+      "10",
     ],
     answer: "2",
   },
   paired: "Skip count by 2s: 12, 14, ___. -> 16",
   faded:
     "\"Skip count by 2s: 6, 8, ___.\" -> 10",
+  visuals: {
+    workedExample: { kind: "array", layout: "grid", rowCounts: [2, 2, 2, 2, 2], caption: "Five pairs of shoes. Skip count by 2s, one pair at a time: 2, 4, 6, 8, 10." } satisfies VisualSpec,
+    paired: { kind: "numberLine", min: 10, max: 18, step: 2, start: 12, jumps: [{ from: 12, to: 14 }, { from: 14, to: 16 }], caption: "Skip count by 2s from 12: 14, 16." } satisfies VisualSpec,
+  },
 };
 
 export const G1U02L5_ITEMS: PracticeItem[] = [
@@ -55,19 +61,20 @@ export const G1U02L5_ITEMS: PracticeItem[] = [
   {
     n: 3, type: "mc",
     question: "Which list skip counts by 2s?",
-    choices: ["2, 4, 6, 8", "2, 3, 4, 5"], answer: "2, 4, 6, 8",
+    choices: ["2, 4, 6, 8", "2, 3, 4, 5", "2, 4, 5, 6"], answer: "2, 4, 6, 8",
     hints: [
       "In which list does every jump add the same amount?",
       "Check list B: 2 to 3 adds 1, not 2.",
       "The list where each jump adds one whole pair is your answer.",
     ],
     wrongFeedback:
-      "In A each jump adds 2. B counts by ones - those are not jumps of 2.",
+      "2, 4, 6, 8 jumps by 2 each time. 2, 3, 4, 5 counts by ones — those are not jumps of 2.",
   },
   {
     n: 4, type: "short",
-    question: "There are 4 pairs of mittens. Skip count by 2s to find how many mittens there are.",
+    question: "4 pairs of mittens. Skip count by 2s to count them. How many mittens?",
     answer: "8",
+    visual: { kind: "array", layout: "grid", rowCounts: [2, 2, 2, 2], caption: "4 pairs of mittens. Count by 2s: 2, 4, 6, 8 mittens." } satisfies VisualSpec,
     hints: [
       "How many jumps do you make - one for each what?",
       "Four pairs means four jumps: 2, 4, 6, and one more.",
@@ -89,10 +96,11 @@ export const G1U02L5_ITEMS: PracticeItem[] = [
       "Jump by twos: 16, 18, then 20 - the end of the by-2s chain.",
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Leo skip counts by 2s: 2, 4, 6, 9, 10. What went wrong?",
-    answer: "Leo said 9 instead of 8. Each jump must add 2.", accept: ["Leo said 9 instead of 8", "9 should be 8"],
+    choices: ["9 is wrong. It should be 8.", "Nothing is wrong. 9 comes after 6.", "10 is wrong. It should be 9."], answer: "9 is wrong. It should be 8.",
+    visual: { kind: "numberLine", min: 0, max: 12, step: 2, points: [{ value: 2, label: "2" }, { value: 4, label: "4" }, { value: 6, label: "6" }, { value: 8, label: "8", tone: "a" }], caption: "Skip counting by 2s lands only on these numbers. After 6 comes 8 — never 9." } satisfies VisualSpec,
     hints: [
       "Check each of Leo's jumps: does each one add 2?",
       "2 to 4 adds 2. 4 to 6 adds 2. 6 to 9 adds 3.",
@@ -116,7 +124,7 @@ export const G1U02L5_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "Skip count by 2s from 0: 0, 2, ___, 6, ___, 10, 12, ___, 16, 18, ___. Write the missing numbers.",
-    answer: "4, 8, 14, 20", accept: ["4,8,14,20"],
+    answer: "4, 8, 14, 20", accept: ["4,8,14,20", "4 8 14 20"],
     hints: [
       "Jump by twos and say every landing out loud.",
       "The landings are: 2, a gap, 6, a gap, 10, 12, a gap, 16, 18, a gap.",

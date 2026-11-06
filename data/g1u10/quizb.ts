@@ -19,14 +19,14 @@ export const G1U10_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 3, type: "short",
-    question: "How many flat faces does a cone have?",
-    answer: "1 flat face", accept: ["1"],
+    question: "How many flat faces does a cylinder have?",
+    answer: "2 flat faces", accept: ["2", "two flat faces", "two"],
     hints: ["", "", ""],
   },
   {
     n: 4, type: "short",
     question: "Objects: a pyramid, a cylinder, a cube, and a sphere. The rule is: has a curved part. Name the objects in the curved-part group.",
-    answer: "The cylinder and the sphere", accept: ["cylinder and sphere"],
+    answer: "The cylinder and the sphere", accept: ["cylinder and sphere", "sphere and cylinder", "the sphere and the cylinder"],
     hints: ["", "", ""],
   },
   {
@@ -36,25 +36,24 @@ export const G1U10_QUIZB_ITEMS: PracticeItem[] = [
     hints: ["", "", ""],
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
+    question:
+      "Ben says: \"A sphere must have a flat face on the bottom — that is how it sits on the shelf.\" What is Ben's mistake?",
+    choices: ["A sphere has no flat faces — it is round all over", "Ben is right — sitting still makes a flat face", "A sphere has 1 flat face"], answer: "A sphere has no flat faces — it is round all over",
+    hints: ["", "", ""],
+  },
+  {
+    n: 7, type: "mc",
     question:
       "Tom says: \"A cylinder is a prism, because it is tall.\" What is Tom's mistake?",
-    answer: "A prism's faces are all flat. A cylinder has a curved side, so a cylinder is not a prism - being tall is not the test.",
-    accept: ["A cylinder has a curved side, but a prism's faces are all flat, so a cylinder is not a prism"],
+    choices: ["A prism's faces are all flat — a cylinder has a curved side, so it is not a prism", "Tom is right — tall objects are prisms", "A cylinder is a prism because it can roll"], answer: "A prism's faces are all flat — a cylinder has a curved side, so it is not a prism",
     hints: ["", "", ""],
   },
   {
-    n: 7, type: "short",
-    question: "The group rule is: can roll. Objects: a sphere, a cylinder, and a cube. Which object does not belong?",
-    answer: "The cube", accept: ["cube"],
-    hints: ["", "", ""],
-  },
-  {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - must-pass",
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "A mystery object: it has a point at the top. Its bottom is a square, and its side faces are triangles. Name it. Does it have any curved part?",
-    answer: "It is a pyramid. No, it has no curved part - all its faces are flat.",
-    accept: ["Pyramid; no curved part - all its faces are flat"],
+      "A mystery object: it has a point at the top. Its bottom is a square. Its side faces are triangles. What is the object?",
+    choices: ["Pyramid", "Cone", "Prism"], answer: "Pyramid",
     hints: ["", "", ""],
   },
 ];

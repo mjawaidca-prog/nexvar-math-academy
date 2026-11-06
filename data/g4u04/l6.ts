@@ -1,5 +1,6 @@
 // Lesson G4U04 L6 - transcribed from curriculum/content/G4U04-multiply-divide.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G4U04L6_GOAL =
   "I can read a problem, choose multiplication or division, solve it with a strategy or the standard algorithm, estimate to check reasonableness, and verify a division by multiplying.";
@@ -23,6 +24,24 @@ export const G4U04L6_TEACHING = {
   paired: "\"9 buses each carry 92 students. How many students in total?\" -> Building up: 92 x 9 = 828 students.",
   faded:
     "\"A total of 828 students ride in 9 buses, the same number in each bus. Operation: ___. Students per bus: ___.\" -> Division; 828 / 9 = 92",
+  visuals: {
+    workedExample: {
+      kind: "numberLine",
+      min: 0, max: 700, step: 100,
+      start: 0,
+      jumps: [{ from: 0, to: 500, label: "+ 500 (100 x 5)" }, { from: 500, to: 650, label: "+ 150 (30 x 5)" }, { from: 650, to: 680, label: "+ 30 (6 x 5)" }],
+      points: [{ value: 680, label: "680", tone: "result" }],
+      caption: "Group size known, groups known, total wanted — build up: 136 x 5 = 680. Flip it: 680 shared among 5 halls is the same numbers divided back, 136 each.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "numberLine",
+      min: 0, max: 900, step: 100,
+      start: 0,
+      jumps: [{ from: 0, to: 810, label: "+ 810 (90 x 9)" }, { from: 810, to: 828, label: "+ 18 (2 x 9)" }],
+      points: [{ value: 828, label: "828", tone: "result" }],
+      caption: "Building up again: 92 x 9 = 810 + 18 = 828 students.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G4U04L6_ITEMS: PracticeItem[] = [
@@ -42,6 +61,13 @@ export const G4U04L6_ITEMS: PracticeItem[] = [
     n: 2, type: "short",
     question: "A book's 672 pages are divided equally into 8 chapters. How many pages are in each chapter?",
     answer: "84 pages", accept: ["84"],
+    visual: {
+      kind: "numberLine",
+      min: 0, max: 700, step: 100,
+      points: [{ value: 672, label: "672 pages", tone: "a" }],
+      bracket: { from: 0, to: 672, label: "split into 8 equal chapters — each ?" },
+      caption: "The total is given and split 8 ways — division. Each chapter is one equal part of the bracket: ?",
+    },
     hints: [
       "The total (672 pages) is given and chapters are equal - build up or split up?",
       "Division: 67 / 8 = 8 r 3; trade to 32; 32 / 8 = 4.",
@@ -52,15 +78,15 @@ export const G4U04L6_ITEMS: PracticeItem[] = [
   },
   {
     n: 3, type: "mc",
-    question: "A van makes 5 trips. It carries 136 people on each trip. How many people does it carry in all?",
-    choices: ["27", "680", "630", "141"], answer: "680",
+    question: "A van makes 4 trips. It carries 148 people on each trip. How many people does it carry in all?",
+    choices: ["37", "592", "552", "152"], answer: "592",
     hints: [
       "Equal trips carrying people - are we building a total or splitting one?",
-      "Multiply 136 x 5 with partial products: 500 + 150 + 30.",
-      "The parts sum to a number just under 700; estimate 140 x 5 = 700 agrees.",
+      "Multiply 148 x 4 with partial products: 400 + 160 + 32.",
+      "The parts sum to a number just under 600; estimate 150 x 4 = 600 agrees.",
     ],
     wrongFeedback:
-      "Equal groups built up -> multiply 136 x 5. 27 divides; 630 is a partial-products slip (500 + 130); 141 adds. Estimate check: 140 x 5 = 700 - 680 is the neighbour.",
+      "Equal groups built up -> multiply 148 x 4. 37 divides; 552 is a partial-products slip (400 + 152); 152 adds. Estimate check: 150 x 4 = 600 - 592 is the neighbour.",
   },
   {
     n: 4, type: "short",
@@ -115,6 +141,12 @@ export const G4U04L6_ITEMS: PracticeItem[] = [
     question:
       "Sara solves this problem: \"A hall has 315 chairs arranged in 5 equal rows. How many chairs are in each row?\" She writes: 315 x 5 = 1,575, so each row has 1,575 chairs. Find Sara's mistake and solve the problem correctly.",
     answer: "63 chairs per row", accept: ["Sara multiplied, but the total (315) is given and must be SPLIT into 5 rows - division. Correct: 315 / 5 = 63 chairs per row", "63"],
+    visual: {
+      kind: "numberLine",
+      min: 0, max: 1600, step: 200,
+      points: [{ value: 315, label: "the whole hall: 315 chairs", tone: "a" }, { value: 1575, label: "Sara's 1,575 in ONE row", tone: "b" }],
+      caption: "One row cannot hold more chairs than the whole hall. Sara's answer fails before her arithmetic is even checked — the total must be split, not built: ?",
+    },
     hints: [
       "Skip her arithmetic. Can one row hold 1,575 chairs when the whole hall has 315?",
       "The total must be split into 5 rows: the operation is division. 315 / 5: 31 / 5 = 6 r 1; 15 / 5 = 3.",
@@ -137,14 +169,21 @@ export const G4U04L6_ITEMS: PracticeItem[] = [
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
-    question: "9 buses carry the same number of students. In total, 828 students ride the buses. How many students are on each bus? Show your check.",
-    answer: "92 students (check: 92 x 9 = 828)", accept: ["92", "92 students"],
+    question: "7 buses carry the same number of students. In total, 651 students ride the buses. How many students are on each bus? Show your check.",
+    answer: "93 students (check: 93 x 7 = 651)", accept: ["93", "93 students"],
+    visual: {
+      kind: "numberLine",
+      min: 0, max: 700, step: 100,
+      points: [{ value: 651, label: "651 students", tone: "a" }],
+      bracket: { from: 0, to: 651, label: "split into 7 equal bus loads — each ?" },
+      caption: "Total given, split 7 ways — division. Each bus load is one equal part of the bracket, and your check must rebuild 651: ?",
+    },
     hints: [
-      "Total students given (828), split across 9 buses - operation?",
-      "Divide: 82 / 9 = 9 r 1; trade: 18 / 9 = 2 exactly.",
-      "Quotient 92. The check the question demands: 92 x 9 must equal 828.",
+      "Total students given (651), split across 7 buses - operation?",
+      "Divide: 65 / 7 = 9 r 2; trade: 21 / 7 = 3 exactly.",
+      "Quotient 93. The check the question demands: 93 x 7 must equal 651.",
     ],
     wrongFeedback:
-      "Total given, split 9 ways -> divide: 828 / 9. Steps: 82 / 9 = 9 r 1; 18 / 9 = 2. If your check does not rebuild 828, the error is in a step.",
+      "Total given, split 7 ways -> divide: 651 / 7. Steps: 65 / 7 = 9 r 2; 21 / 7 = 3. If your check does not rebuild 651, the error is in a step.",
   },
 ];

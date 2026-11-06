@@ -1,8 +1,9 @@
 // Lesson G5U06 L2 - transcribed from curriculum/content/G5U06-fraction-add-subtract.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G5U06L2_GOAL =
-  "I can subtract two fractions that share a denominator by decomposing - taking unit parts away while the part size stays the same - including subtracting from 1 whole and working with improper fractions, and I give the difference in simplest form.";
+  "I can subtract two fractions that share a denominator by taking unit parts away while the part size stays the same - including subtracting from 1 whole and working with improper fractions. I give the difference in simplest form.";
 
 export const G5U06L2_VOCAB = [
   { term: "Decompose", def: "break a quantity into unit parts: 7/8 decomposes into seven 1/8 parts, ready to work with." },
@@ -13,25 +14,28 @@ export const G5U06L2_VOCAB = [
 
 export const G5U06L2_TEACHING = {
   workedExample:
-    "7/8 - 3/8. Step 1: Decompose 7/8 into seven 1/8 parts. Both fractions count eighths - same part size. Step 2: Take away 3 of the eighth-parts. The parts that remain are still eighths; their size never changed. Step 3: 7 - 3 = 4 parts left: 4/8. Simplify: 4/8 = 1/2. Model both ways: a bar in eighths with 7 shaded and 3 crossed out, AND a 0-2 number line in eighths: start at 7/8, jump back 3 eighths, land on 4/8 = 1/2. Say it plainly: subtraction removes parts. It never touches the denominator, because the denominator is the size of the parts, not a count of them.",
+    "7/8 - 3/8. Step 1: Decompose 7/8 into seven 1/8 parts. Both fractions count eighths - same part size. Step 2: Take away 3 of the eighth-parts. The parts that remain are still eighths; their size never changed. Step 3: 7 - 3 = 4 parts left: 4/8. Simplify: 4/8 = 1/2. Say it plainly: subtraction removes parts. It never touches the denominator, because the denominator is the size of the parts, not a count of them.",
   selfExplanation: {
     prompt: "Why does the denominator stay 8 in 7/8 - 3/8?",
     choices: [
       "We are removing eighth-parts; the size of each part does not change",
-      "Subtraction never changes any number in a question",
+      "Taking parts away leaves fewer parts in the whole, so the denominator should get smaller",
     ],
     answer: "We are removing eighth-parts; the size of each part does not change",
   },
   paired: "5/6 - 1/6 -> 4/6, simplified: 2/3",
   faded:
     "\"9/11 - 4/11: count the elevenths left after taking 4 away from 9: ___ elevenths, written ___/11.\" -> 5; 5/11",
+  visuals: {
+    workedExample: { kind: "fraction", bars: [{ label: "7/8 − 3/8: cross out 3/8", parts: 8, shaded: 7, crossedOut: 3 }], line: { divisions: 8, points: [{ at: { n: 7, d: 8 }, label: "7/8" }, { at: { n: 4, d: 8 }, label: "4/8", sublabel: "1/2", tone: "result" }], jumps: [{ from: { n: 7, d: 8 }, to: { n: 4, d: 8 }, label: "− 3/8" }] }, caption: "Cross out 3 eighths and jump back 3: 4/8 are left — that is 1/2." } satisfies VisualSpec,
+  },
 };
 
 export const G5U06L2_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
     question: "5/9 - 2/9 = ___ (simplest form)",
-    answer: "1/3", accept: ["3/9"],
+    answer: "1/3",
     hints: [
       "Both fractions count ninths - how many ninths remain after taking 2 away from 5?",
       "On the bar in ninths, cross out 2 of the 5 shaded parts and count what is left.",
@@ -43,14 +47,14 @@ export const G5U06L2_ITEMS: PracticeItem[] = [
   {
     n: 2, type: "short",
     question: "9/10 - 3/10 = ___ (simplest form)",
-    answer: "3/5", accept: ["6/10"],
+    answer: "3/5",
     hints: [
       "How many tenths are left after taking 3 tenths from 9 tenths?",
       "On the line in tenths, start at 9/10 and jump back 3 tenths - where do you land?",
       "Simplify the landing fraction by dividing numerator and denominator by 2.",
     ],
     wrongFeedback:
-      "6/10 is the right amount but not the finished form. Both 6 and 10 divide by 2.",
+      "Count the tenths left first: 9 - 3 = 6/10. Stop and compare: 6 and 10 both divide by 2 - simplify to finish.",
   },
   {
     n: 3, type: "mc",
@@ -79,7 +83,7 @@ export const G5U06L2_ITEMS: PracticeItem[] = [
   {
     n: 5, type: "short",
     question: "A tank is 11/12 full of water. During the day, 5/12 of the tank is used. How full is the tank now? Give the answer in simplest form.",
-    answer: "1/2 full", accept: ["6/12", "1/2"],
+    answer: "1/2 full", accept: ["1/2"],
     hints: [
       "Amount left = start minus used - which operation, and what size of part?",
       "On a bar in twelfths, cross out the 5 used twelfths from the 11.",
@@ -128,7 +132,7 @@ export const G5U06L2_ITEMS: PracticeItem[] = [
   {
     n: 9, type: "short",
     question: "A pizza is cut into 12 equal slices. At noon, 11/12 of the pizza is left. At snack time, 7/12 of the whole pizza is eaten. What fraction of the pizza is left now? Give the answer in simplest form.",
-    answer: "1/3 of the pizza", accept: ["4/12", "1/3"],
+    answer: "1/3 of the pizza", accept: ["1/3"],
     hints: [
       "Start amount minus eaten amount - which operation?",
       "On a bar in twelfths, cross out 7 twelfths from the 11 that were left.",
@@ -140,7 +144,7 @@ export const G5U06L2_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "Subtract: 17/12 - 5/12. Give the answer as a whole or mixed number in simplest form. Then check your answer by adding it to 5/12.",
+      "Subtract: 17/12 - 5/12. Give the answer as a whole or mixed number in simplest form.",
     answer: "1", accept: ["1; check: 1 + 5/12 = 12/12 + 5/12 = 17/12 - the check returns the starting amount, so the subtraction is right"],
     hints: [
       "Count the twelfths: 17 - 5. What whole or mixed number is that count of twelfths?",

@@ -34,6 +34,11 @@ interface RunnerProps {
   finishNote: string;
 }
 
+/** Grades 1–3 get the read-aloud-friendly fallback feedback wording. */
+function bandFor(slug: string): "young" | "standard" {
+  return /^g[123]/.test(slug) ? "young" : "standard";
+}
+
 export function PracticeRunner({
   lessonSlug,
   unitSlug = "u04",
@@ -43,6 +48,7 @@ export function PracticeRunner({
     <PracticeGate lessonSlug={lessonSlug}>
       <QuestionRunner
         {...runner}
+        band={bandFor(lessonSlug)}
         onComplete={(r: RunnerCompleteResult) =>
           postProgress("/api/progress/practice", {
             lessonSlug,
@@ -67,6 +73,7 @@ export function QuizRunner({
     <QuizGate>
       <QuestionRunner
         {...runner}
+        band={bandFor(unitSlug)}
         onComplete={(r: RunnerCompleteResult) =>
           postProgress("/api/progress/quiz", {
             unitSlug,

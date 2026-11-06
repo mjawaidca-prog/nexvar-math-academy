@@ -12,16 +12,17 @@ export const G1U10L3_VOCAB = [
 
 export const G1U10L3_TEACHING = {
   workedExample:
-    "Four objects: a cube, a sphere, a box, and a cone. My rule: sort by: all faces flat, or has a curved part. Step 1: Check each object. Cube: all flat. Sphere: curved all over. Box: all flat. Cone: it has a curved side. Step 2: Make the groups. All faces flat: the cube and the box. Has a curved part: the sphere and the cone. Step 3: Say the rule out loud: \"I sorted by flat or curved.\" Say it plainly: the cone has a flat face too - but the rule asks if it HAS a curved part. It does, so it goes in the curved group.",
+    "Four objects: a cube, a sphere, a box, and a cone. My rule: sort by: all faces flat, or has a curved part. Step 1: Check each object. Cube: all flat. Sphere: curved all over. Box: all flat. Cone: it has a curved side. Step 2: Make the groups. All faces flat: the cube and the box. Has a curved part: the sphere and the cone. Step 3: Say the rule out loud: \"I sorted by flat or curved.\"",
   selfExplanation: {
     prompt: "Why does the cone go in the curved group?",
     choices: [
       "Its side is curved.",
       "It has a flat face.",
+      "It has a point.",
     ],
     answer: "Its side is curved.",
   },
-  paired: "The rule is: has a curved part. A cylinder and a pyramid - which one goes in the group? -> The cylinder (the pyramid's faces are all flat)",
+  paired: "The rule is: has a curved part. A cylinder and a pyramid - which one goes in the group? -> The cylinder (the pyramid's faces are all flat)\n\nSecond example - say it plainly: the cone has a flat face too - but the rule asks if it HAS a curved part. It does, so it goes in the curved group.",
   faded:
     "\"In the flat-faces group, the cube's partner from our set is the ___\" -> box",
 };
@@ -52,7 +53,7 @@ export const G1U10L3_ITEMS: PracticeItem[] = [
   {
     n: 3, type: "short",
     question: "Objects: a cone, a pyramid, a cube, and a sphere. The rule is: has a point. How many objects go in the point group?",
-    answer: "2 objects", accept: ["2", "2 objects (the cone and the pyramid)"],
+    answer: "2 objects", accept: ["2", "2 objects (the cone and the pyramid)", "two objects", "two"],
     hints: [
       "Check the objects one at a time: point, or no point?",
       "Cone: yes. Pyramid: yes. Cube: no. Sphere: no.",
@@ -74,7 +75,7 @@ export const G1U10L3_ITEMS: PracticeItem[] = [
   {
     n: 5, type: "short",
     question: "One set of objects - a cube, a sphere, and a cone - is sorted two ways. First sort: by curved parts. Second sort: by points. In which sort is the cone grouped together with the sphere?",
-    answer: "The curved-parts sort", accept: ["curved parts sort", "the sort by curved parts"],
+    answer: "The curved-parts sort", accept: ["curved parts sort", "the sort by curved parts", "the curved parts sort", "the first sort", "first sort", "curved parts"],
     hints: [
       "Think about the cone and the sphere. What is the same about them?",
       "Both have a curved part. But the sphere has no point, and the cone has one.",
@@ -83,11 +84,10 @@ export const G1U10L3_ITEMS: PracticeItem[] = [
     wrongFeedback: "In the points sort, the cone has a point and the sphere does not - they split apart. Curved parts keep them together.",
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Max sorts by the rule \"all faces are flat.\" He puts a cylinder in the group. What is Max's mistake?",
-    answer: "A cylinder has a curved side, so not all of its faces are flat. It does not belong in the group.",
-    accept: ["The cylinder's side is curved, so it breaks the all-faces-flat rule"],
+    choices: ["A cylinder has a curved side, so not all of its faces are flat", "Max is right — a cylinder is all flat", "A cylinder has no flat faces at all"], answer: "A cylinder has a curved side, so not all of its faces are flat",
     hints: [
       "What does the rule need: every part flat, or just some parts?",
       "Check the whole cylinder: 2 flat faces - and its side?",
@@ -98,7 +98,7 @@ export const G1U10L3_ITEMS: PracticeItem[] = [
   {
     n: 7, type: "short",
     question: "The rule is: no point. Objects: a pyramid, a cube, a cone, and a box. Name the objects in the no-point group.",
-    answer: "The cube and the box", accept: ["cube and box"],
+    answer: "The cube and the box", accept: ["cube and box", "box and cube", "the box and the cube"],
     hints: [
       "Cross out the objects that DO have a point first.",
       "Pyramid: point - out. Cone: point - out. Cube and box: no point.",
@@ -107,11 +107,10 @@ export const G1U10L3_ITEMS: PracticeItem[] = [
     wrongFeedback: "The pyramid and the cone both have points, so they are out. Only the cube and the box have no point.",
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - must-pass",
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "Sort these objects by ONE rule: has a curved part. Objects: a sphere, a cube, a cone, and a box. Name the two groups, and say which objects are in each group.",
-    answer: "Has a curved part: the sphere and the cone. No curved part (all faces flat): the cube and the box.",
-    accept: ["Curved part: sphere and cone. All flat: cube and box"],
+      "Sort by the rule: has a curved part. Objects: a sphere, a cube, a cone, and a box. Which sort is right?",
+    choices: ["Curved part: the sphere and the cone. All flat: the cube and the box.", "Curved part: the sphere and the cube. All flat: the cone and the box.", "Curved part: all four objects."], answer: "Curved part: the sphere and the cone. All flat: the cube and the box.",
     hints: [
       "Say the rule first. Then check one object at a time for a curved part.",
       "Sphere: curved all over. Cone: curved side. Cube: all flat. Box: all flat.",

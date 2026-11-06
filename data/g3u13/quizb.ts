@@ -60,7 +60,7 @@ export const G3U13_QUIZB_ITEMS: PracticeItem[] = [
       "A dot plot shows goals scored: 0 goals - 2 dots, 1 goal - 5 dots, 2 goals - 3 dots. Bea says: \"10 players scored 2 goals, because there are 10 dots in all.\" Find Bea's mistake and give the correct number of players who scored 2 goals.",
     answer:
       "Bea used the total number of dots (all players) as the count for one value. The players who scored 2 goals are only the stack above 2, which has 3 dots - so 3 players.",
-    accept: ["Bea used the total (10); 2 goals is 3 players"],
+    accept: ["Bea used the total (10); 2 goals is 3 players", "3 players scored 2 goals", "3 players", "3", "Only 3 players"],
     hints: ["", "", ""],
   },
   {
@@ -68,7 +68,7 @@ export const G3U13_QUIZB_ITEMS: PracticeItem[] = [
     question: "Winter counts were kept on the Plains for many, many years. How did a winter count help a community remember its past?",
     answer:
       "Each year's picture stood for that year's most important event. Read in order, the pictures let the community remember what happened year by year - the story of its past.",
-    accept: ["One picture per year for the year's most important event, read in order"],
+    accept: ["One picture per year for the year's most important event, read in order", "One picture per year, read in order", "The most important event of each year"],
     hints: ["", "", ""],
   },
   {
@@ -76,7 +76,7 @@ export const G3U13_QUIZB_ITEMS: PracticeItem[] = [
     question:
       "A dot plot shows pets per family: 0 pets - 3 dots, 1 pet - 7 dots, 2 pets - 2 dots. (a) Which number of pets has the tallest stack, and how many families does it show? (b) How many families are shown in all?",
     answer: "(a) 1 pet, with 7 families - the tallest stack. (b) 12 families in all.",
-    accept: ["1 pet, 7 families; 12", "(a) 1 pet (7) (b) 12 families"],
+    accept: ["1 pet, 7 families; 12", "(a) 1 pet (7) (b) 12 families", "1 pet; 12"],
     hints: ["", "", ""],
   },
 ];

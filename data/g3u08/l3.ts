@@ -1,5 +1,6 @@
 // Lesson G3U08 L3 - transcribed from curriculum/content/G3U08-polygons.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G3U08L3_GOAL =
   "I can classify a polygon as regular or irregular. A regular polygon has ALL sides equal AND ALL angles equal - I check both, every time.";
@@ -17,20 +18,52 @@ export const G3U08L3_TEACHING = {
   selfExplanation: {
     prompt: "A rectangle (not a square) passes the angle test - all 4 angles are equal right angles. Why is it still irregular?",
     choices: [
-      "Because regular needs both tests: its sides are not all equal (only opposite sides match), so it fails the side test",
-      "Because rectangles are always irregular no matter what",
+      "Regular needs both tests — its sides are not all equal, so it fails.",
+      "Because only squares can be regular",
     ],
-    answer: "Because regular needs both tests: its sides are not all equal (only opposite sides match), so it fails the side test",
+    answer: "Regular needs both tests — its sides are not all equal, so it fails.",
   },
   paired: "A pentagon has all 5 sides 4 cm long and all 5 angles equal. Regular or irregular? -> Regular (both tests pass)",
   faded:
     "\"A shape has all sides equal, but one angle is bigger than the others. It fails the angle test, so it is ___.\" -> irregular",
+  visuals: {
+    workedExample: {
+      kind: "polygons",
+      shapes: [
+        { preset: "square", equalSideGroups: [[0, 1, 2, 3]], rightAngles: [0, 1, 2, 3], label: "Shape 1 — square" },
+        { preset: "equilateralTriangle", equalSideGroups: [[0, 1, 2]], label: "Shape 2 — triangle" },
+      ],
+      caption: "Both shapes pass BOTH tests — every side ticked equal, every angle equal. Regular is a two-key lock, and both keys turn.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "polygons",
+      shapes: [
+        { preset: "regularPentagon", equalSideGroups: [[0, 1, 2, 3, 4]], label: "pentagon" },
+      ],
+      caption: "All 5 sides equal and all 5 angles equal: a regular pentagon.",
+    } satisfies VisualSpec,
+  },
+  teaching2: {
+    workedExample:
+      "Classify a diamond shape (a rhombus that is not a square): all 4 sides are equal - the side test passes with room to spare. Now the angle test: two opposite angles are wide openings, and the other two are narrow openings. The angles are NOT all equal. One failed test is enough: the diamond is irregular. Mirror case: a hexagon drawn with all angles equal but one side clearly shorter than the others fails the side test - irregular, even though its angles are perfect.",
+    selfExplanation: {
+      prompt: "Why is 'all sides equal' not enough to call a polygon regular?",
+      choices: [
+        "Because regularity is about the whole shape: the angles must also be checked, and one unequal angle makes it irregular",
+        "Because side lengths are not real properties",
+      ],
+      answer: "Because regularity is about the whole shape: the angles must also be checked, and one unequal angle makes it irregular",
+    },
+    paired: "A hexagon has all 6 sides equal, but its angles are not all equal. Regular or irregular? -> Irregular (angle test fails)",
+    faded:
+      "\"To be regular, a polygon needs equal ___ AND equal ___.\" -> sides; angles",
+  },
 };
 
 export const G3U08L3_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "A triangle has all sides 5 cm and all angles equal. Regular or irregular?",
+    question: "A hexagon has all sides 3 cm and all angles equal. Regular or irregular?",
     answer: "Regular", accept: ["regular"],
     hints: [
       "How many tests does 'regular' have?",
@@ -44,6 +77,13 @@ export const G3U08L3_ITEMS: PracticeItem[] = [
     n: 2, type: "short",
     question: "A quadrilateral has all sides 8 cm, but two of its angles are wide and two are narrow. Regular or irregular?",
     answer: "Irregular", accept: ["irregular"],
+    visual: {
+      kind: "polygons",
+      shapes: [
+        { preset: "rhombus", w: 8, h: 5, equalSideGroups: [[0, 1, 2, 3]], angleLabels: ["wide", "narrow", "wide", "narrow"], label: "quadrilateral — all sides 8 cm" },
+      ],
+      caption: "Every side is ticked equal — but look at the angles: two wide, two narrow. One key turns; the lock stays shut. Irregular.",
+    },
     hints: [
       "The sides are perfect. What is the second test?",
       "Wide and narrow openings: are those 'all equal'?",
@@ -113,10 +153,10 @@ export const G3U08L3_ITEMS: PracticeItem[] = [
       "Do not let the equal sides rush you: the angles are two wide and two sharp - not all equal. The angle test fails.",
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Kai says: \"A rectangle is a regular polygon because all its angles are equal right angles.\" Find Kai's error.",
-    answer: "Kai checked only the angle test - a rectangle's sides are not all equal, so a rectangle is irregular", accept: ["Kai's error: he checked only the angle test. Regular needs BOTH tests, and a rectangle's sides are not all equal (only opposite sides are equal), so a rectangle is irregular."],
+      "Kai says: \"A rectangle is a regular polygon because all its angles are equal right angles.\" What is Kai's error?",
+    choices: ["He checked only the angles — a rectangle's sides are not all equal, so it is irregular", "Kai is right — equal angles make a polygon regular", "Rectangles are regular only when they are long"], answer: "He checked only the angles — a rectangle's sides are not all equal, so it is irregular",
     hints: [
       "Kai's fact is true - the angles ARE equal. So what did he skip?",
       "Regular is a two-test rule. Run the test Kai skipped, on a rectangle's sides: 6, 4, 6, 4 style.",
@@ -140,7 +180,7 @@ export const G3U08L3_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "A hexagon has all 6 sides equal. Is that enough to call it regular? What else must you check?",
-    answer: "No - you must also check that all 6 angles are equal", accept: ["No - not enough. You must also check that all 6 angles are equal. Only if both tests pass is it regular.", "No"],
+    answer: "No - you must also check that all 6 angles are equal", accept: ["No; check that all the angles are equal too", "No - not enough; the angles must also be checked", "No, you must check the angles are all equal"],
     hints: [
       "Equal sides turn one key. What is the other key?",
       "Until the angles are checked, the classification is undecided - not regular-by-default.",

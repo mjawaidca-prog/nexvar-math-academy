@@ -1,5 +1,6 @@
 // Lesson G2U08 L2 - transcribed from curriculum/content/G2U08-measuring-length.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G2U08L2_GOAL =
   "I can explain why the same length gives different counts in different units: the bigger the unit, the fewer copies I need.";
@@ -18,12 +19,17 @@ export const G2U08L2_TEACHING = {
     choices: [
       "The desk grew longer",
       "The units are different sizes: each pencil covers more length than each crayon",
+      "The counts are different because crayons are harder to lay down",
     ],
     answer: "The units are different sizes: each pencil covers more length than each crayon",
   },
   paired: "A shelf is 5 big books long. The same shelf is 10 little books long. Which book is the bigger unit? -> the big books (fewer copies needed)",
   faded:
     "\"A rope is 3 arm lengths long and 12 clips long. The ___ unit is bigger, because it needs fewer copies.\" -> arm length",
+  visuals: {
+    workedExample: { kind: "graph", xRange: [0, 0], yRange: [0, 10], bars: [{ label: "long pencils", value: 4 }, { label: "short crayons", value: 8 }], caption: "The same desk, counted in two units: 4 long pencils, but 8 short crayons. The bigger unit covers more length, so fewer copies are needed." } satisfies VisualSpec,
+    paired: { kind: "graph", xRange: [0, 0], yRange: [0, 12], bars: [{ label: "big books", value: 5 }, { label: "little books", value: 10 }], caption: "The same shelf: 5 big books or 10 little books. The big books are the bigger unit — fewer are needed." } satisfies VisualSpec,
+  },
 };
 
 export const G2U08L2_ITEMS: PracticeItem[] = [
@@ -78,7 +84,7 @@ export const G2U08L2_ITEMS: PracticeItem[] = [
   {
     n: 5, type: "short",
     question: "Nia measures her scarf: 3 ribbon strips long. Sam measures the same scarf: 9 clips long. Did the scarf change length? Tell why or why not.",
-    answer: "No. The scarf stayed the same; the units differ. Clips are smaller than ribbon strips, so more clips are needed.", accept: ["No - same scarf, smaller unit (clips) needs more copies"],
+    answer: "No. The scarf stayed the same; the units differ. Clips are smaller than ribbon strips, so more clips are needed.", accept: ["No - same scarf, smaller unit (clips) needs more copies", "No", "No - the units are different sizes"],
     hints: [
       "Did anyone stretch or cut the scarf between the two measures?",
       "Same scarf; the counts differ because the units differ in size.",
@@ -112,10 +118,11 @@ export const G2U08L2_ITEMS: PracticeItem[] = [
       "10 cubes are needed but only 5 pens. The unit needing more copies is the smaller one: the cube.",
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Omar measures a book: 4 big clips long. Then he measures it: 8 little clips long. Omar says, \"The book got longer the second time.\" Why is Omar wrong?",
-    answer: "The book did not change at all. The little clips are smaller units, so more of them are needed to cover the same book.", accept: ["The book did not change; little clips are smaller, so more are needed"],
+    choices: ["The book did not change — little clips are smaller, so more of them are needed to cover the same book", "Omar is right — 8 is more than 4", "The book grew because he measured it twice"], answer: "The book did not change — little clips are smaller, so more of them are needed to cover the same book",
+    visual: { kind: "graph", xRange: [0, 0], yRange: [0, 10], bars: [{ label: "big clips", value: 4 }, { label: "little clips", value: 8 }], caption: "Omar's book did not grow. Big clips: 4. Little clips: 8. Smaller units are needed in greater numbers to cover the same book." },
     hints: [
       "What is different in the second measure: the book or the clips?",
       "The book is the same book. Only the unit got smaller.",
@@ -139,8 +146,9 @@ export const G2U08L2_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "A table is 10 cubes long. The same table is 5 spans long. (a) Which unit is bigger? (b) A chair is 8 cubes long. Is the chair longer than the table? Tell how you know.",
-    answer: "(a) The span. (b) No. Both are measured in cubes: 8 < 10, so the chair is shorter than the table.", accept: ["The span; No", "(a) span (b) no"],
+      "A table is 10 cubes long and 5 spans long. (a) Which unit is bigger? (b) A chair is 8 cubes long. Is the chair longer than the table?",
+    answer: "(a) The span. (b) No. Both are measured in cubes: 8 < 10, so the chair is shorter than the table.", accept: ["The span; No", "(a) span (b) no", "Span; no, the chair is shorter", "The span is bigger; no", "Span. No."],
+    visual: { kind: "graph", xRange: [0, 0], yRange: [0, 12], bars: [{ label: "cubes", value: 10 }, { label: "spans", value: 5 }], caption: "The same table: 10 cubes or 5 spans. The span is the bigger unit. (The chair's 8 cubes are fewer than the table's 10 cubes — same unit, so the chair is shorter.)" },
     hints: [
       "(a) Which count is smaller? (b) Are the table and chair measured in the same unit?",
       "(a) 5 copies: the bigger unit. (b) Both in cubes: compare 10 and 8.",

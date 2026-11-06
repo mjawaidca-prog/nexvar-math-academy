@@ -16,10 +16,11 @@ export const C10U05L5_TEACHING = {
   selfExplanation: {
     prompt: "For 27^(2/3), why is the root-first route easier even though both routes are correct?",
     choices: [
-      "Root first shrinks the base (27 -> 3) before the squaring (3^2 = 9); power first inflates it (27^2 = 729) and then demands the cube root of 729",
+      "Root first shrinks 27 to 3 before squaring; power first inflates it to 729, then demands its cube root",
       "The power-first route is actually a different, wrong value",
+      "Because the root-first route changes the value, just by less than the power-first route",
     ],
-    answer: "Root first shrinks the base (27 -> 3) before the squaring (3^2 = 9); power first inflates it (27^2 = 729) and then demands the cube root of 729",
+    answer: "Root first shrinks 27 to 3 before squaring; power first inflates it to 729, then demands its cube root",
   },
   paired: "Evaluate 16^(3/4) -> 8 (root first: fourth root of 16 = 2; then 2^3 = 8)",
   faded:
@@ -84,15 +85,15 @@ export const C10U05L5_ITEMS: PracticeItem[] = [
   },
   {
     n: 6, type: "short",
-    question: "Three samples have masses 8^(2/3) g, 9^(1/2) g, and 2^2 g. Order the samples from least mass to greatest mass.",
-    answer: "9^(1/2) g (3 g) first, then 8^(2/3) g and 2^2 g tied (4 g each)",
-    accept: ["9^(1/2), then 8^(2/3) and 2^2 tied", "3 g, then 4 g and 4 g tied"],
+    question: "Three samples have masses 81^(1/4) g, 9^(1/2) g, and 2^2 g. Order the samples from least mass to greatest mass.",
+    answer: "81^(1/4) g and 9^(1/2) g tied (3 g each), then 2^2 g (4 g)",
+    accept: ["81^(1/4) and 9^(1/2) tied, then 2^2", "3 g and 3 g tied, then 4 g"],
     hints: [
       "Ordering dressed numbers is guessing - what must happen to each mass first?",
-      "Evaluate each by the root-first route: 8^(2/3) passes through the cube root of 8; 9^(1/2) is a plain square root.",
-      "With values 4, 3, 4 on the table, the ordering - including the tie - is one comparison away.",
+      "Evaluate each: 81^(1/4) is the fourth root of 81; 9^(1/2) is a plain square root; 2^2 is direct.",
+      "With values 3, 3, 4 on the table, the ordering - including the tie - is one comparison away.",
     ],
-    wrongFeedback: "If you ranked 8^(2/3) as the smallest 'because 2/3 is a small exponent,' the dressed values deceived you: evaluate first, order second. And two of them are equal - a tie is a legitimate result.",
+    wrongFeedback: "Evaluate first, order second: 81^(1/4) = 3 and 9^(1/2) = 3 are equal - a tie is a legitimate result - and 2^2 = 4 is the greatest.",
   },
   {
     n: 7, type: "mc",
@@ -108,8 +109,8 @@ export const C10U05L5_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question: "Liam simplifies 4^(1/2) * 4^(1/2) and writes 4^(1/4), explaining: \"When you multiply powers you multiply the exponents - and here the exponents are fractions, so 1/2 * 1/2 = 1/4.\" Identify his error and give the correct simplification and value, with a check that does not use the laws.",
-    answer: "The product law adds exponents - for rational exponents exactly as for integral ones; Liam imported the power-of-a-power move. Correct: 4^(1/2) * 4^(1/2) = 4^(1/2 + 1/2) = 4^1 = 4. Check without the laws: 4^(1/2) = 2 (the square root of 4), and 2 * 2 = 4.",
-    accept: ["4^(1/2) * 4^(1/2) = 4", "He multiplied the exponents instead of adding; the correct value is 4"],
+    answer: "4^(1/2) * 4^(1/2) = 4",
+    accept: ["The product law adds exponents - for rational exponents exactly as for integral ones; Liam imported the power-of-a-power move. Correct: 4^(1/2) * 4^(1/2) = 4^(1/2 + 1/2) = 4^1 = 4. Check without the laws: 4^(1/2) = 2 (the square root of 4), and 2 * 2 = 4.", "He multiplied the exponents instead of adding; the correct value is 4"],
     hints: [
       "Before judging the law, evaluate the pieces: what is 4^(1/2) as a plain number?",
       "Each factor is 2, so the true product is 4 - now ask which exponent on base 4 gives 4, and whether 1/4 does.",
@@ -130,7 +131,7 @@ export const C10U05L5_ITEMS: PracticeItem[] = [
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
-    question: "Evaluate (8^(2/3))^2 / 8^(1/3), showing the law used at each step.",
+    question: "Evaluate (8^(2/3))^2 / 8^(1/3).",
     answer: "8",
     accept: ["(8^(2/3))^2 = 8^(4/3); 8^(4/3) / 8^(1/3) = 8^1 = 8"],
     hints: [

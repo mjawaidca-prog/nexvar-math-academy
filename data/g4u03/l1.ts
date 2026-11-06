@@ -1,5 +1,6 @@
 // Lesson G4U03 L1 - transcribed from curriculum/content/G4U03-factors-primes.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G4U03L1_GOAL =
   "I can find ALL the factors of a number within 100 by working in factor pairs, and I can prove a number is a factor by dividing: a factor divides with remainder 0.";
@@ -23,6 +24,26 @@ export const G4U03L1_TEACHING = {
     answer: "The new number is already in the rainbow - the pairs have crossed, so every pair is found",
   },
   paired: "Find all the factors of 18. -> Pairs: 1 x 18, 2 x 9, 3 x 6. Factors: 1, 2, 3, 6, 9, 18.",
+  visuals: {
+    workedExample: {
+      kind: "array",
+      layout: "grid",
+      rows: 3,
+      cols: 4,
+      turnWith: { rows: 4, cols: 3 },
+      caption:
+        "12 builds whole arrays from its pairs — here 3 rows of 4, turned to 4 rows of 3. Every factor has a partner: 1 × 12, 2 × 6, 3 × 4, so the factors of 12 are 1, 2, 3, 4, 6, 12.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "array",
+      layout: "grid",
+      rows: 3,
+      cols: 6,
+      turnWith: { rows: 6, cols: 3 },
+      caption:
+        "18 as 3 rows of 6, turned to 6 rows of 3. Its pairs are 1 × 18, 2 × 9, 3 × 6 — factors: 1, 2, 3, 6, 9, 18.",
+    } satisfies VisualSpec,
+  },
   faded:
     "\"Factors of 20: pairs are 1 x 20 and 2 x 10. The next pair is 4 x ___.\" -> 5, so the factors are 1, 2, 4, 5, 10, 20.",
 };
@@ -31,7 +52,16 @@ export const G4U03L1_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
     question: "List all the factors of 24, in order.",
-    answer: "1, 2, 3, 4, 6, 8, 12, 24",
+    answer: "1, 2, 3, 4, 6, 8, 12, 24", accept: ["1,2,3,4,6,8,12,24"],
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rows: 4,
+      cols: 6,
+      turnWith: { rows: 6, cols: 4 },
+      caption:
+        "One pair for 24: 4 rows of 6. Keep pairing — every whole array you can build names two more factors of 24.",
+    },
     hints: [
       "Which numbers multiply together to make 24? Start with 1 x 24.",
       "Build the rainbow: 1-24, 2-12, 3-8. What is 4's partner in 24?",
@@ -43,7 +73,14 @@ export const G4U03L1_ITEMS: PracticeItem[] = [
   {
     n: 2, type: "short",
     question: "List all the factors of 15, in order.",
-    answer: "1, 3, 5, 15",
+    answer: "1, 3, 5, 15", accept: ["1,3,5,15"],
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rows: 3,
+      cols: 5,
+      caption: "15 builds 3 rows of 5 exactly: 3 and 5 are a factor pair of 15.",
+    },
     hints: [
       "15 is odd - which numbers can you skip right away?",
       "Try the rainbow: 1 x 15 works. Does 3 divide 15 exactly? Does 5?",
@@ -67,7 +104,15 @@ export const G4U03L1_ITEMS: PracticeItem[] = [
   {
     n: 4, type: "short",
     question: "Is 6 a factor of 54? Answer yes or no, and write the division that proves it.",
-    answer: "Yes", accept: ["Yes - 54 / 6 = 9, remainder 0", "Yes, 54 / 6 = 9 r 0"],
+    answer: "Yes - 54 / 6 = 9, remainder 0", accept: ["Yes", "Yes, 54 / 6 = 9 r 0", "Yes 54/6=9", "Yes, 54/6=9"],
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rows: 6,
+      cols: 9,
+      caption:
+        "54 fills 6 rows of 9 exactly, with none left over: 54 ÷ 6 = 9 with remainder 0 — so yes, 6 is a factor of 54.",
+    },
     hints: [
       "What division tests whether 6 is a factor of 54?",
       "Divide 54 into groups of 6 and count the groups.",
@@ -80,6 +125,14 @@ export const G4U03L1_ITEMS: PracticeItem[] = [
     n: 5, type: "short",
     question: "Sam has 28 stickers. He puts them in equal rows with none left over. He uses rows of 7 stickers. How many rows does he make?",
     answer: "4 rows", accept: ["4"],
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rows: 4,
+      cols: 7,
+      caption:
+        "28 stickers in rows of 7 make exactly 4 rows, none left over — the row count is 7's partner in 28.",
+    },
     hints: [
       "28 stickers in rows of 7 - is this multiplying or dividing?",
       "Think of 28's rainbow: 7's partner is the number of rows.",
@@ -91,7 +144,15 @@ export const G4U03L1_ITEMS: PracticeItem[] = [
   {
     n: 6, type: "short",
     question: "List all the factors of 40, in order.",
-    answer: "1, 2, 4, 5, 8, 10, 20, 40",
+    answer: "1, 2, 4, 5, 8, 10, 20, 40", accept: ["1,2,4,5,8,10,20,40"],
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rows: 5,
+      cols: 8,
+      caption:
+        "40 as 5 rows of 8: 5 and 8 are one factor pair — keep pairing to list all the factors of 40 in order.",
+    },
     hints: [
       "Start the rainbow: 1 x 40 and 2 x 20. What comes next?",
       "40 / 4 = 10 exactly, and 40 / 5 = 8 exactly - both pairs count.",
@@ -116,7 +177,16 @@ export const G4U03L1_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Leo says: \"The factors of 30 are 1, 2, 3, 5, 6, 30.\" Find Leo's mistake and write the complete list of factors of 30.",
-    answer: "1, 2, 3, 5, 6, 10, 15, 30", accept: ["Leo stopped too early - he missed the pairs 2 x 15 and 3 x 10. Complete list: 1, 2, 3, 5, 6, 10, 15, 30"],
+    answer: "1, 2, 3, 5, 6, 10, 15, 30", accept: ["Leo stopped too early - he missed the pairs 2 x 15 and 3 x 10. Complete list: 1, 2, 3, 5, 6, 10, 15, 30", "1,2,3,5,6,10,15,30"],
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rows: 3,
+      cols: 10,
+      turnWith: { rows: 10, cols: 3 },
+      caption:
+        "30 builds 3 rows of 10 — the pair Leo missed (its turn, 10 rows of 3, says the same). With 2 × 15 also missing, his list was short: the factors of 30 are 1, 2, 3, 5, 6, 10, 15, 30.",
+    },
     hints: [
       "Factors come in pairs. In Leo's list, which numbers are missing their partners?",
       "2 is in the list - what is 30 / 2? 3 is in the list - what is 30 / 3?",
@@ -140,7 +210,16 @@ export const G4U03L1_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "List all the factors of 48, in order.",
-    answer: "1, 2, 3, 4, 6, 8, 12, 16, 24, 48",
+    answer: "1, 2, 3, 4, 6, 8, 12, 16, 24, 48", accept: ["1,2,3,4,6,8,12,16,24,48", "1, 2, 3, 4, 6, 8, 12, 16, 24 and 48"],
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rows: 6,
+      cols: 8,
+      turnWith: { rows: 8, cols: 6 },
+      caption:
+        "48 as 6 rows of 8, turned to 8 rows of 6 — one pair. All its pairs give the full list: 1, 2, 3, 4, 6, 8, 12, 16, 24, 48.",
+    },
     hints: [
       "Build the rainbow from 1 x 48 upward - how many pairs should 48 have?",
       "Pairs so far: 1 x 48, 2 x 24, 3 x 16, 4 x 12. What pairs with 6?",

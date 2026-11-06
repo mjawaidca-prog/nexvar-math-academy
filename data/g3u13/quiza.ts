@@ -60,7 +60,7 @@ export const G3U13_QUIZA_ITEMS: PracticeItem[] = [
       "A class voted: Swim - 8 students, Run - 6 students, Jump - 4 students. Ali says: \"18 students chose Jump, because 8 + 6 + 4 = 18.\" Find Ali's mistake and give the correct number for Jump.",
     answer:
       "Ali added all three counts and called the total Jump's count. 18 is the number of students who voted in all. Jump's own count is 4 students.",
-    accept: ["Ali used the total (18) as Jump's count; Jump is 4 students"],
+    accept: ["Ali used the total (18) as Jump's count; Jump is 4 students", "Jump is 4 students, not 18", "4 students", "4", "Jump is 4"],
     hints: ["", "", ""],
   },
   {
@@ -68,7 +68,7 @@ export const G3U13_QUIZA_ITEMS: PracticeItem[] = [
     question: "A winter count shows a picture of deep snow for one year and a picture of many buffalo for another year. What is this record telling its readers?",
     answer:
       "The winter count records the most important event of each year: the deep-snow year was a hard winter the community remembered, and the buffalo year was a year of plenty. Read in order, the pictures tell the story of the community's years.",
-    accept: ["It records the most important event of each year"],
+    accept: ["It records the most important event of each year", "One picture for each year's biggest event", "The most important event of each year"],
     hints: ["", "", ""],
   },
   {
@@ -76,7 +76,7 @@ export const G3U13_QUIZA_ITEMS: PracticeItem[] = [
     question:
       "A bar graph (axis counting by 1s) shows books borrowed this week. The bars stop at: Grade 1 - 5, Grade 2 - 8, Grade 3 - 6, Grade 4 - 9. (a) Which grade borrowed the most books? (b) How many books were borrowed in all?",
     answer: "(a) Grade 4, with 9 books. (b) 28 books in all.",
-    accept: ["Grade 4; 28", "(a) Grade 4 (9) (b) 28 books"],
+    accept: ["Grade 4; 28", "(a) Grade 4 (9) (b) 28 books", "Grade 4, 28"],
     hints: ["", "", ""],
   },
 ];

@@ -8,13 +8,13 @@ export const G4U03_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
     question: "List all the factors of 28, in order.",
-    answer: "1, 2, 4, 7, 14, 28",
+    answer: "1, 2, 4, 7, 14, 28", accept: ["1,2,4,7,14,28"],
     hints: ["", "", ""],
   },
   {
     n: 2, type: "short",
     question: "Is 8 a factor of 72? Answer yes or no, and write the division that proves it.",
-    answer: "Yes", accept: ["Yes - 72 / 8 = 9, remainder 0"],
+    answer: "Yes - 72 / 8 = 9, remainder 0", accept: ["Yes 72/8=9", "Yes, 72/8=9", "Yes, 72 / 8 = 9 r 0"],
     hints: ["", "", ""],
   },
   {
@@ -26,7 +26,7 @@ export const G4U03_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 4, type: "short",
     question: "Write the first five multiples of 11, in order.",
-    answer: "11, 22, 33, 44, 55",
+    answer: "11, 22, 33, 44, 55", accept: ["11,22,33,44,55"],
     hints: ["", "", ""],
   },
   {
@@ -51,7 +51,7 @@ export const G4U03_QUIZA_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Noah lists the factors of 42 as: 1, 2, 3, 6, 7, 14, 42. Find the factor Noah missed, and write the complete list of factors of 42.",
-    answer: "1, 2, 3, 6, 7, 14, 21, 42", accept: ["Noah missed 21 (2 x 21 = 42). Complete list: 1, 2, 3, 6, 7, 14, 21, 42"],
+    answer: "1, 2, 3, 6, 7, 14, 21, 42", accept: ["Noah missed 21 (2 x 21 = 42). Complete list: 1, 2, 3, 6, 7, 14, 21, 42", "1,2,3,6,7,14,21,42"],
     hints: ["", "", ""],
   },
   {
@@ -62,7 +62,7 @@ export const G4U03_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - GCF",
-    question: "Find the GCF of 32 and 40. Show both factor lists.",
+    question: "Find the GCF of 32 and 40.",
     answer: "8", accept: ["8 (32: 1, 2, 4, 8, 16, 32; 40: 1, 2, 4, 5, 8, 10, 20, 40; common 1, 2, 4, 8)"],
     hints: ["", "", ""],
   },

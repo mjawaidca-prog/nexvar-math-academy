@@ -16,17 +16,17 @@ export const C10U05_QUIZB_ITEMS: PracticeItem[] = [
   { n: 6, type: "short", question: "Simplify (c^(1/2))^2 * c^-3. Give the answer in positive-exponent form.", answer: "1/c^2", accept: ["(c^(1/2))^2 = c^1; c * c^-3 = c^-2 = 1/c^2", "c^-2"], hints: ["", "", ""] },
   {
     n: 7, type: "mc",
-    question: "8^(2/3) is equal to:",
-    choices: ["16/3", "4", "16", "2"], answer: "4",
+    question: "64^(2/3) is equal to:",
+    choices: ["128/3", "16", "8", "4096"], answer: "16",
     hints: ["", "", ""],
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
-    question: "Aisha writes 9^-2 = -81, explaining: \"The exponent is negative, so the answer is negative, and 9^2 = 81.\" Identify both errors and give the correct value.",
-    answer: "Error 1 - the sign of an exponent does not set the sign of the value: powers of a positive base are positive. Error 2 - a negative exponent means take the reciprocal, which she never did. Correct: 9^-2 = 1/9^2 = 1/81", accept: ["1/81", "9^-2 = 1/81"],
+    question: "Ruth simplifies (16^(1/2))^2 and writes 16^(1/4) = 2, explaining: \"I multiplied the exponent 1/2 by the exponent 1/2.\" Identify her error and give the correct value.",
+    answer: "16", accept: ["Ruth multiplied the inner exponent by itself instead of by the outer power 2 - the power-of-a-power law multiplies the inner exponent by the outer exponent: (16^(1/2))^2 = 16^((1/2) x 2) = 16^1 = 16", "(16^(1/2))^2 = 16^1 = 16; check by roots: (sqrt(16))^2 = 4^2 = 16"],
     hints: ["", "", ""],
   },
-  { n: 9, type: "short", question: "A cube-shaped tank has volume 125 m^3. Express the length of one edge using a rational exponent, then evaluate it.", answer: "125^(1/3) = 5 m", accept: ["5 m", "125^(1/3) = 5"], hints: ["", "", ""] },
+  { n: 9, type: "short", question: "A cube-shaped tank has volume 125 m^3. Express the length of one edge using a rational exponent, then evaluate it.", answer: "125^(1/3) = 5 m", accept: ["125^(1/3) = 5"], hints: ["", "", ""] },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "Simplify (d^(5/6) / d^(1/6)) * d^-1. Give the answer in positive-exponent form, and state the restriction on d, explaining where it comes from.",

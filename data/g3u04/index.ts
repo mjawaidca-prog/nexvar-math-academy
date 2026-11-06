@@ -2,6 +2,7 @@
 // Data transcribed from curriculum/content/G3U04-multiply-divide-sense.md
 
 import type { Lesson, PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 import { G3U04L1_GOAL, G3U04L1_ITEMS, G3U04L1_TEACHING, G3U04L1_VOCAB } from "./l1";
 import { G3U04L2_GOAL, G3U04L2_ITEMS, G3U04L2_TEACHING, G3U04L2_VOCAB } from "./l2";
 import { G3U04L3_GOAL, G3U04L3_ITEMS, G3U04L3_TEACHING, G3U04L3_VOCAB } from "./l3";
@@ -36,6 +37,11 @@ export interface G3U04LessonData {
     selfExplanation: { prompt: string; choices: string[]; answer: string };
     paired: string;
     faded: string;
+    visuals?: {
+      workedExample?: VisualSpec;
+      paired?: VisualSpec;
+      faded?: VisualSpec;
+    };
   };
   items: PracticeItem[];
 }

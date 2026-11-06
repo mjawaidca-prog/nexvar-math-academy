@@ -1,5 +1,6 @@
 // Lesson G4U01 L5 - transcribed from curriculum/content/G4U01-place-value-decimals.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G4U01L5_GOAL =
   "I can change cents into dollars and dollars into cents using decimal notation, and write money amounts correctly with a dollar sign and two decimal places.";
@@ -22,6 +23,66 @@ export const G4U01L5_TEACHING = {
     answer: "The two decimal places in money are hundredths of a dollar, and one cent is one hundredth of a dollar",
   },
   paired: "Change 572 cents into dollars -> $5.72",
+  visuals: {
+    workedExample: {
+      kind: "doubleLine",
+      top: {
+        label: "cents",
+        max: 400,
+        marks: [
+          { value: 0, text: "0" },
+          { value: 100, text: "100" },
+          { value: 200, text: "200" },
+          { value: 300, text: "300" },
+          { value: 345, text: "345", emphasis: true },
+        ],
+      },
+      bottom: {
+        label: "dollars",
+        max: 4,
+        marks: [
+          { value: 0, text: "$0" },
+          { value: 1, text: "$1" },
+          { value: 2, text: "$2" },
+          { value: 3, text: "$3" },
+          { value: 3.45, text: "$3.45", emphasis: true },
+        ],
+      },
+      caption:
+        "Every 100 cents lines up with $1. Follow 345 cents straight down: it lines up with $3.45 — 3 full dollars and 45 cents.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "doubleLine",
+      top: {
+        label: "cents",
+        max: 600,
+        marks: [
+          { value: 0, text: "0" },
+          { value: 100, text: "100" },
+          { value: 200, text: "200" },
+          { value: 300, text: "300" },
+          { value: 400, text: "400" },
+          { value: 500, text: "500" },
+          { value: 572, text: "572", emphasis: true },
+        ],
+      },
+      bottom: {
+        label: "dollars",
+        max: 6,
+        marks: [
+          { value: 0, text: "$0" },
+          { value: 1, text: "$1" },
+          { value: 2, text: "$2" },
+          { value: 3, text: "$3" },
+          { value: 4, text: "$4" },
+          { value: 5, text: "$5" },
+          { value: 5.72, text: "$5.72", emphasis: true },
+        ],
+      },
+      caption:
+        "572 cents lines up with $5.72: 5 full dollars, and 72 cents past the $5 mark.",
+    } satisfies VisualSpec,
+  },
   faded:
     "\"830 cents = ___ full dollars and ___ cents left over = $___\" -> 8; 30; $8.30",
 };
@@ -31,6 +92,30 @@ export const G4U01L5_ITEMS: PracticeItem[] = [
     n: 1, type: "short",
     question: "Write 275 cents in dollars.",
     answer: "$2.75", accept: ["2.75"],
+    visual: {
+      kind: "doubleLine",
+      top: {
+        label: "cents",
+        max: 300,
+        marks: [
+          { value: 0, text: "0" },
+          { value: 100, text: "100" },
+          { value: 200, text: "200" },
+          { value: 275, text: "275", emphasis: true },
+        ],
+      },
+      bottom: {
+        label: "dollars",
+        max: 3,
+        marks: [
+          { value: 0, text: "$0" },
+          { value: 1, text: "$1" },
+          { value: 2, text: "$2" },
+          { value: 2.75, text: "$2.75", emphasis: true },
+        ],
+      },
+      caption: "275 cents lines up with $2.75 — 2 full dollars and 75 cents.",
+    },
     hints: [
       "How many full groups of 100 cents are inside 275?",
       "275 = 200 + 75. The 200 becomes the part before the point.",
@@ -79,6 +164,31 @@ export const G4U01L5_ITEMS: PracticeItem[] = [
     n: 5, type: "short",
     question: "Liam has 1,060 cents in his piggy bank. How many dollars is that, in decimal notation?",
     answer: "$10.60", accept: ["10.60"],
+    visual: {
+      kind: "doubleLine",
+      top: {
+        label: "cents",
+        max: 1100,
+        marks: [
+          { value: 0, text: "0" },
+          { value: 500, text: "500" },
+          { value: 1000, text: "1,000" },
+          { value: 1060, text: "1,060", emphasis: true },
+        ],
+      },
+      bottom: {
+        label: "dollars",
+        max: 11,
+        marks: [
+          { value: 0, text: "$0" },
+          { value: 5, text: "$5" },
+          { value: 10, text: "$10" },
+          { value: 10.6, text: "$10.60", emphasis: true },
+        ],
+      },
+      caption:
+        "1,060 cents runs 60 cents past the 1,000-cent mark, so it lines up with $10.60.",
+    },
     hints: [
       "How many full dollars hide in 1,060 cents?",
       "1,060 = 1,000 + 60. The 60 is the cents part.",
@@ -91,6 +201,36 @@ export const G4U01L5_ITEMS: PracticeItem[] = [
     n: 6, type: "short",
     question: "Which amount is more: 480 cents or $4.08?",
     answer: "480 cents", accept: ["480 cents is more (480 cents = $4.80, and $4.80 > $4.08)", "480 cents ($4.80)"],
+    visual: {
+      kind: "doubleLine",
+      top: {
+        label: "cents",
+        max: 500,
+        marks: [
+          { value: 0, text: "0" },
+          { value: 100, text: "100" },
+          { value: 200, text: "200" },
+          { value: 300, text: "300" },
+          { value: 400, text: "400" },
+          { value: 480, text: "480", emphasis: true },
+        ],
+      },
+      bottom: {
+        label: "dollars",
+        max: 5,
+        marks: [
+          { value: 0, text: "$0" },
+          { value: 1, text: "$1" },
+          { value: 2, text: "$2" },
+          { value: 3, text: "$3" },
+          { value: 4, text: "$4" },
+          { value: 4.08, text: "$4.08" },
+          { value: 4.8, text: "$4.80", emphasis: true },
+        ],
+      },
+      caption:
+        "480 cents lines up with $4.80 — and $4.80 sits further along the dollars line than $4.08, so 480 cents is more.",
+    },
     hints: [
       "Comparing is easier when both amounts are in the same form. Change 480 cents to dollars.",
       "480 cents = $4.80. Compare tenths: 8 against 0.",
@@ -115,12 +255,41 @@ export const G4U01L5_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Ana writes 720 cents as $72.0. Find Ana's mistake and write the amount correctly.",
-    answer: "$7.20", accept: ["Ana's mistake: she divided by 10 instead of by 100 (or just moved the point one place). There are 100 cents in a dollar, so 720 cents = 7 dollars and 20 cents = $7.20.", "720 cents = $7.20"],
+    answer: "$7.20", accept: ["Ana's mistake: she divided by 10 instead of by 100 (or just moved the point one place). There are 100 cents in a dollar, so 720 cents = 7 dollars and 20 cents = $7.20.", "720 cents = $7.20", "7.20"],
+    visual: {
+      kind: "doubleLine",
+      top: {
+        label: "cents",
+        max: 800,
+        marks: [
+          { value: 0, text: "0" },
+          { value: 200, text: "200" },
+          { value: 400, text: "400" },
+          { value: 600, text: "600" },
+          { value: 720, text: "720", emphasis: true },
+        ],
+      },
+      bottom: {
+        label: "dollars",
+        max: 8,
+        marks: [
+          { value: 0, text: "$0" },
+          { value: 2, text: "$2" },
+          { value: 4, text: "$4" },
+          { value: 6, text: "$6" },
+          { value: 7.2, text: "$7.20", emphasis: true },
+        ],
+      },
+      caption:
+        "720 cents lines up with $7.20 — 7 dollars and 20 cents. Ana's $72.0 would need 7,200 cents; she slid the decimal point the wrong way.",
+    },
     hints: [
       "How many cents make one dollar? How many full dollars should 720 cents make - a number near 7 or near 72?",
       "720 = 700 + 20: seven full groups of 100, and 20 cents left.",
       "Write the full dollars before the point and the leftover cents in two places after it.",
     ],
+    wrongFeedback:
+      "There are 100 cents in a dollar, not 10. 720 cents = 7 full dollars (700 cents) with 20 cents left: $7.20. Ana divided by 10.",
   },
   {
     n: 9, type: "short",
@@ -138,7 +307,7 @@ export const G4U01L5_ITEMS: PracticeItem[] = [
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "Sara's jar holds: 4 loonies ($1 each), 3 toonies ($2 each), 6 quarters (25 cents each), 5 dimes (10 cents each) and 2 nickels (5 cents each). Write the total amount of money in cents, and in dollars.",
-    answer: "1,210 cents = $12.10", accept: ["1210 cents = $12.10", "1,210 cents; $12.10"],
+    answer: "1,210 cents = $12.10", accept: ["1210 cents = $12.10", "1,210 cents; $12.10", "1,210 cents, $12.10"],
     hints: [
       "Work out the cents value of each group of coins separately before adding anything.",
       "The groups are worth 400 cents, 600 cents, 150 cents, 50 cents and 10 cents. Add them in pairs.",

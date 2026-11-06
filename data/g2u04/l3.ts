@@ -18,6 +18,7 @@ export const G2U04L3_TEACHING = {
     choices: [
       "The open side faces the greater number",
       "The open side faces the first number",
+      "The open side faces 9 because 9 is written bigger",
     ],
     answer: "The open side faces the greater number",
   },
@@ -110,7 +111,7 @@ export const G2U04L3_ITEMS: PracticeItem[] = [
     answer: "No, 9 < 14",
     accept: [
       "No. 14 is greater than 9, so the sign must open toward 14. The correct sentence is 9 < 14.",
-      "No",
+      "9 < 14",
     ],
     hints: [
       "Compare the numbers in words, without the sign: 9 against 14.",
@@ -132,7 +133,7 @@ export const G2U04L3_ITEMS: PracticeItem[] = [
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
-    question: "Write the sign: 245 ___ 254. Then say the sentence in words.",
+    question: "Write the sign: 245 ___ 254.",
     answer: "<", accept: ["245 is less than 254"],
     hints: [
       "Compare from the hundreds: do they tie?",

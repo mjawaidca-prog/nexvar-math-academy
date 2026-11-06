@@ -17,6 +17,7 @@ export const G4U07L3_TEACHING = {
     choices: [
       "The unknown is the starting amount - the story begins with it",
       "Letters always go first",
+      "Because the answer, 14, must sit next to the letter",
     ],
     answer: "The unknown is the starting amount - the story begins with it",
   },
@@ -35,16 +36,16 @@ export const G4U07L3_ITEMS: PracticeItem[] = [
       "The unknown start is n; the story adds 7 and lands on 19. Write it in story order.",
       "Your equation is n, then + 7, then = and the landing number.",
     ],
-    wrongFeedback: "If you wrote 7 + 19, the story's landing number ended up inside the action. The equals sign always points at where the story lands: 19.",
+    wrongFeedback: "Stop and compare with the story: the equals sign points at where the story lands - 19. The start is n, the change is + 7.",
   },
   {
     n: 2, type: "short",
-    question: "Write an equation for: \"A number minus 6 is 13.\"",
-    answer: "n - 6 = 13",
+    question: "Write an equation for: \"A number minus 9 is 15.\"",
+    answer: "n - 9 = 15",
     hints: [
       "Which operation does \"minus\" name?",
       "The unknown number comes first, then the minus part, then what it equals.",
-      "n, then - 6, then = 13.",
+      "n, then - 9, then = 15.",
     ],
     wrongFeedback: "An equation needs the unknown, the operation, AND the equals sign with the result - all three parts.",
   },
@@ -69,18 +70,18 @@ export const G4U07L3_ITEMS: PracticeItem[] = [
       "The total is the unknown n; it is shared by 5; each group gets 4.",
       "n, then / 5, then = and the size of each group.",
     ],
-    wrongFeedback: "If you wrote n / 4 = 5, the group count and group size swapped seats. The story shares INTO 5 groups OF 4.",
+    wrongFeedback: "Stop and compare: the story shares INTO 5 groups OF 4 - n / 5 = 4. Check which number names the groups.",
   },
   {
     n: 5, type: "short",
-    question: "Sam had some pencils. He bought 9 more. Now he has 25 pencils. Write an equation for the story.",
-    answer: "n + 9 = 25",
+    question: "Mia had some ribbons. She bought 6 more. Now she has 21 ribbons. Write an equation for the story.",
+    answer: "n + 6 = 21",
     hints: [
-      "What is unknown - how many Sam started with, bought, or ended with?",
-      "Start unknown n, story adds the 9 he bought, lands on the 25 he has now.",
+      "What is unknown - how many Mia started with, bought, or ended with?",
+      "Start unknown n, story adds the 6 she bought, lands on the 21 she has now.",
       "Write it in that order with an equals sign before the landing number.",
     ],
-    wrongFeedback: "Keep story order: start, change, landing. The 25 is where the story lands, so it sits alone after the equals sign.",
+    wrongFeedback: "Keep story order: start, change, landing. The 21 is where the story lands, so it sits alone after the equals sign.",
   },
   {
     n: 6, type: "short",
@@ -91,7 +92,7 @@ export const G4U07L3_ITEMS: PracticeItem[] = [
       "It shrank by the $6 she paid, landing on $11. Subtraction carries the story.",
       "n, then minus the lunch money, then = and what is left.",
     ],
-    wrongFeedback: "If you wrote n + 6 = 11, the story runs backwards - paying for lunch takes money away, it does not add.",
+    wrongFeedback: "Stop and compare: paying for lunch takes money away, so the story runs n - 6 = 11, not n + 6.",
   },
   {
     n: 7, type: "mc",
@@ -100,7 +101,7 @@ export const G4U07L3_ITEMS: PracticeItem[] = [
       "A number plus 6 equals 42",
       "There are 6 rows with the same number of chairs in each row, and 42 chairs in all",
       "A number take away 6 equals 42",
-      "42 chairs shared into 6 rows",
+      "A number shared into 6 equal groups gives 42 in each group",
     ],
     answer: "There are 6 rows with the same number of chairs in each row, and 42 chairs in all",
     hints: [
@@ -108,12 +109,12 @@ export const G4U07L3_ITEMS: PracticeItem[] = [
       "x 6 means \"6 equal groups of n.\" Option D is a sharing story - that would be /, not x.",
       "Only one option describes 6 equal groups building up to a total of 42.",
     ],
-    wrongFeedback: "D is the trap: sharing 42 INTO 6 groups is 42 / 6. Our equation starts from the unknown group size and multiplies up to 42.",
+    wrongFeedback: "D names a sharing action, so its equation is n / 6 = 42 - not n x 6. This lesson writes the equation that names the story's action: building equal groups is x, sharing a total into groups is /. Only the rows story builds 6 equal groups of n up to 42.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "For the story \"Lena had some shells. She found 12 more. Now she has 30 shells,\" Noah writes the equation 12 + 30 = n. Explain what is wrong with Noah's equation and write the correct one.",
+      "For the story \"Lena had some shells. She found 12 more. Now she has 30 shells,\" Noah writes the equation 12 + 30 = n. Write the correct equation.",
     answer: "n + 12 = 30", accept: ["Noah added the \"found\" shells to the final total - his equation claims the start was 12 + 30 = 42, but the story says Lena ENDS with 30. The unknown start plus the 12 found lands on 30: n + 12 = 30."],
     hints: [
       "In the story, is 30 the start, the change, or the landing number?",
@@ -131,18 +132,18 @@ export const G4U07L3_ITEMS: PracticeItem[] = [
       "The unknown total n is divided into 3 pieces, and the story lands on the piece size, 8.",
       "n, then / 3, then = the piece length.",
     ],
-    wrongFeedback: "If you wrote 3 x 8 = n, you solved a different task - that equation has no unknown action left in it, and it skips the story's dividing action. This lesson asks for the story's own equation.",
+    wrongFeedback: "Stop and compare: this lesson asks for the story's own equation - the cutting action is division: n / 3 = 8. (3 x 8 = n would be the solving step, not the story's equation.)",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "Five friends share some grapes equally. Each friend gets 9 grapes. Write an equation for the story, and say exactly what the unknown stands for.",
+      "Five friends share some grapes equally. Each friend gets 9 grapes. Write an equation for the story. Use n for the total number of grapes.",
     answer: "n / 5 = 9, where n is the total number of grapes the friends started with", accept: ["n / 5 = 9"],
     hints: [
       "What is being shared, and is that amount known or unknown?",
       "The grapes total is unknown; it is shared by 5 friends; the landing number is each friend's share, 9.",
       "Your equation divides the unknown by the number of friends - then finish by naming what n counts.",
     ],
-    wrongFeedback: "Two parts earn this gate: the equation AND the meaning of n. \"n is a number\" is not a meaning - n counts the grapes they started with.",
+    wrongFeedback: "The grapes total is unknown; it is shared by 5 friends and lands on 9 each: n / 5 = 9.",
   },
 ];

@@ -1,5 +1,6 @@
 // Lesson G4U08 L3 - transcribed from curriculum/content/G4U08-shape-properties.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G4U08L3_GOAL =
   "I can sort quadrilaterals into their families using their properties, and I can explain why a special shape like a square belongs to several families at once.";
@@ -25,27 +26,49 @@ export const G4U08L3_TEACHING = {
   paired: "Classify: all four sides 7 cm, four right angles, two pairs of parallel sides -> Square (every property present)",
   faded:
     "\"A parallelogram with all four sides equal is called a ___\" -> rhombus",
+  visuals: {
+    workedExample: {
+      kind: "polygons",
+      shapes: [{ preset: "parallelogram", w: 3, h: 2, sideLabels: ["6 cm", "4 cm", "6 cm", "4 cm"], parallelPairs: [[0, 2], [1, 3]], equalSideGroups: [[0, 2], [1, 3]], label: "parallelogram" }],
+      caption: "Two pairs of parallel sides and equal opposite sides, but no right angles and no all-equal sides: parallelogram is its most special name.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "polygons",
+      shapes: [{ preset: "square", sideLabels: ["7 cm", "7 cm", "7 cm", "7 cm"], equalSideGroups: [[0, 1, 2, 3]], parallelPairs: [[0, 2], [1, 3]], rightAngles: [0, 1, 2, 3], label: "square" }],
+      caption: "Every property on every list is present — all sides equal and four right angles — so its name is square.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G4U08L3_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "A quadrilateral has two pairs of parallel sides and opposite sides equal in length, sides 6 cm, 4 cm, 6 cm, 4 cm, and no right angles. What is its most special family name?",
+    question: "A quadrilateral has two pairs of parallel sides and opposite sides equal in length, sides 8 cm, 3 cm, 8 cm, 3 cm, and no right angles. What is its most special family name?",
     answer: "Parallelogram", accept: ["Parallelogram (not a rectangle - no right angles; not a rhombus - sides are not all equal)"],
+    visual: {
+      kind: "polygons",
+      shapes: [{ preset: "parallelogram", w: 3, h: 2, sideLabels: ["8 cm", "3 cm", "8 cm", "3 cm"], parallelPairs: [[0, 2], [1, 3]], equalSideGroups: [[0, 2], [1, 3]] }],
+      caption: "It passes the parallelogram list and fails both special tests — no right angles, and 8 is not equal to 3.",
+    },
     hints: [
       "Run the property lists from the top: does it have two pairs of parallel sides?",
       "Yes - it is at least a parallelogram. Now test the more special families: right angles for rectangle? All sides equal for rhombus?",
-      "It fails both special tests (no right angles; 6 is not equal to 4), so its most special name is the family it fully passes.",
+      "It fails both special tests (no right angles; 8 is not equal to 3), so its most special name is the family it fully passes.",
     ],
     wrongFeedback: "Most special name = the LOWEST family on the tree whose whole list the shape passes. This shape passes only the parallelogram list.",
   },
   {
     n: 2, type: "short",
-    question: "A quadrilateral has all four sides measuring 7 cm and four right angles. What is its most special family name?",
+    question: "A quadrilateral has all four sides measuring 11 cm and four right angles. What is its most special family name?",
     answer: "Square",
+    visual: {
+      kind: "polygons",
+      shapes: [{ preset: "square", sideLabels: ["11 cm", "11 cm", "11 cm", "11 cm"], equalSideGroups: [[0, 1, 2, 3]], parallelPairs: [[0, 2], [1, 3]], rightAngles: [0, 1, 2, 3] }],
+      caption: "All sides 11 cm AND four right angles: this shape passes the rhombus list and the rectangle list at once.",
+    },
     hints: [
       "Check the square's full list: all sides equal? Four right angles?",
-      "Both are given: 7, 7, 7, 7 and four right angles (which also gives two pairs of parallel sides).",
+      "Both are given: 11, 11, 11, 11 and four right angles (which also gives two pairs of parallel sides).",
       "A shape passing the complete square list earns the most special name.",
     ],
     wrongFeedback: "If you said rhombus or rectangle, you stopped one family too early - this shape passes BOTH of their lists AND combines them.",
@@ -76,6 +99,11 @@ export const G4U08L3_ITEMS: PracticeItem[] = [
     n: 5, type: "short",
     question: "A floor tile has 4 sides. Its opposite sides are parallel, all four sides measure 5 cm, and it has no right angles. What is the tile's most special family name?",
     answer: "Rhombus", accept: ["Rhombus (a parallelogram with all sides equal and no right angles - so not a square)"],
+    visual: {
+      kind: "polygons",
+      shapes: [{ preset: "rhombus", sideLabels: ["5 cm", "5 cm", "5 cm", "5 cm"], equalSideGroups: [[0, 1, 2, 3]], parallelPairs: [[0, 2], [1, 3]], label: "floor tile" }],
+      caption: "All four sides are 5 cm, but there is not one square corner — a rhombus, not a square.",
+    },
     hints: [
       "Two pairs of parallel sides puts it in the parallelogram family - now test the special branches.",
       "All sides equal (5 cm) matches one branch; no right angles rules out the square and rectangle branches.",
@@ -87,6 +115,11 @@ export const G4U08L3_ITEMS: PracticeItem[] = [
     n: 6, type: "short",
     question: "A quadrilateral has exactly one pair of parallel sides. Its sides are 5 cm, 7 cm, 6 cm, 8 cm (no sides equal), and it has no right angles. Which family is it in, and why can it NOT be a parallelogram?",
     answer: "Trapezoid", accept: ["It is a trapezoid. It cannot be a parallelogram because a parallelogram needs TWO pairs of parallel sides, and this shape has only one pair."],
+    visual: {
+      kind: "polygons",
+      shapes: [{ preset: "rectangle", points: [[1, 2], [9, 2], [7, 8], [2, 8]], sideLabels: ["5 cm", "7 cm", "6 cm", "8 cm"], parallelPairs: [[0, 2]] }],
+      caption: "Only one pair of sides carries arrowheads — one parallel pair, and a parallelogram needs two.",
+    },
     hints: [
       "Count the parallel pairs first - how many does this shape have?",
       "One pair. Now recall the parallelogram's entry rule: two pairs.",
@@ -98,6 +131,11 @@ export const G4U08L3_ITEMS: PracticeItem[] = [
     n: 7, type: "short",
     question: "A quadrilateral has two pairs of parallel sides, four right angles, and sides 10 cm, 6 cm, 10 cm, 6 cm. What is its most special family name?",
     answer: "Rectangle", accept: ["Rectangle (parallelogram + four right angles; not a square because sides are not all equal: 10 is not equal to 6)"],
+    visual: {
+      kind: "polygons",
+      shapes: [{ preset: "rectangle", w: 5, h: 3, sideLabels: ["10 cm", "6 cm", "10 cm", "6 cm"], parallelPairs: [[0, 2], [1, 3]], equalSideGroups: [[0, 2], [1, 3]], rightAngles: [0, 1, 2, 3], label: "rectangle" }],
+      caption: "Four right angles earn the rectangle branch — but 10 is not equal to 6, so it is not a square.",
+    },
     hints: [
       "Start with the parallel pairs, then test right angles, then test all-sides-equal.",
       "Right angles: yes (rectangle branch). All sides equal? 10 and 6 differ.",
@@ -109,7 +147,12 @@ export const G4U08L3_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Zoe says: \"A square is NOT a rectangle, because rectangles are long and squares are not.\" Correct Zoe using properties, not looks.",
-    answer: "A square IS a rectangle", accept: ["Shape families are decided by property lists, not by looks. A rectangle's list is: two pairs of parallel sides, opposite sides equal, four right angles. A square passes every line of that list (its sides are ALL equal, so its opposite sides are certainly equal, and it has four right angles). So a square IS a rectangle - the most special kind."],
+    answer: "A square IS a rectangle", accept: ["Shape families are decided by property lists, not by looks. A rectangle's list is: two pairs of parallel sides, opposite sides equal, four right angles. A square passes every line of that list (its sides are ALL equal, so its opposite sides are certainly equal, and it has four right angles). So a square IS a rectangle - the most special kind.", "A square is a rectangle", "Yes - a square is a rectangle", "Zoe is wrong - a square is a rectangle", "A square is a rectangle - it has four right angles and opposite sides equal"],
+    visual: {
+      kind: "polygons",
+      shapes: [{ preset: "square", parallelPairs: [[0, 2], [1, 3]], rightAngles: [0, 1, 2, 3], label: "square" }, { preset: "rectangle", w: 6, h: 4, parallelPairs: [[0, 2], [1, 3]], rightAngles: [0, 1, 2, 3], label: "rectangle" }],
+      caption: "Check the square against the rectangle's list: parallel pairs — yes; opposite sides equal — yes; four right angles — yes. A square IS a rectangle.",
+    },
     hints: [
       "What should decide family membership - appearance, or a property list?",
       "Write the rectangle's list and check a square against it line by line: parallel pairs? opposite sides equal? right angles?",
@@ -121,6 +164,11 @@ export const G4U08L3_ITEMS: PracticeItem[] = [
     n: 9, type: "short",
     question: "A garden bed has four right angles and sides 3 m, 5 m, 3 m, 5 m. Which of these names fit it? Choose ALL that fit: quadrilateral, parallelogram, rectangle, square.",
     answer: "Quadrilateral, parallelogram, and rectangle - but NOT square", accept: ["Quadrilateral, parallelogram, rectangle"],
+    visual: {
+      kind: "polygons",
+      shapes: [{ preset: "rectangle", w: 3, h: 5, sideLabels: ["3 m", "5 m", "3 m", "5 m"], parallelPairs: [[0, 2], [1, 3]], equalSideGroups: [[0, 2], [1, 3]], rightAngles: [0, 1, 2, 3] }],
+      caption: "The bed passes quadrilateral, parallelogram and rectangle — and fails only square, because 3 is not equal to 5.",
+    },
     hints: [
       "Test the names one at a time, starting with the widest family.",
       "Four sides -> quadrilateral. Opposite sides equal (3 = 3, 5 = 5) with four right angles -> the sides run parallel in pairs: parallelogram; four right angles -> rectangle.",
@@ -132,10 +180,15 @@ export const G4U08L3_ITEMS: PracticeItem[] = [
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "A shape has: 4 sides; both pairs of opposite sides parallel; all four sides measuring 9 cm; and four right angles. List EVERY family it belongs to (from: quadrilateral, trapezoid, parallelogram, rhombus, rectangle, square) and give its most special name.",
-    answer: "Quadrilateral, parallelogram, rhombus, rectangle, and square; most special name: square", accept: ["It belongs to: quadrilateral, parallelogram, rhombus, rectangle, and square. Most special name: square."],
+    answer: "Quadrilateral, trapezoid, parallelogram, rhombus, rectangle, and square; most special name: square", accept: ["It belongs to: quadrilateral, trapezoid, parallelogram, rhombus, rectangle, and square. Most special name: square.", "Quadrilateral, trapezoid, parallelogram, rhombus, rectangle, square", "Quadrilateral, trapezoid, parallelogram, rhombus, rectangle and square - square", "All of them - most special name square"],
+    visual: {
+      kind: "polygons",
+      shapes: [{ preset: "square", sideLabels: ["9 cm", "9 cm", "9 cm", "9 cm"], equalSideGroups: [[0, 1, 2, 3]], parallelPairs: [[0, 2], [1, 3]], rightAngles: [0, 1, 2, 3] }],
+      caption: "Claim every family whose list it fully passes — quadrilateral, parallelogram, rhombus, rectangle — and its most special name is square.",
+    },
     hints: [
       "Start at the top of the tree: it has 4 sides, so the widest family is certain. Then work down.",
-      "Two parallel pairs -> parallelogram. All sides equal -> its child rhombus. Four right angles -> its other child rectangle. Passing both children's lists at once leads to one name at the bottom.",
+      "Parallel sides -> trapezoid (one pair is enough - this shape has two). Two parallel pairs -> parallelogram. All sides equal -> rhombus. Four right angles -> rectangle. Passing both of those at once leads to one name at the bottom.",
       "List the families top-to-bottom, then name the bottom one.",
     ],
     wrongFeedback: "Work the tree in order and claim every family whose list is fully passed. Stopping at the first match (parallelogram) leaves three earned names unclaimed.",

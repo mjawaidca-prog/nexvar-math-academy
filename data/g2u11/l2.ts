@@ -2,13 +2,13 @@
 import type { PracticeItem } from "../u04";
 
 export const G2U11L2_GOAL =
-  "I can read tally marks - including a bundle of five - and I can record data in a table with words, tally marks, and counts that add up.";
+  "I can read tally marks, including a bundle of five.";
 
 export const G2U11L2_VOCAB = [
   { term: "Tally marks", def: "short lines we make to record each answer as it comes in." },
   { term: "Table", def: "a chart with rows that organizes data so it is easy to read." },
   { term: "Count", def: "the number of answers in one row, written as a numeral." },
-  { term: "Bundle of five", def: "five tally marks grouped together: four marks with one crossed over them. It makes counting faster." },
+  { term: "Bundle of five", def: "five tally marks grouped together: four marks with one crossed over them, so a group of five can be counted at once." },
 ];
 
 export const G2U11L2_TEACHING = {
@@ -17,10 +17,11 @@ export const G2U11L2_TEACHING = {
   selfExplanation: {
     prompt: "Why do we bundle tally marks in fives?",
     choices: [
-      "Bundles make counting faster and easier to check",
+      "Bundles are easy to count and easy to check — one bundle is always 5",
       "Five is a lucky number",
+      "Bundles hide the marks so nobody can check them",
     ],
-    answer: "Bundles make counting faster and easier to check",
+    answer: "Bundles are easy to count and easy to check — one bundle is always 5",
   },
   paired: "Read this tally: |||| |||| (two groups of four marks). How many? -> 8",
   faded:
@@ -59,11 +60,11 @@ export const G2U11L2_ITEMS: PracticeItem[] = [
     answer: "One bundle of five and 1 more mark",
     hints: [
       "Find the value of each choice first.",
-      "A is 4 single marks. C is 2 single marks. B starts with a bundle.",
+      "The first choice is 4 single marks. The last choice is 2 single marks. The middle choice starts with a bundle.",
       "A bundle plus 1 more mark is 5 + 1 = ___. That is the tally that shows 6.",
     ],
     wrongFeedback:
-      "Choice A shows 4 and choice C shows 2. A bundle (5) plus 1 more mark makes 6.",
+      "The first choice shows 4 and the last choice shows 2. A bundle (5) plus 1 more mark makes 6.",
   },
   {
     n: 4, type: "short",
@@ -116,7 +117,7 @@ export const G2U11L2_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Leo counts a bundle of five as 4. He reads \"one bundle and 3 more marks\" as 7. Find Leo's mistake and give the right count.",
+      "Leo counts a bundle of five as 4. He reads \"one bundle and 3 more marks\" as 7. What is the right count?",
     answer: "Leo's mistake: a bundle counts as 5, not 4. Right count: 5 + 3 = 8.",
     accept: ["A bundle is 5, not 4; right count 8", "8"],
     hints: [
@@ -144,7 +145,7 @@ export const G2U11L2_ITEMS: PracticeItem[] = [
     question:
       "Finish this table. Apples: ||||. Oranges: one bundle of five. Grapes: |||. (a) What is the count for oranges? (b) How many fruits in all?",
     answer: "(a) 5 (b) 12 fruits",
-    accept: ["5; 12", "5 and 12 fruits"],
+    accept: ["5; 12", "5 and 12 fruits", "5. 12"],
     hints: [
       "Do (a) first: what is one bundle worth as a count?",
       "(a) A bundle of five is the count 5. (b) Now the row counts are 4, 5, 3.",

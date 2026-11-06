@@ -15,10 +15,11 @@ export const C10U05L6_TEACHING = {
   selfExplanation: {
     prompt: "What single habit catches both errors in the worked example?",
     choices: [
-      "Rewriting each claim in expanded form (or testing it on plain values) - the laws are bookkeeping for the expanded form, so the expanded form can audit any claim",
+      "Expanded form can audit any claim — the laws are just bookkeeping for the expanded form",
       "Memorizing the five laws more firmly",
+      "Because checking the coefficient alone is enough to audit a claim",
     ],
-    answer: "Rewriting each claim in expanded form (or testing it on plain values) - the laws are bookkeeping for the expanded form, so the expanded form can audit any claim",
+    answer: "Expanded form can audit any claim — the laws are just bookkeeping for the expanded form",
   },
   paired: "A student writes (a^2)^4 = a^6. Correct the claim, with the reason -> (a^2)^4 = a^8: the 2-factor string repeats 4 times, so the exponents multiply (2 * 4); a^6 came from adding, the side-by-side law",
   faded:
@@ -74,6 +75,18 @@ export const C10U05L6_ITEMS: PracticeItem[] = [
     n: 5, type: "short",
     question: "A square plot of land has area 6^4 m^2. Find its side length - as a single power, and as a number of metres.",
     answer: "6^2 = 36 m", accept: ["36 m", "36"],
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "square",
+          sideLabels: ["?", "?", "?", "?"],
+          areaLabel: "6⁴ m²",
+        },
+      ],
+      caption:
+        "The plot as given: a square of area 6⁴ m², so each side is the root of that area. In this unit a root is a power — the side is the area raised to the 1/2, one power of a power to simplify.",
+    },
     hints: [
       "Side from area is a root - and in this unit a root is which power?",
       "The side is (6^4)^(1/2): one power raised to another, so the exponents multiply: 4 * 1/2.",
@@ -106,14 +119,14 @@ export const C10U05L6_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question: "Renata simplifies (16x^4)^(1/2) and writes 4x^4, explaining: \"The 1/2 applies to the 16, giving 4, and the x^4 just comes along.\" Identify her error and write the correct simplification, noting any restriction on x.",
-    answer: "The exponent 1/2 applies to every factor of the base - the power-of-a-product law - not only to the coefficient. (16x^4)^(1/2) = 16^(1/2) * (x^4)^(1/2) = 4 * x^2 = 4x^2. Restriction: x >= 0 (the even index 2 in the exponent 1/2 forbids a negative base factor).",
-    accept: ["4x^2, with x >= 0", "Her error: the 1/2 must also apply to x^4; the correct simplification is 4x^2"],
+    answer: "The exponent 1/2 applies to every factor of the base - the power-of-a-product law - not only to the coefficient. (16x^4)^(1/2) = 16^(1/2) * (x^4)^(1/2) = 4 * x^2 = 4x^2. No restriction on x is needed: the base 16x^4 is never negative (x^4 >= 0 for every real x), and (x^4)^(1/2) = x^2 holds for all real x.",
+    accept: ["4x^2, with no restriction on x needed", "Her error: the 1/2 must also apply to x^4; the correct simplification is 4x^2, valid for all real x"],
     hints: [
       "Test Renata's claim at a value: set x = 2. Her answer gives 4 * 16 = 64; the original gives the square root of 256 = 16. They disagree - where did the factor of 4 leak out?",
       "Apply the power-of-a-product law honestly: the 1/2 lands on 16 and on x^4 separately, and (x^4)^(1/2) is a power of a power.",
-      "(x^4)^(1/2) = x^2 - assemble the correction, then close with the restriction an even index always brings.",
+      "(x^4)^(1/2) = x^2 - assemble the correction, then check the restriction honestly: the base 16x^4 is never negative, so this even index imposes no restriction on x.",
     ],
-    wrongFeedback: "An outside exponent has never applied to 'just the number.' Every factor inside the brackets is raised - and the gate also requires the restriction: with a square root in play, x >= 0.",
+    wrongFeedback: "An outside exponent has never applied to 'just the number.' Every factor inside the brackets is raised - and check restrictions against the BASE, not the variable: 16x^4 is never negative, so none arises here.",
   },
   {
     n: 9, type: "short",

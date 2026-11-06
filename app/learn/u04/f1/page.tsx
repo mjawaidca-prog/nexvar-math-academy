@@ -36,7 +36,7 @@ export default function LessonF1() {
           </div>
         </div>
         <aside className="space-y-4 lg:sticky lg:top-24">
-          <Link href="/ai-tutor" className="block bg-gradient-to-br from-mblue to-[#2c5f9e] text-white rounded-[20px] p-6">
+          <Link href="/ai-tutor?unit=Grade%206%20U04%20Fractions&lesson=F1%20Sharing%20Fairly" className="block bg-gradient-to-br from-mblue to-[#2c5f9e] text-white rounded-[20px] p-6">
             <div className="font-display font-bold text-[18px]">Stuck? Ask Maple 🍁</div>
             <p className="text-white/85 text-[13.5px] mt-1">The AI coach asks what is shared, and how many share — hint first, never the answer.</p>
             <span className="inline-block mt-3 bg-white text-mblue font-bold px-4 py-2 rounded-[11px] text-[13px]">Ask AI Tutor</span>

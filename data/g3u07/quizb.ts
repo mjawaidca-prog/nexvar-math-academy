@@ -19,14 +19,14 @@ export const G3U07_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 3, type: "short",
-    question: "Write the equation: \"18 is the same as nine plus nine.\"",
-    answer: "18 = 9 + 9",
+    question: "Rewrite this equation with the sides swapped: 18 = 9 + 9",
+    answer: "9 + 9 = 18",
     hints: ["", "", ""],
   },
   {
     n: 4, type: "short",
     question: "Write the equation: \"Five times three is the same as twenty-one minus six.\"",
-    answer: "5 x 3 = 21 - 6",
+    answer: "5 x 3 = 21 - 6", accept: ["21 - 6 = 5 x 3"],
     hints: ["", "", ""],
   },
   {
@@ -51,7 +51,7 @@ export const G3U07_QUIZB_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "To solve 15 = □ + 7, Zoe added: 15 + 7 = 22, and said □ = 22. Find Zoe's error and solve correctly.",
-    answer: "8", accept: ["Zoe added instead of undoing the +7 by subtracting. Correct: □ = 8. Check: 8 + 7 = 15.", "□ = 8"],
+    answer: "Zoe added instead of undoing the +7 by subtracting; □ = 8; check: 8 + 7 = 15", accept: ["She should have subtracted; □ = 8", "□ = 8; check: 8 + 7 = 15"],
     hints: ["", "", ""],
   },
   {
@@ -62,7 +62,7 @@ export const G3U07_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - solve and check",
-    question: "Solve □ / 3 = 9 and check by putting your answer back into the equation.",
+    question: "Solve □ / 3 = 9. A check puts your answer back in place of □ to test the equation.",
     answer: "27", accept: ["□ = 27. Check: 27 / 3 = 9.", "□ = 27"],
     hints: ["", "", ""],
   },

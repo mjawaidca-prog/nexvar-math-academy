@@ -50,7 +50,7 @@ export const G2U05_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Omar does 84 - 37. He says: \"7 - 4 = 3 and 8 - 3 = 5, so the answer is 53.\" Find Omar's mistake and give the correct difference.",
+      "Omar does 84 - 37. He says: \"7 - 4 = 3 and 8 - 3 = 5, so the answer is 53.\" What is the correct difference?",
     answer: "47",
     accept: ["Omar flipped the ones - he took 4 from 7, but the problem takes 7 from 4. Subtraction keeps its direction. Counting on from 37 to 84 gives 47. (Check: 47 + 37 = 84.)"],
     hints: ["", "", ""],

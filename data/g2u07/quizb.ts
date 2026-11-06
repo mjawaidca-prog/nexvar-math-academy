@@ -48,10 +48,10 @@ export const G2U07_QUIZB_ITEMS: PracticeItem[] = [
     hints: ["", "", ""],
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Eve says: \"A circle has 1 side and 1 vertex, because it is round.\" Is Eve right?",
-    answer: "No", accept: ["No. A side is a straight edge and a vertex is a corner. A circle's edge is curved and it has no corners: 0 sides and 0 vertices.", "0 sides and 0 vertices"],
+      "Eve says: \"A pentagon has 6 vertices: 5 corners and 1 in the middle.\" Is Eve right?",
+    choices: ["No — a vertex is a corner, and a pentagon has exactly 5 corners", "Yes — the middle counts as a vertex", "No — a pentagon has 4 vertices"], answer: "No — a vertex is a corner, and a pentagon has exactly 5 corners",
     hints: ["", "", ""],
   },
   {

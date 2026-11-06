@@ -7,20 +7,20 @@ import type { PracticeItem } from "../u04";
 export const G4U05_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "Rename 2/5 with denominator 10: 2/5 = ?/10.",
-    answer: "4/10",
+    question: "Rename 3/4 with denominator 12: 3/4 = ?/12.",
+    answer: "9/12",
     hints: ["", "", ""],
   },
   {
     n: 2, type: "short",
-    question: "Write 8/12 in simplest form.",
-    answer: "2/3",
+    question: "Write 9/12 in simplest form.",
+    answer: "3/4",
     hints: ["", "", ""],
   },
   {
     n: 3, type: "mc",
-    question: "Which fraction is equivalent to 1/3?",
-    choices: ["2/6", "3/6", "1/6", "3/3"], answer: "2/6",
+    question: "Which fraction is equivalent to 7/5?",
+    choices: ["8/6", "5/7", "14/10", "7/10"], answer: "14/10",
     hints: ["", "", ""],
   },
   {
@@ -31,8 +31,8 @@ export const G4U05_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 5, type: "mc",
-    question: "Which fraction is the biggest?",
-    choices: ["3/8", "5/8", "4/8", "2/8"], answer: "5/8",
+    question: "Which fraction is greater than 1/2?",
+    choices: ["3/8", "5/10", "7/12", "4/9"], answer: "7/12",
     hints: ["", "", ""],
   },
   {
@@ -56,8 +56,8 @@ export const G4U05_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 9, type: "short",
-    question: "Order from smallest to biggest: 1/2, 1/4, 3/4.",
-    answer: "1/4, 1/2, 3/4",
+    question: "Order from smallest to biggest: 1/3, 3/3, 2/3.",
+    answer: "1/3, 2/3, 3/3",
     hints: ["", "", ""],
   },
   {

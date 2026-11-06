@@ -14,7 +14,7 @@ export const G1U08_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 2, type: "short",
     question: "A photo is cut into two equal pieces. One piece is one-___ of the photo.",
-    answer: "One-half", accept: ["one-half", "half"],
+    answer: "One-half", accept: ["one-half", "half", "one half", "1/2"],
     hints: ["", "", ""],
   },
   {
@@ -36,9 +36,9 @@ export const G1U08_QUIZB_ITEMS: PracticeItem[] = [
     hints: ["", "", ""],
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
-    question: "A teacher cuts a paper into two pieces. One piece is small and one piece is big. She says the big piece is one-half. What went wrong?",
-    answer: "The pieces are not the same size. One-half must be one of two EQUAL pieces, so the big piece is not one-half.",
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
+    question: "A teacher cuts a paper into 2 pieces. One piece is small. One piece is big. She says the big piece is one-half. What went wrong?",
+    choices: ["The pieces are not the same size — one-half must be one of 2 equal pieces", "Nothing — the big piece is one-half", "The paper was cut into too many pieces"], answer: "The pieces are not the same size — one-half must be one of 2 equal pieces",
     hints: ["", "", ""],
   },
   {

@@ -36,10 +36,10 @@ export const G1U01_QUIZA_ITEMS: PracticeItem[] = [
     hints: ["", "", ""],
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Ben counts a row of 6 marbles. He says: \"1, 2, 3, 4, 6, 7.\" He says there are 7 marbles. What did Ben do wrong?",
-    answer: "Ben skipped the word 5. His last word was wrong - there are 6 marbles.", accept: ["Ben skipped the word 5", "He skipped the word 5", "Ben skipped 5"],
+    choices: ["He skipped the word 5", "He counted too slowly", "He started at 7"], answer: "He skipped the word 5",
     hints: ["", "", ""],
   },
   {

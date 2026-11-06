@@ -2,7 +2,7 @@
 import type { PracticeItem } from "../u04";
 
 export const G2U08L4_GOAL =
-  "I can name a referent for 1 centimetre, and I can estimate a length by picturing my referent going along it again and again.";
+  "I can estimate a length by picturing my 1 cm referent going along it.";
 
 export const G2U08L4_VOCAB = [
   { term: "Referent", def: "a familiar thing you know the length of, used to think about other lengths. The width of your fingernail is a referent for 1 centimetre." },
@@ -13,12 +13,13 @@ export const G2U08L4_VOCAB = [
 
 export const G2U08L4_TEACHING = {
   workedExample:
-    "Kai needs a referent: a thing he always has with him that is about 1 cm. Step 1: He holds his fingernail beside a centimetre cube. The width of his fingernail matches the cube. Step 2: He says his referent: \"My fingernail is about 1 cm wide.\" Step 3: Now he can think in centimetres anywhere: anything as wide as his fingernail is about 1 cm. Say it plainly: a referent is a known length you carry in your mind. For 1 centimetre, a fingernail width is a good referent.",
+    "Kai needs a referent: a thing he always has with him that is about 1 cm. Step 1: He holds his fingernail beside a centimetre cube. The width of his fingernail matches the cube. Step 2: He says his referent: \"My fingernail is about 1 cm wide.\" Step 3: Now he can think in centimetres anywhere: anything as wide as his fingernail is about 1 cm. Say it plainly: a referent is a known length you carry in your mind. For 1 centimetre, a fingernail width is a good referent. Step 4 - JUDGE AN ESTIMATE: Kai's estimate is close when it is within 2 centimetres of the real measure - a gap of 0, 1, or 2 cm. A bigger gap is not close. Say it plainly: in this unit, 'close' means a gap of 2 cm or less.",
   selfExplanation: {
     prompt: "Why is a fingernail a good referent for 1 centimetre?",
     choices: [
       "It is always with you, and its width is about 1 cm",
-      "Fingernails are pretty",
+      "Because a fingernail is exactly 1 cm for everyone",
+      "Fingernails never grow or change",
     ],
     answer: "It is always with you, and its width is about 1 cm",
   },
@@ -115,8 +116,8 @@ export const G2U08L4_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Sam says, \"My guess is exact.\" He guesses a string is 30 cm. The string measures 19 cm. Why is Sam's claim wrong?",
-    answer: "A guess is an estimate - an \"about\" number, never exact. His guess was also far off: 30 cm is 11 cm away from 19 cm, so it was not even close.", accept: ["An estimate is never exact; the gap was 30 - 19 = 11 cm"],
+      "Sam says, \"My guess is exact.\" He guesses a string is 30 cm. It measures 19 cm. Why is Sam wrong?",
+    answer: "A guess is an estimate - an \"about\" number, never exact. His guess was also far off: 30 cm is 11 cm away from 19 cm, so it was not even close.", accept: ["An estimate is never exact; the gap was 30 - 19 = 11 cm", "A guess is an estimate, never exact", "A guess is never exact", "Estimates are not exact", "He was 11 cm away"],
     hints: [
       "Can an \"about\" number ever be exact?",
       "No - and check the gap: 30 against 19.",
@@ -126,28 +127,28 @@ export const G2U08L4_ITEMS: PracticeItem[] = [
       "Separate the two problems: an estimate can never be \"exact,\" and 30 against 19 is a gap of 11 cm - much more than 2.",
   },
   {
-    n: 9, type: "short",
-    question: "Lena guesses a ribbon is about 10 cm. The ribbon measures 16 cm. Was her estimate close? Tell why.",
-    answer: "No. Her estimate was 6 cm away from the real length (16 - 10 = 6), and close means within 2 cm.", accept: ["No - gap of 6 cm, more than 2", "No, it was not close"],
+    n: 9, type: "mc",
+    question: "Why is the crayon's length an estimate, not an exact measure?",
+    choices: ["The referent is only about 1 cm, and the fits were pictured, not measured exactly", "Estimates are always wrong", "Crayons cannot be measured"], answer: "The referent is only about 1 cm, and the fits were pictured, not measured exactly",
     hints: [
-      "First find the gap between 10 and 16.",
-      "The gap is 6 cm; close means within 2 cm.",
-      "Compare 6 with 2 and decide.",
+      "Is a fingernail width exactly 1 cm, or about 1 cm?",
+      "The fits were pictured in the mind, not measured with a ruler.",
+      "An \"about\" count from an \"about\" referent gives an estimate, not an exact measure.",
     ],
     wrongFeedback:
-      "Find the gap between the guess and the measure, then compare it with 2 cm.",
+      "The referent is only about 1 cm, and the fits were pictured, not measured exactly - so the answer is an estimate, not an exact measure.",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "(a) Name a referent for 1 centimetre. (b) A crayon is about 9 fingernail widths long. About how many centimetres is the crayon? (c) Why is your answer an estimate, not an exact measure?",
-    answer: "(a) The width of a fingernail (b) About 9 cm (c) The referent is only about 1 cm and the fits were pictured and counted, not measured exactly.", accept: ["the width of a fingernail; about 9 cm; a referent is about 1 cm, not exact", "(a) fingernail width (b) about 9 cm (c) estimates are about, not exact"],
+      "(a) Name a referent for 1 centimetre. (b) A crayon is about 9 fingernail widths long. About how many centimetres is the crayon?",
+    answer: "(a) The width of a fingernail (b) About 9 cm", accept: ["the width of a fingernail; about 9 cm", "Fingernail; about 9 cm", "Fingernail width; 9 cm"],
     hints: [
-      "(a) What is your known 1 cm thing? (b) How many referent fits? (c) Is a referent exactly 1 cm, or about 1 cm?",
-      "(a) Fingernail width. (b) 9 fits -> about 9 cm. (c) Pictured fits give an \"about\" answer.",
-      "Put all three parts together: referent, count of fits, and the word \"about.\"",
+      "(a) What is your known 1 cm thing? (b) How many referent fits?",
+      "(a) Fingernail width. (b) 9 fits -> about 9 cm.",
+      "Put the two parts together: the referent, then the count of fits.",
     ],
     wrongFeedback:
-      "(a) A referent is a known, familiar length. (b) Fits of the referent count as about 1 cm each. (c) \"About\" is the key word - estimates are close, not exact.",
+      "(a) A referent is a known, familiar length - a fingernail width is about 1 cm. (b) Each fit counts as about 1 cm: 9 fits -> about 9 cm.",
   },
 ];

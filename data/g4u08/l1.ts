@@ -1,5 +1,6 @@
 // Lesson G4U08 L1 - transcribed from curriculum/content/G4U08-shape-properties.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G4U08L1_GOAL =
   "I can describe the sides of a polygon in words: which sides are parallel, which sides are equal in length, and which sides are perpendicular - using measurements, not just looks.";
@@ -24,13 +25,30 @@ export const G4U08L1_TEACHING = {
   paired: "A triangle has sides 7 cm, 7 cm, 4 cm. Which sides are equal in length? -> The two 7 cm sides",
   faded:
     "\"Two sides that run the same way and never meet, like train tracks, are called ___ sides\" -> parallel",
+  visuals: {
+    workedExample: {
+      kind: "polygons",
+      shapes: [{ preset: "rectangle", w: 6, h: 4, sideLabels: ["6 cm", "4 cm", "6 cm", "4 cm"], parallelPairs: [[0, 2], [1, 3]], equalSideGroups: [[0, 2], [1, 3]], rightAngles: [0, 1, 2, 3] }],
+      caption: "Opposite sides match and run parallel (the arrowheads), and every corner is a square corner (the small squares), so neighbouring sides are perpendicular.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "polygons",
+      shapes: [{ preset: "isoscelesTriangle", sideLabels: ["7 cm", "4 cm", "7 cm"], equalSideGroups: [[0, 2]] }],
+      caption: "The tick marks join the matching sides: the two 7 cm sides are equal in length.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G4U08L1_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
     question: "A quadrilateral has all four sides measuring 5 cm. What can you say about its side lengths?",
-    answer: "All four sides are equal in length",
+    answer: "All four sides are equal in length", accept: ["All sides are equal", "All sides are equal in length"],
+    visual: {
+      kind: "polygons",
+      shapes: [{ preset: "rhombus", sideLabels: ["5 cm", "5 cm", "5 cm", "5 cm"], equalSideGroups: [[0, 1, 2, 3]] }],
+      caption: "Every side carries the same tick and the same measure: all four sides are equal in length.",
+    },
     hints: [
       "Compare the four measurements with each other - are any different?",
       "Every side is 5 cm; no side is longer or shorter than another.",
@@ -40,14 +58,19 @@ export const G4U08L1_ITEMS: PracticeItem[] = [
   },
   {
     n: 2, type: "short",
-    question: "A triangle has sides 7 cm, 7 cm, and 4 cm. Which sides are equal in length?",
-    answer: "The two sides that measure 7 cm", accept: ["The two 7 cm sides"],
+    question: "A triangle has sides 6 cm, 9 cm, and 6 cm. Which sides are equal in length?",
+    answer: "The two sides that measure 6 cm", accept: ["The two 6 cm sides"],
+    visual: {
+      kind: "polygons",
+      shapes: [{ preset: "isoscelesTriangle", sideLabels: ["6 cm", "9 cm", "6 cm"], equalSideGroups: [[0, 2]] }],
+      caption: "Only one pair matches — the two sides labelled 6 cm.",
+    },
     hints: [
       "Scan the three measurements for a repeated number.",
-      "7 appears twice; 4 appears once.",
+      "6 appears twice; 9 appears once.",
       "The equal pair is the pair with the repeated measure - name it by its length.",
     ],
-    wrongFeedback: "Equal in length means identical measurements. Only the two 7 cm sides match; the 4 cm side matches nothing.",
+    wrongFeedback: "Equal in length means identical measurements. Only the two 6 cm sides match; the 9 cm side matches nothing.",
   },
   {
     n: 3, type: "mc",
@@ -64,6 +87,11 @@ export const G4U08L1_ITEMS: PracticeItem[] = [
     n: 4, type: "short",
     question: "A rectangle has a top side of 9 cm, a right side of 5 cm, a bottom side of 9 cm, and a left side of 5 cm. Name one pair of parallel sides and say how you know.",
     answer: "The top and bottom sides are parallel", accept: ["The top and bottom sides (9 cm each) are parallel - opposite sides of a rectangle run in the same direction and never meet. (The left and right sides are also a parallel pair.)", "The left and right sides are parallel"],
+    visual: {
+      kind: "polygons",
+      shapes: [{ preset: "rectangle", w: 9, h: 5, sideLabels: ["9 cm", "5 cm", "9 cm", "5 cm"], parallelPairs: [[0, 2], [1, 3]], rightAngles: [0, 1, 2, 3] }],
+      caption: "Sides that face each other carry matching arrowheads: those are the parallel pairs.",
+    },
     hints: [
       "Parallel pairs face each other across the shape - which sides face each other?",
       "Top faces bottom; left faces right. Opposite sides of a rectangle are parallel.",
@@ -74,7 +102,12 @@ export const G4U08L1_ITEMS: PracticeItem[] = [
   {
     n: 5, type: "short",
     question: "A kite-shaped sign has four sides: 3 cm, 3 cm, 8 cm, 8 cm. The two short sides meet at the top of the sign, and the two long sides meet at the bottom. Which sides are equal in length?",
-    answer: "The two 3 cm sides are equal to each other, and the two 8 cm sides are equal to each other",
+    answer: "The two 3 cm sides are equal to each other, and the two 8 cm sides are equal to each other", accept: ["The two 3 cm sides are equal, and the two 8 cm sides are equal", "Two pairs: the 3 cm pair and the 8 cm pair"],
+    visual: {
+      kind: "polygons",
+      shapes: [{ preset: "rhombus", points: [[5, 0], [6.5, 3], [5, 10], [3.5, 3]], sideLabels: ["3 cm", "8 cm", "8 cm", "3 cm"], equalSideGroups: [[0, 3], [1, 2]], label: "kite-shaped sign" }],
+      caption: "Group the measures first: the two 3 cm sides match each other, and the two 8 cm sides match each other.",
+    },
     hints: [
       "Group the four measurements by number before you think about positions.",
       "There are two groups: a pair of 3s and a pair of 8s.",
@@ -108,7 +141,12 @@ export const G4U08L1_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Nia measures a quadrilateral's sides in order around the shape: 6 cm, 3 cm, 6 cm, 3 cm. She announces: \"No sides are equal in length.\" Show from the measurements that Nia is wrong, and describe the side lengths correctly.",
-    answer: "Nia is wrong - side 1 (6 cm) and side 3 (6 cm) are equal, and side 2 (3 cm) and side 4 (3 cm) are equal", accept: ["Side 1 (6 cm) and side 3 (6 cm) are opposite each other and equal; side 2 (3 cm) and side 4 (3 cm) are also opposite and equal. The shape has two pairs of equal opposite sides - Nia compared only neighbouring sides and missed the opposite matches."],
+    answer: "Two pairs are equal: the two 6 cm sides and the two 3 cm sides", accept: ["The two 6 cm sides are equal and the two 3 cm sides are equal", "Side 1 = side 3 (6 cm) and side 2 = side 4 (3 cm)", "Side 1 (6 cm) and side 3 (6 cm) are opposite each other and equal; side 2 (3 cm) and side 4 (3 cm) are also opposite and equal. The shape has two pairs of equal opposite sides - Nia compared only neighbouring sides and missed the opposite matches."],
+    visual: {
+      kind: "polygons",
+      shapes: [{ preset: "parallelogram", w: 6, h: 3, sideLabels: ["6 cm", "3 cm", "6 cm", "3 cm"], equalSideGroups: [[0, 2], [1, 3]] }],
+      caption: "Nia compared only neighbours. The ticks show the opposite matches she missed: 6 cm with 6 cm, and 3 cm with 3 cm.",
+    },
     hints: [
       "Nia compared neighbours. Which other pairings should be checked - which side faces side 1 across the shape?",
       "In the list 6, 3, 6, 3, the number 6 appears in positions 1 and 3 - opposite sides. The number 3 appears in positions 2 and 4.",
@@ -120,6 +158,11 @@ export const G4U08L1_ITEMS: PracticeItem[] = [
     n: 9, type: "short",
     question: "A picture frame is a rectangle 20 cm long and 12 cm wide. How long is the side opposite the 20 cm side, and is that side parallel to the 20 cm side?",
     answer: "20 cm, and yes - opposite sides of a rectangle are equal in length and parallel", accept: ["20 cm; yes"],
+    visual: {
+      kind: "polygons",
+      shapes: [{ preset: "rectangle", w: 5, h: 3, sideLabels: ["20 cm", "12 cm", "?", "12 cm"], parallelPairs: [[0, 2], [1, 3]] }],
+      caption: "The side opposite the 20 cm side is its parallel partner — in a rectangle, opposite sides are equal in length too.",
+    },
     hints: [
       "Which rectangle rule covers opposite sides - for length AND for direction?",
       "Opposite sides of a rectangle match in length, so the opposite of 20 cm is also 20 cm; opposite sides run in the same direction.",
@@ -128,14 +171,24 @@ export const G4U08L1_ITEMS: PracticeItem[] = [
     wrongFeedback: "Two facts were asked. Rectangles guarantee both about opposite sides: same length, and parallel.",
   },
   {
-    n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
+    n: 10, type: "mc", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "A quadrilateral has all four sides measuring 8 cm, and all four of its corners are square corners. Describe its side relationships completely: equal lengths, parallel pairs, and perpendicular pairs.",
-    answer: "All four sides are equal in length (8 cm each); opposite sides are parallel; every pair of neighbouring sides is perpendicular", accept: ["All four sides are equal in length (8 cm each). Opposite sides are parallel (two parallel pairs). Every pair of neighbouring sides is perpendicular, because every corner is a square corner."],
+      "A quadrilateral has all four sides measuring 8 cm, and all four of its corners are square corners. Which description is COMPLETE and correct?",
+    choices: [
+      "All sides equal; opposite sides parallel; neighbouring sides perpendicular",
+      "All sides equal; opposite sides parallel; neighbouring sides parallel",
+      "All sides equal; no parallel sides; neighbouring sides perpendicular",
+      "Opposite sides equal only; no perpendicular sides",
+    ], answer: "All sides equal; opposite sides parallel; neighbouring sides perpendicular",
+    visual: {
+      kind: "polygons",
+      shapes: [{ preset: "square", sideLabels: ["8 cm", "8 cm", "8 cm", "8 cm"], equalSideGroups: [[0, 1, 2, 3]], parallelPairs: [[0, 2], [1, 3]], rightAngles: [0, 1, 2, 3] }],
+      caption: "One shape, three claims: all sides equal (ticks), opposite sides parallel (arrowheads), and every neighbouring pair perpendicular (square corners).",
+    },
     hints: [
       "Work through the three relationships one at a time - start with lengths: what do the four 8 cm measures prove?",
       "With square corners everywhere, neighbouring sides are perpendicular; square-cornered shapes with equal opposite sides have parallel opposite pairs.",
-      "You have three claims to write: one about lengths, one about opposite sides, one about neighbours.",
+      "You have three claims to check: one about lengths, one about opposite sides, one about neighbours.",
     ],
     wrongFeedback: "A complete description covers all three relationships. Missing the perpendicular claim is the common slip - the square corners were given to you for exactly that claim.",
   },

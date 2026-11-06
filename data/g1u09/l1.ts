@@ -1,5 +1,6 @@
 // Lesson G1U09 L1 - transcribed from curriculum/content/G1U09-2d-shapes.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G1U09L1_GOAL =
   "I can name a shape by counting its sides and corners.";
@@ -11,6 +12,24 @@ export const G1U09L1_VOCAB = [
   { term: "Circle", def: "a round shape. It has no straight sides and no corners." },
 ];
 
+const G1U09L1_VISUALS: {
+  workedExample?: VisualSpec;
+  paired?: VisualSpec;
+  faded?: VisualSpec;
+} = {
+  workedExample: {
+    kind: "polygons",
+    shapes: [
+      {
+        preset: "equilateralTriangle",
+        vertexDots: true,
+        label: "triangle",
+      },
+    ],
+    caption: "Count the sides: 3. Count the corners (the dots): 3. A shape with 3 sides and 3 corners is a triangle. The lesson's second shape — 4 sides, all the same length — is a square.",
+  },
+};
+
 export const G1U09L1_TEACHING = {
   workedExample:
     "A shape has 3 sides. The sides meet in 3 corners. Step 1: Count the sides: 3. Step 2: Count the corners: 3. Step 3: A shape with 3 sides and 3 corners is a triangle. One more: a shape has 4 sides, all the same length, and 4 corners. That is a square. Say it plainly: do not guess from how a shape looks. Count its sides and corners. The counts tell you its name.",
@@ -18,20 +37,22 @@ export const G1U09L1_TEACHING = {
     prompt: "Why is this shape a triangle?",
     choices: [
       "It has 3 sides and 3 corners.",
-      "It is big.",
+      "It looks pointy.",
+      "It looks like a roof.",
     ],
     answer: "It has 3 sides and 3 corners.",
   },
   paired: "A shape has 3 corners. How many sides does it have? Name the shape. -> 3 sides; it is a triangle",
   faded:
     "\"A shape has 4 sides, all the same length, and 4 corners. It is a ___\" -> square",
+  visuals: G1U09L1_VISUALS,
 };
 
 export const G1U09L1_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
     question: "Mia draws a shape with 3 sides. How many corners does her shape have, and what is the shape called?",
-    answer: "3 corners; it is a triangle", accept: ["3 corners, a triangle", "3; triangle"],
+    answer: "3 corners; it is a triangle", accept: ["3 corners, a triangle", "3; triangle", "three corners, a triangle", "3 corners", "three corners"],
     hints: [
       "Count the sides in the item: how many are there?",
       "On these shapes, the corners match the sides, number for number.",
@@ -53,7 +74,19 @@ export const G1U09L1_ITEMS: PracticeItem[] = [
   {
     n: 3, type: "short",
     question: "A shape has 2 long sides and 2 short sides. How many sides does it have in all?",
-    answer: "4 sides", accept: ["4"],
+    answer: "4 sides", accept: ["4", "four sides", "four"],
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "rectangle",
+          w: 6,
+          h: 3,
+          vertexDots: true,
+        },
+      ],
+      caption: "Count every side: 2 long sides and 2 short sides — 4 sides in all.",
+    },
     hints: [
       "The item names two groups of sides. How many are in each group?",
       "Put the groups together: 2 long sides and 2 short sides.",
@@ -65,12 +98,31 @@ export const G1U09L1_ITEMS: PracticeItem[] = [
     n: 4, type: "short",
     question: "A cracker has 4 sides and 4 corners. All its sides are the same length. What shape is the cracker?",
     answer: "A square", accept: ["square", "Square"],
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "square",
+          equalSideGroups: [
+            [
+              0,
+              1,
+              2,
+              3,
+            ],
+          ],
+          vertexDots: true,
+          label: "square",
+        },
+      ],
+      caption: "4 sides, all the same length (the tick marks), and 4 corners: the cracker is a square.",
+    },
     hints: [
       "The cracker has 4 sides. What else does the item say about the sides?",
       "All 4 sides are the same length - that is the square's special mark.",
       "A 4-sided shape with all sides the same length is a...",
     ],
-    wrongFeedback: "It is not a rectangle: in this lesson a rectangle has 2 long sides and 2 short sides. All sides the same means square.",
+    wrongFeedback: "All 4 sides are the same length. When all the sides are the same, we name the shape a square. A square is a special rectangle: all its sides are equal and all its corners are right angles — when we sort, we use the most specific name.",
   },
   {
     n: 5, type: "short",
@@ -84,11 +136,22 @@ export const G1U09L1_ITEMS: PracticeItem[] = [
     wrongFeedback: "Squares, rectangles, and triangles all have straight sides and corners. The round one is the circle.",
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Max says: \"This shape has 4 sides, so it must be a square.\" The shape has 2 long sides and 2 short sides. What is Max's mistake? What is the shape?",
-    answer: "Max's mistake: not every shape with 4 sides is a square. A square's sides must all be the same length. The shape is a rectangle.",
-    accept: ["The shape is a rectangle - a square's sides must all be the same length, and this shape has 2 long sides and 2 short sides"],
+      "Max says: \"This shape has 4 sides, so it must be a square.\" The shape has 2 long sides and 2 short sides. What is Max's mistake?",
+    choices: ["Not every shape with 4 sides is a square — a square's sides are all the same length", "Max counted the sides wrong — the shape has 3 sides", "Max is right — 4 sides always means square"], answer: "Not every shape with 4 sides is a square — a square's sides are all the same length",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "rectangle",
+          w: 6,
+          h: 3,
+          label: "rectangle",
+        },
+      ],
+      caption: "4 sides — but 2 are long and 2 are short. Not every shape with 4 sides is a square. This shape is a rectangle.",
+    },
     hints: [
       "Max counted sides. What did he forget to check?",
       "A square needs 4 sides AND all sides the same length. This shape has 2 long sides and 2 short sides.",
@@ -108,16 +171,15 @@ export const G1U09L1_ITEMS: PracticeItem[] = [
     wrongFeedback: "3 corners is FEWER than 4 corners. The triangle has fewer corners than the square, so the sentence is false.",
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - must-pass",
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "Name this shape: it has 4 sides and 4 corners, with 2 long sides and 2 short sides. Then say how it is different from a square.",
-    answer: "It is a rectangle. It is different from a square because its sides are not all the same length; a square's sides are all the same length.",
-    accept: ["Rectangle - its sides are not all the same length, but a square's sides are all the same length"],
+      "A shape has 4 sides and 4 corners. It has 2 long sides and 2 short sides. What shape is it?",
+    choices: ["Rectangle", "Square", "Triangle"], answer: "Rectangle",
     hints: [
       "Start with the counts: 4 sides and 4 corners - square or rectangle?",
       "Decide with the side lengths: 2 long and 2 short is not \"all the same.\"",
       "Name it, then finish this sentence: \"A square's sides are all...\"",
     ],
-    wrongFeedback: "The counts alone cannot decide this one. The side lengths decide: not all the same means rectangle, not square.",
+    wrongFeedback: "Its sides are not all the same length. A square's sides are all the same length.",
   },
 ];

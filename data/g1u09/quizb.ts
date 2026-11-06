@@ -20,7 +20,7 @@ export const G1U09_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 3, type: "short",
     question: "Two triangles are on a table. How many sides do the two triangles have in all?",
-    answer: "6 sides", accept: ["6"],
+    answer: "6 sides", accept: ["6", "six sides", "six"],
     hints: ["", "", ""],
   },
   {
@@ -31,22 +31,21 @@ export const G1U09_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 5, type: "short",
-    question: "You join 2 squares, one on top of the other. What shape do you make?",
+    question: "You join 2 squares side by side, edge to edge, to make one long shape. What shape do you make?",
     answer: "A rectangle", accept: ["rectangle"],
     hints: ["", "", ""],
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Mia says: \"I joined two circles, so my new shape has corners.\" What is Mia's mistake?",
-    answer: "Circles have no corners. Joining shapes cannot make corners appear - the new shape is still made of round parts with no corners.",
-    accept: ["Circles have no corners, and joining them cannot make corners"],
+      "Rosa says: \"A circle has one side — the round edge that goes all the way around.\" What is Rosa's mistake?",
+    choices: ["A circle has 0 straight sides — its edge is curved, not a side", "Rosa is right — a circle has 1 side", "A circle has 2 sides"], answer: "A circle has 0 straight sides — its edge is curved, not a side",
     hints: ["", "", ""],
   },
   {
     n: 7, type: "short",
     question: "A truck picture: the body is a long rectangle, and the wheels are 2 round shapes with no corners. Name the shapes hiding in the truck, and say how many circles there are.",
-    answer: "A rectangle and 2 circles", accept: ["1 rectangle and 2 circles"],
+    answer: "A rectangle and 2 circles", accept: ["1 rectangle and 2 circles", "rectangle and 2 circles", "a rectangle and two circles", "rectangle and two circles"],
     hints: ["", "", ""],
   },
   {
@@ -54,7 +53,7 @@ export const G1U09_QUIZB_ITEMS: PracticeItem[] = [
     question:
       "Two shapes: the first has 4 sides, all the same length, and 4 corners. The second has 4 sides, with 2 long sides and 2 short sides. Name both shapes.",
     answer: "The first shape is a square. The second shape is a rectangle.",
-    accept: ["Square and rectangle", "square; rectangle"],
+    accept: ["Square and rectangle", "square; rectangle", "rectangle and square", "a square and a rectangle"],
     hints: ["", "", ""],
   },
 ];

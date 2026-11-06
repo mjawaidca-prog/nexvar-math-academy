@@ -14,7 +14,7 @@ export const G1U08_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 2, type: "short",
     question: "A round cake is cut into two equal pieces. One piece is one-___ of the cake.",
-    answer: "One-half", accept: ["one-half", "half"],
+    answer: "One-half", accept: ["one-half", "half", "one half", "1/2"],
     hints: ["", "", ""],
   },
   {
@@ -37,7 +37,7 @@ export const G1U08_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
-    question: "Jae splits 8 counters into 5 and 3. She says 5 is one-half of 8. What went wrong?",
+    question: "Jae splits 8 counters into 5 and 3. She says 5 is one-half of 8. What is one-half of 8?",
     answer: "4",
     accept: ["Jae's groups are not equal: 5 is more than 3. One-half of 8 is 4, because 4 and 4 match and make 8."],
     hints: ["", "", ""],

@@ -19,20 +19,20 @@ export const G4U05_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 3, type: "mc",
-    question: "Which fraction is equivalent to 2/5?",
-    choices: ["4/10", "2/10", "5/2", "3/5"], answer: "4/10",
+    question: "Which fraction is equivalent to 4/3?",
+    choices: ["3/4", "8/6", "4/6", "5/4"], answer: "8/6",
     hints: ["", "", ""],
   },
   {
     n: 4, type: "short",
-    question: "Write 7/10 as a decimal.",
-    answer: "0.7",
+    question: "Write 58/100 as a decimal.",
+    answer: "0.58",
     hints: ["", "", ""],
   },
   {
     n: 5, type: "mc",
-    question: "Which fraction is the biggest?",
-    choices: ["4/6", "1/6", "5/6", "3/6"], answer: "5/6",
+    question: "Which fraction is less than 1/2?",
+    choices: ["5/8", "6/12", "4/10", "7/11"], answer: "4/10",
     hints: ["", "", ""],
   },
   {
@@ -50,14 +50,14 @@ export const G4U05_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Mia simplifies 8/10 like this: \"8 / 2 = 4 and 10 / 5 = 2, so 8/10 = 4/2.\" Find Mia's mistake and write 8/10 in simplest form.",
-    answer: "8/10 = 4/5", accept: ["Mia divided the two numbers by DIFFERENT factors (2 and 5). Both numbers must be divided by the SAME common factor. Correct: divide both by 2 -> 8/10 = 4/5.", "4/5"],
+      "Sofia says: \"3/5 = 4/6, because I added 1 to the numerator and 1 to the denominator.\" Find Sofia's mistake, and write a correct equivalent fraction for 3/5 with denominator 15.",
+    answer: "3/5 = 9/15", accept: ["Adding the same number to both numbers changes the value; only multiplying or dividing both numbers by the same factor renames a fraction. Correct: 3/5 = 9/15", "9/15"],
     hints: ["", "", ""],
   },
   {
     n: 9, type: "short",
-    question: "Order from smallest to biggest: 2/3, 1/3, 3/3.",
-    answer: "1/3, 2/3, 3/3",
+    question: "Order from smallest to biggest: 3/4, 1/4, 2/4.",
+    answer: "1/4, 2/4, 3/4",
     hints: ["", "", ""],
   },
   {

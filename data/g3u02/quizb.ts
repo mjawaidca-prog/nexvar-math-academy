@@ -37,8 +37,8 @@ export const G3U02_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 6, type: "short",
-    question: "Write 9 dollars the English way.",
-    answer: "$9", accept: ["9 dollars"],
+    question: "Write 7 dollars the English way.",
+    answer: "$7", accept: ["7 dollars"],
     hints: ["", "", ""],
   },
   {
@@ -50,8 +50,8 @@ export const G3U02_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Amy wrote 45 cents the French way as ¢45. Find Amy's mistake and write it correctly.",
-    answer: "45¢", accept: ["The cent sign goes AFTER the amount in French too — only the dollar sign switches sides. Correct: 45¢."],
+      "Sam counted 3 quarters and 1 dime and wrote 75¢. Find Sam's mistake and give the correct total.",
+    answer: "85¢", accept: ["85 cents", "85", "Sam counted the quarters and left the dime out of the run (25 + 25 + 25 = 75). The correct total is 25 + 25 + 25 + 10 = 85¢."],
     hints: ["", "", ""],
   },
   {
@@ -64,7 +64,7 @@ export const G3U02_QUIZB_ITEMS: PracticeItem[] = [
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "Count this mixed collection and write its value as dollars and cents: one $50 bill, 3 loonies, 2 quarters and 4 nickels.",
-    answer: "53 dollars and 70 cents", accept: ["53 dollars and 70¢", "$53 and 70 cents"],
+    answer: "53 dollars and 70 cents", accept: ["53 dollars and 70¢", "$53 and 70 cents", "$53.70", "53 dollars 70 cents"],
     hints: ["", "", ""],
   },
 ];

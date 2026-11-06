@@ -51,7 +51,7 @@ export const G3U06_QUIZA_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Sara shades all 5 parts of a shape split into 5 equal parts. She says: \"5/5 is MORE than one whole, because the numerator is 5.\" Find Sara's mistake.",
-    answer: "5/5 is exactly one whole", accept: ["5/5 is EXACTLY one whole. All 5 parts of the one whole are counted - the whole is complete, not passed. Numerator equal to denominator always means exactly one whole"],
+    answer: "5/5 is exactly one whole", accept: ["5/5 is EXACTLY one whole. All 5 parts of the one whole are counted - the whole is complete, not passed. Numerator equal to denominator always means exactly one whole", "Exactly one whole", "One whole", "5/5 = 1"],
     hints: ["", "", ""],
   },
   {
@@ -63,7 +63,7 @@ export const G3U06_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "(a) Same whole: which is greater, 5/6 or 5/9? (b) Is 11/12 closer to 1/2 or to 1?",
-    answer: "(a) 5/6 (b) Closer to 1", accept: ["5/6; closer to 1", "5/6, closer to 1"],
+    answer: "(a) 5/6 (b) Closer to 1", accept: ["5/6; closer to 1", "5/6, closer to 1", "(a) 5/6 (b) closer to 1"],
     hints: ["", "", ""],
   },
 ];

@@ -14,8 +14,8 @@ export const G4U09_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 2, type: "short",
-    question: "Find the area of a rectangle that is 6 cm by 4 cm.",
-    answer: "24 cm²", accept: ["24 cm2", "24"],
+    question: "Find the area of a rectangle that is 9 cm by 4 cm.",
+    answer: "36 cm²", accept: ["36 cm2", "36"],
     hints: ["", "", ""],
   },
   {

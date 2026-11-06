@@ -25,8 +25,8 @@ export const G4U04_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 4, type: "short",
-    question: "Multiply 231 x 4 using partial products. Show the three parts and the total.",
-    answer: "924", accept: ["924 (200 x 4 = 800, 30 x 4 = 120, 1 x 4 = 4; 800 + 120 + 4 = 924)", "800 + 120 + 4 = 924"],
+    question: "Multiply 213 x 4 using partial products. Show the three parts and the total.",
+    answer: "852", accept: ["852 (200 x 4 = 800, 10 x 4 = 40, 3 x 4 = 12; 800 + 40 + 12 = 852)", "800 + 40 + 12 = 852"],
     hints: ["", "", ""],
   },
   {

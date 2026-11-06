@@ -18,7 +18,7 @@ export const G3U03L2_TEACHING = {
     prompt: "Trading 10 ones for 1 ten does not change the total because...",
     choices: [
       "10 ones and 1 ten are the same value in two packages",
-      "The blocks are the same colour after the trade",
+      "A trade makes more blocks, so the total grows",
     ],
     answer: "10 ones and 1 ten are the same value in two packages",
   },
@@ -30,13 +30,15 @@ export const G3U03L2_TEACHING = {
 export const G3U03L2_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "278 + 156 = ___ (show the trades)",
-    answer: "434",
+    question: "367 + 258 = ___ (show the trades)",
+    answer: "625",
     hints: [
-      "Start with the ones: 8 + 6. Is a trade needed?",
-      "Ones trade leaves 4 and sends 1 rod to the tens; the tens then hold 13 and trade too.",
-      "After both trades: ones 4, tens 3, hundreds 4 - read the number.",
+      "Start with the ones: 7 + 8. Is a trade needed?",
+      "Ones trade leaves 5 and sends 1 rod to the tens; the tens then hold 12 and trade too.",
+      "After both trades: ones 5, tens 2, hundreds 6 - read the number.",
     ],
+    wrongFeedback:
+      "Both places trade: ones 7 + 8 = 15, trade and 5 are left; tens 6 + 5 + 1 = 12, trade and 2 are left; hundreds 3 + 2 + 1 = 6. The blocks read 625. A trade repacks value — it never adds or removes any.",
   },
   {
     n: 2, type: "short",
@@ -47,16 +49,20 @@ export const G3U03L2_ITEMS: PracticeItem[] = [
       "After the ones trade, the tens hold only 2 rods and must give 5 - a second trade, from a flat.",
       "Subtract place by place from the traded blocks: 12 - 7, 12 - 5, 3 - 1.",
     ],
+    wrongFeedback:
+      "Trade before you subtract: ones 2 becomes 12 (12 - 7 = 5); the tens are then short, so trade a flat: 12 - 5 = 7; hundreds 3 - 1 = 2. The difference is 275. Never flip a column — trade instead.",
   },
   {
     n: 3, type: "mc",
-    question: "389 + 247 = ___",
-    choices: ["526", "636", "5136", "626"], answer: "636",
+    question: "478 + 356 = ___",
+    choices: ["834", "724", "8134", "824"], answer: "834",
     hints: [
       "Two places overflow here. Which two?",
-      "Option C glued the column results together; option A made no trades at all. Trades: ones 16 -> 6 and carry a rod; tens 13 -> 3 and carry a flat.",
+      "Option C glued the column results together; option A made no trades at all. Trades: ones 14 -> 4 and carry a rod; tens 13 -> 3 and carry a flat.",
       "Run both trades and read the blocks.",
     ],
+    wrongFeedback:
+      "Run both trades: ones 14, trade and 4 are left; tens 13, trade and 3 are left; hundreds 4 + 3 + 1 = 8. The sum is 834 — traded blocks are read as one number, never glued side by side.",
   },
   {
     n: 4, type: "short",
@@ -67,6 +73,8 @@ export const G3U03L2_ITEMS: PracticeItem[] = [
       "Ones trade first (14 - 8 = 6). That leaves the tens short, so trade a flat next (11 - 6 = 5).",
       "Finish with the hundreds and add back to check: your answer + 268 must make 524.",
     ],
+    wrongFeedback:
+      "Ones first: 4 becomes 14 (14 - 8 = 6). The tens are then short, so trade a flat: 11 - 6 = 5. Hundreds: 4 - 2 = 2. The difference is 256. Check: 256 + 268 = 524.",
   },
   {
     n: 5, type: "short",
@@ -77,6 +85,8 @@ export const G3U03L2_ITEMS: PracticeItem[] = [
       "Ones 6 + 8 = 14 -> trade. Tens 8 + 5 + 1 = 14 -> trade again.",
       "Finish the hundreds with the traded flat included.",
     ],
+    wrongFeedback:
+      "Both places trade: ones 6 + 8 = 14, trade and 4 are left; tens 8 + 5 + 1 = 14, trade and 4 are left; hundreds 3 + 2 + 1 = 6. She picked 644 apples in all.",
   },
   {
     n: 6, type: "short",
@@ -87,16 +97,20 @@ export const G3U03L2_ITEMS: PracticeItem[] = [
       "Ones 5 -> trade -> 15 - 8 = 7. Tens 3 -> trade -> 13 - 6 = 7.",
       "Hundreds: 6 - 4 after the trade. Read the answer, then add it to 468 to check.",
     ],
+    wrongFeedback:
+      "Ones 5 becomes 15 (15 - 8 = 7). Tens 3 becomes 13 after a flat trade (13 - 6 = 7). Hundreds: 6 - 4 = 2. There are 277 beads left.",
   },
   {
     n: 7, type: "short",
-    question: "467 + 285 = ___",
-    answer: "752",
+    question: "576 + 197 = ___",
+    answer: "773",
     hints: [
       "Both the ones and the tens overflow. Plan both trades before you start.",
-      "Ones: 12 -> trade -> 2. Tens: 6 + 8 + 1 = 15 -> trade -> 5.",
-      "Hundreds: 4 + 2 + 1 traded flat. Read the sum.",
+      "Ones: 13 -> trade -> 3. Tens: 7 + 9 + 1 = 17 -> trade -> 7.",
+      "Hundreds: 5 + 1 + 1 traded flat. Read the sum.",
     ],
+    wrongFeedback:
+      "Both places trade: ones 6 + 7 = 13, trade and 3 are left; tens 7 + 9 + 1 = 17, trade and 7 are left; hundreds 5 + 1 + 1 = 7. The sum is 773.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
@@ -120,6 +134,8 @@ export const G3U03L2_ITEMS: PracticeItem[] = [
       "Ones: 8 -> trade -> 18 - 9 = 9. Tens: 1 left after lending -> trade -> 11 - 4 = 7.",
       "Hundreds: 4 - 3 after the trade. Check by adding your answer to 349.",
     ],
+    wrongFeedback:
+      "Ones 8 becomes 18 (18 - 9 = 9). Tens 1 becomes 11 after a flat trade (11 - 4 = 7). Hundreds: 4 - 3 = 1. The ribbon left is 179 cm.",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
@@ -130,5 +146,7 @@ export const G3U03L2_ITEMS: PracticeItem[] = [
       "Ones: 5 -> 15 (15 - 9 = 6). Tens: 3 -> 13 after a flat trade (13 - 7 = 6).",
       "Hundreds: 5 - 3. Finish, then verify by adding 266 + 379.",
     ],
+    wrongFeedback:
+      "Stop and trade before you subtract: the ones 5 becomes 15 (15 - 9 = 6); the tens 3 becomes 13 after a flat trade (13 - 7 = 6); the hundreds are 5 - 3 = 2. The difference is 266.",
   },
 ];

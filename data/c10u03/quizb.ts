@@ -51,17 +51,17 @@ export const C10U03_QUIZB_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Ana's problem: \"A right triangle has hypotenuse 23 cm and a marked angle of 56°. Find the side adjacent to the angle.\" Ana writes: x = 23 ÷ cos 56° = 41.1 cm. Find Ana's mistake and write the correct length.",
-    answer: "12.9 cm", accept: ["Ana DIVIDED by cos 56°, but the unknown is on top of cos 56° = x/23, so the fix is to multiply: x = 23 × cos 56° ≈ 12.9 cm.", "12.9"],
+    answer: "12.9 cm", accept: ["Ana DIVIDED by cos 56°, but the unknown is on top of cos 56° = x/23, so the fix is to multiply: x = 23 × cos 56° ≈ 12.9 cm."],
     hints: ["", "", ""],
   },
   {
-    n: 9, type: "short", gate: true, gateLabel: "Gate - two steps",
-    question: "From a balcony 48 m above the ground, the angle of depression to a bicycle is 31°. (a) Find the bicycle's distance from the base of the building. (b) State the angle of elevation from the bicycle to the balcony.",
-    answer: "(a) 79.9 m (b) 31°", accept: ["(a) 79.9 m (d = 48 ÷ tan 31°). (b) 31°", "79.9 m; 31°", "79.9; 31"],
+    n: 9, type: "short",
+    question: "From a balcony 54 m above the ground, the angle of depression to a bicycle is 31°. (a) Find the bicycle's distance from the base of the building. (b) State the angle of elevation from the bicycle to the balcony.",
+    answer: "(a) 89.9 m (b) 31°", accept: ["(a) 89.9 m (d = 54 ÷ tan 31°). (b) 31°", "89.9 m; 31°", "89.9; 31"],
     hints: ["", "", ""],
   },
   {
-    n: 10, type: "short",
+    n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "A student whose eyes are 1.5 m above the ground stands 22 m from a tree. Using a clinometer, she measures an angle of elevation of 51° to the top of the tree. Find the tree's height.",
     answer: "28.7 m", accept: ["28.7"],
     hints: ["", "", ""],

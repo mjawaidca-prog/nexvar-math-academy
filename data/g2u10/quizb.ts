@@ -51,15 +51,15 @@ export const G2U10_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Sam says his winter count with 4 pictures shows 4 weeks. Is Sam right? Tell why.",
-    answer: "No - each picture stands for one winter, so 4 pictures show 4 winters, not 4 weeks",
-    accept: ["No. Each picture on a winter count stands for one winter (one year), so 4 pictures show 4 winters, not 4 weeks.", "No"],
+      "Sam says December 2 comes before November 29, because 2 is less than 29. Is Sam right?",
+    answer: "No - November 29 comes first, because November comes before December",
+    accept: ["No. November comes before December in the year, so November 29 comes first.", "No"],
     hints: ["", "", ""],
   },
   {
     n: 9, type: "short",
-    question: "Today is Friday, December 18. A holiday is on December 25. How many days until the holiday?",
-    answer: "7 days", accept: ["7"],
+    question: "Today is Monday, March 8. A concert is on March 22. How many days until the concert?",
+    answer: "14 days", accept: ["14"],
     hints: ["", "", ""],
   },
   {
@@ -67,7 +67,7 @@ export const G2U10_QUIZB_ITEMS: PracticeItem[] = [
     question:
       "Finish both: (a) 2 weeks = ___ days. (b) Put in order from first to last: December 1, November 30, December 25.",
     answer: "(a) 14 days (b) November 30, December 1, December 25",
-    accept: ["14 days; November 30, December 1, December 25", "14; November 30, December 1, December 25"],
+    accept: ["14 days; November 30, December 1, December 25", "14; November 30, December 1, December 25", "14 days. November 30, December 1, December 25", "14; Nov 30, Dec 1, Dec 25"],
     hints: ["", "", ""],
   },
 ];

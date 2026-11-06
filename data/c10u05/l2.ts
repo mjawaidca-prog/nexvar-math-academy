@@ -17,10 +17,11 @@ export const C10U05L2_TEACHING = {
   selfExplanation: {
     prompt: "Why does (2^3)^2 multiply the exponents while 2^3 * 2^2 adds them?",
     choices: [
-      "(2^3)^2 takes the string of 3 factors and repeats it twice: 3 factors, 2 times over, is 3 * 2 factors. In 2^3 * 2^2 the strings sit side by side: 3 factors beside 2 more is 3 + 2",
+      "(2^3)^2 repeats the 3-factor string twice: 3 × 2 factors. Side-by-side strings add: 3 + 2 factors",
       "Brackets make the base bigger, so a stronger operation is needed",
+      "Because brackets turn addition of exponents into multiplication of bases",
     ],
-    answer: "(2^3)^2 takes the string of 3 factors and repeats it twice: 3 factors, 2 times over, is 3 * 2 factors. In 2^3 * 2^2 the strings sit side by side: 3 factors beside 2 more is 3 + 2",
+    answer: "(2^3)^2 repeats the 3-factor string twice: 3 × 2 factors. Side-by-side strings add: 3 + 2 factors",
   },
   paired: "Simplify (x^2)^5 -> x^10 (five repeats of a 2-factor string: 2 * 5 = 10 factors)",
   faded:
@@ -74,25 +75,25 @@ export const C10U05L2_ITEMS: PracticeItem[] = [
   },
   {
     n: 5, type: "short",
-    question: "A cube has edge length 2^2 cm. Find its volume, giving the answer as a single power and as a number of cubic centimetres.",
-    answer: "(2^2)^3 = 2^6 = 64 cm^3", accept: ["64 cm^3", "2^6 = 64 cm^3"],
+    question: "A cube has edge length 2^3 cm. Find its volume, giving the answer as a single power and as a number of cubic centimetres.",
+    answer: "(2^3)^3 = 2^9 = 512 cm^3", accept: ["512 cm^3", "2^9 = 512 cm^3"],
     hints: [
       "Which formula gives a cube's volume from its edge?",
-      "Volume = (2^2)^3 - the brackets tell you one power is being raised to another.",
-      "Multiply the exponents for the power form; then 2^6 is a doubling chain away: 2^5 = 32, one more double.",
+      "Volume = (2^3)^3 - the brackets tell you one power is being raised to another.",
+      "Multiply the exponents for the power form; then evaluate the doubling chain: 2^6 = 64, 2^7 = 128, 2^8 = 256, 2^9 = 512.",
     ],
-    wrongFeedback: "If you cubed only the exponent's value or wrote 2^5 by adding, revisit the brackets: the whole edge length 2^2 is raised to the 3rd power.",
+    wrongFeedback: "If you cubed only the exponent's value or wrote 2^5 by adding, revisit the brackets: the whole edge length 2^3 is raised to the 3rd power.",
   },
   {
     n: 6, type: "short",
-    question: "A memory chip holds (2^3)^2 megabytes of data. How many megabytes is that? Give the answer as a single power and as a number.",
-    answer: "(2^3)^2 = 2^6 = 64 MB", accept: ["64 MB", "2^6 = 64 MB"],
+    question: "A memory chip holds (2^4)^2 megabytes of data. How many megabytes is that? Give the answer as a single power and as a number.",
+    answer: "(2^4)^2 = 2^8 = 256 MB", accept: ["256 MB", "2^8 = 256 MB"],
     hints: [
-      "Is (2^3)^2 the same shape as Q5's volume? What does the outer 2 do to the inner power?",
-      "Repeat the string: two groups of three factors of 2.",
-      "The count is 3 * 2 factors - evaluate 2 to that power.",
+      "What does the outer 2 do to the inner power - join strings, or repeat one?",
+      "Repeat the string: two groups of four factors of 2.",
+      "The count is 4 * 2 factors - evaluate 2 to that power.",
     ],
-    wrongFeedback: "If you got 2^5 = 32, the exponents were added - but nothing here is being joined side by side; the power 2^3 is being squared.",
+    wrongFeedback: "If you got 2^6 = 64, the exponents were added - but nothing here is being joined side by side; the power 2^4 is being squared, so the counts multiply.",
   },
   {
     n: 7, type: "mc",
@@ -108,8 +109,8 @@ export const C10U05L2_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question: "Marcus simplifies (a^4)^3 and writes a^7, explaining: \"It's powers, so I added the exponents.\" Identify his error and write the correct simplification, with the reason.",
-    answer: "Marcus used the product law where the power-of-a-power law belongs. (a^4)^3 means the 4-factor string a^4 repeated 3 times - 4 * 3 = 12 factors - so (a^4)^3 = a^12. Adding is for two powers standing side by side (a^4 * a^3), not for one power raised to another.",
-    accept: ["(a^4)^3 = a^12", "He added the exponents instead of multiplying; (a^4)^3 = a^12"],
+    answer: "(a^4)^3 = a^12",
+    accept: ["Marcus used the product law where the power-of-a-power law belongs. (a^4)^3 means the 4-factor string a^4 repeated 3 times - 4 * 3 = 12 factors - so (a^4)^3 = a^12. Adding is for two powers standing side by side (a^4 * a^3), not for one power raised to another.", "He added the exponents instead of multiplying; (a^4)^3 = a^12"],
     hints: [
       "Count what Marcus's answer claims: how many factors of a is a^7? Now count what (a^4)^3 actually contains.",
       "Write (a^4)^3 as a^4 * a^4 * a^4 and use the L1 law on that string.",
@@ -121,7 +122,7 @@ export const C10U05L2_ITEMS: PracticeItem[] = [
     n: 9, type: "short",
     question: "Evaluate (-3)^0, and explain why 0^0 is not given a value by the rule a^0 = 1.",
     answer: "(-3)^0 = 1. The rule holds only for a != 0: the pattern that produces it steps down by dividing by the base, and the quotient-law route computes a^m / a^m - at base 0 both routes need division by 0, which is undefined, so 0^0 is left without a value.",
-    accept: ["1 - 0^0 is undefined because both routes to a^0 = 1 need division by 0 at base 0"],
+    accept: ["1 - 0^0 is undefined because both routes to a^0 = 1 need division by 0 at base 0", "1; 0^0 undefined - it needs division by 0"],
     hints: [
       "The base here is -3, not 3 - does the sign change the value of a zeroth power?",
       "Run the pattern for any nonzero base: a^1 = a, and stepping down divides by a - so a^0 = 1 whenever the division is legal.",

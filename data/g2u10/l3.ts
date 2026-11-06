@@ -1,13 +1,14 @@
 // Lesson G2U10 L3 - transcribed from curriculum/content/G2U10-time-duration.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G2U10L3_GOAL =
-  "I can measure a duration by counting a unit that repeats - like one song or one clap beat - and I can tell what a winter count records: one picture for each winter.";
+  "I can measure how long an event takes by counting a unit that repeats, like one song.";
 
 export const G2U10L3_VOCAB = [
   { term: "Measure", def: "to find how much of something there is by counting units." },
   { term: "Unit", def: "one repeat of the thing we count, like one song or one clap. A measuring unit must be the same each time." },
-  { term: "Winter count", def: "a First Nations record. One picture is added each winter to remember an important event of that winter." },
+  { term: "Winter count", def: "a First Nations record that a community keeps over many years. One picture is added each winter to remember an important event of that winter, so people can look back and tell the years by the pictures." },
   { term: "Record", def: "to keep information so it can be looked at later." },
 ];
 
@@ -18,7 +19,8 @@ export const G2U10L3_TEACHING = {
     prompt: "Why must the song be sung the same way each time?",
     choices: [
       "Each unit must be the same length, or the count is not a fair measure",
-      "Songs sound better sung once",
+      "Because a song is easy to count",
+      "So the song finishes before the event does",
     ],
     answer: "Each unit must be the same length, or the count is not a fair measure",
   },
@@ -76,6 +78,13 @@ export const G2U10L3_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Count the pictures: each one stands for one whole winter.",
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rowCounts: [8],
+      rowLabels: ["pictures on the winter count"],
+      caption: "One dot for each picture on the winter count: 8 pictures. Each picture stands for one whole winter \u2014 the count records 8 winters.",
+    } satisfies VisualSpec,
   },
   {
     n: 5, type: "short",
@@ -117,7 +126,7 @@ export const G2U10L3_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Jo says a winter count with 5 pictures records 5 days. Is Jo right? Tell why.",
+      "Jo says a winter count with 5 pictures records 5 days. Is Jo right?",
     answer: "No - each picture stands for one winter, so 5 pictures record 5 winters, not 5 days",
     accept: ["No. Each picture stands for one winter (one year), so 5 pictures record 5 winters, not 5 days.", "No"],
     hints: [
@@ -127,6 +136,13 @@ export const G2U10L3_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Jo used the wrong unit. On a winter count, pictures are counted in winters.",
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rowCounts: [5],
+      rowLabels: ["pictures on the winter count"],
+      caption: "5 pictures on the winter count. Each picture stands for one winter \u2014 so it records 5 winters, not 5 days, Jo.",
+    } satisfies VisualSpec,
   },
   {
     n: 9, type: "short",
@@ -145,7 +161,7 @@ export const G2U10L3_ITEMS: PracticeItem[] = [
     question:
       "Timing with claps: filling a bucket took 14 claps. Emptying it took 11 claps. (a) Which took longer? (b) How many more claps did it take?",
     answer: "(a) Filling the bucket (b) 3 more claps",
-    accept: ["Filling the bucket; 3 more claps", "Filling; 3"],
+    accept: ["Filling the bucket; 3 more claps", "Filling; 3", "Filling the bucket. 3 more claps", "Filling the bucket; 3"],
     hints: [
       "Do the parts in order: first compare, then subtract.",
       "14 claps is more than 11 claps, so filling took longer.",
@@ -153,5 +169,15 @@ export const G2U10L3_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Compare first: 14 is more than 11. Then subtract: 14 - 11.",
+    visual: {
+      kind: "graph",
+      xRange: [0, 0],
+      yRange: [0, 16],
+      bars: [
+        { label: "filling the bucket", value: 14 },
+        { label: "emptying it", value: 11 },
+      ],
+      caption: "Filling took 14 claps; emptying took 11. Filling took longer \u2014 by 14 \u2212 11 = 3 more claps.",
+    } satisfies VisualSpec,
   },
 ];

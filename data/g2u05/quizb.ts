@@ -50,9 +50,9 @@ export const G2U05_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Ruth checks 74 - 39 = 45 by adding: \"45 + 39 = 84, so 45 is right.\" Find Ruth's mistake and give the correct difference.",
-    answer: "35",
-    accept: ["Ruth's check lands on 84, but a check must land on the start number, 74 - so her check proves 45 wrong, not right. Correct difference: 35. (Check: 35 + 39 = 74.)"],
+      "Ruth does 72 - 35. She says: \"5 - 2 = 3 and 7 - 3 = 4, so the answer is 43.\" What is the correct difference?",
+    answer: "37",
+    accept: ["Ruth flipped the ones - she took 2 from 5, but the problem takes 5 from 2. Subtraction keeps its direction. Counting on from 35 to 72 gives 37. (Check: 37 + 35 = 72.)"],
     hints: ["", "", ""],
   },
   {

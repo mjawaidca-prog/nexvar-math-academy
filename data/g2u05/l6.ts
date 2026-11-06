@@ -1,8 +1,9 @@
 // Lesson G2U05 L6 - transcribed from curriculum/content/G2U05-add-subtract-100.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G2U05L6_GOAL =
-  "I can find a missing number in a sum or a difference, and I can check an answer by using the inverse operation - addition and subtraction undo each other.";
+  "I can find a missing number in a sum or a difference.";
 
 export const G2U05L6_VOCAB = [
   { term: "Missing number", def: "the number hidden by □. Our job is to find it." },
@@ -17,13 +18,18 @@ export const G2U05L6_TEACHING = {
   selfExplanation: {
     prompt: "How do you check that □ = 27 in 34 + □ = 61?",
     choices: [
-      "Put 27 in the box and add: 34 + 27 must make 61",
+      "Put 27 in the box: 34 + 27 must make 61.",
       "Try a bigger number and see",
+      "Subtract 27 from 34 and hope for 61",
     ],
-    answer: "Put 27 in the box and add: 34 + 27 must make 61",
+    answer: "Put 27 in the box: 34 + 27 must make 61.",
   },
   paired: "□ + 25 = 58. Count on from 25 to 58. -> Jumps 5 and 28; □ = 33 (check: 33 + 25 = 58)",
   faded: "38 + □ = 75: 38 + 2 = 40, 40 + ___ = 75, so □ = ___ -> 35; 37",
+  visuals: {
+    workedExample: { kind: "numberLine", min: 30, max: 65, start: 34, jumps: [{ from: 34, to: 40, label: "+6" }, { from: 40, to: 61, label: "+21" }], caption: "Count on from 34 to 61: +6 lands on 40, +21 lands on 61. The jumps are the missing number: 6 + 21 = 27. Check: 34 + 27 = 61." } satisfies VisualSpec,
+    paired: { kind: "numberLine", min: 20, max: 62, start: 25, jumps: [{ from: 25, to: 30, label: "+5" }, { from: 30, to: 58, label: "+28" }], caption: "Count on from 25 to 58: +5 and +28. The missing number is 33. Check: 33 + 25 = 58." } satisfies VisualSpec,
+  },
 };
 
 export const G2U05L6_ITEMS: PracticeItem[] = [
@@ -31,6 +37,7 @@ export const G2U05L6_ITEMS: PracticeItem[] = [
     n: 1, type: "short",
     question: "28 + □ = 52. □ = ___",
     answer: "24",
+    visual: { kind: "numberLine", min: 25, max: 55, start: 28, jumps: [{ from: 28, to: 30, label: "+2" }, { from: 30, to: 52, label: "+22" }], caption: "28 + □ = 52: count on — +2 to 30, +22 to 52. □ = 24." },
     hints: [
       "The box hides the second addend. Count on from 28 - where do you land first?",
       "28 -> 30 is 2, and 30 -> 52 is 22.",
@@ -107,9 +114,10 @@ export const G2U05L6_ITEMS: PracticeItem[] = [
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
-    question: "Jay says 63 - 29 = 44. He checks: \"44 + 29 = 73, so I am right.\" Tell Jay's mistake.",
+    question: "Jay says 63 - 29 = 44. He checks: \"44 + 29 = 73, so I am right.\" What is the correct difference?",
     answer: "34",
     accept: ["The check must land on the start number, 63 - but 44 + 29 lands on 73. So 44 is wrong. The true difference is 34 (check: 34 + 29 = 63).", "The check lands on 73, not 63; true difference 34"],
+    visual: { kind: "numberLine", min: 26, max: 66, start: 29, jumps: [{ from: 29, to: 30, label: "+1" }, { from: 30, to: 63, label: "+33" }], caption: "Check Jay's claim by counting on from 29 to 63: +1 and +33 — the difference is 34, not 44. And Jay's own check added to 73, not 63." },
     hints: [
       "Where must a check land to prove an answer right?",
       "Jay's check landed on 73, but the start was 63.",
@@ -122,6 +130,7 @@ export const G2U05L6_ITEMS: PracticeItem[] = [
     n: 9, type: "short",
     question: "95 students are in the gym. Some leave, and now there are 58. How many students left?",
     answer: "37 students", accept: ["37"],
+    visual: { kind: "numberLine", min: 55, max: 98, start: 95, jumps: [{ from: 95, to: 65, label: "−30" }, { from: 65, to: 58, label: "−7" }], caption: "From 95 students down to 58: the jumps back are 30 and 7 — 37 students left." },
     hints: [
       "\"How many left\" is a distance. Between which two numbers?",
       "Count on from 58: 58 -> 60 is 2, 60 -> 90 is 30.",
@@ -131,14 +140,15 @@ export const G2U05L6_ITEMS: PracticeItem[] = [
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
-    question: "□ + 47 = 92. Find □, then check your answer.",
+    question: "□ + 47 = 92. Find □.",
     answer: "45",
     accept: ["□ = 45; check: 45 + 47 = 92", "45; check: 45 + 47 = 92"],
+    visual: { kind: "numberLine", min: 44, max: 95, start: 47, jumps: [{ from: 47, to: 50, label: "+3" }, { from: 50, to: 92, label: "+42" }], caption: "□ + 47 = 92: count on from 47 — +3 to 50, +42 to 92. □ = 45. Check: 45 + 47 = 92." },
     hints: [
       "Count on from 47 to 92 to find the box.",
       "47 -> 50 is 3, and 50 -> 90 is 40, and 90 -> 92 is 2.",
       "Add the jumps for the box; then write the check with your number in the box.",
     ],
-    wrongFeedback: "The gate needs both parts: the missing number AND a check that lands on 92.",
+    wrongFeedback: "Count on from 47 to 92: 47 -> 50 is 3, 50 -> 90 is 40, 90 -> 92 is 2. The jumps total 45. Check: 45 + 47 = 92.",
   },
 ];

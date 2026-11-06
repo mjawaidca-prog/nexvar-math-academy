@@ -1,5 +1,6 @@
 // Lesson G5U04 L1 - transcribed from curriculum/content/G5U04-multiply-divide.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G5U04L1_GOAL =
   "I can multiply two 2-digit numbers by splitting them into parts on an area model - and I can explain where every part of the answer comes from.";
@@ -17,14 +18,37 @@ export const G5U04L1_TEACHING = {
   selfExplanation: {
     prompt: "Why are we allowed to split 14 into 10 + 4?",
     choices: [
-      "Because 14 is the same amount as 10 + 4, so 26 groups of 14 is the same as 26 groups of 10 plus 26 groups of 4",
+      "Splitting 14 into 10 + 4 lets you multiply the parts separately - 26 x 10 and 26 x 4",
       "Because 10 and 4 are easier numbers to say",
+      "Because every two-digit number must be split before multiplying",
     ],
-    answer: "Because 14 is the same amount as 10 + 4, so 26 groups of 14 is the same as 26 groups of 10 plus 26 groups of 4",
+    answer: "Splitting 14 into 10 + 4 lets you multiply the parts separately - 26 x 10 and 26 x 4",
   },
   paired: "Compute 32 x 13 by splitting 13. -> 32 x 10 = 320; 32 x 3 = 96; 320 + 96 = 416.",
   faded:
     "\"21 x 15: 21 x 10 = 210; 21 x 5 = 105; total = ___\" -> 315",
+  visuals: {
+    workedExample: {
+      kind: "polygons",
+      shapes: [
+        { preset: "rectangle", w: 26, h: 10, label: "26 × 10", areaLabel: "260" },
+        { preset: "rectangle", w: 26, h: 4, label: "26 × 4", areaLabel: "104" },
+      ],
+      sharedScale: true,
+      caption:
+        "26 × 14 split into two strips of the same width: 26 × 10 = 260 and 26 × 4 = 104. Nothing is lost by splitting — add the strips: 260 + 104 = 364.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "polygons",
+      shapes: [
+        { preset: "rectangle", w: 32, h: 10, label: "32 × 10", areaLabel: "320" },
+        { preset: "rectangle", w: 32, h: 3, label: "32 × 3", areaLabel: "96" },
+      ],
+      sharedScale: true,
+      caption:
+        "32 × 13 as two strips: 32 × 10 = 320 and 32 × 3 = 96. Total: 320 + 96 = 416.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G5U04L1_ITEMS: PracticeItem[] = [
@@ -32,6 +56,16 @@ export const G5U04L1_ITEMS: PracticeItem[] = [
     n: 1, type: "short",
     question: "Compute 15 x 12 by splitting 12 into 10 + 2. Show both partial products.",
     answer: "180", accept: ["180 (15 x 10 = 150; 15 x 2 = 30)"],
+    visual: {
+      kind: "polygons",
+      shapes: [
+        { preset: "rectangle", w: 15, h: 10, label: "15 × 10", areaLabel: "?" },
+        { preset: "rectangle", w: 15, h: 2, label: "15 × 2", areaLabel: "?" },
+      ],
+      sharedScale: true,
+      caption:
+        "15 × 12 split the way the question directs: a strip of 15 × 10 and a strip of 15 × 2. Find each strip's area, then add the two partial products.",
+    },
     hints: [
       "Which factor should you split, and into what?",
       "Draw two strips: 15 x 10 and 15 x 2.",
@@ -44,6 +78,16 @@ export const G5U04L1_ITEMS: PracticeItem[] = [
     n: 2, type: "short",
     question: "Compute 23 x 11 by splitting 11.",
     answer: "253", accept: ["253 (23 x 10 = 230; 23 x 1 = 23)"],
+    visual: {
+      kind: "polygons",
+      shapes: [
+        { preset: "rectangle", w: 23, h: 10, label: "23 × 10", areaLabel: "?" },
+        { preset: "rectangle", w: 23, h: 1, label: "23 × 1", areaLabel: "?" },
+      ],
+      sharedScale: true,
+      caption:
+        "11 split as 10 + 1: one tall strip and one thin strip. The thin strip's small partial product is expected — add both.",
+    },
     hints: [
       "Write 11 as a sum of two parts.",
       "The parts are 10 and 1 - multiply 23 by each.",
@@ -56,6 +100,16 @@ export const G5U04L1_ITEMS: PracticeItem[] = [
     n: 3, type: "mc",
     question: "18 x 21 = ?",
     choices: ["189", "288", "378", "396"], answer: "378",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        { preset: "rectangle", w: 18, h: 20, label: "18 × 20", areaLabel: "?" },
+        { preset: "rectangle", w: 18, h: 1, label: "18 × 1", areaLabel: "?" },
+      ],
+      sharedScale: true,
+      caption:
+        "18 × 21 split as 20 + 1. Find both strip areas, add them, and match the total to a choice.",
+    },
     hints: [
       "Split 21 and multiply 18 by each part.",
       "18 x 20 = 360; 18 x 1 = 18.",
@@ -80,6 +134,16 @@ export const G5U04L1_ITEMS: PracticeItem[] = [
     n: 5, type: "short",
     question: "A hall has 24 rows of 16 chairs. How many chairs are there in total?",
     answer: "384 chairs", accept: ["384"],
+    visual: {
+      kind: "polygons",
+      shapes: [
+        { preset: "rectangle", w: 24, h: 10, label: "24 × 10", areaLabel: "?" },
+        { preset: "rectangle", w: 24, h: 6, label: "24 × 6", areaLabel: "?" },
+      ],
+      sharedScale: true,
+      caption:
+        "24 rows of 16 chairs, with the 16 split as 10 + 6. The hall is the two strips together — find each strip's chairs and add.",
+    },
     hints: [
       "What multiplication does \"24 rows of 16\" describe?",
       "Split 16 into 10 + 6 and work with 24 twice.",
@@ -104,6 +168,16 @@ export const G5U04L1_ITEMS: PracticeItem[] = [
     n: 7, type: "short",
     question: "Compute 37 x 15 by splitting 15.",
     answer: "555", accept: ["555 (37 x 10 = 370; 37 x 5 = 185)"],
+    visual: {
+      kind: "polygons",
+      shapes: [
+        { preset: "rectangle", w: 37, h: 10, label: "37 × 10", areaLabel: "?" },
+        { preset: "rectangle", w: 37, h: 5, label: "37 × 5", areaLabel: "?" },
+      ],
+      sharedScale: true,
+      caption:
+        "37 × 15 split as 10 + 5. The second strip is exactly half the height of the first — its area must be half of the first strip's area, which is a check on your work.",
+    },
     hints: [
       "Split 15 into 10 + 5.",
       "Find 37 x 10 first; the x 5 part is exactly half of it.",
@@ -117,6 +191,16 @@ export const G5U04L1_ITEMS: PracticeItem[] = [
     question:
       "Ben computes 23 x 14 like this: \"20 x 14 = 280 and 3 x 10 = 30, so 23 x 14 = 310.\" Find Ben's mistake and give the correct product.",
     answer: "322", accept: ["Ben split 23 into 20 + 3, but then multiplied the 3 by only 10 instead of by the whole 14. The second partial product should be 3 x 14 = 42. Correct product: 280 + 42 = 322.", "Correct product 322"],
+    visual: {
+      kind: "polygons",
+      shapes: [
+        { preset: "rectangle", w: 14, h: 20, label: "20 × 14", areaLabel: "?" },
+        { preset: "rectangle", w: 14, h: 3, label: "3 × 14", areaLabel: "?" },
+      ],
+      sharedScale: true,
+      caption:
+        "23 split as 20 + 3, and BOTH strips keep the full width 14 — when one factor is split, the other stays whole in both multiplications. Ben's second strip was cut down to 10 wide; compare it with this one.",
+    },
     hints: [
       "Ben split 23 correctly into 20 + 3. Look at his second multiplication - what did the 3 get multiplied by?",
       "The first partial used the whole 14; the second must too.",
@@ -129,6 +213,16 @@ export const G5U04L1_ITEMS: PracticeItem[] = [
     n: 9, type: "short",
     question: "A rectangular garden is 18 m long and 23 m wide. What is its area?",
     answer: "414 m2", accept: ["414 m²", "414 square metres", "414"],
+    visual: {
+      kind: "polygons",
+      shapes: [
+        { preset: "rectangle", w: 18, h: 20, label: "18 × 20", areaLabel: "?" },
+        { preset: "rectangle", w: 18, h: 3, label: "18 × 3", areaLabel: "?" },
+      ],
+      sharedScale: true,
+      caption:
+        "The garden's 18 m by 23 m, with the 23 m side split as 20 + 3. Find each strip's area in square metres and add.",
+    },
     hints: [
       "Which two side lengths multiply to give the area?",
       "Split 23 into 20 + 3: 18 x 20 and 18 x 3.",
@@ -142,6 +236,16 @@ export const G5U04L1_ITEMS: PracticeItem[] = [
     question:
       "Compute 56 x 18. Show the partial products you used.",
     answer: "1,008", accept: ["1008", "1,008 (56 x 10 = 560; 56 x 8 = 448)"],
+    visual: {
+      kind: "polygons",
+      shapes: [
+        { preset: "rectangle", w: 56, h: 10, label: "56 × 10", areaLabel: "?" },
+        { preset: "rectangle", w: 56, h: 8, label: "56 × 8", areaLabel: "?" },
+      ],
+      sharedScale: true,
+      caption:
+        "56 × 18 split as 10 + 8: two strips, both the full 56 wide. Both partial products must appear in your work before they are added.",
+    },
     hints: [
       "Split 18 into 10 + 8.",
       "Multiply 56 by each part: 56 x 10, then 56 x 8 (8 x 56 = 8 x 50 + 8 x 6).",

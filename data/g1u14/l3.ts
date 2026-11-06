@@ -1,5 +1,6 @@
 // Lesson G1U14 L3 - transcribed from curriculum/content/G1U14-data.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G1U14L3_GOAL =
   "I can build a concrete graph with real things in rows, and I can read it.";
@@ -10,6 +11,39 @@ export const G1U14L3_VOCAB = [
   { term: "Compare", def: "to look at two things and say how they are the same or different." },
 ];
 
+const G1U14L3_VISUALS: {
+  workedExample?: VisualSpec;
+  paired?: VisualSpec;
+  faded?: VisualSpec;
+} = {
+  workedExample: {
+    kind: "array",
+    layout: "grid",
+    rowCounts: [
+      3,
+      2,
+    ],
+    rowLabels: [
+      "sun",
+      "rain",
+    ],
+    caption: "One dot for each answer: sun gets a row of 3, rain a row of 2. Both rows start at the same line, so the rows are fair to compare.",
+  },
+  paired: {
+    kind: "array",
+    layout: "grid",
+    rowCounts: [
+      4,
+      4,
+    ],
+    rowLabels: [
+      "cats",
+      "dogs",
+    ],
+    caption: "Cats 4, dogs 4: the rows match, cube for cube.",
+  },
+};
+
 export const G1U14L3_TEACHING = {
   workedExample:
     "Our data: sun 3, rain 2. Step 1: We make a row for sun. We put down one cube for each answer: 3 cubes. Step 2: We make a row for rain: 2 cubes. Step 3: Both rows start at the SAME line. Now the rows are fair to compare. Say it plainly: one object for one answer, and every row starts at the same line.",
@@ -18,12 +52,14 @@ export const G1U14L3_TEACHING = {
     choices: [
       "So we can compare them fairly.",
       "So the graph looks pretty.",
+      "So the rows are the same length.",
     ],
     answer: "So we can compare them fairly.",
   },
   paired: "Build in words: cats 4, dogs 4. How many cubes go in each row? -> 4 cubes in the cats row and 4 cubes in the dogs row",
   faded:
     "\"In a concrete graph, one cube stands for one ___.\" -> answer",
+  visuals: G1U14L3_VISUALS,
 };
 
 export const G1U14L3_ITEMS: PracticeItem[] = [
@@ -43,6 +79,19 @@ export const G1U14L3_ITEMS: PracticeItem[] = [
     n: 2, type: "short",
     question: "Our graph has a row of 5 shoes and a row of 3 shoes. Which row has more?",
     answer: "The row of 5", accept: ["the row of 5", "Row of 5", "5"],
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rowCounts: [
+        5,
+        3,
+      ],
+      rowLabels: [
+        "Row 1",
+        "Row 2",
+      ],
+      caption: "One row of 5 shoes and one row of 3 shoes, both starting at the same line. The row of 5 has more.",
+    },
     hints: [
       "Compare the two counts: 5 and 3.",
       "The row with the bigger count has more.",
@@ -67,6 +116,19 @@ export const G1U14L3_ITEMS: PracticeItem[] = [
     n: 4, type: "short",
     question: "Kids put one cube for each vote. Red row: 4 cubes. Blue row: 6 cubes. How many cubes are there in all?",
     answer: "10",
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rowCounts: [
+        4,
+        6,
+      ],
+      rowLabels: [
+        "red",
+        "blue",
+      ],
+      caption: "Red row: 4 cubes. Blue row: 6 cubes. Count all the cubes in the graph.",
+    },
     hints: [
       "How many cubes in both rows together - add or take away?",
       "Put the rows together: 4 + 6.",
@@ -79,6 +141,19 @@ export const G1U14L3_ITEMS: PracticeItem[] = [
     n: 5, type: "short",
     question: "A concrete graph shows lunches. Sandwich row: 7 objects. Soup row: 7 objects. Are the rows equal or not equal?",
     answer: "Equal", accept: ["equal"],
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rowCounts: [
+        7,
+        7,
+      ],
+      rowLabels: [
+        "sandwich",
+        "soup",
+      ],
+      caption: "Sandwich row: 7 objects. Soup row: 7 objects. The rows are equal.",
+    },
     hints: [
       "Compare the counts: 7 and 7.",
       "Same count means the rows match exactly.",
@@ -88,10 +163,9 @@ export const G1U14L3_ITEMS: PracticeItem[] = [
       "Both rows have 7. Same count means the rows are equal.",
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question: "Kai's red row starts far to the left of his blue row. He says: \"My red row is longer, so red wins.\" What is wrong?",
-    answer: "The rows do not start at the same line, so Kai cannot compare them fairly. He must line the rows up at the same start and count.",
-    accept: ["The rows must start at the same line to compare fairly"],
+    choices: ["The rows do not start at the same line, so he cannot compare them fairly", "Red can never win", "He should not count the rows"], answer: "The rows do not start at the same line, so he cannot compare them fairly",
     hints: [
       "Where does each of Kai's rows start?",
       "A row that starts further left reaches further right, even with the same number of objects.",
@@ -113,10 +187,22 @@ export const G1U14L3_ITEMS: PracticeItem[] = [
       "Compare the counts: 8 is more than 5.",
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - must-pass",
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - must-pass",
     question: "Our data: sun 3, rain 5. In a concrete graph, how many objects go in each row, and which row is longer?",
-    answer: "Sun row: 3 objects. Rain row: 5 objects. The rain row is longer.",
-    accept: ["Sun 3 objects, rain 5 objects; the rain row is longer", "3 and 5; rain is longer"],
+    choices: ["Sun 3, rain 5 — the rain row is longer", "Sun 5, rain 3 — the sun row is longer", "Sun 3, rain 5 — the sun row is longer"], answer: "Sun 3, rain 5 — the rain row is longer",
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rowCounts: [
+        3,
+        5,
+      ],
+      rowLabels: [
+        "sun",
+        "rain",
+      ],
+      caption: "Sun: 3 objects. Rain: 5 objects. The rain row is longer.",
+    },
     hints: [
       "One object stands for one answer. How many answers did sun get? Rain?",
       "Sun: 3 answers -> 3 objects. Rain: 5 answers -> 5 objects.",

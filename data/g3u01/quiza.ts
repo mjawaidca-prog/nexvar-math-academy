@@ -8,7 +8,7 @@ export const G3U01_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
     question: "In 93,614, which place is the digit 3 in?",
-    answer: "The thousands place", accept: ["thousands place"],
+    answer: "The thousands place", accept: ["thousands place", "thousands"],
     hints: ["", "", ""],
   },
   {
@@ -20,7 +20,7 @@ export const G3U01_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 3, type: "mc",
     question: "Which number has a 6 with a value of 60,000?",
-    choices: ["6,305", "36,052", "60,428", "26,460"], answer: "60,428",
+    choices: ["5,604", "36,052", "60,428", "71,026"], answer: "60,428",
     hints: ["", "", ""],
   },
   {
@@ -31,8 +31,8 @@ export const G3U01_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 5, type: "short",
-    question: "A city has 27,482 people. About how many people is that, rounded to the nearest ten-thousand?",
-    answer: "About 30,000", accept: ["30,000", "30000", "about 30,000"],
+    question: "A city has 27,482 people. About how many people is that, rounded to the nearest hundred?",
+    answer: "About 27,500", accept: ["27,500", "27500", "about 27,500"],
     hints: ["", "", ""],
   },
   {
@@ -63,7 +63,7 @@ export const G3U01_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "(a) Compare, using <, > or =: 88,099 ___ 88,909. (b) What is the value of the digit 4 in the ten-thousands place of 40,404?",
+      "(a) Compare, using <, > or =: 88,099 ___ 88,909. (b) In 40,404, what is the value of the first 4 — the one on the far left?",
     answer: "(a) < (b) 40,000", accept: ["<; 40,000", "< and 40,000"],
     hints: ["", "", ""],
   },

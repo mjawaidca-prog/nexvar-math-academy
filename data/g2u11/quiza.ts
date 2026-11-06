@@ -48,11 +48,10 @@ export const G2U11_QUIZA_ITEMS: PracticeItem[] = [
     hints: ["", "", ""],
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Ben collects data about favourite fruit by asking only his two best friends. What is Ben's mistake?",
-    answer: "He asked only two people - class data needs answers from everyone in the class",
-    accept: ["Ben asked only two people. Class data needs answers from everyone in the class - two friends' answers tell about two people, not the class."],
+    choices: ["He asked only two people — class data needs answers from everyone in the class", "Ben is right — two friends speak for the class", "He should have asked his teacher instead"], answer: "He asked only two people — class data needs answers from everyone in the class",
     hints: ["", "", ""],
   },
   {
@@ -66,7 +65,7 @@ export const G2U11_QUIZA_ITEMS: PracticeItem[] = [
     question:
       "A bar graph shows favourite fruit: apple 9, banana 2, grapes 4. (a) How many students voted in all? (b) Which fruit got the fewest votes?",
     answer: "(a) 15 students (b) Banana",
-    accept: ["15 students; Banana", "15; Banana"],
+    accept: ["15 students; Banana", "15; Banana", "15 students. Banana"],
     hints: ["", "", ""],
   },
 ];

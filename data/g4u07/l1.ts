@@ -18,12 +18,13 @@ export const G4U07L1_TEACHING = {
     choices: [
       "Because multiplication and division always go before addition and subtraction in the order of operations",
       "Because the multiplication is written last",
+      "Because we always do the operation we see last, first",
     ],
     answer: "Because multiplication and division always go before addition and subtraction in the order of operations",
   },
-  paired: "Find the value of 2 x 6 + 5 -> 17 (2 x 6 = 12 first, then 12 + 5 = 17)",
+  paired: "Find the value of 3 x 5 + 4 -> 19 (3 x 5 = 15 first, then 15 + 4 = 19)",
   faded:
-    "\"20 - 8 / 4: first do 8 / 4 = ___; then 20 - 2 = 18\" -> 2",
+    "\"20 - 8 / 4: first do 8 / 4 = ___; then the expression reads 20 - ___, and its value is ___\" -> 2; 2; 18",
 };
 
 export const G4U07L1_ITEMS: PracticeItem[] = [
@@ -36,7 +37,7 @@ export const G4U07L1_ITEMS: PracticeItem[] = [
       "The x goes before the +: work out 2 x 5 first, then write the expression again with the product in its place.",
       "Your expression is now 4 + 10 - one addition is left to do.",
     ],
-    wrongFeedback: "If you got 30, you added first. The x always takes its turn before the +.",
+    wrongFeedback: "Stop and compare: 30 comes from adding first. The x takes its turn before the +: 2 x 5 = 10, then 4 + 10.",
   },
   {
     n: 2, type: "short",
@@ -47,7 +48,7 @@ export const G4U07L1_ITEMS: PracticeItem[] = [
       "Multiply first: 9 x 3 = 27. The expression is now 27 - 6.",
       "One subtraction is left: 27 - 6.",
     ],
-    wrongFeedback: "If you got 27, you stopped after the multiplication - the - 6 still needs its turn.",
+    wrongFeedback: "Stop and compare: the value is less than 27 - the - 6 still needs its turn after 9 x 3 = 27.",
   },
   {
     n: 3, type: "mc",
@@ -69,18 +70,18 @@ export const G4U07L1_ITEMS: PracticeItem[] = [
       "Left to right: start with the operation on the left, 24 / 6 = 4.",
       "The expression is now 4 x 3 - one multiplication is left.",
     ],
-    wrongFeedback: "If you multiplied 6 x 3 first, you broke the left-to-right rule inside the pair.",
+    wrongFeedback: "Stop and compare: 18 comes from multiplying 6 x 3 first. Inside the x and / pair, work left to right: 24 / 6 = 4, then 4 x 3 = 12.",
   },
   {
     n: 5, type: "short",
-    question: "Find the value of 7 + 8 - 5.",
-    answer: "10",
+    question: "Find the value of 12 - 4 + 3.",
+    answer: "11",
     hints: [
       "Both operations are in the +/- pair - how do we order them?",
-      "Start on the left: 7 + 8 = 15.",
-      "The expression is now 15 - 5 - finish it.",
+      "Start on the left: 12 - 4 = 8.",
+      "The expression is now 8 + 3 - finish it.",
     ],
-    wrongFeedback: "If you got 4, you glued 8 - 5 together first. Inside a pair, always left to right.",
+    wrongFeedback: "Stop and compare: if you got 5, you glued 4 + 3 together first: 12 - 7 = 5. Inside a pair, always left to right: 12 - 4 = 8, then 8 + 3 = 11.",
   },
   {
     n: 6, type: "short",
@@ -91,7 +92,7 @@ export const G4U07L1_ITEMS: PracticeItem[] = [
       "The packs give 3 x 6 = 18 stickers; the loose 4 are added after. Your expression is 3 x 6 + 4.",
       "You have 18 + 4 to add - one step left.",
     ],
-    wrongFeedback: "If you got 30, you added the 4 to the 6 before multiplying. The packs must be counted first.",
+    wrongFeedback: "Stop and compare: the packs must be counted first - 3 x 6 = 18 - and the 4 loose stickers added after.",
   },
   {
     n: 7, type: "short",
@@ -102,7 +103,7 @@ export const G4U07L1_ITEMS: PracticeItem[] = [
       "There are two: 30 / 5 = 6 and 3 x 2 = 6. Both go before the +.",
       "The expression is now 6 + 6 - finish the addition.",
     ],
-    wrongFeedback: "If you worked strictly left to right through all four numbers, the two multiply/divide parts were skipped out of turn.",
+    wrongFeedback: "Stop and compare: both multiply/divide parts go before the +: 30 / 5 = 6 and 3 x 2 = 6, then 6 + 6 = 12. Marching left to right through all four numbers skips them out of turn.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
@@ -125,12 +126,12 @@ export const G4U07L1_ITEMS: PracticeItem[] = [
       "The boxes hold 2 x 8 = 16 muffins; the tray's 5 are added last: 2 x 8 + 5.",
       "You have 16 + 5 left to add.",
     ],
-    wrongFeedback: "If you got 26, you added the tray's 5 to the 8 first. Boxes first, tray last.",
+    wrongFeedback: "Stop and compare: boxes first, tray last - 2 x 8 = 16, then + 5.",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "Find the value of 5 x 4 - 16 / 4, and write the order in which you did the operations.",
+      "Find the value of 5 x 4 - 16 / 4.",
     answer: "16", accept: ["16 - x and / first (5 x 4 = 20 and 16 / 4 = 4), then 20 - 4 = 16"],
     hints: [
       "Before touching + or -, list every multiply/divide part in the expression.",

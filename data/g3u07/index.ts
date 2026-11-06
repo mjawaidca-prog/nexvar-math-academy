@@ -2,6 +2,7 @@
 // Data transcribed from curriculum/content/G3U07-equality-equations.md
 
 import type { Lesson, PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 import { G3U07L1_GOAL, G3U07L1_ITEMS, G3U07L1_TEACHING, G3U07L1_VOCAB } from "./l1";
 import { G3U07L2_GOAL, G3U07L2_ITEMS, G3U07L2_TEACHING, G3U07L2_VOCAB } from "./l2";
 import { G3U07L3_GOAL, G3U07L3_ITEMS, G3U07L3_TEACHING, G3U07L3_VOCAB } from "./l3";
@@ -32,6 +33,22 @@ export interface G3U07LessonData {
     selfExplanation: { prompt: string; choices: string[]; answer: string };
     paired: string;
     faded: string;
+    visuals?: {
+      workedExample?: VisualSpec;
+      paired?: VisualSpec;
+      faded?: VisualSpec;
+    };
+    teaching2?: {
+      workedExample: string;
+      selfExplanation: { prompt: string; choices: string[]; answer: string };
+      paired: string;
+      faded: string;
+      visuals?: {
+        workedExample?: VisualSpec;
+        paired?: VisualSpec;
+        faded?: VisualSpec;
+      };
+    };
   };
   items: PracticeItem[];
 }

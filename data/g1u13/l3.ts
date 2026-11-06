@@ -1,5 +1,6 @@
 // Lesson G1U13 L3 - transcribed from curriculum/content/G1U13-time-cycles.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G1U13L3_GOAL =
   "I can name the days of the week and the months of the year, in order.";
@@ -11,20 +12,65 @@ export const G1U13L3_VOCAB = [
   { term: "Year", def: "twelve months. Then a new year starts." },
 ];
 
+const G1U13L3_VISUALS: {
+  workedExample?: VisualSpec;
+  paired?: VisualSpec;
+  faded?: VisualSpec;
+} = {
+  workedExample: {
+    kind: "numberLine",
+    min: 0,
+    max: 8,
+    points: [
+      {
+        value: 1,
+        label: "Sunday",
+      },
+      {
+        value: 2,
+        label: "Monday",
+      },
+      {
+        value: 3,
+        label: "Tuesday",
+      },
+      {
+        value: 4,
+        label: "Wednesday",
+      },
+      {
+        value: 5,
+        label: "Thursday",
+      },
+      {
+        value: 6,
+        label: "Friday",
+      },
+      {
+        value: 7,
+        label: "Saturday",
+      },
+    ],
+    caption: "The week strip: Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday. After Saturday, the week starts again with Sunday.",
+  },
+};
+
 export const G1U13L3_TEACHING = {
   workedExample:
-    "The week strip. Step 1: The days go in this order: Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday. Step 2: Saturday is the last day on the strip. Step 3: After Saturday, the week starts again with Sunday. Say it plainly: a week has 7 days, and the days go around in a cycle.",
+    "The week strip. Step 1: The days go in this order: Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday. Step 2: Saturday is the last day on the strip. Step 3: After Saturday, the week starts again with Sunday. Say it plainly: a week has 7 days, and the days go around in a cycle.\n\nThe year strip. Step 1: The months go in this order: January, February, March, April, May, June, July, August, September, October, November, December. Step 2: December is the last month on the strip. Step 3: After December, the year starts again with January. Say it plainly: a year has 12 months, and the months go around in a cycle.",
   selfExplanation: {
     prompt: "Why does Sunday come after Saturday?",
     choices: [
       "The week starts over.",
       "Saturday is the last day ever.",
+      "Monday comes after Saturday.",
     ],
     answer: "The week starts over.",
   },
   paired: "What day comes after Thursday? -> Friday",
   faded:
-    "\"Monday, Tuesday, ___, Thursday.\" -> Wednesday",
+    "\"Monday, Tuesday, ___, Thursday.\" -> Wednesday\n\"October, November, ___, January.\" -> December",
+  visuals: G1U13L3_VISUALS,
 };
 
 export const G1U13L3_ITEMS: PracticeItem[] = [
@@ -92,6 +138,35 @@ export const G1U13L3_ITEMS: PracticeItem[] = [
     n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question: "Sam says the days: Monday, Tuesday, Thursday, Friday. What day did Sam miss?",
     answer: "Wednesday", accept: ["wednesday"],
+    visual: {
+      kind: "numberLine",
+      min: 0,
+      max: 6,
+      points: [
+        {
+          value: 1,
+          label: "Monday",
+        },
+        {
+          value: 2,
+          label: "Tuesday",
+        },
+        {
+          value: 3,
+          label: "?",
+          tone: "attention",
+        },
+        {
+          value: 4,
+          label: "Thursday",
+        },
+        {
+          value: 5,
+          label: "Friday",
+        },
+      ],
+      caption: "Sam's days jump from Tuesday to Thursday. The day marked ? is the one he missed.",
+    },
     hints: [
       "Say all the days in order.",
       "The full list is: Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday.",

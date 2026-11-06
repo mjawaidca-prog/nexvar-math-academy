@@ -1,5 +1,6 @@
 // Lesson G4U01 L2 - transcribed from curriculum/content/G4U01-place-value-decimals.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G4U01L2_GOAL =
   "I can say what each digit in a number is worth, write a number in expanded form, and build (compose) the same number in more than one way.";
@@ -24,6 +25,24 @@ export const G4U01L2_TEACHING = {
   paired: "Write 7,045.3 in expanded form -> 7,000 + 40 + 5 + 0.3 (the tens digit is 4 -> 40; there are 0 hundreds, so no hundreds part is written).",
   faded:
     "\"9,260.14 in expanded form: 9,000 + 200 + ___ + 0.1 + 0.04\" -> 60",
+  visuals: {
+    workedExample: {
+      kind: "placeValue",
+      variant: "values",
+      number: "4,382.56",
+      showExpanded: true,
+      caption:
+        "Read 4,382.56 digit by digit: 4 thousands, 3 hundreds, 8 tens, 2 ones, 5 tenths, 6 hundredths — so the parts are 4,000 + 300 + 80 + 2 + 0.5 + 0.06.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "placeValue",
+      variant: "values",
+      number: "7,045.3",
+      showExpanded: true,
+      caption:
+        "7,045.3 in parts: 7,000 + 40 + 5 + 0.3. The hundreds digit is 0, so no hundreds part is written — and the only decimal part is 3 tenths.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G4U01L2_ITEMS: PracticeItem[] = [
@@ -31,6 +50,13 @@ export const G4U01L2_ITEMS: PracticeItem[] = [
     n: 1, type: "short",
     question: "What is the value of the digit 7 in 7,205?",
     answer: "7,000", accept: ["7000"],
+    visual: {
+      kind: "placeValue",
+      variant: "values",
+      number: "7,205",
+      highlightPlace: "thousands",
+      caption: "The 7 leads 7,205 from the thousands place: it is worth 7,000.",
+    },
     hints: [
       "Which place is the first digit of 7,205 sitting in?",
       "Chart: thousands | hundreds | tens | ones - the 7 leads, with three digits after it.",
@@ -43,6 +69,14 @@ export const G4U01L2_ITEMS: PracticeItem[] = [
     n: 2, type: "short",
     question: "Write this number: 30,000 + 4,000 + 500 + 60 + 2 + 0.3",
     answer: "34,562.3", accept: ["34562.3"],
+    visual: {
+      kind: "placeValue",
+      variant: "values",
+      number: "34,562.3",
+      showExpanded: true,
+      caption:
+        "Line the parts up by place: 30,000 + 4,000 + 500 + 60 + 2 fill the whole side, and 0.3 fills the tenths place. No hundredths part means the number ends at tenths: 34,562.3.",
+    },
     hints: [
       "Which part is the biggest? Start there.",
       "Chart each part into its place: 3, 4, 5, 6, 2, then point, then 3.",
@@ -67,6 +101,15 @@ export const G4U01L2_ITEMS: PracticeItem[] = [
     n: 4, type: "short",
     question: "Fill in: 0.47 = ___ tenths + ___ hundredths. (Use the way with no trading.)",
     answer: "4 tenths + 7 hundredths", accept: ["4 tenths and 7 hundredths", "4; 7"],
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rows: 10,
+      cols: 10,
+      filledCells: 47,
+      caption:
+        "47 hundredths shaded: 4 full rows of 10 make 4 tenths, and 7 single squares make 7 hundredths — 0.47 = 4 tenths + 7 hundredths.",
+    },
     hints: [
       "Which digit of 0.47 is in the tenths place?",
       "Chart: 0 ones, then tenths digit 4, hundredths digit 7.",
@@ -79,6 +122,14 @@ export const G4U01L2_ITEMS: PracticeItem[] = [
     n: 5, type: "short",
     question: "A video game score is 12,406 points. Write the value of the digit 2 and the value of the digit 4.",
     answer: "The 2 is worth 2,000; the 4 is worth 400", accept: ["2,000; 400", "2000 and 400"],
+    visual: {
+      kind: "placeValue",
+      variant: "values",
+      number: "12,406",
+      highlightPlace: "thousands",
+      caption:
+        "In 12,406 the ringed 2 is in the thousands place, worth 2,000 — and the 4 beside it is in the hundreds place, worth 400.",
+    },
     hints: [
       "Put 12,406 on the chart and label every place.",
       "The 2 is the second digit from the left; the 4 is the third.",
@@ -91,6 +142,14 @@ export const G4U01L2_ITEMS: PracticeItem[] = [
     n: 6, type: "short",
     question: "Compose this number: 6 hundred thousands + 3 thousands + 8 tens + 5 ones + 9 hundredths.",
     answer: "603,085.09", accept: ["603085.09"],
+    visual: {
+      kind: "placeValue",
+      variant: "values",
+      number: "603,085.09",
+      showExpanded: true,
+      caption:
+        "Every place gets a digit: 6 hundred thousands, then 0 ten thousands, 3 thousands, 0 hundreds, 8 tens, 5 ones — then 0 tenths and 9 hundredths. The places with no part named are zeros, and the zeros must be written.",
+    },
     hints: [
       "List every place from hundred thousands down to hundredths. Which ones get no part?",
       "Digits: 6, then (ten thousands: none), 3, (hundreds: none), 8, 5, point, (tenths: none), 9.",
@@ -115,17 +174,35 @@ export const G4U01L2_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Omar writes 7,304.2 in expanded form as 7,000 + 300 + 40 + 0.2. Find Omar's mistake and write the correct expanded form.",
-    answer: "7,000 + 300 + 4 + 0.2", accept: ["Omar's mistake: the digit 4 is in the ONES place, so it is worth 4, not 40. Correct expanded form: 7,000 + 300 + 4 + 0.2.", "7,000 + 300 + 0 + 4 + 0.2"],
+    answer: "7,000 + 300 + 4 + 0.2", accept: ["Omar's mistake: the digit 4 is in the ONES place, so it is worth 4, not 40. Correct expanded form: 7,000 + 300 + 4 + 0.2.", "7,000 + 300 + 0 + 4 + 0.2", "7000 + 300 + 4 + 0.2", "7,000+300+4+0.2", "7000+300+4+0.2"],
+    visual: {
+      kind: "placeValue",
+      variant: "values",
+      number: "7,304.2",
+      highlightPlace: "ones",
+      caption:
+        "7,304.2 on the chart: 7 thousands, 3 hundreds, 0 tens, 4 ones, 2 tenths. Read the 4's value off ITS place — Omar read it one seat too far left, as if it were tens.",
+    },
     hints: [
       "Add Omar's parts: do they make 7,304.2 or a different number?",
       "Omar's parts add to 7,340.2 - too big by 36. Which part is too big?",
       "Chart 7,304.2: thousands 7, hundreds 3, tens 0, ones 4, tenths 2. Rewrite the parts from the chart.",
     ],
+    wrongFeedback:
+      "Add Omar's parts: 7,000 + 300 + 40 + 0.2 = 7,340.2 - too big. In 7,304.2 the 4 is in the ones place, so its part is 4, not 40: 7,000 + 300 + 4 + 0.2.",
   },
   {
     n: 9, type: "short",
     question: "Maya composes a number using 5 thousands, 12 hundreds, 3 tens and 4 ones. What number did she make?",
     answer: "6,234", accept: ["6234"],
+    visual: {
+      kind: "placeValue",
+      variant: "values",
+      number: "6,234",
+      showExpanded: true,
+      caption:
+        "Maya's 12 hundreds trade into 1 thousand and 2 hundreds: 5,000 + 1,200 + 30 + 4 builds 6,234.",
+    },
     hints: [
       "Which part is too big for its place?",
       "Trade: 12 hundreds = 1 thousand + 2 hundreds. Add the traded thousand to the 5 thousands.",
@@ -139,6 +216,14 @@ export const G4U01L2_ITEMS: PracticeItem[] = [
     question:
       "A number has 8 ten-thousands, 14 hundreds, 6 tens, 2 ones, 5 tenths and 13 hundredths. Write the number.",
     answer: "81,462.63", accept: ["81462.63"],
+    visual: {
+      kind: "placeValue",
+      variant: "values",
+      number: "81,462.63",
+      showExpanded: true,
+      caption:
+        "After both trades: 14 hundreds become 1 thousand and 4 hundreds (81 thousands in all), and 13 hundredths become 1 tenth and 3 hundredths (6 tenths in all). The number is 81,462.63.",
+    },
     hints: [
       "Which two parts are too big for their places?",
       "Trade 14 hundreds into thousands and hundreds. Trade 13 hundredths into tenths and hundredths.",

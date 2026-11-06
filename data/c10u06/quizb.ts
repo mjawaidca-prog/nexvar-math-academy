@@ -17,9 +17,9 @@ export const C10U06_QUIZB_ITEMS: PracticeItem[] = [
   { n: 7, type: "short", question: "Factor 16x^2 - 81 completely.", answer: "(4x - 9)(4x + 9)", hints: ["", "", ""] },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
-    question: "Sofia factored 2x^2 + 5x + 2 as (2x + 1)(x + 1). Expand Sofia's answer, explain her error, and give the correct factorization.",
-    answer: "Sofia's form expands to 2x^2 + 3x + 1 - her constants multiply to 1, but c = 2; the pair for ac = 4 summing to b = 5 is 4 and 1, giving constants 1 and 2 across the factors. Correct: (2x + 1)(x + 2).",
-    accept: ["(2x + 1)(x + 2)"],
+    question: "Omar factored x^2 - 2x - 15 as (x + 3)(x + 5). Expand Omar's answer, explain his error, and give the correct factorization.",
+    answer: "Omar's form expands to x^2 + 8x + 15 - both the middle coefficient (+8, not -2) and the constant (+15, not -15) are wrong. With c = -15 < 0 the constants must have opposite signs. Correct: (x - 5)(x + 3) (pair -5, +3: product -15, sum -2).",
+    accept: ["(x - 5)(x + 3)"],
     hints: ["", "", ""],
   },
   { n: 9, type: "short", question: "A rectangular garden has area 5x^2 + 16x + 3. Find expressions for its length and width.", answer: "(5x + 1) and (x + 3)", accept: ["(5x + 1)(x + 3)"], hints: ["", "", ""] },

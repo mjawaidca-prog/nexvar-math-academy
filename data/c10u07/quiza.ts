@@ -14,7 +14,7 @@ export const C10U07_QUIZA_ITEMS: PracticeItem[] = [
     n: 2, type: "short",
     question: "Is {(2, 5), (3, 5), (4, 6), (4, 8)} a function? Give a reason.",
     answer: "No - the input 4 is paired with two outputs, 6 and 8.",
-    accept: ["No", "No - input 4 has two outputs, 6 and 8"],
+    accept: ["No - input 4 has two outputs, 6 and 8"],
     hints: ["", "", ""],
   },
   {
@@ -28,7 +28,7 @@ export const C10U07_QUIZA_ITEMS: PracticeItem[] = [
     n: 4, type: "short",
     question: "A printer charges an $8 setup fee plus $0.50 per page. The total cost is C dollars for p pages. Identify the independent and dependent variables, and state whether the relation is linear.",
     answer: "Independent: p (pages). Dependent: C (cost). Linear - the cost grows by a constant $0.50 per page. (Equation: C = 0.5p + 8.)",
-    accept: ["Independent p; dependent C; linear", "p independent, C dependent, linear (C = 0.5p + 8)"],
+    accept: ["Independent p; dependent C; linear", "p independent, C dependent, linear (C = 0.5p + 8)", "p is independent, C dependent; linear"],
     hints: ["", "", ""],
   },
   {
@@ -54,9 +54,9 @@ export const C10U07_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
-    question: "To find the equation through (0, 2) and (4, 6), Kim computes the slope (6 - 2) / (4 - 0) = 1 correctly, then writes y = x + 6, \"because the line passes through (4, 6).\" Find Kim's error and give the correct equation, verified at both points.",
-    answer: "Kim used the y-value at x = 4 as b. b is the value at x = 0, which the given point (0, 2) states directly: b = 2. Correct equation: y = x + 2. Check: (0, 2): 0 + 2 = 2; (4, 6): 4 + 2 = 6. (Kim's y = x + 6 fails (0, 2): 6 is not 2.)",
-    accept: ["b should be 2, not 6; correct equation y = x + 2", "y = x + 2"],
+    question: "To find the equation through (0, 4) and (3, 10), Kim computes the slope (10 - 4) / (3 - 0) = 2 correctly, then writes y = 2x + 10, \"because the line passes through (3, 10).\" Find Kim's error and give the correct equation, verified at both points.",
+    answer: "y = 2x + 4",
+    accept: ["Kim used the y-value at x = 3 as b. b is the value at x = 0, which the given point (0, 4) states directly: b = 4. Correct equation: y = 2x + 4. Check: (0, 4): 0 + 4 = 4; (3, 10): 6 + 4 = 10. (Kim's y = 2x + 10 fails (0, 4): 10 is not 4.)", "b should be 4, not 10; correct equation y = 2x + 4"],
     hints: ["", "", ""],
   },
   {
@@ -69,8 +69,8 @@ export const C10U07_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "A tank drains along the line through (0, 100) and (25, 0) (volume in litres, time in minutes). (a) State both intercepts and what each means. (b) Find the slope and what it means. (c) State the domain restriction imposed by the context.",
-    answer: "(a) y-intercept (0, 100): the tank starts with 100 L. x-intercept (25, 0): the tank is empty after 25 min. (b) Slope = (0 - 100) / (25 - 0) = -4 L/min: it drains 4 litres per minute. (c) Domain: 0 <= t <= 25 (minutes) - time cannot be negative, and the model ends when the tank is empty.",
-    accept: ["(0, 100) start 100 L; (25, 0) empty at 25 min; slope -4 L/min; domain 0 <= t <= 25", "(a) (0, 100), (25, 0) (b) -4 L/min (c) 0 <= t <= 25"],
+    answer: "(0, 100), (25, 0); -4 L/min; 0 <= t <= 25",
+    accept: ["(0, 100) start 100 L; (25, 0) empty at 25 min; slope -4 L/min; domain 0 <= t <= 25", "(a) (0, 100), (25, 0) (b) -4 L/min (c) 0 <= t <= 25", "(a) y-intercept (0, 100): the tank starts with 100 L. x-intercept (25, 0): the tank is empty after 25 min. (b) Slope = (0 - 100) / (25 - 0) = -4 L/min: it drains 4 litres per minute. (c) Domain: 0 <= t <= 25 (minutes) - time cannot be negative, and the model ends when the tank is empty."],
     hints: ["", "", ""],
   },
 ];

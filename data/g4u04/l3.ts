@@ -1,5 +1,6 @@
 // Lesson G4U04 L3 - transcribed from curriculum/content/G4U04-multiply-divide.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G4U04L3_GOAL =
   "I can multiply a 3-digit number by a 1-digit number with the standard algorithm - multiplying ones, tens, then hundreds, carrying (regrouping) whenever a column product is 10 or more - and I can check my answer with a quick estimate.";
@@ -24,6 +25,14 @@ export const G4U04L3_TEACHING = {
   paired: "165 x 4 -> ones: 5 x 4 = 20, write 0 carry 2; tens: 6 x 4 = 24 + 2 = 26, write 6 carry 2; hundreds: 1 x 4 = 4 + 2 = 6 -> 660.",
   faded:
     "\"384 x 2: ones 4 x 2 = 8; tens 8 x 2 = 16, write 6 carry 1; hundreds 3 x 2 = 6, plus the carried 1 = ___.\" -> 7 - the product is 768",
+  visuals: {
+    workedExample: {
+      kind: "numberLine",
+      min: 0, max: 800, step: 100,
+      points: [{ value: 750, label: "estimate: about 750", tone: "attention" }, { value: 741, label: "exact: 741", tone: "result" }],
+      caption: "Estimate first: 250 x 3 = 750. The algorithm's 741 lands right beside it — reasonable.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G4U04L3_ITEMS: PracticeItem[] = [
@@ -79,6 +88,12 @@ export const G4U04L3_ITEMS: PracticeItem[] = [
     n: 5, type: "short",
     question: "A tour bus carries 148 passengers on each trip. How many passengers does it carry in 5 trips?",
     answer: "740 passengers", accept: ["740"],
+    visual: {
+      kind: "numberLine",
+      min: 0, max: 800, step: 100,
+      points: [{ value: 750, label: "estimate: 150 x 5 = 750", tone: "attention" }, { value: 740, label: "?", tone: "a" }],
+      caption: "Your estimate is 750. The exact product should land just under it: ?",
+    },
     hints: [
       "5 trips of 148 - multiply. Estimate with 150 x 5 first.",
       "Ones: 8 x 5 = 40. Tens: 4 x 5 = 20, plus carried 4.",
@@ -128,6 +143,12 @@ export const G4U04L3_ITEMS: PracticeItem[] = [
     n: 9, type: "short",
     question: "A machine fills 275 bottles every hour. How many bottles does it fill in 6 hours?",
     answer: "1,650 bottles", accept: ["1,650", "1650"],
+    visual: {
+      kind: "numberLine",
+      min: 0, max: 2000, step: 200,
+      points: [{ value: 1800, label: "estimate: 300 x 6 = 1,800", tone: "attention" }, { value: 1650, label: "?", tone: "a" }],
+      caption: "Your estimate is 1,800. The exact product should land below it: ?",
+    },
     hints: [
       "Estimate: 275 is close to 300. 300 x 6 = ?",
       "Ones: 5 x 6 = 30 (write 0, carry 3). Tens: 7 x 6 = 42, plus 3.",
@@ -140,6 +161,12 @@ export const G4U04L3_ITEMS: PracticeItem[] = [
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "728 x 5 = ___",
     answer: "3,640", accept: ["3640"],
+    visual: {
+      kind: "numberLine",
+      min: 0, max: 4000, step: 500,
+      points: [{ value: 3500, label: "estimate: 700 x 5 = 3,500", tone: "attention" }, { value: 3640, label: "?", tone: "a" }],
+      caption: "Your estimate is 3,500. The exact product must beat it slightly: ?",
+    },
     hints: [
       "Estimate: 728 is about 700. 700 x 5 = 3,500 - the answer must beat it slightly.",
       "Ones: 8 x 5 = 40 (write 0, carry 4). Tens: 2 x 5 = 10, plus 4 = 14 (write 4, carry 1).",

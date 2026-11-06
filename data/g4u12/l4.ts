@@ -1,5 +1,6 @@
 // Lesson G4U12 L4 - transcribed from curriculum/content/G4U12-statistics-scale.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G4U12L4_GOAL =
   "I can compare two graphs of the SAME data and explain how the scale changes the story: a fair axis starts at 0 with equal steps, an axis that starts above 0 makes differences look bigger than they are, and different keys change how many symbols the same data needs.";
@@ -17,37 +18,75 @@ export const G4U12L4_TEACHING = {
   selfExplanation: {
     prompt: "In Graph Y, why does Ben look like a reading superstar?",
     choices: [
-      "Because the hidden part of the bars (0 to 10) is cut away, so the small differences that remain fill the whole picture",
+      "The bottom of every bar is cut away, so small differences look huge",
       "Because Graph Y uses newer data",
     ],
-    answer: "Because the hidden part of the bars (0 to 10) is cut away, so the small differences that remain fill the whole picture",
+    answer: "The bottom of every bar is cut away, so small differences look huge",
   },
   paired: "In Graph Y, how many units does Dan's bar rise above the start, and how many books did Dan really read? -> 4 units visible (14 - 10); Dan really read 14 books",
   faded:
     "\"Cleo's bar in Graph Y rises ___ unit above the start, but Cleo really read ___ books. The missing bottom hides ___ books of every bar.\" -> 1; 11; 10",
+  visuals: {
+    workedExample: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 16], yStep: 2,
+      bars: [
+        { label: "Ana", value: 12 },
+        { label: "Ben", value: 15, tone: "a" },
+        { label: "Cleo", value: 11 },
+        { label: "Dan", value: 14 },
+      ],
+      axisLabels: { y: "books" },
+      caption: "Graph X, the fair graph: the axis starts at 0 and climbs by 2s, so all four bars are tall and Ben's is only a little taller than Ana's.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 16], yStep: 1,
+      bars: [
+        { label: "Ana", value: 12 },
+        { label: "Ben", value: 15, tone: "a" },
+        { label: "Cleo", value: 11 },
+        { label: "Dan", value: 14 },
+      ],
+      axisLabels: { y: "books" },
+      caption: "The same data on a fair by-1s axis: Dan's full bar reaches 14 — Graph Y's chopped axis would show only 4 of those units.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G4U12L4_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "Books read this month: Ana 12, Ben 15, Cleo 11, Dan 14. Graph X: axis starts at 0, climbing by 2s to 16. Graph Y: axis starts at 10, climbing by 1s to 16. In Graph X (axis starting at 0), what value does Ben's bar show?",
-    answer: "15 books", accept: ["15"],
+    question: "Books read this month: Ana 12, Ben 15, Cleo 11, Dan 14. Graph X: axis starts at 0, climbing by 2s to 16. Graph Y: axis starts at 10, climbing by 1s to 16. In Graph X (axis starting at 0), what value does Cleo's bar show?",
+    answer: "11 books", accept: ["11"],
+    visual: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 16], yStep: 2,
+      bars: [
+        { label: "Ana", value: 12 },
+        { label: "Ben", value: 15, tone: "a" },
+        { label: "Cleo", value: 11 },
+        { label: "Dan", value: 14 },
+      ],
+      axisLabels: { y: "books" },
+      caption: "In Graph X the whole bar is visible from 0 — read Ben's bar top against the by-2s labels.",
+    },
     hints: [
       "Does changing the axis change the DATA, or only the drawing?",
-      "Find Ben in the data table; then find his bar top in Graph X against the 0-16 labels.",
-      "Ben's count in the table is 15, and Graph X's bar reaches the mark for 15.",
+      "Find Cleo in the data table; then find her bar top in Graph X against the 0-16 labels.",
+      "Cleo's count in the table is 11, and Graph X's bar reaches the mark for 11.",
     ],
     wrongFeedback:
-      "The VALUE a bar shows does not change between graphs - only its look does. Read Ben's bar top against Graph X's labels.",
+      "The VALUE a bar shows does not change between graphs - only its look does. Read Cleo's bar top against Graph X's labels.",
   },
   {
     n: 2, type: "short",
-    question: "Books read this month: Ana 12, Ben 15, Cleo 11, Dan 14. Graph X: axis starts at 0, climbing by 2s to 16. Graph Y: axis starts at 10, climbing by 1s to 16. In Graph Y (axis starting at 10), how many units does Ana's bar rise above the start, and how many units does Ben's bar rise?",
-    answer: "Ana: 2 units; Ben: 5 units", accept: ["Ana 2 units, Ben 5 units", "2 units; 5 units"],
+    question: "Books read this month: Ana 12, Ben 15, Cleo 11, Dan 14. Graph X: axis starts at 0, climbing by 2s to 16. Graph Y: axis starts at 10, climbing by 1s to 16. In Graph Y (axis starting at 10), how many units does Cleo's bar rise above the start, and how many units does Dan's bar rise?",
+    answer: "Cleo: 1 unit; Dan: 4 units", accept: ["Cleo 1 unit, Dan 4 units", "1 unit; 4 units"],
     hints: [
       "\"Rises above the start\" means: how much of the bar is VISIBLE above the axis's first label?",
       "Graph Y starts at 10. Visible height = real count - 10, for each reader.",
-      "Ana: 12 - 10. Ben: 15 - 10.",
+      "Cleo: 11 - 10. Dan: 14 - 10.",
     ],
     wrongFeedback:
       "Subtract the axis START from each reader's real count. The visible height is what sticks up above 10.",
@@ -66,12 +105,12 @@ export const G4U12L4_ITEMS: PracticeItem[] = [
   },
   {
     n: 4, type: "short",
-    question: "Books read this month: Ana 12, Ben 15, Cleo 11, Dan 14. Graph X: axis starts at 0, climbing by 2s to 16. Graph Y: axis starts at 10, climbing by 1s to 16. What is the REAL difference between the number of books Ben read and the number Ana read?",
+    question: "Books read this month: Ana 12, Ben 15, Cleo 11, Dan 14. Graph X: axis starts at 0, climbing by 2s to 16. Graph Y: axis starts at 10, climbing by 1s to 16. What is the REAL difference between the number of books Dan read and the number Cleo read?",
     answer: "3 books", accept: ["3"],
     hints: [
       "Ignore both drawings. Which two numbers from the data table do you need?",
-      "Ben 15, Ana 12.",
-      "The difference is 15 - 12.",
+      "Dan 14, Cleo 11.",
+      "The difference is 14 - 11.",
     ],
     wrongFeedback:
       "Go back to the data table, not the graphs. Real differences are computed from real counts.",
@@ -113,10 +152,10 @@ export const G4U12L4_ITEMS: PracticeItem[] = [
       "Check the GAPS between labels, not the labels themselves: 2, 3, 4, 4 are not one steady step. Equal steps are what make heights honest.",
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Sam draws a bar graph of points scored: Red team 48 points, Blue team 52 points. His axis starts at 40. He says, \"Blue's bar is 3 times as tall as Red's, so Blue scored 3 times as many points.\" Find Sam's mistake and give the true comparison.",
-    answer: "Blue scored only 4 more points than Red (52 vs 48), not 3 times as many", accept: ["The axis starting at 40 cuts away the bottom 40 points of both bars: the VISIBLE heights are 48 - 40 = 8 units and 52 - 40 = 12 units, and even those are not in a 3-to-1 ratio (12 is 1½ times 8). The real scores are 52 and 48 - Blue scored only 4 more points, not 3 times as many. Starting the axis above 0 exaggerated a tiny difference."],
+      "Sam draws a bar graph of points scored: Red team 48 points, Blue team 52 points. His axis starts at 40. Sam says, \"Blue scored 3 times as many points as Red.\" Why is Sam wrong?",
+    choices: ["Blue scored only 4 more points (52 vs 48) - the axis start makes it look bigger", "Sam is right - the taller bar means 3 times as many", "Blue scored fewer points than Red"], answer: "Blue scored only 4 more points (52 vs 48) - the axis start makes it look bigger",
     hints: [
       "Two different ratios are in play: visible-bar ratio and real-score ratio. Compute the visible heights first: what does each bar show ABOVE 40?",
       "Visible: Red 8, Blue 12. Real: 48 and 52. Even the visible ratio (12 to 8) is not 3-to-1 - and the real gap is 52 - 48.",
@@ -141,7 +180,18 @@ export const G4U12L4_ITEMS: PracticeItem[] = [
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "Three students counted jump-rope jumps: Mia 34, Noah 38, Zoe 31. Graph 1 has an axis from 0 to 40 climbing by 10s. Graph 2 has an axis from 30 to 40 climbing by 1s (it starts at 30). (a) In which graph do the three bars look MOST alike in height? (b) A viewer of one graph says, \"Noah jumped way more than Zoe!\" Which graph most likely fooled the viewer, and what is the real difference between Noah's and Zoe's jumps?",
-    answer: "(a) Graph 1 (b) Graph 2 - the real difference is 7 jumps", accept: ["(a) Graph 1 - with the full 0-40 scale, all three bars reach near the top and their small differences look small. (b) Graph 2 - starting at 30 hides most of every bar, so the visible heights (Noah 8 units, Zoe 1 unit) exaggerate wildly. The real difference is 38 - 31 = 7 jumps."],
+    answer: "(a) Graph 1 (b) Graph 2 - the real difference is 7 jumps", accept: ["(a) Graph 1 - with the full 0-40 scale, all three bars reach near the top and their small differences look small. (b) Graph 2 - starting at 30 hides most of every bar, so the visible heights (Noah 8 units, Zoe 1 unit) exaggerate wildly. The real difference is 38 - 31 = 7 jumps.", "Graph 1; Graph 2; 7 jumps", "(a) Graph 1 (b) Graph 2 - 7 jumps", "Graph 1. Graph 2; the real difference is 7 jumps"],
+    visual: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 40], yStep: 10,
+      bars: [
+        { label: "Mia", value: 34 },
+        { label: "Noah", value: 38, tone: "a" },
+        { label: "Zoe", value: 31 },
+      ],
+      axisLabels: { y: "jumps" },
+      caption: "Graph 1's full 0-to-40 scale: all three bars reach near the top, so their small differences look small.",
+    },
     hints: [
       "For (a): in which graph is a 7-jump difference small compared with the whole axis? For (b): which graph hides most of every bar?",
       "Graph 1's scale runs to 40, so bars of 31-38 nearly fill it and look similar. Graph 2 starts at 30: visible heights are Mia 4, Noah 8, Zoe 1.",

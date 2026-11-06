@@ -37,8 +37,8 @@ export const G3U09_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 6, type: "short",
-    question: "A plant is 8 cm tall. About how many inches tall is the plant?",
-    answer: "About 4 inches", accept: ["4 inches", "about 4 in", "4 in"],
+    question: "A plant is 12 cm tall. About how many inches tall is the plant?",
+    answer: "About 6 inches", accept: ["6 inches", "about 6 in", "6 in"],
     hints: ["", "", ""],
   },
   {
@@ -50,8 +50,8 @@ export const G3U09_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Eva changes 5 m into centimetres. She writes 5 m = 50 cm. Find Eva's mistake and write the correct answer.",
-    answer: "500 cm", accept: ["500", "Eva used 10 instead of 100. One metre holds 100 centimetres, so 5 m = 5 x 100 = 500 cm."],
+      "Nia finds the perimeter of a rectangle that is 8 cm by 5 cm. She writes 8 + 5 = 13, so the perimeter is 13 cm. Find Nia's mistake and write the correct perimeter.",
+    answer: "26 cm", accept: ["26", "26 cm - Nia added only two sides", "Nia added only two sides. A rectangle has four sides - 8, 5, 8, 5 - so the perimeter is 8 + 5 + 8 + 5 = 26 cm."],
     hints: ["", "", ""],
   },
   {

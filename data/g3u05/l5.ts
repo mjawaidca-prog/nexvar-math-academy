@@ -1,5 +1,6 @@
 // Lesson G3U05 L5 - transcribed from curriculum/content/G3U05-multiply-divide-facts.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G3U05L5_GOAL =
   "I can recall multiplication facts with factors to 10 and the related division facts - and for the tricky facts, I can build the answer from an anchor fact I know. I can choose multiplication or division to solve a problem.";
@@ -24,6 +25,11 @@ export const G3U05L5_TEACHING = {
   paired: "6 × 9 = 5 × 9 + 9 = 45 + 9 = ___ -> 54",
   faded:
     "\"7 × 7 = 5 × 7 + 2 × 7 = 35 + ___ = ___.\" -> 14; 49",
+  visuals: {
+    workedExample: { kind: "array", layout: "grid", rows: 6, cols: 7, splitRow: 5, caption: "Split after the 5th row: 5 × 7 = 35 — the anchor — plus 1 more row of 7: 42." } satisfies VisualSpec,
+    paired: { kind: "array", layout: "grid", rows: 6, cols: 9, splitRow: 5, caption: "6 × 9: 5 × 9 = 45, plus one more row of 9: 54." } satisfies VisualSpec,
+    faded: { kind: "array", layout: "grid", rows: 7, cols: 7, splitRow: 5, caption: "7 × 7 = 5 × 7 + 2 × 7: the split shows both parts — 35 + 14 = 49." } satisfies VisualSpec,
+  },
 };
 
 export const G3U05L5_ITEMS: PracticeItem[] = [
@@ -116,6 +122,7 @@ export const G3U05L5_ITEMS: PracticeItem[] = [
     question:
       "Max finds 7 × 8 like this: \"7 × 7 = 49. One more step: 49 + 5 = 54. So 7 × 8 = 54.\" Find Max's mistake and give the correct product.",
     answer: "56", accept: ["Max's anchor was fine (7 × 7 = 49), but going from seven 7s to seven 8s adds one more 7, not 5: 49 + 7 = 56. 7 × 8 = 56"],
+    visual: { kind: "array", layout: "grid", rows: 7, cols: 8, splitCol: 7, caption: "Max's mistake is visible: after 7 × 7 = 49, the array needs one more COLUMN of 7 — not + 5. 49 + 7 = 56." },
     hints: [
       "Max went from 7 × 7 to 7 × 8. The second factor grew by 1 - by how much should the product grow?",
       "When one factor grows by 1, the product grows by the OTHER factor: here, by 7. Max added 5 instead.",

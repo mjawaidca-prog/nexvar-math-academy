@@ -8,7 +8,7 @@ export const G5U05_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
     question: "Counting in eighths: 5/8, 6/8, 7/8, ___, 9/8. Fill in the missing fraction.",
-    answer: "8/8", accept: ["8/8 (= 1)", "1"],
+    answer: "8/8", accept: ["8/8 (= 1)"],
     hints: ["", "", ""],
   },
   {
@@ -63,7 +63,7 @@ export const G5U05_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "Each scoop holds 1/6 of a jug. Sara pours 14 scoops of water into a bowl. (a) Write the water in the bowl as a fraction of a jug and as a mixed number. (b) Is the bowl holding more than 2 full jugs? Use the fraction to explain.",
+      "Each scoop holds 1/6 of a jug. Sara pours 14 scoops of water into a bowl. (a) Write the water in the bowl as a fraction of a jug and as a mixed number. (b) Is the bowl holding more than 2 full jugs? Answer yes or no.",
     answer: "(a) 14/6 = 2 1/3 jugs (b) Yes", accept: ["(a) 14/6 of a jug = 2 1/3 jugs (counting name 2 2/6) (b) Yes - 2 jugs = 12/6, and 14/6 > 12/6", "14/6; 2 1/3; yes"],
     hints: ["", "", ""],
   },

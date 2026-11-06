@@ -1,5 +1,6 @@
 // Lesson G1U02 L1 - transcribed from curriculum/content/G1U02-counting-to-100.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G1U02L1_GOAL =
   "I can count forward by ones to 100. I can start at any number.";
@@ -19,12 +20,17 @@ export const G1U02L1_TEACHING = {
     choices: [
       "30",
       "20",
+      "31",
     ],
     answer: "30",
   },
   paired: "Start at 47. Count forward to 50: 47, 48, 49, ___. -> 50",
   faded:
     "\"Start at 65: 65, 66, 67, ___.\" -> 68",
+  visuals: {
+    workedExample: { kind: "numberLine", min: 25, max: 35, start: 28, jumps: [{ from: 28, to: 31, hops: 3 }], caption: "Hop one number at a time from 28: 29 — then the ones run out and the count hops into the next ten: 30, 31. The missing number is 30." } satisfies VisualSpec,
+    paired: { kind: "numberLine", min: 44, max: 52, start: 47, jumps: [{ from: 47, to: 50, hops: 3 }], caption: "Start at 47 and hop: 48, 49, 50." } satisfies VisualSpec,
+  },
 };
 
 export const G1U02L1_ITEMS: PracticeItem[] = [
@@ -55,7 +61,7 @@ export const G1U02L1_ITEMS: PracticeItem[] = [
   {
     n: 3, type: "mc",
     question: "Which number comes just before 40?",
-    choices: ["39", "41"], answer: "39",
+    choices: ["39", "41", "38"], answer: "39",
     hints: [
       "Count up out loud: 38, 39, 40. Which word comes right before 40?",
       "\"Before\" means in front. 41 is after 40, not before.",
@@ -66,7 +72,7 @@ export const G1U02L1_ITEMS: PracticeItem[] = [
   },
   {
     n: 4, type: "short",
-    question: "Start at 72. Count forward 3 more numbers: 73, 74, ___. Write the last number.",
+    question: "Count forward from 72: 73, 74, ___. Write the last number.",
     answer: "75",
     hints: [
       "How many hops do you count from 72?",
@@ -80,19 +86,21 @@ export const G1U02L1_ITEMS: PracticeItem[] = [
     n: 5, type: "short",
     question: "Count forward: 98, 99, ___. Write the missing number.",
     answer: "100",
+    visual: { kind: "numberLine", min: 95, max: 102, start: 98, jumps: [{ from: 98, to: 100, hops: 2 }], caption: "Count on from 98: 99, then a brand-new hundred — 100." } satisfies VisualSpec,
     hints: [
       "What is the biggest number on the hundred chart?",
       "Count: 97, 98, 99 - one more hop reaches the top.",
       "The top of the chart is written 1-0-___.",
     ],
     wrongFeedback:
-      "After 99 comes the biggest number on the hundred chart: 100.",
+      "After 99 comes 100.",
   },
   {
     n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Omar counts: 45, 46, 47, 48, 50. What number did Omar skip?",
     answer: "49",
+    visual: { kind: "numberLine", min: 43, max: 52, points: [{ value: 45, label: "45" }, { value: 46, label: "46" }, { value: 47, label: "47" }, { value: 48, label: "48" }, { value: 49, label: "?", tone: "attention" }, { value: 50, label: "50" }], caption: "Omar's count jumps from 48 straight to 50. The point marked ? is the number he skipped." } satisfies VisualSpec,
     hints: [
       "Say Omar's numbers slowly: 45, 46, 47, 48, 50.",
       "One number between 48 and 50 is missing.",
@@ -116,7 +124,8 @@ export const G1U02L1_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "Start at 96. Count forward to 100: 96, ___, ___, ___, 100. Write the missing numbers.",
-    answer: "97, 98, 99", accept: ["97,98,99"],
+    answer: "97, 98, 99", accept: ["97,98,99", "97 98 99", "97, 98, 99"],
+    visual: { kind: "numberLine", min: 94, max: 102, start: 96, jumps: [{ from: 96, to: 100, hops: 4 }], caption: "Hop from 96: 97, 98, 99, 100." } satisfies VisualSpec,
     hints: [
       "Hop one number at a time - no skipping.",
       "From 96: hop to 97, hop to 98, hop once more.",

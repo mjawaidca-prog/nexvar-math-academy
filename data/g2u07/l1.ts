@@ -1,8 +1,9 @@
 // Lesson G2U07 L1 - transcribed from curriculum/content/G2U07-shapes-attributes.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G2U07L1_GOAL =
-  "I can count and name the sides and vertices of 2D shapes, and the faces and surfaces of 3D shapes.";
+  "I can count and name the sides and vertices of 2D shapes.";
 
 export const G2U07L1_VOCAB = [
   { term: "Side", def: "one straight edge of a flat (2D) shape." },
@@ -26,6 +27,10 @@ export const G2U07L1_TEACHING = {
   paired: "How many sides and vertices does a triangle have? -> 3 sides, 3 vertices",
   faded:
     "\"A hexagon has ___ sides and ___ vertices.\" -> 6; 6",
+  visuals: {
+    workedExample: { kind: "polygons", shapes: [{ preset: "regularPentagon", vertexDots: true, label: "pentagon" }], caption: "Trace and count: 5 sides. Touch each corner (the dots): 5 vertices. A pentagon has 5 sides and 5 vertices." } satisfies VisualSpec,
+    paired: { kind: "polygons", shapes: [{ preset: "equilateralTriangle", vertexDots: true, label: "triangle" }], caption: "A triangle: 3 sides, 3 vertices." } satisfies VisualSpec,
+  },
 };
 
 export const G2U07L1_ITEMS: PracticeItem[] = [
@@ -69,6 +74,7 @@ export const G2U07L1_ITEMS: PracticeItem[] = [
     n: 4, type: "short",
     question: "How many sides does a hexagon have?",
     answer: "6 sides", accept: ["6"],
+    visual: { kind: "polygons", shapes: [{ preset: "regularHexagon", vertexDots: true, label: "hexagon" }], caption: "Count the sides of the hexagon: 6." },
     hints: [
       "\"Hexa\" shapes are counted by their straight sides.",
       "Count around the shape slowly: 1, 2, 3, 4, 5, and one more.",
@@ -82,7 +88,7 @@ export const G2U07L1_ITEMS: PracticeItem[] = [
     question: "Jo draws a shape. It has 5 sides and 5 vertices. What shape did Jo draw?",
     answer: "A pentagon", accept: ["pentagon", "Pentagon"],
     hints: [
-      "Which shape in the fact table has the pair 5 and 5?",
+      "Which shape's name matches the counts 5 and 5? Think of the shapes you have counted: triangle 3, square 4, then…",
       "Triangle is 3 and 3; square is 4 and 4; the 5 and 5 shape is next.",
       "Jo drew a ___.",
     ],
@@ -117,7 +123,8 @@ export const G2U07L1_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Rex says: \"A triangle has 4 vertices.\" Is Rex right?",
-    answer: "No", accept: ["No. A triangle has 3 vertices", "3 vertices"],
+    answer: "No", accept: ["No. A triangle has 3 vertices", "3 vertices", "No - 3 vertices", "No, 3 vertices"],
+    visual: { kind: "polygons", shapes: [{ preset: "equilateralTriangle", vertexDots: true }], caption: "Count the corners where 2 sides meet: a triangle has 3 vertices — not 4, Rex." },
     hints: [
       "Rex says 4. Count a triangle's corners yourself.",
       "Corners: one at the top, two at the bottom - that is all.",
@@ -140,14 +147,15 @@ export const G2U07L1_ITEMS: PracticeItem[] = [
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
-    question: "A shape has 4 sides and 4 vertices. All 4 sides are the same length. What shape is it?",
+    question: "A shape has 4 sides and 4 vertices. All 4 sides are the same length, and all 4 corners are square corners. What shape is it?",
     answer: "A square", accept: ["square", "Square"],
+    visual: { kind: "polygons", shapes: [{ preset: "square", vertexDots: true, equalSideGroups: [[0, 1, 2, 3]], label: "square" }], caption: "4 sides, 4 vertices, and every side the same length (the tick marks): a square." },
     hints: [
       "Which 2 shapes have 4 sides and 4 vertices?",
-      "A rectangle's sides come in 2 lengths. Here all 4 sides match.",
-      "4 equal sides and 4 vertices make a ___.",
+      "A rectangle's corners are square corners too, but its sides can come in 2 lengths. Here the corners are square AND all 4 sides match.",
+      "Square corners AND 4 equal sides make a ___.",
     ],
     wrongFeedback:
-      "4 sides and 4 vertices could be a square or a rectangle. All sides the same length makes it a square.",
+      "4 sides and 4 vertices could be a square or a rectangle — a square is a special rectangle. Square corners AND all sides the same length make it a square.",
   },
 ];

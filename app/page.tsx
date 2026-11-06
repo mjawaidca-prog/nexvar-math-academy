@@ -11,7 +11,7 @@ const steps = [
 ];
 
 const plans = [
-  { key: "student" as const, name: "Student", price: 19, features: ["1 child", "All 602 lessons & practice", "Quizzes & badges", "Hint ladders — help, never answers", "Progress saved on any device"], popular: false },
+  { key: "student" as const, name: "Student", price: 19, features: ["1 child", "All 604 lessons & practice", "Quizzes & badges", "Hint ladders — help, never answers", "Progress saved on any device"], popular: false },
   { key: "family" as const, name: "Family", price: 34, features: ["Up to 4 children", "Everything in Student", "Parent dashboard", "XP, streaks & mastery tracking"], popular: true },
 ];
 
@@ -44,7 +44,7 @@ export default function Home() {
               <Link href="/learn/u04/f1" className="bg-white border border-line3 font-bold px-7 py-3.5 rounded-[14px] text-[16px] hover:border-ink3">Try a sample lesson</Link>
             </div>
             <div className="flex flex-wrap gap-x-6 gap-y-2 mt-6 text-[14px] font-semibold text-ink2">
-              <span>✓ Grades 1–10</span><span>✓ 602 lessons</span><span>✓ First month free</span>
+              <span>✓ Grades 1–10</span><span>✓ 604 lessons</span><span>✓ First month free</span>
             </div>
           </div>
           <div className="relative">
@@ -69,7 +69,7 @@ export default function Home() {
       {/* TRUST STRIP */}
       <section className="border-y border-line bg-white">
         <div className="max-w-[1240px] mx-auto px-5 py-7 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-          {[["Grades 1–10", "Alberta coverage"], ["602", "lessons built & checked"], ["246", "unit quizzes — A and B forms"], ["80% + gates", "to master every lesson"]].map(([v, l]) => (
+          {[["Grades 1–10", "Alberta coverage"], ["604", "lessons built & checked"], ["246", "unit quizzes — A and B forms"], ["80% + gates", "to master every lesson"]].map(([v, l]) => (
             <div key={l}><div className="font-display font-extrabold text-[30px]">{v}</div><div className="text-ink2 font-semibold text-[13.5px]">{l}</div></div>
           ))}
         </div>
@@ -139,7 +139,7 @@ export default function Home() {
         <div className="grid md:grid-cols-3 gap-4 mt-7">
           {[
             ["Grades 1–10, complete", "The whole Alberta path is built — from Grade 1 number sense through Grade 10, in both Mathematics 10C and Mathematics 10-3."],
-            ["602 lessons, 246 quizzes", "Every unit ends with a quiz in two parallel forms, A and B — so a retake is always a fresh set of questions, never the same test twice."],
+            ["604 lessons, 246 quizzes", "Every unit ends with a quiz in two parallel forms, A and B — so a retake is always a fresh set of questions, never the same test twice."],
             ["Mastery means mastered", "A lesson counts as mastered at 80% plus both gate questions. Miss, and you get a corrective in a different representation, then a parallel-form retake."],
             ["Worked examples & hint ladders", "Each lesson opens with a worked example, then fades the support away. Stuck mid-question? A three-rung hint ladder helps one step at a time."],
             ["XP, streaks & badges", "Progress is saved as you go: XP for correct answers, daily streaks, and a badge for every unit — and your best score never drops."],
@@ -153,7 +153,7 @@ export default function Home() {
         </div>
         <div className="mt-4 bg-gold-soft border border-gold/40 rounded-[20px] p-6">
           <h3 className="font-display font-bold text-[19px]">Your first month is free</h3>
-          <p className="text-ink2 text-[14.5px] leading-relaxed mt-1.5">Create a free account and all 602 lessons are unlocked for 30 days — no card needed. If you subscribe, learning continues seamlessly; if not, everything your child earned stays saved. And honestly: we don't have testimonials or ratings to show you yet — when real families have learned with it, their words will appear here, with their permission.</p>
+          <p className="text-ink2 text-[14.5px] leading-relaxed mt-1.5">Create a free account and all 604 lessons are unlocked for 30 days — no card needed. If you subscribe, learning continues seamlessly; if not, everything your child earned stays saved. And honestly: we don't have testimonials or ratings to show you yet — when real families have learned with it, their words will appear here, with their permission.</p>
         </div>
       </section>
       {/* FAQ */}
@@ -173,7 +173,7 @@ export default function Home() {
         <div className="bg-gradient-to-br from-maple to-maple-deep text-white rounded-[28px] p-10 text-center relative overflow-hidden">
           <div className="absolute opacity-[0.08] -right-6 -top-8"><MapleLeafMark size={220} color="#ffffff" /></div>
           <h2 className="font-display font-extrabold text-[34px]">The full Alberta path is ready — Grades 1 to 10</h2>
-          <p className="text-white/85 mt-2">602 lessons, each checked against the official curriculum. Start free for a month — no card needed — and put it to the test with your family.</p>
+          <p className="text-white/85 mt-2">604 lessons, each checked against the official curriculum. Start free for a month — no card needed — and put it to the test with your family.</p>
           <Link href="/learn/u04/f1" className="inline-block mt-6 bg-white text-maple font-bold px-8 py-3.5 rounded-[14px]">Try a sample lesson</Link>
         </div>
       </section>

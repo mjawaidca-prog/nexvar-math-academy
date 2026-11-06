@@ -1,5 +1,6 @@
 // Lesson G1U04 L2 - transcribed from curriculum/content/G1U04-making-10.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G1U04L2_GOAL =
   "I can break a number into two parts, and I can put two parts together to make the whole.";
@@ -11,9 +12,28 @@ export const G1U04L2_VOCAB = [
   { term: "Break apart", def: "split a whole into parts. The parts still add up to the whole." },
 ];
 
+const G1U04L2_VISUALS: {
+  workedExample?: VisualSpec;
+  paired?: VisualSpec;
+  faded?: VisualSpec;
+} = {
+  workedExample: {
+    kind: "tenFrame",
+    filledA: 5,
+    filledB: 3,
+    caption: "The whole is 8: 5 red and 3 blue. 5 and 3 make 8.",
+  },
+  paired: {
+    kind: "tenFrame",
+    filledA: 4,
+    filledB: 3,
+    caption: "The whole is 7: 4 on one side, 3 on the other.",
+  },
+};
+
 export const G1U04L2_TEACHING = {
   workedExample:
-    "A mat has 8 counters in all. 5 are red and the rest are blue. How many are blue? Step 1: The whole is 8. One part is 5. Step 2: The other part must make the whole: 5 and what makes 8? Step 3: 5 and 3 make 8. So 3 counters are blue. Model: the part-part-whole mat described in words - whole bar on top (8), two part boxes below (5 and 3).",
+    "A mat has 8 counters in all. 5 are red and the rest are blue. How many are blue? Step 1: The whole is 8. One part is 5. Step 2: The other part must make the whole: 5 and what makes 8? Step 3: 5 and 3 make 8. So 3 counters are blue.",
   selfExplanation: {
     prompt: "The whole is 8 and one part is 5. The other part is...",
     choices: [
@@ -25,6 +45,7 @@ export const G1U04L2_TEACHING = {
   paired: "A mat has 7 counters in all: 4 on one side, the rest on the other side. How many on the other side? -> 3",
   faded:
     "\"The whole is 9. One part is 6. The other part is ___.\" -> 3",
+  visuals: G1U04L2_VISUALS,
 };
 
 export const G1U04L2_ITEMS: PracticeItem[] = [
@@ -32,6 +53,12 @@ export const G1U04L2_ITEMS: PracticeItem[] = [
     n: 1, type: "short",
     question: "A mat has 6 counters in all. 4 are red. How many are blue?",
     answer: "2",
+    visual: {
+      kind: "tenFrame",
+      filledA: 4,
+      filledB: 2,
+      caption: "6 in all: 4 are red, so 2 are blue.",
+    },
     hints: [
       "What is the whole, and what part do you already know?",
       "On the mat: whole 6 on top, part 4 in one box. The other box must make the parts add to 6.",
@@ -89,10 +116,16 @@ export const G1U04L2_ITEMS: PracticeItem[] = [
       "The whole is 12 and one part is 10. 12 is 10 and 2 more, so 2 marbles are in his hand.",
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
       "The whole is 10. One part is 6. Mia says: \"The other part is 6 too.\" What is wrong?",
-    answer: "6 and 6 make 12, not 10. The other part is 4.", accept: ["4", "The other part is 4"],
+    choices: ["The other part is 4. 6 and 4 make 10", "Mia is right. The other part is 6", "The other part is 10, like the whole"], answer: "The other part is 4. 6 and 4 make 10",
+    visual: {
+      kind: "tenFrame",
+      filledA: 6,
+      filledB: 4,
+      caption: "The whole is 10 and one part is 6 — the other part must be 4, not 6.",
+    },
     hints: [
       "What must the two parts add up to?",
       "Mia's parts are 6 and 6. Add them: that makes 12, but the whole is only 10. Too much!",

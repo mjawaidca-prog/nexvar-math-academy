@@ -8,7 +8,7 @@ export const G2U06_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
     question: "A circle is split into 5 equal parts. 1 part is shaded. What fraction is shaded?",
-    answer: "1/5",
+    answer: "1/5", accept: ["one fifth"],
     hints: ["", "", ""],
   },
   {
@@ -32,13 +32,13 @@ export const G2U06_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 5, type: "short",
     question: "4 friends share a cake fairly. The cake is cut into 4 parts, the same size. What fraction does each friend get?",
-    answer: "1/4", accept: ["1/4 of the cake"],
+    answer: "1/4", accept: ["1/4 of the cake", "one fourth"],
     hints: ["", "", ""],
   },
   {
     n: 6, type: "short",
     question: "2 pies are the same size. One is in 2 parts. One is in 8 parts. Which part is smaller: 1/2 or 1/8?",
-    answer: "1/8",
+    answer: "1/8", accept: ["one eighth"],
     hints: ["", "", ""],
   },
   {
@@ -51,7 +51,7 @@ export const G2U06_QUIZA_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Lux says: \"1/5 is bigger than 1/3, because 5 is bigger than 3. The parts are from same-size wholes.\" Is Lux right?",
-    answer: "No", accept: ["No. More equal parts in the same whole means smaller parts, so 1/3 is bigger than 1/5", "No - 1/3 is bigger", "1/3 is bigger"],
+    answer: "No - 1/3 is bigger", accept: ["No. More equal parts in the same whole means smaller parts, so 1/3 is bigger than 1/5", "1/3 is bigger"],
     hints: ["", "", ""],
   },
   {

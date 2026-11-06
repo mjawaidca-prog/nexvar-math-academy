@@ -1,5 +1,6 @@
 // Lesson G3U13 L4 - transcribed from curriculum/content/G3U13-data-graphs.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G3U13L4_GOAL =
   "I can build and read a bar graph with one-to-one correspondence: the axis counts by 1s, and each bar's height is exactly the count for its group.";
@@ -18,7 +19,7 @@ export const G3U13L4_TEACHING = {
     prompt: "Why does this axis count by 1s instead of by 5s or 10s?",
     choices: [
       "Each step must stand for exactly one student, so every count can be shown exactly",
-      "Counting by 1s is slower",
+      "Small bars need small steps on the axis",
     ],
     answer: "Each step must stand for exactly one student, so every count can be shown exactly",
   },
@@ -26,6 +27,33 @@ export const G3U13L4_TEACHING = {
     "A fifth activity, Drawing, got 6 students. Describe its bar. -> A bar that stops exactly at the line labelled 6 on the axis",
   faded:
     "\"To read a bar: start at the bar's ___, travel straight across to the ___, and read the ___ it touches.\" -> top; axis; label (number)",
+  visuals: {
+    workedExample: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 11],
+      bars: [
+        { label: "Tag", value: 7 },
+        { label: "Swings", value: 5 },
+        { label: "Soccer", value: 9, tone: "a" },
+        { label: "Reading", value: 4 },
+      ],
+      axisLabels: { y: "students" },
+      caption: "Recess Activities Students Choose: the axis counts by 1s, so each bar stops exactly on its count. Soccer's bar is tallest — soccer was chosen most.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 11],
+      bars: [
+        { label: "Tag", value: 7 },
+        { label: "Swings", value: 5 },
+        { label: "Soccer", value: 9 },
+        { label: "Reading", value: 4 },
+        { label: "Drawing", value: 6, tone: "a" },
+      ],
+      axisLabels: { y: "students" },
+      caption: "Drawing's bar stops exactly at the line labelled 6 on the axis — one bar per activity, each rising to its count.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G3U13L4_ITEMS: PracticeItem[] = [
@@ -33,6 +61,18 @@ export const G3U13L4_ITEMS: PracticeItem[] = [
     n: 1, type: "short",
     question: "The fruit bar graph, titled \"Fruit Students Choose for Snack\" (axis counting by 1s), has bars stopping at: Apples 8, Bananas 6, Grapes 10, Oranges 5. On the fruit bar graph, how many students chose grapes?",
     answer: "10", accept: ["10 students"],
+    visual: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 12],
+      bars: [
+        { label: "Apples", value: 8 },
+        { label: "Bananas", value: 6 },
+        { label: "Grapes", value: 10, tone: "a" },
+        { label: "Oranges", value: 5 },
+      ],
+      axisLabels: { y: "students" },
+      caption: "Fruit Students Choose for Snack: travel from the Grapes bar's top straight across to the axis and read the label it touches.",
+    },
     hints: [
       "Which bar belongs to grapes, and where do you read its count?",
       "The Grapes bar is the tallest one; travel from its top across to the axis.",
@@ -44,6 +84,18 @@ export const G3U13L4_ITEMS: PracticeItem[] = [
     n: 2, type: "short",
     question: "The fruit bar graph, titled \"Fruit Students Choose for Snack\" (axis counting by 1s), has bars stopping at: Apples 8, Bananas 6, Grapes 10, Oranges 5. How many students chose bananas?",
     answer: "6", accept: ["6 students"],
+    visual: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 12],
+      bars: [
+        { label: "Apples", value: 8 },
+        { label: "Bananas", value: 6 },
+        { label: "Grapes", value: 10, tone: "a" },
+        { label: "Oranges", value: 5 },
+      ],
+      axisLabels: { y: "students" },
+      caption: "Every bar is read on its own. Find the Bananas bar and read its top against the axis.",
+    },
     hints: [
       "Every bar must be read on its own. Which bar is bananas?",
       "The Bananas bar's top sits between the apples (8) and oranges (5) heights.",
@@ -57,6 +109,18 @@ export const G3U13L4_ITEMS: PracticeItem[] = [
     question: "The fruit bar graph, titled \"Fruit Students Choose for Snack\" (axis counting by 1s), has bars stopping at: Apples 8, Bananas 6, Grapes 10, Oranges 5. The axis on this bar graph counts by:",
     choices: ["2s", "5s", "1s", "10s"],
     answer: "1s",
+    visual: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 12],
+      bars: [
+        { label: "Apples", value: 8 },
+        { label: "Bananas", value: 6 },
+        { label: "Grapes", value: 10, tone: "a" },
+        { label: "Oranges", value: 5 },
+      ],
+      axisLabels: { y: "students" },
+      caption: "Read the axis labels in order: 0, 1, 2, 3, … Each step is exactly one student.",
+    },
     hints: [
       "Read the axis labels aloud in order. What is each step worth?",
       "The labels go 0, 1, 2, 3, 4 - each label is one more than the last.",
@@ -68,6 +132,18 @@ export const G3U13L4_ITEMS: PracticeItem[] = [
     n: 4, type: "short",
     question: "The fruit bar graph, titled \"Fruit Students Choose for Snack\" (axis counting by 1s), has bars stopping at: Apples 8, Bananas 6, Grapes 10, Oranges 5. How many more students chose apples than oranges?",
     answer: "3", accept: ["3 more students", "3 more"],
+    visual: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 12],
+      bars: [
+        { label: "Apples", value: 8 },
+        { label: "Bananas", value: 6 },
+        { label: "Grapes", value: 10, tone: "a" },
+        { label: "Oranges", value: 5 },
+      ],
+      axisLabels: { y: "students" },
+      caption: "Apples: 8. Oranges: 5. \"How many more\" reads two bars, then subtracts.",
+    },
     hints: [
       "\"How many more\" - read two bars, then which operation?",
       "Apples: 8. Oranges: 5.",
@@ -79,6 +155,18 @@ export const G3U13L4_ITEMS: PracticeItem[] = [
     n: 5, type: "short",
     question: "The fruit bar graph, titled \"Fruit Students Choose for Snack\" (axis counting by 1s), has bars stopping at: Apples 8, Bananas 6, Grapes 10, Oranges 5. How many students answered the fruit question in all? Use the bar graph.",
     answer: "29", accept: ["29 students"],
+    visual: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 12],
+      bars: [
+        { label: "Apples", value: 8 },
+        { label: "Bananas", value: 6 },
+        { label: "Grapes", value: 10, tone: "a" },
+        { label: "Oranges", value: 5 },
+      ],
+      axisLabels: { y: "students" },
+      caption: "\"In all\" adds the four bar counts: 8, 6, 10, 5 — the bars hold the same counts a data table would.",
+    },
     hints: [
       "\"In all\" - what do you do with the four bar counts?",
       "The counts are 8, 6, 10, 5.",
@@ -89,7 +177,19 @@ export const G3U13L4_ITEMS: PracticeItem[] = [
   {
     n: 6, type: "short",
     question: "The fruit bar graph, titled \"Fruit Students Choose for Snack\" (axis counting by 1s), has bars stopping at: Apples 8, Bananas 6, Grapes 10, Oranges 5. Which fruit was chosen by exactly 5 students?",
-    answer: "Oranges",
+    answer: "Oranges", accept: ["oranges"],
+    visual: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 12],
+      bars: [
+        { label: "Apples", value: 8 },
+        { label: "Bananas", value: 6 },
+        { label: "Grapes", value: 10, tone: "a" },
+        { label: "Oranges", value: 5 },
+      ],
+      axisLabels: { y: "students" },
+      caption: "Turn the question around: find the label 5 first, then the bar that stops exactly on it — the shortest bar.",
+    },
     hints: [
       "Turn the question around: find the label 5 first, then the bar that touches it.",
       "One bar stops exactly at 5 - the shortest bar.",
@@ -107,6 +207,18 @@ export const G3U13L4_ITEMS: PracticeItem[] = [
       "8 groups are on the graph",
     ],
     answer: "8 students chose that group",
+    visual: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 12],
+      bars: [
+        { label: "Apples", value: 8 },
+        { label: "Bananas", value: 6 },
+        { label: "Grapes", value: 10, tone: "a" },
+        { label: "Oranges", value: 5 },
+      ],
+      axisLabels: { y: "students" },
+      caption: "A bar's height is a count of students. The Apples bar's top touches the line labelled 8.",
+    },
     hints: [
       "What does a bar's height MEAN in this graph - a count of what?",
       "Every bar counts students who chose that group.",
@@ -120,7 +232,19 @@ export const G3U13L4_ITEMS: PracticeItem[] = [
       "The fruit bar graph, titled \"Fruit Students Choose for Snack\" (axis counting by 1s), has bars stopping at: Apples 8, Bananas 6, Grapes 10, Oranges 5. Lee looks at the fruit graph and says: \"The apples bar stops between 8 and 9, so 8 and a half students chose apples.\" Explain Lee's two mistakes.",
     answer:
       "First, the apples bar stops exactly ON the line labelled 8 - in a one-to-one bar graph, bars end on a whole-number line. Second, a count of students can never be a half: 8 students chose apples.",
-    accept: ["The bar ends exactly on the 8 line, and student counts are whole - 8 students"],
+    accept: ["The bar ends exactly on the 8 line, and student counts are whole - 8 students", "8 students chose apples", "The bar ends on 8, and counts are whole"],
+    visual: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 12],
+      bars: [
+        { label: "Apples", value: 8 },
+        { label: "Bananas", value: 6 },
+        { label: "Grapes", value: 10, tone: "a" },
+        { label: "Oranges", value: 5 },
+      ],
+      axisLabels: { y: "students" },
+      caption: "The Apples bar stops exactly ON the line labelled 8 — bars in this graph end on whole-number lines, and a count of students can never be a half.",
+    },
     hints: [
       "Mistake one: put your finger on the apples bar's top. Is it on a line or between lines? Mistake two: can a student be split in half?",
       "The top is on the line labelled 8 - bars in this graph end exactly on whole-number lines. Counts of students are whole numbers.",
@@ -133,6 +257,18 @@ export const G3U13L4_ITEMS: PracticeItem[] = [
     n: 9, type: "short",
     question: "The fruit bar graph, titled \"Fruit Students Choose for Snack\" (axis counting by 1s), has bars stopping at: Apples 8, Bananas 6, Grapes 10, Oranges 5. The class will buy fruit for snack day. Which two fruits should they buy the most of? Use the graph to decide.",
     answer: "Grapes and apples - the two tallest bars (10 and 8 students)", accept: ["Grapes and apples"],
+    visual: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 12],
+      bars: [
+        { label: "Apples", value: 8 },
+        { label: "Bananas", value: 6 },
+        { label: "Grapes", value: 10, tone: "a" },
+        { label: "Oranges", value: 5 },
+      ],
+      axisLabels: { y: "students" },
+      caption: "Buy for the counts, not for your own favourite: the two tallest bars are Grapes (10) and Apples (8).",
+    },
     hints: [
       "The class buys for everyone, so follow the counts. Which bars matter most?",
       "The two tallest bars are grapes (10) and apples (8).",
@@ -145,7 +281,19 @@ export const G3U13L4_ITEMS: PracticeItem[] = [
     question:
       "Students voted for a class party game. A bar graph (axis counting by 1s) has bars stopping at: Tag 6, Bingo 11, Relay 7, Simon Says 3. (a) Which game's bar is tallest, and what is its count? (b) How many fewer students chose Simon Says than Bingo?",
     answer: "(a) Bingo, with 11 students. (b) 8 fewer students (11 - 3).",
-    accept: ["(a) Bingo (11) (b) 8 fewer", "Bingo; 8"],
+    accept: ["(a) Bingo (11) (b) 8 fewer", "Bingo; 8", "Bingo, 8"],
+    visual: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 13],
+      bars: [
+        { label: "Tag", value: 6 },
+        { label: "Bingo", value: 11, tone: "a" },
+        { label: "Relay", value: 7 },
+        { label: "Simon Says", value: 3 },
+      ],
+      axisLabels: { y: "students" },
+      caption: "Compare 6, 11, 7, 3 for (a). For (b), \"how many fewer than Bingo\" subtracts Simon Says' count from Bingo's count.",
+    },
     hints: [
       "For (a): compare 6, 11, 7, 3. For (b): which two counts does \"fewer than Bingo\" use?",
       "(a) The biggest count is 11. (b) Bingo 11 and Simon Says 3 - subtract the smaller from the bigger.",

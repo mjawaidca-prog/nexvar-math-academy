@@ -1,8 +1,9 @@
 // Lesson G2U07 L2 - transcribed from curriculum/content/G2U07-shapes-attributes.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G2U07L2_GOAL =
-  "I can sort shapes into groups using 2 attributes at once, and I can say the sorting rule.";
+  "I can sort shapes into groups using 2 attributes at once.";
 
 export const G2U07L2_VOCAB = [
   { term: "Sort", def: "to put things into groups that follow a rule." },
@@ -26,6 +27,9 @@ export const G2U07L2_TEACHING = {
   paired: "Does a small circle belong in the group \"small circles\"? -> Yes - it passes both checks: small, and a circle",
   faded:
     "\"Group rule: 'red shapes with 4 sides.' A red square passes check 1 (red) and check 2 (___ sides).\" -> 4",
+  visuals: {
+    workedExample: { kind: "polygons", sharedScale: true, shapes: [{ preset: "equilateralTriangle", w: 6, h: 5.2, label: "big triangle" }, { preset: "equilateralTriangle", w: 3, h: 2.6, label: "small triangle" }, { preset: "square", w: 5, h: 5, label: "big square" }], caption: "The group is \"big triangles\" — 2 checks. The big triangle passes both. The small triangle fails size; the big square fails shape. Only the big triangle belongs." } satisfies VisualSpec,
+  },
 };
 
 export const G2U07L2_ITEMS: PracticeItem[] = [
@@ -93,6 +97,7 @@ export const G2U07L2_ITEMS: PracticeItem[] = [
     n: 6, type: "short",
     question: "A shape is a small square. Groups: \"small shapes with 4 sides\" and \"small shapes with 3 sides.\" Which group fits?",
     answer: "Small shapes with 4 sides", accept: ["small shapes with 4 sides"],
+    visual: { kind: "polygons", sharedScale: true, shapes: [{ preset: "square", w: 3, h: 3, label: "small square — 4 sides" }, { preset: "equilateralTriangle", w: 3, h: 2.6, label: "small triangle — 3 sides" }], caption: "Both shapes are small. The square has 4 sides, so it fits the group \"small shapes with 4 sides.\"" },
     hints: [
       "Name the shape's 2 attributes first: its size and its side count.",
       "A square has 4 sides. One group wants 4 sides, the other wants 3.",
@@ -117,7 +122,7 @@ export const G2U07L2_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Kim sorts shapes into \"big\" and \"small\" piles. Kim says, \"I sorted by 2 attributes.\" Is Kim right?",
-    answer: "No", accept: ["No. Big and small is 1 attribute: size", "1 attribute"],
+    answer: "No", accept: ["No. Big and small is 1 attribute: size", "1 attribute", "No - 1 attribute", "No, only 1"],
     hints: [
       "An attribute is a feature. Is \"big\" one feature or two?",
       "Big and small are opposite ends of ONE feature: size. Kim used no second feature.",
@@ -140,14 +145,14 @@ export const G2U07L2_ITEMS: PracticeItem[] = [
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
-    question: "The rule is \"big triangles.\" One shape is a big triangle. One shape is a small triangle. Which shape fits the rule?",
-    answer: "The big triangle", accept: ["big triangle"],
+    question: "The rule is \"small squares.\" One shape is a small square. One shape is a big square. One shape is a small circle. Which shape fits the rule?",
+    answer: "The small square", accept: ["small square"],
     hints: [
       "The rule has 2 checks. Say them out loud.",
-      "Test each shape: the small triangle passes \"triangle\" but fails \"big.\"",
-      "The shape that passes both checks is the ___ triangle.",
+      "Test each shape: the big square passes \"square\" but fails \"small.\" The small circle passes \"small\" but fails \"square.\"",
+      "The shape that passes both checks is the ___ square.",
     ],
     wrongFeedback:
-      "The rule has 2 checks: big, and triangle. The small triangle fails the size check. Only the big triangle passes both.",
+      "The rule has 2 checks: small, and square. The big square fails the size check and the small circle fails the shape check. Only the small square passes both.",
   },
 ];

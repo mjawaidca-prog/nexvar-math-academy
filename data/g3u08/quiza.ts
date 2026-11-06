@@ -25,8 +25,8 @@ export const G3U08_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 4, type: "short",
-    question: "Sort by the rule \"has perpendicular sides\": a square, an equilateral triangle, a rectangle, and a regular pentagon. Which shapes are in the group?",
-    answer: "The square and the rectangle", accept: ["Square and rectangle"],
+    question: "A finished sort: Group 1 has a square and a rectangle. Group 2 has a triangle and a regular pentagon. Describe the sorting rule.",
+    answer: "Has 4 sides", accept: ["Group 1 shapes have 4 sides", "Quadrilaterals vs not quadrilaterals", "Has four sides"],
     hints: ["", "", ""],
   },
   {
@@ -48,10 +48,10 @@ export const G3U08_QUIZA_ITEMS: PracticeItem[] = [
     hints: ["", "", ""],
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Sorting by the rule \"no parallel sides,\" Priya put a rectangle in the group because its next-door sides are not parallel. Find Priya's error.",
-    answer: "A rectangle HAS parallel sides - its opposite sides - so it does not belong in the \"no parallel sides\" group", accept: ["Priya's error: the rule asks whether the shape has ANY parallel sides. A rectangle HAS parallel sides - its opposite sides - so it does not belong in the \"no parallel sides\" group. Next-door sides being perpendicular does not remove the opposite parallel pairs."],
+      "Sorting by the rule \"no parallel sides,\" Priya put a rectangle in the group because its next-door sides are not parallel. What is Priya's error?",
+    choices: ["She checked only next-door sides — a rectangle's opposite sides are parallel, so it does not belong", "Priya is right — next-door sides decide the rule", "Rectangles have no parallel sides"], answer: "She checked only next-door sides — a rectangle's opposite sides are parallel, so it does not belong",
     hints: ["", "", ""],
   },
   {
@@ -63,7 +63,7 @@ export const G3U08_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "A pentagon has all sides equal and all angles equal. It is then turned and slid to a new spot. Is it still a regular pentagon? Explain using both properties.",
-    answer: "Yes", accept: ["Yes. Turning and sliding do not change properties: its sides are still all equal AND its angles are still all equal, so it still passes both tests for regular.", "yes"],
+    answer: "Yes - its sides are still all equal and its angles are still all equal", accept: ["Yes; turning and sliding do not change properties - both tests still pass", "Yes, both tests still pass: sides still equal, angles still equal"],
     hints: ["", "", ""],
   },
 ];

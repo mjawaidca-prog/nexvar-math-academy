@@ -43,13 +43,13 @@ export const G2U03_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 7, type: "mc",
-    question: "15 stickers are shared by 2 friends, equally. What happens?",
+    question: "17 stickers are shared by 2 friends, equally. What happens?",
     choices: [
-      "Each gets 7, and 1 is left over",
       "Each gets 8, and 1 is left over",
-      "Each gets 7, and none is left over",
+      "Each gets 8, and none is left over",
+      "Each gets 7, and 1 is left over",
     ],
-    answer: "Each gets 7, and 1 is left over",
+    answer: "Each gets 8, and 1 is left over",
     hints: ["", "", ""],
   },
   {
@@ -58,7 +58,6 @@ export const G2U03_QUIZA_ITEMS: PracticeItem[] = [
     answer: "No, 19 is odd",
     accept: [
       "No. 9 and 9 make 18, not 19. Sharing 19 gives 9 in each group with 1 left over, so 19 is odd.",
-      "No",
     ],
     hints: ["", "", ""],
   },
@@ -71,7 +70,7 @@ export const G2U03_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "Group 11 counters in 2s. How many groups, and how many left over?",
-    answer: "5 groups, 1 left over", accept: ["5 groups and 1 left over"],
+    answer: "5 groups, 1 left over", accept: ["5 groups and 1 left over", "5 groups with 1 left over", "5 groups, 1 left"],
     hints: ["", "", ""],
   },
 ];

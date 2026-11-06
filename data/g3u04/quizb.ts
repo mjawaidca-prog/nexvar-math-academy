@@ -18,9 +18,9 @@ export const G3U04_QUIZB_ITEMS: PracticeItem[] = [
     hints: ["", "", ""],
   },
   {
-    n: 3, type: "mc",
-    question: "7 x 1 = ___",
-    choices: ["6", "7", "8", "0"], answer: "7",
+    n: 3, type: "short",
+    question: "6 x 1 = ___ and 6 x 0 = ___",
+    answer: "6; 0", accept: ["6 and 0", "6, 0", "6 x 1 = 6 and 6 x 0 = 0"],
     hints: ["", "", ""],
   },
   {
@@ -38,7 +38,7 @@ export const G3U04_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 6, type: "short",
     question: "48 beads are sorted into groups of 8. How many groups are there?",
-    answer: "6 groups", accept: ["6"],
+    answer: "6 groups", accept: ["6 - it counts the groups. The 8 counts the beads in each group."],
     hints: ["", "", ""],
   },
   {
@@ -50,8 +50,8 @@ export const G3U04_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Jay says: \"25 / 5 = 4, because 4 x 5 is 24, which is almost 25.\" Find Jay's mistake and give the correct quotient.",
-    answer: "5", accept: ["Two errors stack here. First, Jay's multiplication itself is wrong: 4 x 5 = 20, not 24. Second, a division check must rebuild the total EXACTLY - \"almost\" is not a check, and neither 20 nor 24 rebuilds 25. The quotient that rebuilds 25 is 5, because 5 x 5 = 25. Correct quotient: 5."],
+      "Mia says: \"7 x 4 = 11, because multiplication means adding the numbers together.\" Find Mia's mistake and give the correct product.",
+    answer: "28", accept: ["Mia added the factors. Multiplication joins equal groups; it never adds the factors. 7 x 4 means 7 groups of 4: 4 + 4 + 4 + 4 + 4 + 4 + 4 = 28. Correct product: 28."],
     hints: ["", "", ""],
   },
   {
@@ -62,7 +62,7 @@ export const G3U04_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
-    question: "Find 44 / 6. Then check your answer using multiplication and the remainder.",
+    question: "Find 44 / 6 and write it with its remainder.",
     answer: "7 r 2", accept: ["7 r 2 - check: 6 x 7 + 2 = 44, and the remainder 2 is smaller than the divisor 6"],
     hints: ["", "", ""],
   },

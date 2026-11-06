@@ -1,5 +1,6 @@
 // Lesson G4U12 L3 - transcribed from curriculum/content/G4U12-statistics-scale.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G4U12L3_GOAL =
   "I can choose among a pictograph, a bar graph and a dot plot for a job, and justify my choice - pictographs are friendly and work through a key, bar graphs compare amounts with an axis scale, and dot plots show every individual value.";
@@ -17,14 +18,40 @@ export const G4U12L3_TEACHING = {
   selfExplanation: {
     prompt: "Why can't a dot plot show 'monthly library books: 132, 148, 121' well?",
     choices: [
-      "There would need to be over a hundred dots for each value, and the number line would stretch forever - the individual-value strength becomes a weakness",
-      "Dot plots are only for Fridays",
+      "Over a hundred dots for each value, on a number line stretched past 100",
+      "Because a dot plot cannot show any number over 100",
     ],
-    answer: "There would need to be over a hundred dots for each value, and the number line would stretch forever - the individual-value strength becomes a weakness",
+    answer: "Over a hundred dots for each value, on a number line stretched past 100",
   },
   paired: "Data: number of pencils in 6 students' cases: 1, 3, 2, 3, 1, 3. Describe the dot plot: how many dots above each number? -> 1 -> 2 dots; 2 -> 1 dot; 3 -> 3 dots (total 6)",
   faded:
     "\"On the books dot plot, the stack above 2 books has 5 dots. That means ___ students read exactly 2 books, and 2 is the ___ common answer.\" -> 5 students; most",
+  visuals: {
+    workedExample: {
+      kind: "dotPlot",
+      min: 0, max: 4,
+      stacks: [
+        { value: 0, count: 1 },
+        { value: 1, count: 3 },
+        { value: 2, count: 5 },
+        { value: 3, count: 2 },
+        { value: 4, count: 1 },
+      ],
+      axisLabel: "Books read last week",
+      caption: "The books dot plot: one dot for every student above the number of books they read — 1 dot above 0, 3 above 1, 5 above 2, 2 above 3, 1 above 4. The tallest stack, above 2, is the most common answer.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "dotPlot",
+      min: 1, max: 3,
+      stacks: [
+        { value: 1, count: 2 },
+        { value: 2, count: 1 },
+        { value: 3, count: 3 },
+      ],
+      axisLabel: "Pencils in case",
+      caption: "The pencils dot plot: 2 dots above 1, 1 dot above 2, 3 dots above 3 — one dot for each of the 6 students.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G4U12L3_ITEMS: PracticeItem[] = [
@@ -34,7 +61,7 @@ export const G4U12L3_ITEMS: PracticeItem[] = [
     choices: ["Pictograph", "Bar graph", "Dot plot"], answer: "Dot plot",
     hints: [
       "Which of the three graphs is built from individual values rather than group totals?",
-      "Picture the books dot plot from Chunk A: one dot per student, stacked above 0, 1, 2, 3, 4.",
+      "Picture the books dot plot from the teaching: one dot per student, stacked above 0, 1, 2, 3, 4.",
       "The graph whose dots ARE the students' own answers is the dot plot.",
     ],
     wrongFeedback:
@@ -44,6 +71,18 @@ export const G4U12L3_ITEMS: PracticeItem[] = [
     n: 2, type: "short",
     question: "A dot plot shows the number of pets per student: 0 pets -> 3 dots, 1 pet -> 6 dots, 2 pets -> 4 dots, 3 pets -> 2 dots. How many students have exactly 2 pets?",
     answer: "4 students", accept: ["4"],
+    visual: {
+      kind: "dotPlot",
+      min: 0, max: 3,
+      stacks: [
+        { value: 0, count: 3 },
+        { value: 1, count: 6 },
+        { value: 2, count: 4 },
+        { value: 3, count: 2 },
+      ],
+      axisLabel: "Number of pets",
+      caption: "Count the dots stacked above 2 — each dot is one student.",
+    },
     hints: [
       "On a dot plot, where do the students with 2 pets live?",
       "Find the stack above the number 2 on the number line and count its dots.",
@@ -56,6 +95,18 @@ export const G4U12L3_ITEMS: PracticeItem[] = [
     n: 3, type: "short",
     question: "Pets dot plot: 0 pets -> 3 dots, 1 pet -> 6 dots, 2 pets -> 4 dots, 3 pets -> 2 dots. Using the same pets dot plot, how many students were asked in all?",
     answer: "15 students", accept: ["15"],
+    visual: {
+      kind: "dotPlot",
+      min: 0, max: 3,
+      stacks: [
+        { value: 0, count: 3 },
+        { value: 1, count: 6 },
+        { value: 2, count: 4 },
+        { value: 3, count: 2 },
+      ],
+      axisLabel: "Number of pets",
+      caption: "Add the heights of all four stacks — every dot is one student asked.",
+    },
     hints: [
       "\"In all\" - what single thing does every dot stand for, across all four stacks?",
       "Add the four stack heights: 3, 6, 4, 2.",
@@ -68,6 +119,18 @@ export const G4U12L3_ITEMS: PracticeItem[] = [
     n: 4, type: "short",
     question: "Pets dot plot: 0 pets -> 3 dots, 1 pet -> 6 dots, 2 pets -> 4 dots, 3 pets -> 2 dots. Using the same pets dot plot, which number of pets is most common?",
     answer: "1 pet", accept: ["1"],
+    visual: {
+      kind: "dotPlot",
+      min: 0, max: 3,
+      stacks: [
+        { value: 0, count: 3 },
+        { value: 1, count: 6 },
+        { value: 2, count: 4 },
+        { value: 3, count: 2 },
+      ],
+      axisLabel: "Number of pets",
+      caption: "The tallest stack wins: compare the heights above 0, 1, 2 and 3.",
+    },
     hints: [
       "\"Most common\" is a height contest - which stack wins?",
       "Stack heights are 3 (0 pets), 6 (1 pet), 4 (2 pets), 2 (3 pets).",
@@ -104,6 +167,18 @@ export const G4U12L3_ITEMS: PracticeItem[] = [
     n: 7, type: "short",
     question: "A bar graph shows favourite colours with an axis labelled 0, 5, 10, 15, 20, 25, 30. The bars reach: Red 25, Blue 15, Green 20, Yellow 10. How many students chose green?",
     answer: "20 students", accept: ["20"],
+    visual: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 30], yStep: 5,
+      bars: [
+        { label: "Red", value: 25 },
+        { label: "Blue", value: 15 },
+        { label: "Green", value: 20, tone: "a" },
+        { label: "Yellow", value: 10 },
+      ],
+      axisLabels: { y: "students" },
+      caption: "Follow the Green bar's top across to the axis labels, which climb by 5s: it stops exactly on a label between Blue's 15 and Red's 25.",
+    },
     hints: [
       "Bars are read against the axis - follow the Green bar's top across to the labels.",
       "The labels climb by 5s: 0, 5, 10, 15, 20, 25, 30. Green's top stops exactly on a label between Blue's 15 and Red's 25.",
@@ -142,6 +217,18 @@ export const G4U12L3_ITEMS: PracticeItem[] = [
     question:
       "Eight players' goals this month: 0, 1, 2, 1, 3, 2, 1, 2. (a) Which graph shows how many players scored each number of goals? (b) On that graph, how many players scored exactly 2 goals?",
     answer: "(a) A dot plot (b) 3 players", accept: ["A dot plot; 3 players", "(a) A dot plot. (b) 3 players (the values contain three 2s: 0, 1, 2, 1, 3, 2, 1, 2 -> stack of 3 above 2)."],
+    visual: {
+      kind: "dotPlot",
+      min: 0, max: 3,
+      stacks: [
+        { value: 0, count: 1 },
+        { value: 1, count: 3 },
+        { value: 2, count: 3 },
+        { value: 3, count: 1 },
+      ],
+      axisLabel: "Goals scored",
+      caption: "The goals dot plot: one dot per player above the number of goals they scored. Count the stack above 2.",
+    },
     hints: [
       "For (a): are these category totals or individual measurements that repeat? For (b): the answer is a stack height - how do you get it from the list?",
       "(a) Each player contributes one value, and values repeat (three 1s, three 2s) - the stacking graph fits. (b) Scan the list and tally the 2s.",

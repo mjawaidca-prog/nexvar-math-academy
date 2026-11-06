@@ -7,7 +7,7 @@ export const G1U10L4_GOAL =
 export const G1U10L4_VOCAB = [
   { term: "Half", def: "one of two parts of a whole, when the whole is split in two." },
   { term: "Fold", def: "to bend one part of a paper or shape over onto the other part." },
-  { term: "Match", def: "to be exactly the same in size and shape, so one part covers the other." },
+  { term: "Match", def: "to be exactly the same in size and shape and pattern, so one part covers the other." },
 ];
 
 export const G1U10L4_TEACHING = {
@@ -17,7 +17,8 @@ export const G1U10L4_TEACHING = {
     prompt: "How do you know two halves match?",
     choices: [
       "They cover each other exactly.",
-      "They are the same colour.",
+      "They are both paper.",
+      "They came from the same shape.",
     ],
     answer: "They cover each other exactly.",
   },
@@ -80,14 +81,13 @@ export const G1U10L4_ITEMS: PracticeItem[] = [
       "All red on one side; red and blue on the other.",
       "Different halves do not...",
     ],
-    wrongFeedback: "Matching halves must be the same in every way. One half has blue and the other does not, so they do not match.",
+    wrongFeedback: "Matching halves must match in every way — size, shape, and colours too. One half has blue and the other does not, so they do not match.",
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Sam folds a long rectangle from corner to corner. He says: \"The halves match.\" What is Sam's mistake?",
-    answer: "On a long rectangle, a corner-to-corner fold does not make the parts cover each other - they stick out. Those halves do not match. (Folding the sides together would match.)",
-    accept: ["His parts stick out and do not cover each other, so the halves do not match"],
+    choices: ["The parts stick out and do not cover each other, so the halves do not match", "Sam is right — corner to corner always matches", "The fold made too many parts"], answer: "The parts stick out and do not cover each other, so the halves do not match",
     hints: [
       "What must halves do to match - what do you check after folding?",
       "Sam's parts stick out past each other. Covering each other exactly is the test.",
@@ -107,11 +107,10 @@ export const G1U10L4_ITEMS: PracticeItem[] = [
     wrongFeedback: "Both wings have 2 big spots and 1 small spot in the same places. Folded, they land on each other - they match.",
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - must-pass",
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "Mia folds a square so the top side lands on the bottom side. She says the two parts are matching halves. Is she right? How do you know?",
-    answer: "Yes, she is right. The two parts are the same size and the same shape, and they cover each other exactly.",
-    accept: ["Yes - the parts cover each other exactly"],
+      "Mia folds a square so the top side lands on the bottom side. She says the two parts are matching halves. Is she right?",
+    choices: ["Yes — the parts are the same size and shape, and they cover each other exactly", "No — the parts do not cover each other", "Yes — because the parts are the same colour"], answer: "Yes — the parts are the same size and shape, and they cover each other exactly",
     hints: [
       "What is the test for matching halves? Say it first.",
       "Now check Mia's fold: the parts are two equal rectangles - same size, same shape, nothing sticking out.",

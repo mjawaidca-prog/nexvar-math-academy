@@ -51,7 +51,7 @@ export const G2U02_QUIZA_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Ana counts by 2s from 40: 40, 42, 44, 45, 47. Is Ana right? What number was counted wrong?",
-    answer: "46", accept: ["Ana is wrong. Counting by 2s from 40, after 44 comes 46, not 45. Landings from an even start stay even."],
+    answer: "46", accept: ["Ana is wrong. Counting by 2s from 40, after 44 comes 46, not 45. Landings from an even start stay even.", "No, 46"],
     hints: ["", "", ""],
   },
   {

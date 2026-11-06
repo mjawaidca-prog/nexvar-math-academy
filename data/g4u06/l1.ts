@@ -1,5 +1,6 @@
 // Lesson G4U06 L1 - transcribed from curriculum/content/G4U06-percentages.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G4U06L1_GOAL =
   "I can read and write a percent: the percent sign (%) means \"out of 100,\" and 1% is one hundredth of a whole.";
@@ -17,33 +18,67 @@ export const G4U06L1_TEACHING = {
   selfExplanation: {
     prompt: "Why does 37% mean 37 out of 100 and not 37 out of 10?",
     choices: [
-      "Because \"percent\" is defined as 'out of each hundred' - the hundredths are built into the word",
+      "Percent means 'out of each hundred' - it is built into the word",
       "Because 100 is a bigger number",
     ],
-    answer: "Because \"percent\" is defined as 'out of each hundred' - the hundredths are built into the word",
+    answer: "Percent means 'out of each hundred' - it is built into the word",
   },
   paired: "A hundred grid has 52 squares shaded. What percent is shaded? -> 52%",
   faded:
     "\"A grid has 8 full rows of 10 squares shaded. That is 8 x 10 = ___ squares, so the shaded part is ___%.\" -> 80 squares; 80%",
+  visuals: {
+    workedExample: {
+      kind: "array",
+      layout: "grid",
+      rows: 10, cols: 10,
+      cell: "tile",
+      filledCells: 37,
+      caption: "37 small squares of the hundred grid are shaded: 37 out of 100 is 37% — the same amount named 37/100.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "array",
+      layout: "grid",
+      rows: 10, cols: 10,
+      cell: "tile",
+      filledCells: 52,
+      caption: "Count the shaded squares: 52 out of 100 is 52%.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G4U06L1_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "On a hundred grid, 37 of the 100 small squares are shaded. What percent is shaded?",
-    answer: "37%",
+    question: "On a hundred grid, 43 of the 100 small squares are shaded. What percent is shaded?",
+    answer: "43%",
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rows: 10, cols: 10,
+      cell: "tile",
+      filledCells: 43,
+      caption: "Count the shaded squares in rows of 10: 4 full rows and 3 more. That count out of 100, with a % sign, is ?",
+    },
     hints: [
       "A percent is a count out of how many?",
-      "On the grid, count the shaded squares in rows of 10: 3 full rows and 7 more.",
-      "30 + 7 shaded squares out of 100 - write that count with a % sign.",
+      "On the grid, count the shaded squares in rows of 10: 4 full rows and 3 more.",
+      "40 + 3 shaded squares out of 100 - write that count with a % sign.",
     ],
     wrongFeedback:
-      "Count the shaded squares, then write that count with the % sign. A percent is always a count out of 100 - 37 squares out of 100 is 37%, not 370% and not 3.7%.",
+      "Count the shaded squares, then write that count with the % sign. A percent is always a count out of 100 - 43 squares out of 100 is 43%, not 430% and not 4.3%.",
   },
   {
     n: 2, type: "short",
     question: "On a hundred grid, exactly 1 small square is shaded. What percent is shaded?",
     answer: "1%",
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rows: 10, cols: 10,
+      cell: "tile",
+      filledCells: 1,
+      caption: "One small square is one hundredth of the whole grid. One hundredth as a percent is ?",
+    },
     hints: [
       "What fraction of the whole grid is one small square?",
       "One square is one hundredth, and the lesson's anchor fact renames one hundredth as a percent.",
@@ -66,15 +101,23 @@ export const G4U06L1_ITEMS: PracticeItem[] = [
   },
   {
     n: 4, type: "short",
-    question: "On a hundred grid, 8 full rows of 10 squares are shaded (and nothing else). What percent is shaded?",
-    answer: "80%",
+    question: "On a hundred grid, 6 full rows of 10 squares are shaded (and nothing else). What percent is shaded?",
+    answer: "60%",
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rows: 10, cols: 10,
+      cell: "tile",
+      filledCells: 60,
+      caption: "6 full rows of 10 squares are shaded — and nothing else. The shaded count out of 100 is ?",
+    },
     hints: [
       "How many squares are in one full row of the grid?",
-      "Count: 8 rows of 10 squares. Multiply to get the shaded count.",
-      "8 x 10 = ? shaded squares out of 100 - write that count as a percent.",
+      "Count: 6 rows of 10 squares. Multiply to get the shaded count.",
+      "6 x 10 = ? shaded squares out of 100 - write that count as a percent.",
     ],
     wrongFeedback:
-      "Count the squares first: 8 rows x 10 squares = 80 squares. 80 out of 100 is 80%. (8% would be only 8 single squares.)",
+      "Count the squares first: 6 rows x 10 squares = 60 squares. 60 out of 100 is 60%. (6% would be only 6 single squares.)",
   },
   {
     n: 5, type: "short",
@@ -92,6 +135,14 @@ export const G4U06L1_ITEMS: PracticeItem[] = [
     n: 6, type: "short",
     question: "A hundred grid is completely shaded - all 100 squares. What percent is shaded?",
     answer: "100%",
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rows: 10, cols: 10,
+      cell: "tile",
+      filledCells: 100,
+      caption: "The whole grid is shaded: every one of the 100 squares. The percent for one whole is ?",
+    },
     hints: [
       "When the whole grid is shaded, what fraction of it is shaded?",
       "The whole is 100 parts out of 100 parts.",
@@ -104,6 +155,12 @@ export const G4U06L1_ITEMS: PracticeItem[] = [
     n: 7, type: "mc",
     question: "Which is more: 23% or 32%?",
     choices: ["23%", "32%", "They are equal"], answer: "32%",
+    visual: {
+      kind: "numberLine",
+      min: 0, max: 100, step: 10,
+      points: [{ value: 23, label: "23%", tone: "a" }, { value: 32, label: "32%", tone: "b" }],
+      caption: "Both percents count out of the same whole of 100, so their points can be compared directly: the point further right is more: ?",
+    },
     hints: [
       "Both percents count out of the same whole. What counts can you compare directly?",
       "Shade both amounts on grids: which grid has more squares shaded?",
@@ -116,7 +173,15 @@ export const G4U06L1_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Jay says: \"45% means 45 out of 1000, because percent has lots of zeros.\" Find Jay's mistake and say what 45% really means.",
-    answer: "45 out of 100", accept: ["Jay used the wrong whole. Percent means out of 100 - exactly two zeros' worth, one hundred. 45% means 45 out of 100.", "45% means 45 out of 100"],
+    answer: "45 out of 100", accept: ["Jay used the wrong whole. Percent means out of 100 - exactly two zeros' worth, one hundred. 45% means 45 out of 100.", "45% means 45 out of 100", "45%", "45/100"],
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rows: 10, cols: 10,
+      cell: "tile",
+      filledCells: 45,
+      caption: "The grid holds exactly 100 squares, and 45 of them are shaded. 45% means 45 out of ? — there is no room in this grid for Jay's 1000.",
+    },
     hints: [
       "How many zeros belong to the whole in a percent - is it 100 or 1000?",
       "On the grid there are exactly 100 squares. 45% shades 45 of them. Where would \"45 out of 1000\" even fit?",
@@ -142,6 +207,14 @@ export const G4U06L1_ITEMS: PracticeItem[] = [
     question:
       "A hundred grid has 26 squares shaded red. All the other squares are shaded blue. What percent of the grid is blue?",
     answer: "74%",
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rows: 10, cols: 10,
+      cell: "tile",
+      filledCells: 26,
+      caption: "The 26 shaded squares are the red part. The blue part is every square that is left — count the empties: ?",
+    },
     hints: [
       "The grid has two colours and one whole. How many squares are there in all?",
       "Blue squares = all squares - red squares. Count what is left.",

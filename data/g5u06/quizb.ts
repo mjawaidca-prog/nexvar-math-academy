@@ -14,7 +14,7 @@ export const G5U06_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 2, type: "short",
     question: "Subtract: 11/15 - 6/15 = ___ (simplest form)",
-    answer: "1/3", accept: ["5/15"],
+    answer: "1/3",
     hints: ["", "", ""],
   },
   {
@@ -26,7 +26,7 @@ export const G5U06_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 4, type: "short",
     question: "Add: 9/10 + 6/10 = ___ (give a mixed number in simplest form)",
-    answer: "1 1/2", accept: ["15/10", "1 5/10"],
+    answer: "1 1/2",
     hints: ["", "", ""],
   },
   {
@@ -37,8 +37,8 @@ export const G5U06_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 6, type: "short",
-    question: "Subtract: 7 6/11 - 3 1/11 = ___",
-    answer: "4 5/11",
+    question: "Add: 4 5/8 + 1 6/8 = ___ (simplest form)",
+    answer: "6 3/8",
     hints: ["", "", ""],
   },
   {
@@ -57,7 +57,7 @@ export const G5U06_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 9, type: "short",
     question: "Subtract: 6 3/10 - 3 7/10 = ___ (simplest form)",
-    answer: "2 3/5", accept: ["2 6/10"],
+    answer: "2 3/5",
     hints: ["", "", ""],
   },
   {

@@ -2,7 +2,7 @@
 import type { PracticeItem } from "../u04";
 
 export const G2U09L3_GOAL =
-  "I can find the core of a repeating pattern - the smallest part that repeats - and I can use the core to continue the pattern, fill a gap, and build new patterns.";
+  "I can find the core of a repeating pattern — the smallest part that repeats.";
 
 export const G2U09L3_VOCAB = [
   { term: "Core", def: "the smallest part of a repeating pattern. The core happens again and again to make the whole pattern." },
@@ -17,10 +17,11 @@ export const G2U09L3_TEACHING = {
   selfExplanation: {
     prompt: "Why is 'triangle' not the core of the necklace?",
     choices: [
-      "The core must be the part that repeats in order - after triangle comes circle, not triangle",
-      "Triangles are too pointy",
+      "The core repeats in order — after triangle comes circle, not triangle again",
+      "Because triangle comes first in the row",
+      "The core is the first element of the pattern",
     ],
-    answer: "The core must be the part that repeats in order - after triangle comes circle, not triangle",
+    answer: "The core repeats in order — after triangle comes circle, not triangle again",
   },
   paired: "Drums and bells: drum, bell, drum, bell, drum, bell. What is the core? -> drum, bell",
   faded:
@@ -66,15 +67,15 @@ export const G2U09L3_ITEMS: PracticeItem[] = [
   },
   {
     n: 4, type: "short",
-    question: "Drum, bell, drum, bell, drum, __. What comes next?",
-    answer: "Bell",
+    question: "Bell, drum, bell, drum, bell, __. What comes next?",
+    answer: "Drum",
     hints: [
       "What is the core here?",
       "The core is a pair; the row stops on the pair's first element.",
       "The pair's second element comes next.",
     ],
     wrongFeedback:
-      "The core is \"drum, bell.\" The row stops after a drum - the core's first element - so the second element follows.",
+      "The core is \"bell, drum.\" The row stops after a bell - the core's first element - so the second element follows.",
   },
   {
     n: 5, type: "short",
@@ -115,8 +116,8 @@ export const G2U09L3_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Kim looks at: apple, pear, apple, banana, apple, pear, apple, banana. Kim says the core is \"apple, pear.\" Why is Kim wrong?",
-    answer: "\"Apple, pear\" does not tile the row: in the third spot the row has an apple where the core would need a pear. The true core is 4 elements: apple, pear, apple, banana.", accept: ["\"Apple, pear\" fails at the fourth spot (banana); the core is apple, pear, apple, banana"],
+      "Kim looks at: apple, pear, apple, banana, apple, pear, apple, banana. Kim says the core is \"apple, pear.\" What is the true core?",
+    answer: "\"Apple, pear\" does not tile the row: in the fourth spot the row has a banana where the core would need a pear. The true core is 4 elements: apple, pear, apple, banana.", accept: ["\"Apple, pear\" fails at the fourth spot (banana); the core is apple, pear, apple, banana", "The core is apple, pear, apple, banana"],
     hints: [
       "Tile Kim's core along the row: apple, pear, apple, pear... where does it break?",
       "Spot 4: the core needs a pear; the row has a banana.",
@@ -141,7 +142,7 @@ export const G2U09L3_ITEMS: PracticeItem[] = [
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "Big fish, small fish, shell, big fish, small fish, shell, big fish, __, __. (a) What is the core? (b) Fill the 2 gaps.",
-    answer: "(a) Big fish, small fish, shell. (b) Small fish, shell.", accept: ["big fish, small fish, shell; small fish, shell"],
+    answer: "(a) Big fish, small fish, shell. (b) Small fish, shell.", accept: ["big fish, small fish, shell; small fish, shell", "Big fish, small fish, shell. Small fish, shell.", "Big fish, small fish, shell; small fish; shell"],
     hints: [
       "(a) Lay the first 3 elements along the row - do they tile it? (b) The gaps are in the third repeat of the core.",
       "(a) The first 3 elements repeat exactly. (b) The third repeat starts with big fish; its next 2 elements are the gaps.",

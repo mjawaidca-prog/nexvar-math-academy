@@ -7,13 +7,13 @@ import type { PracticeItem } from "../u04";
 export const G5U04_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "Compute 34 x 21 by splitting one factor. Show the partial products.",
+    question: "Compute 34 x 21 by splitting one factor.",
     answer: "714", accept: ["714 (34 x 20 = 680; 34 x 1 = 34)"],
     hints: ["", "", ""],
   },
   {
     n: 2, type: "short",
-    question: "Compute 256 x 38 with the standard algorithm. Write both rows.",
+    question: "Compute 256 x 38 with the standard algorithm.",
     answer: "9,728", accept: ["9728", "9,728 (rows 2,048 and 7,680)"],
     hints: ["", "", ""],
   },
@@ -25,7 +25,7 @@ export const G5U04_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 4, type: "short",
-    question: "Compute 735 / 3 and check by multiplying.",
+    question: "Compute 735 / 3.",
     answer: "245", accept: ["245 (check 245 x 3 = 735)"],
     hints: ["", "", ""],
   },
@@ -63,7 +63,7 @@ export const G5U04_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "A store receives 18 boxes of 24 juice cans and shares all the cans equally among 8 fridges. How many cans go in each fridge? Show both steps.",
+      "A store receives 18 boxes of 24 juice cans and shares all the cans equally among 8 fridges. How many cans go in each fridge?",
     answer: "54 cans per fridge", accept: ["Step 1: 18 x 24 = 432 cans. Step 2: 432 / 8 = 54 cans per fridge.", "54"],
     hints: ["", "", ""],
   },

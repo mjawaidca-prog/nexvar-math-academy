@@ -1,8 +1,9 @@
 // Lesson G2U11 L4 - transcribed from curriculum/content/G2U11-data-graphs.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G2U11L4_GOAL =
-  "I can read pictographs, bar graphs, and dot plots to answer questions, and I can tell what is the same and what is different about the three graph types.";
+  "I can read a graph to find the biggest and smallest counts.";
 
 export const G2U11L4_VOCAB = [
   { term: "Title", def: "the words at the top of a graph that tell what the graph shows." },
@@ -19,12 +20,39 @@ export const G2U11L4_TEACHING = {
     choices: [
       "Subtract the smaller count from the bigger count",
       "Add the two counts",
+      "Subtract the bigger count from the smaller count",
     ],
     answer: "Subtract the smaller count from the bigger count",
   },
   paired: "Use the season graph. Fall has 5 votes and spring has 4. How many more votes did fall get? -> 1 more vote",
   faded:
     "\"On the season graph: most votes - summer with ___. Fewest votes - spring with ___.\" -> 9; 4",
+  visuals: {
+    workedExample: {
+      kind: "graph",
+      xRange: [0, 0],
+      yRange: [0, 10],
+      bars: [
+        { label: "winter", value: 6 },
+        { label: "spring", value: 4 },
+        { label: "summer", value: 9, tone: "a" },
+        { label: "fall", value: 5 },
+      ],
+      caption: "The \"Favourite Season\" bar graph. The tallest bar is summer, with 9 votes. Winter has 6 \u2014 summer got 9 \u2212 6 = 3 more votes.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "graph",
+      xRange: [0, 0],
+      yRange: [0, 10],
+      bars: [
+        { label: "winter", value: 6 },
+        { label: "spring", value: 4 },
+        { label: "summer", value: 9, tone: "a" },
+        { label: "fall", value: 5 },
+      ],
+      caption: "Use the same graph: fall has 5 votes, spring has 4. Fall got 1 more vote.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G2U11L4_ITEMS: PracticeItem[] = [
@@ -39,6 +67,18 @@ export const G2U11L4_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Find the tallest bar. Summer's bar reaches 9, higher than winter 6, fall 5, and spring 4.",
+    visual: {
+      kind: "graph",
+      xRange: [0, 0],
+      yRange: [0, 10],
+      bars: [
+        { label: "winter", value: 6 },
+        { label: "spring", value: 4 },
+        { label: "summer", value: 9, tone: "a" },
+        { label: "fall", value: 5 },
+      ],
+      caption: "Read the tallest bar on the Favourite Season graph.",
+    } satisfies VisualSpec,
   },
   {
     n: 2, type: "short",
@@ -51,10 +91,22 @@ export const G2U11L4_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Read spring's bar: it stops at 4.",
+    visual: {
+      kind: "graph",
+      xRange: [0, 0],
+      yRange: [0, 10],
+      bars: [
+        { label: "winter", value: 6 },
+        { label: "spring", value: 4 },
+        { label: "summer", value: 9, tone: "a" },
+        { label: "fall", value: 5 },
+      ],
+      caption: "Find spring's bar and read its height.",
+    } satisfies VisualSpec,
   },
   {
     n: 3, type: "mc",
-    question: "Use the \"Number of Siblings\" dot plot: 0 siblings: 3 dots; 1 sibling: 7 dots; 2 siblings: 5 dots; 3 siblings: 1 dot. How many students have 1 sibling?",
+    question: "Use the \"Number of Siblings\" dot plot: 0 siblings — 3 dots; 1 sibling — 7 dots; 2 siblings — 5 dots; 3 siblings — 1 dot. How many students have 1 sibling?",
     choices: ["3", "7", "5"], answer: "7",
     hints: [
       "What do you count on a dot plot - the labels or the dots?",
@@ -66,7 +118,7 @@ export const G2U11L4_ITEMS: PracticeItem[] = [
   },
   {
     n: 4, type: "short",
-    question: "Use the \"Number of Siblings\" dot plot: 0 siblings: 3 dots; 1 sibling: 7 dots; 2 siblings: 5 dots; 3 siblings: 1 dot. How many students are shown in all?",
+    question: "Use the \"Number of Siblings\" dot plot: 0 siblings — 3 dots; 1 sibling — 7 dots; 2 siblings — 5 dots; 3 siblings — 1 dot. How many students are shown in all?",
     answer: "16 students", accept: ["16"],
     hints: [
       "What counts as \"in all\" on a dot plot?",
@@ -78,15 +130,27 @@ export const G2U11L4_ITEMS: PracticeItem[] = [
   },
   {
     n: 5, type: "short",
-    question: "Use the \"Favourite Season\" bar graph: winter 6, spring 4, summer 9, fall 5. How many more votes did summer get than winter?",
-    answer: "3 more votes", accept: ["3"],
+    question: "Use the \"Favourite Season\" bar graph: winter 6, spring 4, summer 9, fall 5. How many more votes did fall get than spring?",
+    answer: "1 more vote", accept: ["1"],
     hints: [
       "Read the two counts off the graph first.",
-      "Summer has 9 votes. Winter has 6 votes. \"How many more\" means subtract.",
-      "Subtract: 9 - 6 = ___. Summer got that many more.",
+      "Fall has 5 votes. Spring has 4 votes. \"How many more\" means subtract.",
+      "Subtract: 5 - 4 = ___. Fall got that many more.",
     ],
     wrongFeedback:
-      "Read both counts (summer 9, winter 6), then subtract: 9 - 6.",
+      "Read both counts (fall 5, spring 4), then subtract: 5 - 4.",
+    visual: {
+      kind: "graph",
+      xRange: [0, 0],
+      yRange: [0, 10],
+      bars: [
+        { label: "winter", value: 6 },
+        { label: "spring", value: 4 },
+        { label: "summer", value: 9, tone: "a" },
+        { label: "fall", value: 5 },
+      ],
+      caption: "Summer's bar (9) against winter's bar (6): how many more?",
+    } satisfies VisualSpec,
   },
   {
     n: 6, type: "short",
@@ -115,7 +179,7 @@ export const G2U11L4_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Use the \"Birds We Saw\" pictograph (one picture = one bird): robin 5 pictures, crow 3 pictures, duck 6 pictures. Kai says robins are the most because the robin pictures are the biggest. Is Kai right? Tell why.",
+      "Use the \"Birds We Saw\" pictograph (one picture = one bird): robin — 5 pictures; crow — 3 pictures; duck — 6 pictures. Kai says robins are the most because the robin pictures are the biggest. Is Kai right? Tell why.",
     answer: "No - ducks are the most, because duck has 6 pictures, more than robin's 5",
     accept: ["No. Count the pictures, not their size: duck has 6 pictures, robin has 5, crow has 3. Ducks are the most.", "No"],
     hints: [
@@ -125,10 +189,17 @@ export const G2U11L4_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "In a pictograph, what matters is how many pictures there are. Big or small, each picture stands for one bird.",
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rowCounts: [5, 3, 6],
+      rowLabels: ["robin", "crow", "duck"],
+      caption: "The \"Birds We Saw\" pictograph \u2014 count the pictures, not their size: robin 5, crow 3, duck 6. Duck has the most, so Kai is wrong.",
+    } satisfies VisualSpec,
   },
   {
     n: 9, type: "short",
-    question: "Use the \"Birds We Saw\" pictograph (one picture = one bird): robin 5 pictures, crow 3 pictures, duck 6 pictures. How many birds did we see in all?",
+    question: "Use the \"Birds We Saw\" pictograph (one picture = one bird): robin — 5 pictures; crow — 3 pictures; duck — 6 pictures. How many birds did we see in all?",
     answer: "14 birds", accept: ["14"],
     hints: [
       "What does \"in all\" ask you to do with the rows?",
@@ -137,13 +208,20 @@ export const G2U11L4_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Add the pictures in every row: 5 + 3 + 6. Each picture is one bird.",
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rowCounts: [5, 3, 6],
+      rowLabels: ["robin", "crow", "duck"],
+      caption: "Robin 5, crow 3, duck 6. In all: 5 + 3 + 6 = 14 birds.",
+    } satisfies VisualSpec,
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "A bar graph shows favourite colours: red 7, blue 3, green 5, yellow 5. (a) Which colour got the fewest votes? (b) How many more votes did red get than green?",
+      "A bar graph shows favourite colours: red — 7; blue — 3; green — 5; yellow — 5. (a) Which colour got the fewest votes? (b) How many more votes did red get than green?",
     answer: "(a) Blue (b) 2 more votes",
-    accept: ["Blue; 2 more votes", "Blue; 2"],
+    accept: ["Blue; 2 more votes", "Blue; 2", "Blue. 2 more votes"],
     hints: [
       "Do (a) first: find the smallest of the four counts.",
       "(a) The counts are 7, 3, 5, 5. The smallest is 3. (b) Red has 7 and green has 5.",
@@ -151,5 +229,17 @@ export const G2U11L4_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "(a) The fewest is the smallest count: 3. (b) Subtract: 7 - 5.",
+    visual: {
+      kind: "graph",
+      xRange: [0, 0],
+      yRange: [0, 8],
+      bars: [
+        { label: "red", value: 7 },
+        { label: "blue", value: 3 },
+        { label: "green", value: 5 },
+        { label: "yellow", value: 5 },
+      ],
+      caption: "Favourite colours: the shortest bar is blue (3 votes). Red (7) got 2 more votes than green (5).",
+    } satisfies VisualSpec,
   },
 ];

@@ -1,5 +1,6 @@
 // Lesson G4U11 L4 - transcribed from curriculum/content/G4U11-time-duration.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G4U11L4_GOAL =
   "I can solve real duration problems in any direction: find the duration from the start and end, find the end time from the start and the duration, find the start time from the end and the duration, add durations together, and compare durations that wear different name tags.";
@@ -25,6 +26,28 @@ export const G4U11L4_TEACHING = {
   paired: "A craft class starts at 2:10 and lasts 35 minutes. What time does it end? -> 2:45 (2:10 -> 2:45 stays inside the hour)",
   faded:
     "\"A movie ends at 8:20 and lasts 50 minutes. Counting back: 8:20 -> 8:00 is 20 minutes back; ___ more minutes back lands at the start, ___ .\" -> 30 more minutes back; start = 7:30",
+  visuals: {
+    workedExample: {
+      kind: "numberLine",
+      min: 20, max: 68, step: 10, start: 25,
+      points: [
+        { value: 60, label: "5:00" },
+        { value: 65, label: "5:05", tone: "result" },
+      ],
+      jumps: [
+        { from: 25, to: 60, label: "+35 min" },
+        { from: 60, to: 65, label: "+5 min" },
+      ],
+      caption: "Swimming lesson, 40 minutes from 4:25: count ON — 35 minutes to 5:00, then 5 more — and it ends at 5:05. Count the same jumps BACK from 5:05 and you land on the start, 4:25. Start, duration and end are three corners of one triangle.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "numberLine",
+      min: 6, max: 48, step: 10, start: 10,
+      points: [{ value: 45, label: "2:45", tone: "result" }],
+      jumps: [{ from: 10, to: 45, label: "+35 min" }],
+      caption: "Craft class, 35 minutes from 2:10, stays inside the hour: it ends at 2:45.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G4U11L4_ITEMS: PracticeItem[] = [
@@ -32,6 +55,19 @@ export const G4U11L4_ITEMS: PracticeItem[] = [
     n: 1, type: "short",
     question: "A hike starts at 9:20 in the morning and lasts 50 minutes. What time does the hike end?",
     answer: "10:10",
+    visual: {
+      kind: "numberLine",
+      min: 18, max: 72, step: 10, start: 20,
+      points: [
+        { value: 60, label: "10:00" },
+        { value: 70, label: "?", tone: "attention" },
+      ],
+      jumps: [
+        { from: 20, to: 60, label: "+40 min" },
+        { from: 60, to: 70 },
+      ],
+      caption: "Hike, 50 minutes from 9:20: jump to 10:00 first — that uses 40 of the 50 minutes. The landing for the minutes that remain is marked ?.",
+    },
     hints: [
       "You know the start and the duration - which corner of the triangle is missing, and which way do you move on the timeline?",
       "From 9:20, jump to 10:00: that uses 40 of the 50 minutes.",
@@ -44,6 +80,16 @@ export const G4U11L4_ITEMS: PracticeItem[] = [
     n: 2, type: "short",
     question: "A TV show ends at 5:30 and lasts 45 minutes. What time did it start?",
     answer: "4:45",
+    visual: {
+      kind: "numberLine",
+      min: 40, max: 94, step: 10,
+      points: [
+        { value: 45, label: "?", tone: "attention" },
+        { value: 90, label: "5:30 — the end" },
+      ],
+      bracket: { from: 45, to: 90, label: "45 minutes — the duration" },
+      caption: "The show ends at 5:30 and lasts 45 minutes, so its start is EARLIER — count back from the end. The start landing, 45 minutes before 5:30, is marked ?.",
+    },
     hints: [
       "The end and the duration are known - the start must be earlier, so which way do you count?",
       "Count back from 5:30: reaching 5:00 uses 30 of the 45 minutes.",
@@ -92,6 +138,13 @@ export const G4U11L4_ITEMS: PracticeItem[] = [
     n: 6, type: "short",
     question: "A bus ride lasts from 8:10 to 8:55. A train ride lasts 50 minutes. Which ride is longer, and by how much?",
     answer: "The train ride is longer by 5 minutes", accept: ["The train ride is longer by 5 minutes (bus 45 min, train 50 min)", "Train ride, by 5 minutes"],
+    visual: {
+      kind: "numberLine",
+      min: 8, max: 58, step: 10, start: 10,
+      points: [{ value: 55, label: "8:55" }],
+      bracket: { from: 10, to: 55, label: "bus ride — ? minutes" },
+      caption: "First find the bus ride hidden inside its two clock times: 8:10 to 8:55, bracketed ?. Then compare it fairly with the train's 50 minutes and subtract.",
+    },
     hints: [
       "One duration is hidden inside two clock times - find it first.",
       "Bus: 8:10 -> 8:55 is 45 minutes (count on: 8:10 -> 8:50 is 40, plus 5).",
@@ -104,6 +157,16 @@ export const G4U11L4_ITEMS: PracticeItem[] = [
     n: 7, type: "short",
     question: "An art class starts at 12:40 and ends at 1:25. How long is the class?",
     answer: "45 minutes", accept: ["45 min", "45"],
+    visual: {
+      kind: "numberLine",
+      min: 36, max: 88, step: 10, start: 40,
+      points: [
+        { value: 60, label: "1:00" },
+        { value: 85, label: "1:25" },
+      ],
+      bracket: { from: 40, to: 85, label: "? minutes" },
+      caption: "Art class, 12:40 to 1:25: crossing 12 changes nothing. Jump to 1:00 first, then to 1:25, and add the jumps — the whole gap is bracketed ?.",
+    },
     hints: [
       "Does crossing 12 change the method? Where is your first jump?",
       "Jump 12:40 -> 1:00 first: that is 60 - 40 = 20 minutes. Then jump 1:00 -> 1:25.",
@@ -117,6 +180,16 @@ export const G4U11L4_ITEMS: PracticeItem[] = [
     question:
       "A class starts at 10:55 and ends at 11:35. Jon subtracts like plain numbers: 1135 - 1055 = 80, and says the class lasted 80 minutes. Find Jon's mistake and give the correct duration.",
     answer: "40 minutes", accept: ["Hours hold 60 minutes, not 100, so plain-number subtraction borrows the wrong amount. Counting on: 10:55 -> 11:00 is 5 minutes and 11:00 -> 11:35 is 35 minutes, so the correct duration is 40 minutes.", "40 min"],
+    visual: {
+      kind: "numberLine",
+      min: 50, max: 98, step: 10, start: 55,
+      points: [
+        { value: 60, label: "11:00" },
+        { value: 95, label: "11:35" },
+      ],
+      bracket: { from: 55, to: 95, label: "the whole gap — ? minutes" },
+      caption: "The whole class, 10:55 to 11:35, fits inside one hour — it cannot last 80 minutes. Jon borrowed 100 across the hour; an hour holds only 60. Count on instead: to 11:00, then to 11:35.",
+    },
     hints: [
       "Jon's 80 minutes - does it fit between 10:55 and 11:35 on a real clock? What went wrong with his borrowing?",
       "Jon borrowed 100 across the hour; an hour only holds 60. On the timeline the whole event sits between 10:55 and 11:35.",
@@ -142,6 +215,21 @@ export const G4U11L4_ITEMS: PracticeItem[] = [
     question:
       "A field trip follows this schedule: the bus leaves school at 9:15; the bus ride takes 35 minutes; the museum visit lasts 1 hour 20 minutes; the ride back takes 35 minutes. What time does the class get back to school?",
     answer: "11:45",
+    visual: {
+      kind: "numberLine",
+      min: 10, max: 168, step: 10, start: 15,
+      points: [
+        { value: 50, label: "?", tone: "attention" },
+        { value: 130, label: "?", tone: "attention" },
+        { value: 165, label: "?", tone: "attention" },
+      ],
+      jumps: [
+        { from: 15, to: 50, label: "+35 min — bus ride" },
+        { from: 50, to: 130, label: "+1 hour 20 min — museum visit" },
+        { from: 130, to: 165, label: "+35 min — ride back" },
+      ],
+      caption: "A schedule is a chain on one timeline: each leg starts where the last one landed. Add the bus ride, then the museum visit, then the ride back — every landing is marked ?, and the last landing is when the class gets back to school.",
+    },
     hints: [
       "A schedule is a chain - how many legs are added, and where does each leg start?",
       "Leg 1: 9:15 + 35 minutes lands at 9:50 (arrival). Leg 2: the museum visit adds 1 hour 20 minutes from 9:50, landing at 11:10.",

@@ -7,7 +7,7 @@ import type { PracticeItem } from "../u04";
 export const G1U03_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "A ten frame has 4 dots on top and 4 dots on the bottom. How many dots are there?",
+    question: "A ten frame has 5 dots on top and 3 dots on the bottom. How many dots are there?",
     answer: "8",
     hints: ["", "", ""],
   },
@@ -36,10 +36,15 @@ export const G1U03_QUIZB_ITEMS: PracticeItem[] = [
     hints: ["", "", ""],
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Sam spreads 6 counters out so they take up more room. Sam says: \"Now there are 8 counters.\" What did Sam get wrong?",
-    answer: "Sam is wrong. Spreading counters out does not add any. There are still 6 counters.", accept: ["There are still 6 counters", "6"],
+      "A balance has 7 cubes on each pan. Max says: \"The sides are not equal.\" What did Max get wrong?",
+    choices: [
+      "The sides ARE equal. 7 and 7 are the same number.",
+      "The sides are not equal. 7 is more than 7.",
+      "Max is right. Two pans can never match.",
+    ],
+    answer: "The sides ARE equal. 7 and 7 are the same number.",
     hints: ["", "", ""],
   },
   {
@@ -50,8 +55,8 @@ export const G1U03_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - must-pass",
-    question: "Write = or ≠: 13 ___ 13.",
-    answer: "=",
+    question: "Write = or ≠: 11 ___ 15. Also say: is 11 more or less than 15?",
+    answer: "≠; 11 is less than 15", accept: ["≠, 11 is less than 15", "≠; less", "≠ less", "≠, less", "not equal; less"],
     hints: ["", "", ""],
   },
 ];

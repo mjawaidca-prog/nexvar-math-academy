@@ -19,6 +19,7 @@ export const C10U06L2_TEACHING = {
     choices: [
       "Each factor has two parts, and every part of one must multiply every part of the other: 2 x 2 = 4 pairings",
       "Because both answers have three digits/terms",
+      "Because the middle term comes from multiplying the two x-terms twice",
     ],
     answer: "Each factor has two parts, and every part of one must multiply every part of the other: 2 x 2 = 4 pairings",
   },
@@ -37,6 +38,7 @@ export const C10U06L2_ITEMS: PracticeItem[] = [
       "Partials: x*x, x*6, 4*x, 4*6.",
       "The partials are x^2, 6x, 4x, 24 - the two middle regions are like terms; combine them and write all three terms in descending powers.",
     ],
+    wrongFeedback: "Four partial products: x * x = x^2, x * 6 = 6x, 4 * x = 4x, 4 * 6 = 24. The middle collects: 6x + 4x = 10x, giving x^2 + 10x + 24.",
   },
   {
     n: 2, type: "short",
@@ -47,16 +49,32 @@ export const C10U06L2_ITEMS: PracticeItem[] = [
       "Partials: x^2, 8x, -3x, and (-3)(8) = -24.",
       "The middle regions 8x and -3x combine to a positive 5x; the constant is -24. Assemble the three terms.",
     ],
+    wrongFeedback: "(x - 3)(x + 8): partials x^2, +8x, -3x, -24. The middle is 8x - 3x = +5x - the two middle partials have opposite signs, so they partially cancel: x^2 + 5x - 24.",
   },
   {
     n: 3, type: "short",
     question: "A rectangle has length (x + 5) and width (x + 2). Write its area as a polynomial in descending powers.",
     answer: "x^2 + 7x + 10",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "rectangle",
+          w: 5,
+          h: 4,
+          sideLabels: ["x + 5", "x + 2", "x + 5", "x + 2"],
+          label: "the rectangle",
+        },
+      ],
+      caption:
+        "The rectangle as given: its length is x + 5 and its width is x + 2. Its area is length times width — write the product as a polynomial in descending powers.",
+    },
     hints: [
       "Area = (x + 5)(x + 2) - a binomial x binomial. How many partial products?",
       "x^2, 2x, 5x, 10.",
       "The middle partials 2x and 5x collect to 7x. Write the full area.",
     ],
+    wrongFeedback: "Area = (x + 5)(x + 2): the middle partials are 2x and 5x, collecting to 7x, and the constant is 5 * 2 = 10: x^2 + 7x + 10.",
   },
   {
     n: 4, type: "mc",
@@ -67,6 +85,7 @@ export const C10U06L2_ITEMS: PracticeItem[] = [
       "C fails the constant test; B fails the middle sign test (both middle partials are negative: -2x and -5x).",
       "Partials: x^2, -2x, -5x, +10 - the middle collects to -7x. Match the surviving option.",
     ],
+    wrongFeedback: "The middle must be -7x and the constant +10: only (x - 5)(x - 2) gives both (-2x - 5x = -7x; (-5)(-2) = +10). A positive constant with a negative middle means both constants are negative.",
   },
   {
     n: 5, type: "short",
@@ -77,6 +96,7 @@ export const C10U06L2_ITEMS: PracticeItem[] = [
       "Partials: 2x^2, 6x, x, 3.",
       "Middle: 6x + x = 7x. Write the product in descending powers.",
     ],
+    wrongFeedback: "(2x + 1)(x + 3): partials 2x^2, 6x, x, 3 - the middle collects 6x + x = 7x. If your middle is 3x or 19x, a partial product was skipped or a coefficient was added instead of multiplied.",
   },
   {
     n: 6, type: "short",
@@ -87,6 +107,7 @@ export const C10U06L2_ITEMS: PracticeItem[] = [
       "Partials: 3x^2, 12x, -2x, -8.",
       "12x - 2x = 10x. Assemble: x^2-term, x-term, constant.",
     ],
+    wrongFeedback: "(3x - 2)(x + 4): partials 3x^2, 12x, -2x, -8. The middle is 12x - 2x = 10x - keep the -2's sign attached through every partial it touches: 3x^2 + 10x - 8.",
   },
   {
     n: 7, type: "short",
@@ -97,6 +118,7 @@ export const C10U06L2_ITEMS: PracticeItem[] = [
       "Partials: 4x^2, 6x, -10x, -15.",
       "Middle: 6x - 10x = -4x. Write the three terms.",
     ],
+    wrongFeedback: "(2x - 5)(2x + 3): partials 4x^2, 6x, -10x, -15. Middle: 6x - 10x = -4x. The constant is (-5)(3) = -15, not +15 - unlike signs in the constant pairing.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
@@ -119,6 +141,7 @@ export const C10U06L2_ITEMS: PracticeItem[] = [
       "The constant is -21.",
       "Middle: -3a + 7a = +4a. Assemble in descending powers of a.",
     ],
+    wrongFeedback: "(a + 7)(a - 3): partials a^2, -3a, 7a, -21. Middle: -3a + 7a = +4a. Watch which constant carries the minus - it belongs to the 3: a^2 + 4a - 21.",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",

@@ -50,8 +50,8 @@ export const C10U01_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Leo writes: \"The perimeter of a semicircle with diameter 16 cm is 3.14 x 16 = 50.24 cm.\" Find Leo's TWO mistakes and give the correct perimeter.",
-    answer: "41.12 cm - Mistake 1: 50.24 cm is the FULL circle's circumference, so the semicircle's arc is half of that, 25.12 cm. Mistake 2: he omitted the straight diameter edge. Correct: 25.12 + 16 = 41.12 cm", accept: ["Mistake 1: 50.24 cm is the FULL circle's circumference - a semicircle's arc is half of that, 25.12 cm. Mistake 2: he omitted the straight diameter edge. Correct perimeter: 25.12 + 16 = 41.12 cm.", "41.12 cm"],
+      "Maya converts 127 cm to inches by writing 127 x 2.54 = 322.58 in. (Factor: 1 in = 2.54 cm.) Find Maya's mistake and give the correct conversion.",
+    answer: "50 in - she multiplied instead of dividing; inches are the larger unit, so the count must shrink: 127 / 2.54 = 50 in", accept: ["She multiplied instead of dividing. Inches are the larger unit, so the count must shrink: 127 / 2.54 = 50 in. Reasonableness check: 127 cm is a bit over a metre - about 50 in - nowhere near 322.58 in.", "50 in"],
     hints: ["", "", ""],
   },
   {
@@ -64,7 +64,7 @@ export const C10U01_QUIZB_ITEMS: PracticeItem[] = [
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "Board A is 2.4 m long. Board B is 7 ft long. (Factor: 1 ft = 30.48 cm.) Which board is longer, and by how many centimetres?",
-    answer: "Board A, by 26.64 cm", accept: ["Board A, by 26.64 cm (B: 7 x 30.48 = 213.36 cm; A: 2.4 m = 240 cm; 240 - 213.36 = 26.64 cm)"],
+    answer: "Board A, by 26.64 cm", accept: ["Board A, by 26.64 cm (B: 7 x 30.48 = 213.36 cm; A: 2.4 m = 240 cm; 240 - 213.36 = 26.64 cm)", "A; 26.64 cm", "Board A; 26.64 cm"],
     hints: ["", "", ""],
   },
 ];

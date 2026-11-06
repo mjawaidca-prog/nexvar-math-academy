@@ -30,12 +30,7 @@ export const G2U04_QUIZA_ITEMS: PracticeItem[] = [
     n: 4, type: "short",
     question: "A tray shows about 6 full ten frames of counters. About how many counters?",
     answer: "about 60",
-    accept: [
-      "60",
-      "55", "56", "57", "58", "59", "61", "62", "63", "64", "65",
-      "about 55", "about 56", "about 57", "about 58", "about 59",
-      "about 61", "about 62", "about 63", "about 64", "about 65",
-    ],
+    accept: ["60"],
     hints: ["", "", ""],
   },
   {
@@ -63,7 +58,8 @@ export const G2U04_QUIZA_ITEMS: PracticeItem[] = [
     answer: "No, 39 is less than 41",
     accept: [
       "No. Eva compared the ones first. The tens decide: 3 tens is less than 4 tens, so 39 is less than 41.",
-      "No",
+      "39 is less than 41",
+      "39 < 41",
     ],
     hints: ["", "", ""],
   },

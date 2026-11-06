@@ -1,8 +1,9 @@
 // Lesson G3U07 L1 - transcribed from curriculum/content/G3U07-equality-equations.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G3U07L1_GOAL =
-  "I can work out the value of both sides of an equation, and I can tell if the two sides are really equal. I know the equal sign means 'the same value as' - it does not mean 'write the answer next'.";
+  "I can work out each side of an equation and tell if the two sides are equal.";
 
 export const G3U07L1_VOCAB = [
   { term: "Expression", def: "numbers joined by one operation, like 5 + 3 or 4 x 2. An expression has no equal sign." },
@@ -17,14 +18,45 @@ export const G3U07L1_TEACHING = {
   selfExplanation: {
     prompt: "Sam says the equal sign means 'now write the answer.' Why is that not right?",
     choices: [
-      "The equal sign compares two sides: each side has a value, and the sign claims the two values are the same number",
+      "Each side has its own value, and the sign says the two values are the same.",
       "Because answers are always written on the left",
     ],
-    answer: "The equal sign compares two sides: each side has a value, and the sign claims the two values are the same number",
+    answer: "Each side has its own value, and the sign says the two values are the same.",
   },
   paired: "Is 9 + 3 = 6 + 6 true? Work out both sides -> Left 12, right 12 - true",
   faded:
     "\"15 - 5 = 4 + □: the left side is worth 10, so the right side must also be worth 10: 4 + ___ = 10\" -> 6",
+  visuals: {
+    workedExample: {
+      kind: "balance",
+      left: { groups: [{ count: 6, tone: "a" }, { count: 4, tone: "b" }], label: "6 + 4" },
+      right: { groups: [{ count: 5, tone: "a" }, { count: 5, tone: "b" }], label: "5 + 5" },
+      tilt: "level",
+      caption: "Left pan: 6 + 4 = 10. Right pan: 5 + 5 = 10. Same value on both pans — the beam sits level, and the equation is true.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "balance",
+      left: { groups: [{ count: 9, tone: "a" }, { count: 3, tone: "b" }], label: "9 + 3" },
+      right: { groups: [{ count: 6, tone: "a" }, { count: 6, tone: "b" }], label: "6 + 6" },
+      tilt: "level",
+      caption: "12 and 12 — level again. Different counters, same value.",
+    } satisfies VisualSpec,
+  },
+  teaching2: {
+    workedExample:
+      "Is 4 x 3 = 20 - 8 true? Step 1: Left side: 4 x 3 = 12. Step 2: Right side: 20 - 8 = 12. Step 3: 12 = 12, so the equation is true - a multiplication can balance a subtraction, because only the values matter.",
+    selfExplanation: {
+      prompt: "In 4 x 3 = 20 - 8, the two sides use different operations. How can they still be equal?",
+      choices: [
+        "Equality is about value, not about the operation: both sides work out to 12",
+        "They cannot be equal unless the operations match",
+      ],
+      answer: "Equality is about value, not about the operation: both sides work out to 12",
+    },
+    paired: "Is 18 / 3 = 2 x 3 true? -> Left 6, right 6 - true",
+    faded:
+      "\"5 x 2 = 17 - □: the left side is worth 10, so 17 - ___ = 10\" -> 7",
+  },
 };
 
 export const G3U07L1_ITEMS: PracticeItem[] = [
@@ -113,14 +145,14 @@ export const G3U07L1_ITEMS: PracticeItem[] = [
       "Count each class on its own: 8 + 7 = 15 and 9 + 6 = 15. The totals match, so the classes are the same size.",
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Leo wrote 7 + 5 = 12 + 3 and said, \"It is true because 7 + 5 makes 12.\" Find Leo's error and write a true equation that starts 7 + 5 =.",
-    answer: "7 + 5 = 6 + 6", accept: ["Leo valued only the left side. The right side is worth 15, not 12, so the equation is false. True version: 7 + 5 = 6 + 6 (both sides 12) - any equation with both sides worth 12 is correct."],
+      "Leo wrote 7 + 5 = 12 + 3 and said, \"It is true because 7 + 5 makes 12.\" What is Leo's error?",
+    choices: ["He checked only one side — the right side is worth 15, so the equation is false", "He added wrong — 7 + 5 is not 12", "Equations cannot have + on both sides"], answer: "He checked only one side — the right side is worth 15, so the equation is false",
     hints: [
       "Leo checked one side. What is the OTHER side worth?",
       "The right side is 12 + 3. Say its value out loud.",
-      "The sides are worth 12 and 15. For a true equation starting 7 + 5 =, the other side must be worth 12 - build one.",
+      "The sides are worth 12 and 15, so the equation is false - and Leo checked only one of them.",
     ],
     wrongFeedback:
       "An equation makes a claim about BOTH sides. Checking one side is only half the job.",
@@ -139,14 +171,14 @@ export const G3U07L1_ITEMS: PracticeItem[] = [
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
-    question: "Find the missing number so the balance is level: 16 - 4 = □ + 5. Also say the value of each side.",
+    question: "Find the missing number so the balance is level: 16 - 4 = □ + 5.",
     answer: "7", accept: ["□ = 7; each side is worth 12", "7; each side is worth 12"],
     hints: [
       "What is the left side worth? The right side must match it exactly.",
       "Set up the smaller problem: □ + 5 = 12.",
-      "Undo the +5: 12 - 5. That number is □ - and say the shared value too.",
+      "Undo the +5: 12 - 5. That number is □.",
     ],
     wrongFeedback:
-      "The gate needs both parts: the left side is worth 12, so □ + 5 must be worth 12, and 12 - 5 = 7.",
+      "The left side is worth 12, so □ + 5 must be worth 12, and 12 - 5 = 7.",
   },
 ];

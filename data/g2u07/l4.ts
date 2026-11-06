@@ -1,8 +1,9 @@
 // Lesson G2U07 L4 - transcribed from curriculum/content/G2U07-shapes-attributes.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G2U07L4_GOAL =
-  "I can build a picture or design with shapes, and I can follow spoken instructions to make one.";
+  "I can follow spoken instructions to build a picture with shapes.";
 
 export const G2U07L4_VOCAB = [
   { term: "Build", def: "to put shapes together to make a picture or a new shape." },
@@ -18,28 +19,31 @@ export const G2U07L4_TEACHING = {
     prompt: "The house picture is a composition because:",
     choices: [
       "it is made of more than 1 shape put together",
-      "it is very big",
-      "it is painted red",
+      "it has a roof",
+      "it looks like a house",
     ],
     answer: "it is made of more than 1 shape put together",
   },
   paired: "A snowman picture is made of 2 circles: a big circle and a small circle on top of it. How many shapes make the snowman? -> 2 shapes",
   faded:
     "\"A rocket picture: 1 rectangle, with 1 triangle on top. The picture uses ___ shapes in all.\" -> 2",
+  visuals: {
+    workedExample: { kind: "polygons", shapes: [{ preset: "housePentagon", label: "a house picture" }], caption: "The house picture is a composition: a square for the walls, with a triangle joined on top for the roof — 2 shapes in all." } satisfies VisualSpec,
+  },
 };
 
 export const G2U07L4_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "A house picture is a square with a triangle on top. How many shapes make the picture?",
+    question: "A boat picture is a rectangle with a triangle on top for a sail. How many shapes make the picture?",
     answer: "2 shapes", accept: ["2"],
     hints: [
-      "What shapes were used to build the house?",
-      "Count them: a square for the walls, a triangle for the roof.",
+      "What shapes were used to build the boat?",
+      "Count them: a rectangle for the boat, a triangle for the sail.",
       "The picture is made of ___ shapes.",
     ],
     wrongFeedback:
-      "Count the shapes used: 1 square and 1 triangle. The picture is built from 2 shapes.",
+      "Count the shapes used: 1 rectangle and 1 triangle. The picture is built from 2 shapes.",
   },
   {
     n: 2, type: "short",
@@ -55,7 +59,7 @@ export const G2U07L4_ITEMS: PracticeItem[] = [
   },
   {
     n: 3, type: "mc",
-    question: "Instruction: \"Draw a triangle on top of a rectangle.\" The right picture is:",
+    question: "Instruction: \"Draw a triangle on top of a rectangle.\" Which description matches the instruction?",
     choices: ["A rectangle with a circle on top", "A rectangle with a triangle on top", "A triangle under a rectangle"], answer: "A rectangle with a triangle on top",
     hints: [
       "Say the instruction slowly: which shape, and where?",
@@ -93,6 +97,7 @@ export const G2U07L4_ITEMS: PracticeItem[] = [
     n: 6, type: "short",
     question: "2 small squares join along a full side. They make 1 long shape. What shape is it?",
     answer: "A rectangle", accept: ["rectangle", "Rectangle"],
+    visual: { kind: "array", layout: "grid", rows: 1, cols: 2, cell: "tile", caption: "2 small squares joined along a full side make 1 long shape: a rectangle." },
     hints: [
       "Join the squares: how many sides does the new long shape have?",
       "It has 4 sides - 2 long, 2 short. That shape's name?",
@@ -103,21 +108,21 @@ export const G2U07L4_ITEMS: PracticeItem[] = [
   },
   {
     n: 7, type: "mc",
-    question: "Instruction: \"Draw a shape with 3 sides inside a shape with 4 sides.\" The right drawing is:",
+    question: "Instruction: \"Draw a shape with 3 sides inside a shape with 4 sides.\" Which description matches the instruction?",
     choices: ["A triangle inside a square", "A circle inside a triangle", "A square inside a circle"], answer: "A triangle inside a square",
     hints: [
-      "Translate the counts: a shape with 3 sides is a...? A shape with 4 sides is a...?",
-      "Triangle inside square - find the choice that says exactly that.",
+      "Translate the counts: a shape with 3 sides is a triangle. For the 4-sided shape, look at the choices — which one shows a triangle inside a 4-sided shape?",
+      "The inner shape has 3 sides and the outer shape has 4. Find the choice whose first shape has 3 sides and whose second shape has 4 sides.",
       "The right drawing is ___.",
     ],
     wrongFeedback:
-      "A shape with 3 sides is a triangle; a shape with 4 sides is a square. Only A puts a triangle inside a square.",
+      "A shape with 3 sides is a triangle. A shape with 4 sides can be a square — and choice A shows the triangle inside a square, exactly as the instruction's drawing requires. B has the wrong shapes, and C turns the instruction inside out.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "The instruction said: \"Put the triangle under the square.\" Ben put the triangle on top. Did Ben follow the instruction?",
-    answer: "No", accept: ["No. The triangle should be under the square", "under"],
+    answer: "No", accept: ["No. The triangle should be under the square", "under", "No - under", "No, under the square"],
     hints: [
       "What place word did the instruction use?",
       "Ben's triangle is on top. The instruction's word means the opposite place.",

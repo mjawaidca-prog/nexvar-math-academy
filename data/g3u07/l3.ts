@@ -1,8 +1,9 @@
 // Lesson G3U07 L3 - transcribed from curriculum/content/G3U07-equality-equations.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G3U07L3_GOAL =
-  "I can model an equation with a balance: the pans are level when both sides hold the same amount. I can find the unknown value that keeps the balance level, whether the unknown is on the left pan or the right pan.";
+  "I can find the unknown that keeps a balance level.";
 
 export const G3U07L3_VOCAB = [
   { term: "Unknown value", def: "an amount we do not know yet. In □ + 4 = 11, the unknown is how much is hiding in the box." },
@@ -17,21 +18,59 @@ export const G3U07L3_TEACHING = {
   selfExplanation: {
     prompt: "Why must we take blocks off BOTH pans, not just the pan with the box?",
     choices: [
-      "The balance stays level - and the equation stays true - only when both sides change by the same amount",
-      "Because the right pan felt left out",
+      "Only equal changes keep the balance level and the equation true",
+      "So the box ends up alone faster",
     ],
-    answer: "The balance stays level - and the equation stays true - only when both sides change by the same amount",
+    answer: "Only equal changes keep the balance level and the equation true",
   },
   paired: "A balance is level: left pan □ + 5, right pan 13. Find □ -> □ = 8 (take 5 off both pans: 13 - 5 = 8)",
   faded:
     "\"□ + 6 = 14: take 6 off both pans, so □ = 14 - 6 = ___\" -> 8",
+  visuals: {
+    workedExample: {
+      kind: "balance",
+      left: { groups: [{ boxes: 1, boxLabel: "□" }, { count: 4, tone: "a", crossed: 4 }], label: "□ + 4" },
+      right: { groups: [{ count: 11, tone: "a", crossed: 4 }], label: "11" },
+      tilt: "level",
+      caption: "Take 4 off BOTH pans — the crossed counters — and the beam stays level: the box alone balances the 7 that remain. □ = 7.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "balance",
+      left: { groups: [{ boxes: 1, boxLabel: "□" }, { count: 5, tone: "a", crossed: 5 }], label: "□ + 5" },
+      right: { groups: [{ count: 13, tone: "a", crossed: 5 }], label: "13" },
+      tilt: "level",
+      caption: "Same fair move: 5 off both pans. The box balances 8.",
+    } satisfies VisualSpec,
+  },
+  teaching2: {
+    workedExample:
+      "Model 3 x □ = 12 on a balance. The left pan holds 3 identical covered boxes. The right pan holds 12 blocks. The balance is level. Step 1: Split the 12 blocks into 3 equal groups - one group for each box: 12 / 3 = 4. Step 2: Each box balances one group: □ = 4. Check: 3 x 4 = 12. Second form: 15 = □ + 6. The unknown is on the RIGHT pan now. The balance does not care which pan holds the box - take 6 off both pans: 15 - 6 = 9, so □ = 9. Check: 9 + 6 = 15.",
+    selfExplanation: {
+      prompt: "In 15 = □ + 6, why can we still take 6 off both pans even though the box is on the right?",
+      choices: [
+        "The sides of an equation are interchangeable, and a balance works the same from either side - equal changes keep it level",
+        "Because the right pan is always the one we change first",
+      ],
+      answer: "The sides of an equation are interchangeable, and a balance works the same from either side - equal changes keep it level",
+    },
+    paired: "A balance is level: left pan 20 blocks, right pan □ x 4. Find □ -> □ = 5 (20 split into 4 equal groups of 5)",
+    faded:
+      "\"17 = 9 + □: take 9 off both pans, so □ = 17 - 9 = ___\" -> 8",
+  },
 };
 
 export const G3U07L3_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "A balance is level. The left pan holds □ + 2 blocks, and the right pan holds 9 blocks. What is □?",
+    question: "A balance is level. The left pan holds a box and 2 blocks, written □ + 2, and the right pan holds 9 blocks. What is □?",
     answer: "7", accept: ["□ = 7"],
+    visual: {
+      kind: "balance",
+      left: { groups: [{ boxes: 1, boxLabel: "□" }, { count: 2, tone: "a" }], label: "□ + 2" },
+      right: { groups: [{ count: 9, tone: "a" }], label: "9" },
+      tilt: "level",
+      caption: "The beam is level — the box and 2 counters together are worth 9. What must the box be worth?",
+    },
     hints: [
       "What is sitting with the box on its pan?",
       "Picture taking those 2 blocks off both pans - what is left facing the box?",
@@ -80,6 +119,13 @@ export const G3U07L3_ITEMS: PracticeItem[] = [
     n: 5, type: "mc",
     question: "A balance has □ + 3 on the left pan and 10 on the right pan, and it is level. Which equation matches the balance?",
     choices: ["□ + 10 = 3", "□ + 3 = 10", "3 + 10 = □", "□ - 3 = 10"], answer: "□ + 3 = 10",
+    visual: {
+      kind: "balance",
+      left: { groups: [{ boxes: 1, boxLabel: "□" }, { count: 3, tone: "a" }], label: "□ + 3" },
+      right: { groups: [{ count: 10, tone: "a" }], label: "10" },
+      tilt: "level",
+      caption: "Read the pans: a box and 3 on the left, 10 on the right, level. Which equation says exactly that?",
+    },
     hints: [
       "Read the left pan first - what expression does it show?",
       "The right pan is a plain number: it becomes the other side unchanged.",
@@ -104,6 +150,13 @@ export const G3U07L3_ITEMS: PracticeItem[] = [
     n: 7, type: "short",
     question: "A bag of marbles and 4 loose marbles balance 13 marbles on a scale. How many marbles are in the bag?",
     answer: "9", accept: ["9 marbles", "□ = 9"],
+    visual: {
+      kind: "balance",
+      left: { groups: [{ boxes: 1, boxLabel: "bag" }, { count: 4, tone: "a" }], label: "bag + 4" },
+      right: { groups: [{ count: 13, tone: "a" }], label: "13" },
+      tilt: "level",
+      caption: "The bag is the box — covered, but countable by balance: bag + 4 balances 13.",
+    },
     hints: [
       "What plays the role of the box in this problem?",
       "Write it as a balance: bag + 4 balances 13.",
@@ -116,7 +169,7 @@ export const G3U07L3_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "To find □ in □ + 6 = 14, Jay added 6 to 14 and said □ = 20. Find Jay's error and the correct value of □.",
-    answer: "8", accept: ["Jay added when he should have taken away - the +6 attached to the box must be undone by removing 6, not by adding more. Correct: □ = 8 (check: 8 + 6 = 14).", "□ = 8"],
+    answer: "Jay added instead of taking away; □ = 8", accept: ["He should have subtracted 6; □ = 8", "Jay added 6 instead of undoing it; □ = 8", "The +6 must be removed, not added; □ = 8"],
     hints: [
       "Test Jay's answer before judging: does 20 + 6 equal 14?",
       "Jay's move made the left side bigger. The +6 must be REMOVED to free the box.",
@@ -139,14 +192,21 @@ export const G3U07L3_ITEMS: PracticeItem[] = [
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
-    question: "A balance is level. The left pan holds □ + 7 and the right pan holds 19. Find □, and say what you took off both pans.",
+    question: "A balance is level. The left pan holds □ + 7 and the right pan holds 19. Find □.",
     answer: "12", accept: ["□ = 12; take 7 off both pans (19 - 7 = 12). Check: 12 + 7 = 19.", "12; take 7 off both pans"],
+    visual: {
+      kind: "balance",
+      left: { groups: [{ boxes: 1, boxLabel: "□" }, { count: 7, tone: "a", crossed: 7 }], label: "□ + 7" },
+      right: { groups: [{ count: 19, tone: "a", crossed: 7 }], label: "19" },
+      tilt: "level",
+      caption: "The crossed counters show the move: 7 off both pans, and the box stands alone against what is left.",
+    },
     hints: [
       "What loose amount sits with the box?",
       "Take that same amount off the 19 pan as well - equal changes only.",
       "Compute 19 - 7 for □, then check by adding it back.",
     ],
     wrongFeedback:
-      "The gate needs the move AND the value: equal changes to both pans, then the check.",
+      "The right pan holds 19, so □ + 7 must be worth 19, and 19 - 7 = 12.",
   },
 ];

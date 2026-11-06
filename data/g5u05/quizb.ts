@@ -8,13 +8,13 @@ export const G5U05_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
     question: "Counting in sevenths: 4/7, 5/7, 6/7, ___, 8/7. Fill in the missing fraction.",
-    answer: "7/7", accept: ["7/7 (= 1)", "1"],
+    answer: "7/7", accept: ["7/7 (= 1)"],
     hints: ["", "", ""],
   },
   {
     n: 2, type: "short",
-    question: "Three identical bars are each split into 4 equal parts. The first two bars are completely shaded. On the third bar, 1 part is shaded. Write the total shaded amount as a fraction and as a mixed number.",
-    answer: "9/4 = 2 1/4", accept: ["9/4; 2 1/4"],
+    question: "Two identical bars are each split into 4 equal parts. The first bar is completely shaded. On the second bar, 3 parts are shaded. Write the total shaded amount as a fraction and as a mixed number.",
+    answer: "7/4 = 1 3/4", accept: ["7/4; 1 3/4"],
     hints: ["", "", ""],
   },
   {
@@ -50,8 +50,8 @@ export const G5U05_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Mia writes 19/6 = 2 7/6, \"because 2 x 6 = 12 and 19 - 12 = 7.\" Find Mia's mistake and write the correct mixed number.",
-    answer: "3 1/6", accept: ["Mia stopped grouping too soon - 7/6 still contains a whole (6/6). 19 = 18 + 1, so 19/6 = 3 1/6.", "19/6 = 3 1/6"],
+      "Liam writes 4 2/3 = 12/3, \"because 4 x 3 = 12 and the denominator stays 3.\" Find Liam's mistake and write the correct improper fraction.",
+    answer: "14/3", accept: ["Liam counted only the wholes - 4 wholes are 12 thirds - and forgot the extra 2/3. Correct: 4 2/3 = 14/3.", "4 2/3 = 14/3"],
     hints: ["", "", ""],
   },
   {
@@ -63,7 +63,7 @@ export const G5U05_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "A ribbon is marked off in fifths of a metre. A craft project uses 12 fifths of ribbon. (a) Write the length used as a fraction of a metre and as a mixed number. (b) Is it more than 2 metres? Use the fraction to explain.",
+      "A ribbon is marked off in fifths of a metre. A craft project uses 12 fifths of ribbon. (a) Write the length used as a fraction of a metre and as a mixed number. (b) Is it more than 2 metres? Answer yes or no.",
     answer: "(a) 12/5 = 2 2/5 m (b) Yes", accept: ["(a) 12/5 of a metre = 2 2/5 m (b) Yes - 2 m = 10/5, and 12/5 > 10/5", "12/5; 2 2/5; yes"],
     hints: ["", "", ""],
   },

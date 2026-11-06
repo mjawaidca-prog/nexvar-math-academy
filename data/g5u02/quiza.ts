@@ -37,7 +37,7 @@ export const G5U02_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 6, type: "short",
-    question: "A student answers 65,208 - 28,491 = 46,717. Use estimation to decide whether this answer is reasonable. Show your estimate.",
+    question: "A student answers 65,208 - 28,491 = 46,717. Use estimation to decide whether this answer is reasonable.",
     answer: "Not reasonable", accept: ["Not reasonable. Estimate: 65,000 - 28,000 = 37,000. The claimed 46,717 is nearly 10,000 too big. (Exact difference: 36,717 - a ten-thousands digit slip.)"],
     hints: ["", "", ""],
   },

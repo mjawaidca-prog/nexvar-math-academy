@@ -1,5 +1,6 @@
 // Lesson G4U02 L4 - transcribed from curriculum/content/G4U02-add-subtract.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G4U02L4_GOAL =
   "I can solve money problems with the standard algorithm - totals, sale prices, change and amounts still needed - estimating first and writing every answer with a dollar sign and two decimal places.";
@@ -23,6 +24,33 @@ export const G4U02L4_TEACHING = {
     answer: "Change is what is left of your money after the cost is taken out of it",
   },
   paired: "A hat costs $14.60 and gloves cost $9.35. You pay with $30.00. Find the total and the change. -> Total $23.95; change 30.00 - 23.95 = $6.05",
+  visuals: {
+    workedExample: {
+      kind: "numberLine",
+      min: 0,
+      max: 25,
+      step: 5,
+      points: [
+        { value: 21.24, label: "total: $21.24" },
+        { value: 25, label: "$25.00" },
+      ],
+      bracket: { from: 21.24, to: 25, label: "change: $3.76" },
+      caption:
+        "Total first: $12.75 + $8.49 = $21.24. The change is the small gap from the total up to the $25.00 paid: $3.76.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "numberLine",
+      min: 0,
+      max: 30,
+      step: 5,
+      points: [
+        { value: 23.95, label: "total: $23.95" },
+        { value: 30, label: "$30.00" },
+      ],
+      bracket: { from: 23.95, to: 30, label: "change: $6.05" },
+      caption: "The hat and gloves total $23.95; the gap up to $30.00 is the change: $6.05.",
+    } satisfies VisualSpec,
+  },
   faded:
     "\"Total of $7.85 + $5.49 is $13.34. Change from $20.00: 20.00 - 13.34 = ___\" -> $6.66",
 };
@@ -32,6 +60,13 @@ export const G4U02L4_ITEMS: PracticeItem[] = [
     n: 1, type: "short",
     question: "$6.35 + $2.80 = ___",
     answer: "$9.15", accept: ["9.15"],
+    visual: {
+      kind: "placeValue",
+      variant: "algorithm",
+      algorithm: { op: "add", top: "6.35", bottom: "2.80", result: "?" },
+      caption:
+        "Points aligned: hundredths 5 + 0, then the tenths column — 3 + 8 — passes 9 and regroups into the ones. Add right to left.",
+    },
     hints: [
       "Estimate: about $9. Which column regroups?",
       "The tenths column passes 9: 3 + 8 = 11 tenths.",
@@ -44,6 +79,13 @@ export const G4U02L4_ITEMS: PracticeItem[] = [
     n: 2, type: "short",
     question: "$20.00 - $13.27 = ___",
     answer: "$6.73", accept: ["6.73"],
+    visual: {
+      kind: "placeValue",
+      variant: "algorithm",
+      algorithm: { op: "sub", top: "20.00", bottom: "13.27", digitOverrides: { 1: "1", 0: "9", "-1": "9", "-2": "10" }, result: "?" },
+      caption:
+        "Every column trades: the chain turns 20.00 into 1 ten, 9 ones, 9 tenths, 10 hundredths. Now subtract each column.",
+    },
     hints: [
       "Money left is a subtraction. Estimate: about 20 - 13 = 7.",
       "Every column trades here - rewrite 20.00 after the chain as 19.9(10).",
@@ -68,6 +110,19 @@ export const G4U02L4_ITEMS: PracticeItem[] = [
     n: 4, type: "short",
     question: "Sara buys juice for $4.28 and a muffin for $3.75. She pays with a $10.00 bill. How much change does she get?",
     answer: "$1.97", accept: ["1.97"],
+    visual: {
+      kind: "numberLine",
+      min: 0,
+      max: 10,
+      step: 1,
+      points: [
+        { value: 8.03, label: "total: $8.03" },
+        { value: 10, label: "$10.00" },
+      ],
+      bracket: { from: 8.03, to: 10, label: "change: ?" },
+      caption:
+        "Juice and muffin together: $4.28 + $3.75 = $8.03. Sara's change is the gap from $8.03 up to her $10.00 bill.",
+    },
     hints: [
       "Change needs the total first. Find the total cost.",
       "Total: 8.03. Now subtract it from 10.00 - the chain trades through the zeros.",
@@ -104,6 +159,13 @@ export const G4U02L4_ITEMS: PracticeItem[] = [
     n: 7, type: "short",
     question: "$105.60 - $47.85 = ___",
     answer: "$57.75", accept: ["57.75"],
+    visual: {
+      kind: "placeValue",
+      variant: "algorithm",
+      algorithm: { op: "sub", top: "105.60", bottom: "47.85", digitOverrides: { 2: "0", 1: "9", 0: "14", "-1": "15", "-2": "10" }, result: "?" },
+      caption:
+        "Three columns trade in a chain: the hundredths take a tenth, the tenths take a one, and the ones trade travels through the empty tens from the hundreds. Subtract with the traded digits.",
+    },
     hints: [
       "Estimate: 106 - 48 is about 58. Which columns need trades?",
       "Three columns trade in a chain: hundredths, tenths, ones.",
@@ -117,16 +179,44 @@ export const G4U02L4_ITEMS: PracticeItem[] = [
     question:
       "Kai buys a snack for $3.65 and pays with a $5.00 bill. The cashier gives him $2.35 in change. Show that the cashier made a mistake, and give the correct change.",
     answer: "$1.35", accept: ["Correct change: 5.00 - 3.65 = $1.35. The cashier's $2.35 is wrong - check: 3.65 + 2.35 = 6.00, not 5.00, so the change cannot be right; she overpaid Kai by $1.00. With the correct change, 3.65 + 1.35 = 5.00.", "The correct change is $1.35"],
+    visual: {
+      kind: "numberLine",
+      min: 0,
+      max: 5,
+      step: 1,
+      points: [
+        { value: 3.65, label: "snack: $3.65" },
+        { value: 5, label: "$5.00" },
+      ],
+      bracket: { from: 3.65, to: 5, label: "true change: $1.35" },
+      caption:
+        "The gap from $3.65 up to $5.00 is $1.35 — that is the true change. The cashier's $2.35 overshoots the gap, so the cashier made a mistake.",
+    },
     hints: [
       "Test the cashier's change: add cost + change. Must it equal $5.00?",
       "3.65 + 2.35 = 6.00 - too much. The change is too big by exactly $1.00.",
       "Compute 5.00 - 3.65 with the trade chain (5.00 -> 4.9(10)) and verify by adding back.",
     ],
+    wrongFeedback:
+      "Check the cashier by adding: $3.65 + $2.35 = $6.00, not $5.00 - the change is $1.00 too big. Correct change: 5.00 - 3.65 = $1.35.",
   },
   {
     n: 9, type: "short",
     question: "A class needs $500 for a field trip. They raised $286.75 in the fall and $198.50 in the spring. How much more money do they need?",
     answer: "$14.75", accept: ["14.75"],
+    visual: {
+      kind: "numberLine",
+      min: 0,
+      max: 500,
+      step: 50,
+      points: [
+        { value: 485.25, label: "raised: $485.25" },
+        { value: 500, label: "goal: $500" },
+      ],
+      bracket: { from: 485.25, to: 500, label: "still needed: ?" },
+      caption:
+        "Fall and spring together raised $286.75 + $198.50 = $485.25. The gap from there up to the $500 goal is how much more the class needs.",
+    },
     hints: [
       "First find how much they raised altogether. Add the two amounts.",
       "Raised: 485.25. The gap to 500 is a subtraction.",
@@ -140,6 +230,19 @@ export const G4U02L4_ITEMS: PracticeItem[] = [
     question:
       "Maya has $75.00. She buys a backpack for $42.99 and a water bottle for $13.50. (a) How much does she spend in total? (b) How much money does she have left?",
     answer: "(a) $56.49 (b) $18.51", accept: ["$56.49; $18.51", "56.49; 18.51"],
+    visual: {
+      kind: "numberLine",
+      min: 0,
+      max: 75,
+      step: 25,
+      points: [
+        { value: 56.49, label: "spent: $56.49" },
+        { value: 75, label: "$75.00" },
+      ],
+      bracket: { from: 56.49, to: 75, label: "left: ?" },
+      caption:
+        "Maya spends $42.99 + $13.50 = $56.49. One line answers both parts: the spending point, and the gap from it up to her $75.00 — the money she has left.",
+    },
     hints: [
       "Part (a) joins two costs - which operation? Estimate it.",
       "(a) In 42.99 + 13.50: hundredths 9 + 0 = 9; tenths 9 + 5 = 14 - this column regroups; ones 2 + 3 + 1 = 6; tens 4 + 1 = 5.",

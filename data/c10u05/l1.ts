@@ -19,6 +19,7 @@ export const C10U05L1_TEACHING = {
     choices: [
       "The exponent counts factors: 3 factors of 2 joined with 2 more factors gives 5 factors in total - counts add",
       "When you multiply powers, you multiply the exponents",
+      "Because joining factors means the counts are multiplied together",
     ],
     answer: "The exponent counts factors: 3 factors of 2 joined with 2 more factors gives 5 factors in total - counts add",
   },
@@ -35,7 +36,7 @@ export const C10U05L1_ITEMS: PracticeItem[] = [
     hints: [
       "What does the exponent 6 count?",
       "Expanded form is the base written as a factor, once per count: start 4*4*4*... and keep going until you have written it 6 times.",
-      "Now multiply in pairs: 4*4 = 16, 16*4 = 64, 64*4 = 256, 256*4 is the last step left.",
+      "Now multiply in pairs: 4*4 = 16, 16*4 = 64, 64*4 = 256, 256*4 = 1024, and 1024*4 is the last step left.",
     ],
     wrongFeedback: "If your expansion has five 4s, the count slipped - the exponent is the count of factors, and it says 6.",
   },
@@ -96,20 +97,20 @@ export const C10U05L1_ITEMS: PracticeItem[] = [
   },
   {
     n: 7, type: "mc",
-    question: "Which expression is equal to 5^3 * 5^2?",
-    choices: ["5^6", "5^5", "25^5", "5^1"], answer: "5^5",
+    question: "Which expression is equal to 5^2 * 5^4?",
+    choices: ["5^8", "5^6", "25^6", "5^-2"], answer: "5^6",
     hints: [
       "Before looking at the options: what single power does the product law give?",
-      "Expand briefly: three factors of 5 joined with two more.",
-      "The joined string has 5 factors - match that to an option.",
+      "Expand briefly: two factors of 5 joined with four more.",
+      "The joined string has 6 factors - match that to an option.",
     ],
-    wrongFeedback: "A multiplied the counts; C changed the base itself; D used the division law. Joining factors means the counts add.",
+    wrongFeedback: "A multiplied the counts; C changed the base itself; D subtracted the counts. Joining factors means the counts add.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question: "Priya simplifies x^5 * x^2 and writes x^10. Identify her error and write the correct simplification.",
-    answer: "Priya multiplied the exponents (5 * 2 = 10). Multiplying powers with the same base joins the factors, so the exponents add: x^5 * x^2 = x^7.",
-    accept: ["x^7", "She multiplied the exponents; the correct simplification is x^7"],
+    answer: "x^7",
+    accept: ["Priya multiplied the exponents (5 * 2 = 10). Multiplying powers with the same base joins the factors, so the exponents add: x^5 * x^2 = x^7.", "She multiplied the exponents; the correct simplification is x^7"],
     hints: [
       "Test her answer in expanded form: how many factors of x does x^10 claim there are?",
       "Expand the original: five factors of x beside two factors of x - count what is actually there.",

@@ -1,5 +1,6 @@
 // Lesson G1U11 L1 - transcribed from curriculum/content/G1U11-comparing-length-size.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G1U11L1_GOAL =
   "I can tell which thing is longer, shorter, or taller. I line up the ends first.";
@@ -11,6 +12,31 @@ export const G1U11L1_VOCAB = [
   { term: "Line up the ends", def: "start both things at the same place." },
 ];
 
+const G1U11L1_VISUALS: {
+  workedExample?: VisualSpec;
+  paired?: VisualSpec;
+  faded?: VisualSpec;
+} = {
+  workedExample: {
+    kind: "numberLine",
+    min: 0,
+    max: 10,
+    points: [
+      {
+        value: 8,
+        label: "red ribbon ends here",
+        tone: "a",
+      },
+      {
+        value: 6,
+        label: "blue ribbon ends here",
+        tone: "b",
+      },
+    ],
+    caption: "Both ribbons start at the same line. The red ribbon reaches farther — it is longer. The blue ribbon is shorter.",
+  },
+};
+
 export const G1U11L1_TEACHING = {
   workedExample:
     "A red ribbon and a blue ribbon lie on the table. Step 1: Line up the ends. Both ribbons start at the same line. Step 2: Look at the other ends. The red ribbon reaches farther. Step 3: Say it: the red ribbon is longer. The blue ribbon is shorter. Say it plainly: always line up the ends first. Then look at who reaches farther.",
@@ -18,13 +44,15 @@ export const G1U11L1_TEACHING = {
     prompt: "Why do we line up the ends first?",
     choices: [
       "So both ribbons start at the same place",
-      "So the ribbons look tidy",
+      "So both ribbons start in the middle",
+      "To make both ribbons the same length",
     ],
     answer: "So both ribbons start at the same place",
   },
   paired: "Two sticks lie side by side. Their left ends line up. The brown stick reaches farther. Which stick is longer? -> The brown stick",
   faded:
     "\"Two scarves line up at the top. The green scarf hangs down farther. The green scarf is ___ and the white scarf is ___.\" -> longer; shorter",
+  visuals: G1U11L1_VISUALS,
 };
 
 export const G1U11L1_ITEMS: PracticeItem[] = [
@@ -89,10 +117,10 @@ export const G1U11L1_ITEMS: PracticeItem[] = [
       "If both ends match, neither stick reaches farther. Their lengths are the same.",
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Jay puts a long stick and a short stick on the table. The short stick starts farther to the right. Jay says, \"This short stick is longer - it reaches farther right.\" What did Jay do wrong?",
-    answer: "He did not line up the ends. The sticks did not start at the same place.", accept: ["he did not line up the ends", "He did not line up the ends"],
+      "Jay puts a long stick and a short stick on the table. The short stick starts farther to the right. Jay says, \"This short stick is longer.\" What did Jay do wrong?",
+    choices: ["He did not line up the ends", "He put the sticks on the table", "He used a short stick"], answer: "He did not line up the ends",
     hints: [
       "Did the two sticks start at the same place?",
       "The short stick started farther right, so its far end is farther right too.",
@@ -114,10 +142,28 @@ export const G1U11L1_ITEMS: PracticeItem[] = [
       "Both stand on the same shelf. The top that is higher belongs to the taller thing.",
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - must-pass",
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "Two ropes lie on the floor. Their left ends line up on a line. The green rope reaches farther right than the yellow rope. Which rope is longer, and which rope is shorter?",
-    answer: "Longer: the green rope. Shorter: the yellow rope.", accept: ["longer: green rope; shorter: yellow rope", "longer: the green rope; shorter: the yellow rope", "The green rope is longer. The yellow rope is shorter."],
+      "Two ropes line up at the left. The green rope reaches farther. Which rope is longer, and which is shorter?",
+    choices: ["Green is longer, yellow is shorter", "Yellow is longer, green is shorter", "They are the same"], answer: "Green is longer, yellow is shorter",
+    visual: {
+      kind: "numberLine",
+      min: 0,
+      max: 10,
+      points: [
+        {
+          value: 9,
+          label: "green rope ends here",
+          tone: "a",
+        },
+        {
+          value: 7,
+          label: "yellow rope ends here",
+          tone: "b",
+        },
+      ],
+      caption: "Left ends lined up. The green rope reaches farther right: green is longer, yellow is shorter.",
+    },
     hints: [
       "Are the left ends lined up?",
       "Yes - so the rope that reaches farther right is longer.",

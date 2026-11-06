@@ -1,5 +1,6 @@
 // Lesson G3U13 L1 - transcribed from curriculum/content/G3U13-data-graphs.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G3U13L1_GOAL =
   "I can tell a statistical question from a question with just one answer, and I can make a prediction before data is collected, then check my prediction against the data.";
@@ -18,7 +19,7 @@ export const G3U13L1_TEACHING = {
     prompt: "Why is \"Which pet do students like best?\" a statistical question?",
     choices: [
       "We must collect answers from many students, and their answers can be different",
-      "It is a long question",
+      "It can be answered by asking one student",
     ],
     answer: "We must collect answers from many students, and their answers can be different",
   },
@@ -117,8 +118,8 @@ export const G3U13L1_ITEMS: PracticeItem[] = [
     choices: [
       "It has one answer that never changes",
       "We collect answers from many students, and the answers can be different",
-      "It is about fruit",
-      "It is a short question",
+      "It has only one right answer",
+      "Only one student is asked",
     ],
     answer: "We collect answers from many students, and the answers can be different",
     hints: [
@@ -130,12 +131,9 @@ export const G3U13L1_ITEMS: PracticeItem[] = [
       "The reason must be about collecting data from many people - not about the topic or the length of the question.",
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
-    question:
-      "Leo says: \"'How many pages are in my book?' is a statistical question, because it is about numbers.\" Explain Leo's mistake.",
-    answer:
-      "The question has ONE answer, found by looking at one book. A statistical question is answered by collecting data from many people or things, and the answers can be different. Being \"about numbers\" is not enough.",
-    accept: ["One book, one answer - not data from many"],
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - error analysis",
+    question: "Leo says: \"'How many pages are in my book?' is a statistical question, because it is about numbers.\" What is Leo's mistake?",
+    choices: ["It has one answer from one book - statistical questions need data from many", "There is no mistake - it is about numbers, so it is statistical", "It is statistical, but only for big books"], answer: "It has one answer from one book - statistical questions need data from many",
     hints: [
       "How many answers does Leo's question have? How many books does he need to check?",
       "One book, one answer. A statistical question needs data from many people or things.",
@@ -148,7 +146,7 @@ export const G3U13L1_ITEMS: PracticeItem[] = [
     n: 9, type: "short",
     question: "Sam predicts more students will choose hockey than soccer. What must the class do next to check Sam's prediction?",
     answer: "Ask many students the question, count the answers for each sport, and compare the counts.",
-    accept: ["Ask many students, count each sport, compare the counts"],
+    accept: ["Ask many students, count each sport, compare the counts", "Ask many students and count the answers", "Collect the data, then compare the counts"],
     hints: [
       "A prediction is a guess. What turns a guess into a checked answer?",
       "Real answers from many students, counted for each sport.",
@@ -161,7 +159,19 @@ export const G3U13L1_ITEMS: PracticeItem[] = [
     question:
       "A class asked, \"Which colour do students like best?\" Counts: Red 9, Blue 12, Green 5, Yellow 4. (a) Which colour was chosen most? (b) Before collecting, Jo predicted green would be chosen most. Was Jo right?",
     answer: "(a) Blue, with 12 students. (b) No - green got only 5 students; blue was chosen most.",
-    accept: ["(a) Blue (12) (b) No - green got 5", "Blue; No"],
+    accept: ["(a) Blue (12) (b) No - green got 5", "Blue; No", "Blue, No", "Blue (12); No"],
+    visual: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 14],
+      bars: [
+        { label: "Red", value: 9 },
+        { label: "Blue", value: 12, tone: "a" },
+        { label: "Green", value: 5 },
+        { label: "Yellow", value: 4 },
+      ],
+      axisLabels: { y: "students" },
+      caption: "The colour counts: the tallest bar is Blue, with 12 students. Jo predicted Green — Green has only 5.",
+    },
     hints: [
       "For (a): compare 9, 12, 5 and 4 - which is biggest? For (b): what count did the prediction need to be biggest?",
       "(a) The biggest count is 12. (b) Green has 5, which is not the biggest.",

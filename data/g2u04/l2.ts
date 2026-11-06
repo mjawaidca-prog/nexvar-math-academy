@@ -1,5 +1,6 @@
 // Lesson G2U04 L2 - transcribed from curriculum/content/G2U04-comparing-ordering.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G2U04L2_GOAL =
   "I can compare two numbers and say greater than, less than, or equal to.";
@@ -19,12 +20,17 @@ export const G2U04L2_TEACHING = {
     choices: [
       "Tens tell more about the size of a number",
       "Ones are always greater",
+      "Tens digits are bigger numbers than ones digits",
     ],
     answer: "Tens tell more about the size of a number",
   },
   paired: "Compare 63 and 58. -> 63 is greater (6 tens beat 5 tens).",
   faded:
     "\"Compare 82 and 79. Tens: 8 and 7. So 82 is ___ than 79.\" -> greater",
+  visuals: {
+    workedExample: { kind: "placeValue", variant: "compare", numbers: ["47", "35"], highlightFirstDifference: true, caption: "Compare from the left: 4 tens against 3 tens. The tens already decide it — the ones cannot change that. 47 is greater than 35." } satisfies VisualSpec,
+    paired: { kind: "placeValue", variant: "compare", numbers: ["63", "58"], highlightFirstDifference: true, caption: "6 tens beat 5 tens: 63 is greater than 58." } satisfies VisualSpec,
+  },
 };
 
 export const G2U04L2_ITEMS: PracticeItem[] = [
@@ -37,7 +43,7 @@ export const G2U04L2_ITEMS: PracticeItem[] = [
       "38 has 3 tens; 45 has 4 tens.",
       "The number with more tens is ___.",
     ],
-    wrongFeedback: "If you picked 38, you may have looked at the ones. Tens are checked first.",
+    wrongFeedback: "Stop and compare the tens: 38 has 3 tens and 45 has 4 tens. The tens are checked first, and 45 has more.",
   },
   {
     n: 2, type: "mc",
@@ -66,6 +72,7 @@ export const G2U04L2_ITEMS: PracticeItem[] = [
     n: 4, type: "short",
     question: "Which number is less: 264 or 246?",
     answer: "246",
+    visual: { kind: "placeValue", variant: "compare", numbers: ["264", "246"], highlightFirstDifference: true, caption: "Same hundreds. Look at the tens: 6 tens against 4 tens. 246 is less than 264." },
     hints: [
       "Check the hundreds first: do they tie?",
       "The hundreds tie, so check the tens: 6 tens against 4 tens.",
@@ -77,6 +84,7 @@ export const G2U04L2_ITEMS: PracticeItem[] = [
     n: 5, type: "short",
     question: "Class A read 128 pages. Class B read 136 pages. Which class read more pages?",
     answer: "Class B", accept: ["B"],
+    visual: { kind: "placeValue", variant: "compare", numbers: ["128", "136"], highlightFirstDifference: true, caption: "Class A read 128 pages; Class B read 136. Same hundreds — the tens decide: 3 tens beat 2 tens." },
     hints: [
       "Compare the two page counts place by place.",
       "Hundreds tie at 1. Tens: 2 against 3.",
@@ -113,8 +121,10 @@ export const G2U04L2_ITEMS: PracticeItem[] = [
     answer: "No, 47 is less than 51",
     accept: [
       "No. Sam compared the ones first. Compare tens first: 4 tens is less than 5 tens, so 47 is less than 51.",
-      "No",
+      "47 is less than 51",
+      "47 < 51",
     ],
+    visual: { kind: "placeValue", variant: "compare", numbers: ["47", "51"], highlightFirstDifference: true, caption: "Sam compared the ones first. Compare from the left instead: 5 tens beat 4 tens, and the ones cannot change it. 47 is less than 51." },
     hints: [
       "Which place did Sam check: tens, or ones?",
       "The rule checks tens first: 47 has 4 tens, 51 has 5 tens.",
@@ -135,11 +145,12 @@ export const G2U04L2_ITEMS: PracticeItem[] = [
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
-    question: "Compare 415 and 451. Which number is greater? Say how you know.",
+    question: "Compare 415 and 451. Which number is greater?",
     answer: "451",
     accept: [
       "451. The hundreds tie at 4, and the tens break the tie: 5 tens is greater than 1 ten.",
     ],
+    visual: { kind: "placeValue", variant: "compare", numbers: ["415", "451"], highlightFirstDifference: true, caption: "415 against 451: same hundreds, so the tens decide — 5 tens beat 1 ten. 451 is greater." },
     hints: [
       "Start at the hundreds: do they tie?",
       "Hundreds tie, so move to the tens: 1 ten against 5 tens.",

@@ -2,6 +2,7 @@
 // Data transcribed from curriculum/content/G5U04-multiply-divide.md
 
 import type { Lesson, PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 import { G5U04L1_GOAL, G5U04L1_ITEMS, G5U04L1_TEACHING, G5U04L1_VOCAB } from "./l1";
 import { G5U04L2_GOAL, G5U04L2_ITEMS, G5U04L2_TEACHING, G5U04L2_VOCAB } from "./l2";
 import { G5U04L3_GOAL, G5U04L3_ITEMS, G5U04L3_TEACHING, G5U04L3_VOCAB } from "./l3";
@@ -36,6 +37,10 @@ export interface G5U04LessonData {
     selfExplanation: { prompt: string; choices: string[]; answer: string };
     paired: string;
     faded: string;
+    visuals?: {
+      workedExample?: VisualSpec;
+      paired?: VisualSpec;
+    };
   };
   items: PracticeItem[];
 }

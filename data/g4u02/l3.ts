@@ -1,5 +1,6 @@
 // Lesson G4U02 L3 - transcribed from curriculum/content/G4U02-add-subtract.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G4U02L3_GOAL =
   "I can estimate a sum or difference by rounding the numbers first, and use my estimate to judge whether a calculated answer is reasonable - before I trust it.";
@@ -24,6 +25,32 @@ export const G4U02L3_TEACHING = {
   paired: "Estimate 689 + 2,914 by rounding to the nearest hundred -> 700 + 2,900 = about 3,600 (exact 3,603)",
   faded:
     "\"Estimate 5,236 - 1,842 by rounding to the nearest thousand: 5,236 -> ___, 1,842 -> ___, so the difference is about ___.\" -> 5,000; 2,000; 3,000",
+  visuals: {
+    workedExample: {
+      kind: "numberLine",
+      min: 7000,
+      max: 8500,
+      step: 500,
+      points: [
+        { value: 7900, label: "estimate: about 7,900" },
+        { value: 7907, label: "exact: 7,907", tone: "result" },
+      ],
+      caption:
+        "The estimate lands at about 7,900 and the exact answer, 7,907, lands almost on top of it — the estimate missed by only 7.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "numberLine",
+      min: 3000,
+      max: 4200,
+      step: 100,
+      points: [
+        { value: 3600, label: "estimate: about 3,600" },
+        { value: 3603, label: "exact: 3,603", tone: "result" },
+      ],
+      caption:
+        "700 + 2,900 estimates 3,600; the exact sum is 3,603. An estimate this close is doing its job.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G4U02L3_ITEMS: PracticeItem[] = [
@@ -31,6 +58,15 @@ export const G4U02L3_ITEMS: PracticeItem[] = [
     n: 1, type: "short",
     question: "Estimate 687 + 295 by rounding each number to the nearest hundred.",
     answer: "About 1,000", accept: ["1,000", "about 1000 (700 + 300)", "700 + 300 = 1,000"],
+    visual: {
+      kind: "numberLine",
+      min: 0,
+      max: 1200,
+      step: 100,
+      points: [{ value: 1000, label: "estimate: 700 + 300 = about 1,000", tone: "result" }],
+      caption:
+        "Round each addend first — 687 to 700 and 295 to 300 — then add the round numbers: the estimate lands at about 1,000.",
+    },
     hints: [
       "Round 687 to the nearest hundred. Round 295 to the nearest hundred.",
       "Both round UP: 687 is past its halfway point (650), and 295 is past its halfway point (250).",
@@ -66,7 +102,7 @@ export const G4U02L3_ITEMS: PracticeItem[] = [
   {
     n: 4, type: "short",
     question: "Estimate 72.6 - 28.4 by rounding each number to the nearest whole number.",
-    answer: "About 45", accept: ["45", "about 45 (73 - 28)", "44"],
+    answer: "About 45", accept: ["45", "about 45 (73 - 28)"],
     hints: [
       "Round 72.6 and 28.4 to whole numbers - use each tenths digit.",
       "72.6 rounds up; 28.4 rounds down.",
@@ -79,6 +115,19 @@ export const G4U02L3_ITEMS: PracticeItem[] = [
     n: 5, type: "short",
     question: "A store's till shows that 2,547 people visited in March and 3,618 in April. The manager writes \"about 5,165 visitors in all.\" Use an estimate to decide if the manager's number is reasonable, and give the exact total.",
     answer: "Not reasonable - exact total: 6,165", accept: ["Not reasonable. Estimate: 2,500 + 3,600 is about 6,100. Exact total: 6,165.", "Not reasonable; 6,165"],
+    visual: {
+      kind: "numberLine",
+      min: 5000,
+      max: 6500,
+      step: 500,
+      points: [
+        { value: 5165, label: "manager: 5,165", tone: "b" },
+        { value: 6100, label: "estimate: about 6,100" },
+        { value: 6165, label: "exact: 6,165", tone: "result" },
+      ],
+      caption:
+        "The estimate (2,500 + 3,600) and the exact total, 6,165, land together near 6,100 — the manager's 5,165 lands a thousand away. Not reasonable.",
+    },
     hints: [
       "Round both visitor counts to the nearest hundred and add.",
       "Compare your estimate with 5,165: how far apart are they?",
@@ -115,17 +164,43 @@ export const G4U02L3_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Lily estimates 6,782 - 3,914 by rounding both numbers to the nearest ten: 6,780 - 3,910 = 2,870. She then writes: \"The real answer is 2,870.\" Find Lily's mistake.",
-    answer: "An estimate is not the exact answer - the exact difference is 2,868", accept: ["Lily's mistake: an ESTIMATE is close to the answer, not equal to it. Her estimation work is fine, but the exact difference is 2,868.", "The exact difference is 2,868, not 2,870"],
+    answer: "An estimate is not the exact answer - the exact difference is 2,868", accept: ["Lily's mistake: an ESTIMATE is close to the answer, not equal to it. Her estimation work is fine, but the exact difference is 2,868.", "The exact difference is 2,868, not 2,870", "2,868", "The exact difference is 2,868", "2,868, not 2,870", "Not 2,870 - it is 2,868"],
+    visual: {
+      kind: "numberLine",
+      min: 2800,
+      max: 2950,
+      step: 50,
+      points: [
+        { value: 2868, label: "exact: 2,868", tone: "result" },
+        { value: 2870, label: "Lily's estimate: 2,870" },
+      ],
+      caption:
+        "Lily's estimate, 2,870, and the exact difference, 2,868, are neighbours — but neighbours are not the same number. An estimate is close, never 'the real answer'.",
+    },
     hints: [
       "Compute the exact difference 6,782 - 3,914. Do you get 2,870?",
       "Her rounded subtraction itself is correct. So what exactly did she claim that is wrong?",
       "The error is one word deep: she called an estimate \"the real answer.\" State the exact difference.",
     ],
+    wrongFeedback:
+      "Lily's estimate of 2,870 is a good estimate - but an estimate is close, not exact. The exact difference is 6,782 - 3,914 = 2,868.",
   },
   {
     n: 9, type: "short",
     question: "Two crates hold 1,476 kg and 2,308 kg. About how many kilograms do the two crates hold in total? Round to the nearest hundred.",
     answer: "About 3,800 kg", accept: ["3,800 kg", "about 3800", "3,800"],
+    visual: {
+      kind: "numberLine",
+      min: 3000,
+      max: 4200,
+      step: 100,
+      points: [
+        { value: 3784, label: "exact: 3,784" },
+        { value: 3800, label: "estimate: about 3,800", tone: "result" },
+      ],
+      caption:
+        "Rounded to the nearest hundred, 1,500 + 2,300 lands at about 3,800 kg — right beside the exact 3,784 kg.",
+    },
     hints: [
       "Round each mass to the nearest hundred - check each tens digit.",
       "1,476 rounds up to 1,500; 2,308 rounds down to 2,300.",
@@ -138,7 +213,20 @@ export const G4U02L3_ITEMS: PracticeItem[] = [
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "A student answers: 4.96 + 2.08 = 6.14. (a) Estimate the sum. (b) Is 6.14 reasonable? (c) Give the correct sum.",
-    answer: "(a) About 7 (b) No (c) 7.04", accept: ["About 7; no; 7.04", "7; no; 7.04"],
+    answer: "(a) About 7 (b) No (c) 7.04", accept: ["About 7; no; 7.04", "7; no; 7.04", "About 7, no, 7.04"],
+    visual: {
+      kind: "numberLine",
+      min: 5,
+      max: 8,
+      step: 0.5,
+      points: [
+        { value: 6.14, label: "claimed: 6.14", tone: "b" },
+        { value: 7, label: "estimate: about 7", tone: "attention" },
+        { value: 7.04, label: "exact: 7.04", tone: "result" },
+      ],
+      caption:
+        "Round first: 4.96 is about 5 and 2.08 is about 2, so the sum should land near 7 — and it does, at 7.04. The claimed 6.14 lands far away: not reasonable.",
+    },
     hints: [
       "Round each addend to the nearest whole number and add - that is part (a).",
       "Compare 6.14 with your estimate: is a gap of about 0.9 reasonable for two roundings?",

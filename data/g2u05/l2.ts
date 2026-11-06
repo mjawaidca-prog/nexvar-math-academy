@@ -8,9 +8,10 @@
 // gate - not two different ways / no three-addend way). Source hint ladders
 // and wrong-answer feedback are preserved verbatim.
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G2U05L2_GOAL =
-  "I can build the same sum in many ways, with two addends or with three or more, and I know that changing the order of the addends does not change the sum.";
+  "I can build the same sum in many ways.";
 
 export const G2U05L2_VOCAB = [
   { term: "Compose", def: "to build a number from parts. We compose 14 from 7 and 7." },
@@ -27,11 +28,16 @@ export const G2U05L2_TEACHING = {
     choices: [
       "Many pairs of addends join to make the same total",
       "14 is an even number",
+      "14 is a big number, so it has more ways",
     ],
     answer: "Many pairs of addends join to make the same total",
   },
   paired: "Write two ways to make 12 with two addends. -> 6 + 6 and 10 + 2 (any two correct pairs)",
   faded: "Make 16: 8 + ___ and 10 + ___ -> 8; 6",
+  visuals: {
+    workedExample: { kind: "array", layout: "groups", clusters: [{ dots: [{ tone: "a", count: 7 }] }, { dots: [{ tone: "b", count: 7 }] }], joiner: "+", caption: "One way to make 14 — the double: 7 + 7 = 14. The lesson names more ways: near double 8 + 6, make ten 10 + 4, and 9 + 5. The parts change; the total stays 14." } satisfies VisualSpec,
+    paired: { kind: "array", layout: "groups", clusters: [{ dots: [{ tone: "a", count: 6 }] }, { dots: [{ tone: "b", count: 6 }] }], joiner: "+", caption: "One way to make 12: the double 6 + 6." } satisfies VisualSpec,
+  },
 };
 
 export const G2U05L2_ITEMS: PracticeItem[] = [
@@ -104,7 +110,7 @@ export const G2U05L2_ITEMS: PracticeItem[] = [
     question: "Which three addends make 15?",
     choices: ["6 + 4 + 7", "7 + 5 + 3", "5 + 5 + 3", "7 + 6 + 3"], answer: "7 + 5 + 3",
     hints: [
-      "Start with two addends that make 10. What third addend reaches 15?",
+      "Rearrange if you like: find any two addends that make 10.",
       "If the first two make 10, the third must be 5.",
       "Pick any pair for 10 - like 7 and 3 - and finish with 5.",
     ],
@@ -123,9 +129,9 @@ export const G2U05L2_ITEMS: PracticeItem[] = [
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
-    question: "Ben says 6 + 6 + 6 is the ONLY way to make 18. Is Ben right? Tell why.",
-    answer: "No - a sum can be composed in many ways",
-    accept: ["No. A sum can be composed in many ways: 9 + 9 = 18, 10 + 8 = 18, and 5 + 6 + 7 = 18 also work."],
+    question: "Ben says 6 + 6 + 6 is the ONLY way to make 18. Is Ben right? Name another pair of addends that makes 18.",
+    answer: "9 + 9",
+    accept: ["10 + 8", "9+9", "10+8", "No, 9 + 9", "No, 10 + 8"],
     hints: [
       "Did Ben find a way that works, or the only way?",
       "Try a double: what number doubled makes 18?",

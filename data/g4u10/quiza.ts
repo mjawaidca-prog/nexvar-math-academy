@@ -53,13 +53,13 @@ export const G4U10_QUIZA_ITEMS: PracticeItem[] = [
     question:
       "Tom builds the first five terms for initial term 6 and constant change +4. He writes: 6, 10, 14, 18, 21. Find Tom's mistake and write the correct first five terms.",
     answer: "6, 10, 14, 18, 22",
-    accept: ["Tom's last step added 3 instead of 4 (18 + 3 = 21). The constant change must be the same at every step. Correct: 6, 10, 14, 18, 22."],
+    accept: ["Tom's last step added 3 instead of 4 (18 + 3 = 21). The constant change must be the same at every step. Correct: 6, 10, 14, 18, 22.", "6; 10; 14; 18; 22", "6 10 14 18 22"],
     hints: ["", "", ""],
   },
   {
     n: 9, type: "short", gate: true, gateLabel: "Gate - must-pass",
-    question: "Write the first five terms of the geometric sequence with initial term 2 and multiplier x3.",
-    answer: "2, 6, 18, 54, 162",
+    question: "Write the first five terms of the geometric sequence with initial term 4 and multiplier x3.",
+    answer: "4, 12, 36, 108, 324", accept: ["4; 12; 36; 108; 324", "4 12 36 108 324"],
     hints: ["", "", ""],
   },
   {
@@ -67,7 +67,7 @@ export const G4U10_QUIZA_ITEMS: PracticeItem[] = [
     question:
       "Nia says: \"3, 5, 7, 9 is a geometric sequence, because each term is bigger than the one before.\" Find Nia's mistake.",
     answer: "It is arithmetic, not geometric - the gaps are a constant +2",
-    accept: ["The sequence grows by ADDING 2 each time - constant gaps make it ARITHMETIC. Geometric requires a constant MULTIPLIER; here 5 / 3 is not 2 and the ratios are not constant. \"Each term is bigger\" describes almost every increasing sequence and proves nothing about type."],
+    accept: ["The sequence grows by ADDING 2 each time - constant gaps make it ARITHMETIC. Geometric requires a constant MULTIPLIER; here 5 / 3 is not 2 and the multipliers are not constant. \"Each term is bigger\" describes almost every increasing sequence and proves nothing about type.", "It is arithmetic - the gaps are a constant +2", "Arithmetic, not geometric"],
     hints: ["", "", ""],
   },
 ];

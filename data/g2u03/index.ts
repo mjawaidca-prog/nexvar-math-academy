@@ -2,6 +2,7 @@
 // Data transcribed from curriculum/content/G2U03-even-odd.md
 
 import type { Lesson, PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 import { G2U03L1_GOAL, G2U03L1_ITEMS, G2U03L1_TEACHING, G2U03L1_VOCAB } from "./l1";
 import { G2U03L2_GOAL, G2U03L2_ITEMS, G2U03L2_TEACHING, G2U03L2_VOCAB } from "./l2";
 import { G2U03L3_GOAL, G2U03L3_ITEMS, G2U03L3_TEACHING, G2U03L3_VOCAB } from "./l3";
@@ -30,6 +31,11 @@ export interface G2U03LessonData {
     selfExplanation: { prompt: string; choices: string[]; answer: string };
     paired: string;
     faded: string;
+    visuals?: {
+      workedExample?: VisualSpec;
+      paired?: VisualSpec;
+      faded?: VisualSpec;
+    };
   };
   items: PracticeItem[];
 }

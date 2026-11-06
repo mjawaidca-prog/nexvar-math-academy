@@ -1,5 +1,6 @@
 // Lesson G1U05 L5 - transcribed from curriculum/content/G1U05-adding-within-20.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G1U05L5_GOAL =
   "I can read a story, find the two numbers, and add to solve.";
@@ -9,6 +10,33 @@ export const G1U05L5_VOCAB = [
   { term: "Join", def: "put two groups together." },
   { term: "Altogether", def: "how many in all." },
 ];
+
+const G1U05L5_VISUALS: {
+  workedExample?: VisualSpec;
+  paired?: VisualSpec;
+  faded?: VisualSpec;
+} = {
+  workedExample: {
+    kind: "array",
+    layout: "groups",
+    clusters: [
+      { dots: [{ tone: "a", count: 8 }] },
+      { dots: [{ tone: "b", count: 6 }] },
+    ],
+    joiner: "+",
+    caption: "Find the two numbers: 8 marbles, then 6 more. Joining means add: 8 + 6 = 14.",
+  },
+  paired: {
+    kind: "array",
+    layout: "groups",
+    clusters: [
+      { dots: [{ tone: "a", count: 7 }] },
+      { dots: [{ tone: "b", count: 8 }] },
+    ],
+    joiner: "+",
+    caption: "7 + 8 = 15 toy cars.",
+  },
+};
 
 export const G1U05L5_TEACHING = {
   workedExample:
@@ -24,6 +52,7 @@ export const G1U05L5_TEACHING = {
   paired: "\"Omar has 7 toy cars. He gets 8 more toy cars. How many toy cars does Omar have now?\" -> 7 + 8 = 15",
   faded:
     "\"A hen lays 9 eggs. Then it lays 5 more eggs. 9 + 5 = ___\" -> 14",
+  visuals: G1U05L5_VISUALS,
 };
 
 export const G1U05L5_ITEMS: PracticeItem[] = [
@@ -36,6 +65,8 @@ export const G1U05L5_ITEMS: PracticeItem[] = [
       "Zoe's pencils grow. Add 6 + 7.",
       "Break 7 into 4 and 3: 6 + 4 = 10, then 10 + 3 = ___.",
     ],
+    wrongFeedback:
+      "The pencils grow, so add. Break 7 into 4 and 3: 6 + 4 = 10, then 10 + 3 = 13.",
   },
   {
     n: 2, type: "short",
@@ -46,6 +77,8 @@ export const G1U05L5_ITEMS: PracticeItem[] = [
       "Move 1 from the 8 to make a ten.",
       "7 are left: 10 + 7 = ___.",
     ],
+    wrongFeedback:
+      "The goats grow, so add. Move 1 from the 8: 10 + 7 = 17.",
   },
   {
     n: 3, type: "mc",
@@ -56,6 +89,8 @@ export const G1U05L5_ITEMS: PracticeItem[] = [
       "Count on from 6.",
       "Hop: 7, 8, 9, 10, ___.",
     ],
+    wrongFeedback:
+      "Join the two parts. Count on from 6: 7, 8, 9, 10, 11.",
   },
   {
     n: 4, type: "short",
@@ -66,6 +101,8 @@ export const G1U05L5_ITEMS: PracticeItem[] = [
       "4 more join. Count on 4.",
       "Hop: 13, 14, 15, ___.",
     ],
+    wrongFeedback:
+      "4 more ants join. Count on from 12: 13, 14, 15, 16.",
   },
   {
     n: 5, type: "short",
@@ -76,18 +113,30 @@ export const G1U05L5_ITEMS: PracticeItem[] = [
       "Break one 8 into 2 and 6. First 8 + 2 = 10.",
       "Then 10 + 6 = ___.",
     ],
+    wrongFeedback:
+      "Join the two parts: 8 and 8. Break one 8 into 2 and 6: 8 + 2 = 10, then 10 + 6 = 16.",
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question: "Story: \"A class has 9 girls and 7 boys. How many children are in the class?\" Max writes 9 - 7 = 2. What did Max do wrong?",
-    answer: "The story joins two groups, so Max should add, not subtract. 9 + 7 = 16 children", accept: ["9 + 7 = 16", "Max should add, not subtract"],
+    choices: ["He took away, but the story joins the groups - he should add", "Nothing is wrong. The answer is 2", "He used the wrong numbers from the story"], answer: "He took away, but the story joins the groups - he should add",
+    visual: {
+      kind: "array",
+      layout: "groups",
+      clusters: [
+        { dots: [{ tone: "a", count: 9 }] },
+        { dots: [{ tone: "b", count: 7 }] },
+      ],
+      joiner: "+",
+      caption: "The class joins 9 girls and 7 boys — joining is addition: 9 + 7 = 16, not 9 − 7.",
+    },
     hints: [
       "Do the girls and boys join into one class?",
       "Joining means add. Write the sum.",
       "Move 1 from the 7: 10 + 6 = ___.",
     ],
     wrongFeedback:
-      "Ask the story first: do the groups JOIN, or does one go AWAY? Joining is adding, every time.",
+      "Do the girls and boys make one class? Yes. One group in all. That means add: 9 + 7 = 16.",
   },
   {
     n: 7, type: "short",
@@ -98,6 +147,8 @@ export const G1U05L5_ITEMS: PracticeItem[] = [
       "5 more join. Count on 5.",
       "Hop: 15, 16, 17, 18, ___.",
     ],
+    wrongFeedback:
+      "5 more bees join. Count on from 14: 15, 16, 17, 18, 19.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - must-pass",
@@ -108,5 +159,7 @@ export const G1U05L5_ITEMS: PracticeItem[] = [
       "Move 1 from one 9 to make a ten.",
       "8 are left: 10 + 8 = ___.",
     ],
+    wrongFeedback:
+      "Join the two parts: 9 and 9. Move 1 to make a ten: 10 + 8 = 18.",
   },
 ];

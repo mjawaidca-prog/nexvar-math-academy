@@ -1,8 +1,9 @@
 // Lesson G2U06 L1 - transcribed from curriculum/content/G2U06-unit-fractions.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G2U06L1_GOAL =
-  "I can tell if the parts of a whole are equal parts, and I can say how many equal parts a whole is split into.";
+  "I can tell if the parts of a whole are equal parts.";
 
 export const G2U06L1_VOCAB = [
   { term: "Whole", def: "one full thing: one whole cake, one whole strip, one whole set." },
@@ -19,13 +20,17 @@ export const G2U06L1_TEACHING = {
     choices: [
       "they are the same size",
       "there are 2 of them",
-      "they are long",
+      "one part is shaded",
     ],
     answer: "they are the same size",
   },
   paired: "A cake is cut into 4 parts. All 4 parts are the same size. Are they equal parts? -> Yes, equal parts",
   faded:
     "\"A bar is split into 3 parts, all the same size. The parts are ___ parts.\" -> equal",
+  visuals: {
+    workedExample: { kind: "fraction", bars: [{ label: "1/2", parts: 2, shaded: 0 }], caption: "The strip is folded so the ends meet and cut on the fold: 2 parts. Hold them together — they match. Parts that are the same size are equal parts." } satisfies VisualSpec,
+    paired: { kind: "circle", sectors: [{ angle: 90 }, { angle: 90 }, { angle: 90 }, { angle: 90 }], caption: "A cake cut into 4 parts, all the same size: equal parts." } satisfies VisualSpec,
+  },
 };
 
 export const G2U06L1_ITEMS: PracticeItem[] = [
@@ -33,6 +38,7 @@ export const G2U06L1_ITEMS: PracticeItem[] = [
     n: 1, type: "short",
     question: "A circle is split into 2 parts, the same size. Are the parts equal parts?",
     answer: "Yes", accept: ["Yes - equal parts", "equal parts"],
+    visual: { kind: "circle", sectors: [{ angle: 180 }, { angle: 180 }], caption: "A circle split into 2 parts, the same size: equal parts." },
     hints: [
       "What must be true about the sizes of equal parts?",
       "Picture the circle: 2 parts that match exactly.",
@@ -69,6 +75,7 @@ export const G2U06L1_ITEMS: PracticeItem[] = [
     n: 4, type: "short",
     question: "A pizza is cut for 4 friends. Each part is the same size. How many equal parts?",
     answer: "4 equal parts", accept: ["4"],
+    visual: { kind: "circle", sectors: [{ angle: 90 }, { angle: 90 }, { angle: 90 }, { angle: 90 }], caption: "The pizza is cut for 4 friends, every part the same size: 4 equal parts." },
     hints: [
       "How many friends get a part?",
       "One same-size part for each friend. Count the friends.",
@@ -93,6 +100,7 @@ export const G2U06L1_ITEMS: PracticeItem[] = [
     n: 6, type: "short",
     question: "A bar is split into 5 equal parts. Tom eats 1 part. How many parts are left?",
     answer: "4 parts", accept: ["4"],
+    visual: { kind: "fraction", bars: [{ label: "1/5", parts: 5, shaded: 5, crossedOut: 1 }], caption: "5 equal parts. The crossed-out part is the one Tom eats — 4 parts are left." },
     hints: [
       "How many parts did the bar start with?",
       "Show 5 fingers; put 1 down for the part Tom ate.",
@@ -117,7 +125,8 @@ export const G2U06L1_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Rex cuts a ribbon into 2 parts. 1 part is long. 1 part is short. Rex says, \"The parts are equal.\" Is Rex right?",
-    answer: "No", accept: ["No. The parts are not the same size, so they are unequal parts", "No - unequal parts", "unequal parts"],
+    answer: "No - unequal parts", accept: ["No. The parts are not the same size, so they are unequal parts", "unequal parts", "No - unequal", "No, they are not equal"],
+    visual: { kind: "polygons", sharedScale: true, shapes: [{ preset: "rectangle", w: 6, h: 1, label: "the long part" }, { preset: "rectangle", w: 3, h: 1, label: "the short part" }], caption: "Rex's two parts: one long, one short. Parts that do not match are not equal parts." },
     hints: [
       "Rex's 2 parts: are \"long\" and \"short\" the same size?",
       "Equal parts must match. Long and short do not match.",
@@ -130,6 +139,7 @@ export const G2U06L1_ITEMS: PracticeItem[] = [
     n: 9, type: "short",
     question: "2 children share a sandwich. It is cut into 2 parts, the same size. Each child gets 1 part. Is the share fair?",
     answer: "Yes", accept: ["Yes - the parts are the same size"],
+    visual: { kind: "fraction", bars: [{ label: "1/2", parts: 2, shaded: 1 }], caption: "The sandwich is cut into 2 parts, the same size. Each child gets 1 part — a fair share." },
     hints: [
       "Each child gets 1 part. Are the 2 parts the same size?",
       "The sandwich was cut into 2 parts that match. Same-size parts are a fair share.",
@@ -142,6 +152,7 @@ export const G2U06L1_ITEMS: PracticeItem[] = [
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "A circle is split into 10 equal parts. How many parts make the whole circle?",
     answer: "10 parts", accept: ["10"],
+    visual: { kind: "circle", sectors: [{ angle: 36 }, { angle: 36 }, { angle: 36 }, { angle: 36 }, { angle: 36 }, { angle: 36 }, { angle: 36 }, { angle: 36 }, { angle: 36 }, { angle: 36 }], caption: "The circle is split into 10 equal parts — so it takes all 10 parts to make the whole circle." },
     hints: [
       "The whole circle is made of all its parts joined together.",
       "Count the parts the circle is split into: the problem says the number.",

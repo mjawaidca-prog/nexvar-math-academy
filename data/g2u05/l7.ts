@@ -1,8 +1,9 @@
 // Lesson G2U05 L7 - transcribed from curriculum/content/G2U05-add-subtract-100.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G2U05L7_GOAL =
-  "I can solve problems about lengths in centimetres: joining lengths, finding how much is left, and two-step problems - and I choose the operation by reading the story.";
+  "I can read a length story and choose the operation that fits it.";
 
 export const G2U05L7_VOCAB = [
   { term: "Centimetre", def: "a unit for measuring length, written cm. A fingernail is about 1 cm wide." },
@@ -19,11 +20,16 @@ export const G2U05L7_TEACHING = {
     choices: [
       "We added lengths, so the answer is a length in centimetres",
       "Every answer in this unit needs cm",
+      "The story was about a ribbon, and ribbons are measured in cm",
     ],
     answer: "We added lengths, so the answer is a length in centimetres",
   },
   paired: "A string is 57 cm. A second string is 29 cm. How long together? -> 86 cm (70 + 16)",
   faded: "A board is 64 cm. A strip is 27 cm. Together: 64 + 27 = ___ cm -> 91 cm",
+  visuals: {
+    workedExample: { kind: "numberLine", min: 0, max: 88, start: 0, jumps: [{ from: 0, to: 46, label: "46 cm" }, { from: 46, to: 84, label: "38 cm more" }], caption: "Joining lengths end to end is adding jumps: the red ribbon's 46 cm, then the blue ribbon's 38 cm more, lands on 84 cm." } satisfies VisualSpec,
+    paired: { kind: "numberLine", min: 0, max: 90, start: 0, jumps: [{ from: 0, to: 57, label: "57 cm" }, { from: 57, to: 86, label: "29 cm more" }], caption: "57 cm, then 29 cm more: 86 cm together." } satisfies VisualSpec,
+  },
 };
 
 export const G2U05L7_ITEMS: PracticeItem[] = [
@@ -58,7 +64,7 @@ export const G2U05L7_ITEMS: PracticeItem[] = [
       "Joining means 16 + 30.",
       "16 + 30 is 16 with 3 more tens - count the tens.",
     ],
-    wrongFeedback: "\"Together\" means join the lengths: add 16 and 30. Choice A took them apart.",
+    wrongFeedback: "\"Together\" means join the lengths: add 16 and 30. Taking them apart (30 - 16) answers a different story.",
   },
   {
     n: 4, type: "short",
@@ -75,6 +81,7 @@ export const G2U05L7_ITEMS: PracticeItem[] = [
     n: 5, type: "short",
     question: "A hose is 75 cm long. Mia joins on a piece 18 cm long. How long is the hose now?",
     answer: "93 cm", accept: ["93"],
+    visual: { kind: "numberLine", min: 0, max: 96, start: 0, jumps: [{ from: 0, to: 75, label: "75 cm" }, { from: 75, to: 93, label: "18 cm more" }], caption: "The hose was 75 cm. Joining on an 18 cm piece lands on 93 cm." },
     hints: [
       "Does the hose get longer or shorter?",
       "Add: land on 80 first - 75 + 5.",
@@ -106,7 +113,7 @@ export const G2U05L7_ITEMS: PracticeItem[] = [
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
-    question: "Lena has two ribbons: 54 cm and 36 cm. She says: \"Together they are 54 - 36 = 18 cm.\" Tell Lena's mistake.",
+    question: "Lena has two ribbons: 54 cm and 36 cm. She says: \"Together they are 54 - 36 = 18 cm.\" How long are they together?",
     answer: "90 cm",
     accept: ["\"Together\" means add, not subtract. The ribbons join to 54 + 36 = 90 cm.", "Together means add: 90 cm", "90"],
     hints: [
@@ -119,20 +126,21 @@ export const G2U05L7_ITEMS: PracticeItem[] = [
   },
   {
     n: 9, type: "short",
-    question: "A path is 100 cm long. A snail crawls 63 cm. How far does it still have to go?",
-    answer: "37 cm", accept: ["37"],
+    question: "A path is 90 cm long. A snail crawls 40 cm, then 25 cm more. How far has it crawled in all?",
+    answer: "65 cm", accept: ["65"],
     hints: [
-      "The snail has part of the path left. Is that a joining or a leaving story?",
-      "Count on from 63: 63 -> 70 is 7, 70 -> 100 is 30.",
-      "Add the two jumps.",
+      "How many crawls does the snail make?",
+      "First crawl: 40 cm. Keep that number - the story is not done.",
+      "Add the second crawl: 40 + 25.",
     ],
-    wrongFeedback: "Still to go is what is left: count on from 63 to 100 and add the jumps.",
+    wrongFeedback: "Add both crawls, in order: 40 + 25 = 65 cm.",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "Jo has an 88 cm string. She cuts off 25 cm, then 17 cm more. How much string is left?",
     answer: "46 cm",
     accept: ["46", "46 cm (88 - 25 = 63, then 63 - 17 = 46)"],
+    visual: { kind: "numberLine", min: 42, max: 92, start: 88, jumps: [{ from: 88, to: 63, label: "−25 cm" }, { from: 63, to: 46, label: "−17 cm" }], caption: "Jo's 88 cm string: cut off 25 cm (63 left), then 17 cm more: 46 cm of string remains." },
     hints: [
       "How many pieces does Jo cut off?",
       "First cut: 88 - 25 = 63. Keep that number - the story is not done.",

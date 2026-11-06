@@ -1,5 +1,6 @@
 // Lesson G4U12 L1 - transcribed from curriculum/content/G4U12-statistics-scale.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G4U12L1_GOAL =
   "I can run a whole data investigation in four steps - ask a statistical question, collect the data, represent it in a graph, and interpret what the graph tells us - and I can read a one-to-one pictograph where each symbol stands for exactly one.";
@@ -18,13 +19,38 @@ export const G4U12L1_TEACHING = {
     prompt: "Why does the investigation start with a question instead of with collecting?",
     choices: [
       "The question decides what data to collect - without it, you might collect the wrong information",
-      "Questions are always easy, so we do them first",
+      "Because collecting is the step that takes longest",
     ],
     answer: "The question decides what data to collect - without it, you might collect the wrong information",
   },
   paired: "Here is a new investigation: \"Which drink do students choose at lunch?\" Counts: Milk 14, Juice 9, Water 11. Which step of the process are these counts? -> Step 2, collect - they are the data gathered by asking",
   faded:
     "\"The four steps in order are: 1 question, 2 collect, 3 ___, 4 ___. The step where we SAY what the graph tells us is step ___.\" -> represent; interpret; 4",
+  visuals: {
+    workedExample: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 14],
+      bars: [
+        { label: "Tag", value: 12, tone: "a" },
+        { label: "Swings", value: 8 },
+        { label: "Soccer", value: 10 },
+        { label: "Reading", value: 6 },
+      ],
+      axisLabels: { y: "students" },
+      caption: "The collected counts as bars: Tag's bar is tallest at 12 students and Reading's is shortest at 6.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 16],
+      bars: [
+        { label: "Milk", value: 14, tone: "a" },
+        { label: "Juice", value: 9 },
+        { label: "Water", value: 11 },
+      ],
+      axisLabels: { y: "students" },
+      caption: "Milk 14, Juice 9, Water 11 — counts like these are Step 2 of the process: the data collected by asking.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G4U12L1_ITEMS: PracticeItem[] = [
@@ -34,7 +60,7 @@ export const G4U12L1_ITEMS: PracticeItem[] = [
     answer: "Which fruit do students like best for snack?", accept: ["\"Which fruit do students like best for snack?\""],
     hints: [
       "Who was asked - one student, or the whole class? Statistical questions are about groups.",
-      "Look at Chunk B's first line: the class's question is written above its data table.",
+      "A statistical question is asked of a whole group and answered by collecting data - this class asked every student.",
       "Copy the shape of that question: it begins \"Which fruit do students...\"",
     ],
     wrongFeedback:
@@ -44,6 +70,18 @@ export const G4U12L1_ITEMS: PracticeItem[] = [
     n: 2, type: "short",
     question: "Fruit pictograph (key: each symbol = 1 student). Data table: Apples 9, Bananas 6, Grapes 5, Oranges 4. How many students chose apples?",
     answer: "9 students", accept: ["9"],
+    visual: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 10],
+      bars: [
+        { label: "Apples", value: 9, tone: "a" },
+        { label: "Bananas", value: 6 },
+        { label: "Grapes", value: 5 },
+        { label: "Oranges", value: 4 },
+      ],
+      axisLabels: { y: "students" },
+      caption: "Read the Apples bar against the axis: it is the longest bar in the graph.",
+    },
     hints: [
       "Which row of the pictograph is the apples row, and what does the key say each symbol means?",
       "Count the symbols in the apples row of the graph, or find \"Apples\" in the data table.",
@@ -68,6 +106,18 @@ export const G4U12L1_ITEMS: PracticeItem[] = [
     n: 4, type: "short",
     question: "Fruit pictograph (key: each symbol = 1 student). Data table: Apples 9, Bananas 6, Grapes 5, Oranges 4. How many more students chose apples than oranges?",
     answer: "5 more students", accept: ["5", "5 students"],
+    visual: {
+      kind: "pictograph",
+      symbol: "★", symbolName: "star",
+      rows: [
+        { label: "Apples", count: 9 },
+        { label: "Bananas", count: 6 },
+        { label: "Grapes", count: 5 },
+        { label: "Oranges", count: 4 },
+      ],
+      keyText: "each ★ stands for 1 student",
+      caption: "The fruit pictograph, one symbol for each student: find the Apples row and the Oranges row, then subtract.",
+    },
     hints: [
       "\"How many more\" asks for a difference - which two rows do you need?",
       "Apples: 9 (longest row). Oranges: 4 (shortest row).",
@@ -80,6 +130,18 @@ export const G4U12L1_ITEMS: PracticeItem[] = [
     n: 5, type: "short",
     question: "Fruit pictograph (key: each symbol = 1 student). Data table: Apples 9, Bananas 6, Grapes 5, Oranges 4. How many students were surveyed about fruit in all?",
     answer: "24 students", accept: ["24"],
+    visual: {
+      kind: "pictograph",
+      symbol: "★", symbolName: "star",
+      rows: [
+        { label: "Apples", count: 9 },
+        { label: "Bananas", count: 6 },
+        { label: "Grapes", count: 5 },
+        { label: "Oranges", count: 4 },
+      ],
+      keyText: "each ★ stands for 1 student",
+      caption: "Add every row of the fruit pictograph — each symbol is 1 student, so the total of the rows is the number surveyed.",
+    },
     hints: [
       "\"In all\" signals which operation on the four row counts?",
       "Line up the data table's counts: 9, 6, 5, 4.",
@@ -113,10 +175,15 @@ export const G4U12L1_ITEMS: PracticeItem[] = [
       "A statistical question needs answers from MANY people, with answers that can vary. Options A, C and D each have a single fact as the answer.",
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Priya wants to study favourite sports. She starts collecting data right away and says, \"The question step doesn't matter - data is data.\" Explain Priya's mistake.",
-    answer: "The question decides what to collect and what the data means", accept: ["Without a question first, Priya does not know what to ask or collect - she might record games played, or teams watched, instead of favourite sports - and at the end she cannot interpret her data, because there is no question for it to answer. The question decides what to collect and what the results mean."],
+      "Priya wants to study favourite sports. She starts collecting data right away and says, \"The question step doesn't matter - data is data.\" What is Priya's mistake?",
+    choices: [
+      "Without a question first, she does not know what to collect, and at the end there is no question for her data to answer",
+      "Collecting data is not part of an investigation",
+      "She should have drawn the graph before collecting",
+      "Data about sports cannot be collected",
+    ], answer: "Without a question first, she does not know what to collect, and at the end there is no question for her data to answer",
     hints: [
       "Imagine Priya finishes collecting and stares at her counts. What can she say they MEAN if she never chose a question?",
       "Her counts might mix different things - sports played, sports watched, sports liked - because nothing told her what to record.",
@@ -127,27 +194,38 @@ export const G4U12L1_ITEMS: PracticeItem[] = [
   },
   {
     n: 9, type: "short",
-    question: "Fruit pictograph (key: each symbol = 1 student). Data table: Apples 9, Bananas 6, Grapes 5, Oranges 4. The teacher will buy snack fruit for the class, using the fruit pictograph. Which two fruits should she buy the most of, and why?",
-    answer: "Apples and bananas", accept: ["Apples and bananas - they have the two longest rows (9 and 6 students), so the most students chose them."],
+    question: "A survey asks 22 students how they get to school. Counts: Bus 10, Walk 7, Car 5. Interpret the data: what does it tell us?",
+    answer: "Most students take the bus (10); the fewest come by car (5); walking (7) sits in between", accept: ["Most students take the bus (10); the fewest come by car (5); walking (7) sits in between. (Check: 10 + 7 + 5 = 22.)", "Most students ride the bus (10)"],
+    visual: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 12],
+      bars: [
+        { label: "Bus", value: 10, tone: "a" },
+        { label: "Walk", value: 7 },
+        { label: "Car", value: 5 },
+      ],
+      axisLabels: { y: "students" },
+      caption: "Bus carries the most students (10), car the fewest (5), and walking (7) sits in between — and 10 + 7 + 5 = 22, the number surveyed.",
+    },
     hints: [
-      "This is the interpret step: the graph must drive a decision. Which rows matter for buying?",
-      "The teacher buys for the whole class, so she follows the longest rows in the pictograph.",
-      "The longest row is apples (9) and the next longest is bananas (6) - those are the two to buy most.",
+      "What three things does a good interpretation name?",
+      "Most = bus (10), least = car (5), and walk (7) sits between them.",
+      "Check your interpretation by adding the counts: 10 + 7 + 5 should equal the 22 students surveyed.",
     ],
     wrongFeedback:
-      "Interpreting means using the graph to decide. Look for the two rows with the highest counts, not the two you like best.",
+      "\"Interpret\" means naming the most, the least, and anything in between - using the counts, not just repeating them.",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "(a) The four steps of an investigation got scrambled: interpret, question, represent, collect. Write them in the correct order. (b) A survey asks 22 students how they get to school. Counts: Bus 10, Walk 7, Car 5. Interpret the data: what does it tell us?",
-    answer: "(a) Question -> collect -> represent -> interpret (b) Most students take the bus (10); the fewest come by car (5); walking (7) sits in between", accept: ["(a) Question, collect, represent, interpret. (b) Most students take the bus (10); the fewest come by car (5); walking (7) sits in between. (Check: 10 + 7 + 5 = 22.)"],
+      "The four steps of an investigation got scrambled: interpret, question, represent, collect. Write them in the correct order.",
+    answer: "Question -> collect -> represent -> interpret", accept: ["Question, collect, represent, interpret", "Question -> collect -> represent -> interpret"],
     hints: [
-      "For (a): which step can nothing else start without? For (b): what three things does a good interpretation name?",
-      "(a) Question first, interpret last; collect and represent fill the middle in the order data-then-graph. (b) Most = bus (10), least = car (5), and walk (7) between them.",
-      "(a) Write the chain with arrows. (b) Check your interpretation by adding the counts: 10 + 7 + 5 should equal the 22 students surveyed.",
+      "Which step can nothing else start without?",
+      "Question first, interpret last; collect and represent fill the middle in the order data-then-graph.",
+      "Write the chain with arrows: the step where data is gathered comes before the step where the graph is made.",
     ],
     wrongFeedback:
-      "(a) The question must exist before anything is collected, and interpreting can only happen once a graph exists. (b) \"Interpret\" means naming the most, the least, and anything in between - using the counts, not just repeating them.",
+      "The question must exist before anything is collected, and interpreting can only happen once a graph exists: question, collect, represent, interpret.",
   },
 ];

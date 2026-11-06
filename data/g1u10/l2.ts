@@ -5,8 +5,8 @@ export const G1U10L2_GOAL =
   "I can name a prism, a pyramid, and a cone by their faces and their point.";
 
 export const G1U10L2_VOCAB = [
-  { term: "Prism", def: "in this unit, a box-like object, like a cereal box. All its faces are flat." },
-  { term: "Pyramid", def: "an object with a square bottom and triangle faces that meet at a point." },
+  { term: "Prism", def: "an object with all flat faces and no point. A cereal box is a prism. A tent with triangle ends is a prism too." },
+  { term: "Pyramid", def: "in this unit, an object with a square bottom and triangle faces that meet at a point." },
   { term: "Cone", def: "an object with a flat circle bottom, a curved side, and a point at the top." },
   { term: "Point", def: "the sharp top where faces come together." },
 ];
@@ -18,7 +18,8 @@ export const G1U10L2_TEACHING = {
     prompt: "How do you know an object is a pyramid?",
     choices: [
       "Its triangle faces meet at a point.",
-      "It is big.",
+      "It has a point.",
+      "It has a square bottom.",
     ],
     answer: "Its triangle faces meet at a point.",
   },
@@ -31,7 +32,7 @@ export const G1U10L2_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
     question: "A tent is shaped like a prism. It has 2 triangle faces and 3 rectangle faces. How many faces does the tent have in all?",
-    answer: "5 faces", accept: ["5"],
+    answer: "5 faces", accept: ["5", "five faces", "five"],
     hints: [
       "The item names two kinds of faces. Count each kind.",
       "Triangles: 2. Rectangles: 3.",
@@ -53,13 +54,13 @@ export const G1U10L2_ITEMS: PracticeItem[] = [
   {
     n: 3, type: "short",
     question: "How many triangle faces does a pyramid have?",
-    answer: "4 triangle faces", accept: ["4"],
+    answer: "4 triangle faces", accept: ["4", "four triangle faces", "four"],
     hints: [
       "Picture the pyramid: a square bottom, and the sides lean up to a point.",
       "Each side face is a triangle. The square bottom has 4 sides, and a triangle leans on each one.",
       "So the number of triangle faces is...",
     ],
-    wrongFeedback: "The pyramid's bottom is a square, not a triangle. Its 4 side faces are the triangles.",
+    wrongFeedback: "In this unit our pyramid has a square bottom, not a triangle. Its 4 side faces are the triangles.",
   },
   {
     n: 4, type: "short",
@@ -84,11 +85,10 @@ export const G1U10L2_ITEMS: PracticeItem[] = [
     wrongFeedback: "Pyramids and cones both end in a point. A box has flat faces everywhere, even on top - no point.",
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Nia says: \"A cone is a pyramid, because both have a point.\" What is Nia's mistake?",
-    answer: "A point is not enough. A pyramid's faces are all flat and its bottom is a square. A cone's side is curved and its bottom is a circle. They are different objects.",
-    accept: ["A cone's side is curved and its bottom is a circle, while a pyramid's faces are all flat with a square bottom - so a cone is not a pyramid"],
+    choices: ["A cone has a curved side and a circle bottom — a pyramid is all flat with a square bottom", "Nia is right — a point makes it a pyramid", "A cone has no point"], answer: "A cone has a curved side and a circle bottom — a pyramid is all flat with a square bottom",
     hints: [
       "Nia used one clue: the point. What else should she check?",
       "Check the sides and the bottom: flat or curved? Square or circle?",
@@ -112,7 +112,7 @@ export const G1U10L2_ITEMS: PracticeItem[] = [
     question:
       "A mystery object has a square bottom. Four triangle faces go up from the square and meet at one point. Name the object. How many faces does it have in all?",
     answer: "It is a pyramid. It has 5 faces in all.",
-    accept: ["Pyramid; 5 faces", "A pyramid - 5 faces in all (1 square bottom and 4 triangle faces)"],
+    accept: ["Pyramid; 5 faces", "pyramid, 5", "a pyramid with 5 faces", "Pyramid - 5 faces in all"],
     hints: [
       "Use the bottom and the sides: square bottom, triangle sides, one point. Which object is that?",
       "Name it first. Then count: bottom faces plus side faces.",

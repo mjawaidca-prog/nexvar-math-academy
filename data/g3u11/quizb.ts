@@ -50,9 +50,9 @@ export const G3U11_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Lena says the sequence 5, 10, 20, 40 has the change \"add 5 each time\" because 5 + 5 = 10. Find Lena's mistake and describe the real change.",
-    answer: "Lena checked only the first jump. 10 → 20 is +10, not +5, so \"add 5\" is not the steady change. The real change is multiply by 2 (double) each time.",
-    accept: ["Multiply by 2 (double) each time", "Lena checked only the first jump; the real change is multiply by 2 (double) each time"],
+      "Omar says 76 is odd because 7 is odd and 76 has a 7 in it. Find Omar's mistake.",
+    answer: "Even and odd are decided by the LAST digit, not the first. 76 ends in 6, so 76 is even.",
+    accept: ["76 is even", "The last digit decides; 76 ends in 6, so 76 is even"],
     hints: ["", "", ""],
   },
   {

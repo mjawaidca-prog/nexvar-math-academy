@@ -1,8 +1,9 @@
 // Lesson G2U08 L3 - transcribed from curriculum/content/G2U08-measuring-length.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G2U08L3_GOAL =
-  "I can measure length in centimetres: I tile or iterate centimetre units, and I read a ruler by starting at 0 and reading the mark at the other end.";
+  "I can measure in centimetres and read a ruler from the 0 mark.";
 
 export const G2U08L3_VOCAB = [
   { term: "Centimetre (cm)", def: "a standard unit of length. A centimetre is the same size everywhere, for everyone." },
@@ -19,12 +20,17 @@ export const G2U08L3_TEACHING = {
     choices: [
       "Each town has its own centimetre size",
       "A centimetre is a standard unit - the same size for everyone",
+      "A centimetre is bigger in a big town",
     ],
     answer: "A centimetre is a standard unit - the same size for everyone",
   },
   paired: "Tom tiles a sticker with centimetre cubes. He counts 5 cubes. How long is the sticker? -> 5 cm",
   faded:
     "\"A worm is tiled with centimetre cubes. It takes 7 cubes. The worm is ___ cm long.\" -> 7",
+  visuals: {
+    workedExample: { kind: "numberLine", min: 0, max: 10, step: 1, points: [{ value: 9, label: "crayon ends here — 9 cm", tone: "a" }], caption: "Centimetre cubes tiled from 0: the crayon ends at the 9 mark. The crayon is 9 cubes long — and 9 centimetres (9 cm) long." } satisfies VisualSpec,
+    paired: { kind: "numberLine", min: 0, max: 7, step: 1, points: [{ value: 5, label: "sticker ends here — 5 cm", tone: "a" }], caption: "5 cubes from 0: the sticker is 5 cm long." } satisfies VisualSpec,
+  },
 };
 
 export const G2U08L3_ITEMS: PracticeItem[] = [
@@ -44,6 +50,7 @@ export const G2U08L3_ITEMS: PracticeItem[] = [
     n: 2, type: "short",
     question: "A ribbon starts at 0 on a ruler. It ends at the 12 mark. How long is the ribbon?",
     answer: "12 cm", accept: ["12"],
+    visual: { kind: "numberLine", min: 0, max: 14, step: 1, points: [{ value: 12, label: "ribbon ends here — 12 cm", tone: "a" }], caption: "The ribbon starts at 0 and ends at the 12 mark: 12 cm." },
     hints: [
       "Where does the ribbon start on the ruler?",
       "It starts at 0, so the end mark is read directly.",
@@ -68,6 +75,7 @@ export const G2U08L3_ITEMS: PracticeItem[] = [
     n: 4, type: "short",
     question: "Put in order, shortest first: 14 cm, 7 cm, 9 cm.",
     answer: "7 cm, 9 cm, 14 cm", accept: ["7, 9, 14"],
+    visual: { kind: "numberLine", min: 0, max: 16, step: 1, points: [{ value: 7, label: "7 cm" }, { value: 9, label: "9 cm" }, { value: 14, label: "14 cm" }], caption: "Shortest first, the way the marks run: 7 cm, 9 cm, 14 cm." },
     hints: [
       "Are all three lengths in the same unit?",
       "Yes, centimetres: compare 14, 7, and 9 as numbers.",
@@ -92,6 +100,7 @@ export const G2U08L3_ITEMS: PracticeItem[] = [
     n: 6, type: "short",
     question: "A book starts at 0 on a ruler. It ends at the 23 mark. How many centimetres long is the book?",
     answer: "23 cm", accept: ["23"],
+    visual: { kind: "numberLine", min: 0, max: 25, step: 1, points: [{ value: 23, label: "book ends here — 23 cm", tone: "a" }], caption: "From 0 to the 23 mark: the book is 23 cm long." },
     hints: [
       "Where does the book start: at 0 or at another mark?",
       "Starting at 0 means the far mark is the measure.",
@@ -115,8 +124,9 @@ export const G2U08L3_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Leo puts his crayon at the 1 mark on a ruler. The crayon ends at the 10 mark. Leo says the crayon is 10 cm long. Why is Leo wrong?",
+      "Leo puts his crayon at the 1 mark on a ruler. The crayon ends at the 10 mark. Leo says the crayon is 10 cm long. How long is the crayon, really?",
     answer: "Leo started at 1, not at 0. The crayon covers the marks from 1 to 10, which is 9 centimetres. The crayon is 9 cm long.", accept: ["9 cm", "Leo started at 1, not 0; the crayon covers 10 - 1 = 9 cm"],
+    visual: { kind: "numberLine", min: 0, max: 11, step: 1, start: 1, jumps: [{ from: 1, to: 10 }], bracket: { from: 1, to: 10, label: "9 cm covered" }, caption: "Leo read the END mark instead of the length covered. His crayon starts at 1, not 0: from 1 to 10 covers 9 centimetres. The crayon is 9 cm long." },
     hints: [
       "Where did Leo start: at 0 or at 1?",
       "Starting at 1 means one counted mark is not part of the crayon.",
@@ -141,7 +151,7 @@ export const G2U08L3_ITEMS: PracticeItem[] = [
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "A feather is tiled with centimetre cubes, end to end, no gaps: 8 cubes. (a) How long is the feather? (b) A leaf is 13 cm long. Which is longer, the feather or the leaf?",
-    answer: "(a) 8 cm. (b) The leaf (13 cm > 8 cm).", accept: ["8 cm; the leaf"],
+    answer: "(a) 8 cm. (b) The leaf (13 cm > 8 cm).", accept: ["8 cm; the leaf", "8 cm. The leaf", "8 cm, the leaf is longer", "8; leaf"],
     hints: [
       "(a) What is the length of 1 centimetre cube? (b) Are both lengths in centimetres?",
       "(a) Count cubes = count centimetres. (b) Compare 8 and 13.",

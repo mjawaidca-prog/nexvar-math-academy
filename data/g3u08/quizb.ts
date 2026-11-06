@@ -25,8 +25,8 @@ export const G3U08_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 4, type: "short",
-    question: "Sort by the rule \"all sides equal\": a square, a rectangle with sides 6 cm, 4 cm, 6 cm, 4 cm, an equilateral triangle, and a house-shaped pentagon with sides 5 cm, 5 cm, 3 cm, 3 cm, 4 cm. Which shapes are in the group?",
-    answer: "The square and the equilateral triangle", accept: ["Square and equilateral triangle"],
+    question: "A finished sort: Group 1 has an equilateral triangle, a square, and a regular pentagon. Group 2 has a rectangle and a triangle with all sides different. Describe the sorting rule.",
+    answer: "Group 1 shapes are regular polygons", accept: ["Regular polygons", "Is a regular polygon", "All sides equal and all angles equal"],
     hints: ["", "", ""],
   },
   {
@@ -48,10 +48,10 @@ export const G3U08_QUIZB_ITEMS: PracticeItem[] = [
     hints: ["", "", ""],
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "After turning (rotating) a square, Dev says: \"It is a diamond now, not a square, so its sides are not equal anymore.\" Find Dev's error.",
-    answer: "Turning a shape does not change its properties - the rotated square still has all sides equal and is still a square", accept: ["Dev's error: turning a shape does not change its properties. The rotated square still has all sides equal (and all angles right angles) - it is a square in a new direction, not a new shape."],
+      "After turning (rotating) a square, Dev says: \"It is a diamond now, not a square, so its sides are not equal anymore.\" What is Dev's error?",
+    choices: ["Turning changes no properties — the sides are still all equal and it is still a square", "Dev is right — a diamond is not a square", "Turning makes two sides longer"], answer: "Turning changes no properties — the sides are still all equal and it is still a square",
     hints: ["", "", ""],
   },
   {
@@ -63,7 +63,7 @@ export const G3U08_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "A quadrilateral has sides 5 cm, 7 cm, 5 cm, 7 cm and 4 right angles. It is flipped over. Describe two properties it still has after the flip.",
-    answer: "It still has 4 right angles and its opposite sides are still equal", accept: ["Any two of: opposite sides still equal (5 with 5, 7 with 7); 4 right angles still; opposite sides still parallel."],
+    answer: "It still has 4 right angles and its opposite sides are still equal", accept: ["It still has 4 right angles and its opposite sides are still parallel", "Its opposite sides are still equal and still parallel", "4 right angles and opposite sides still equal", "Opposite sides still equal (5 with 5, 7 with 7) and 4 right angles still"],
     hints: ["", "", ""],
   },
 ];

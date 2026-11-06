@@ -1,8 +1,9 @@
 // Lesson G3U08 L5 - transcribed from curriculum/content/G3U08-polygons.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G3U08L5_GOAL =
-  "I can slide (translate), turn (rotate), and flip (reflect) a polygon, and I know its properties do not change: side lengths stay the same, angles stay the same, parallel sides stay parallel, and the distance between any two vertices stays the same.";
+  "I can slide, turn, and flip a polygon — its sides and angles do not change.";
 
 export const G3U08L5_VOCAB = [
   { term: "Translation", def: "a slide: the shape moves to a new spot without turning or flipping, like a sliding door." },
@@ -17,20 +18,52 @@ export const G3U08L5_TEACHING = {
   selfExplanation: {
     prompt: "After the turn, one pair of the square's sides is slanted. Are those sides still parallel?",
     choices: [
-      "Yes - the turn moved both sides together by the same amount, so they stay the same distance apart and still never meet",
+      "Yes — the turn moved both sides together, so they still never meet.",
       "No - slanted sides cannot be parallel",
     ],
-    answer: "Yes - the turn moved both sides together by the same amount, so they stay the same distance apart and still never meet",
+    answer: "Yes — the turn moved both sides together, so they still never meet.",
   },
   paired: "A triangle with sides 5 cm, 6 cm, 7 cm is slid to the other side of the desk. What are its side lengths now? -> Still 5 cm, 6 cm, and 7 cm",
   faded:
     "\"A rectangle is turned a quarter turn. Its right angles are still ___ angles.\" -> right",
+  visuals: {
+    workedExample: {
+      kind: "polygons",
+      shapes: [
+        { preset: "square", label: "the square" },
+        { preset: "square", rotate: 45, label: "turned — a diamond" },
+      ],
+      caption: "Same square, turned until a corner points down. Still 4 equal sides, 4 right angles, 2 pairs of parallel sides — a move changes where a shape points, never what it is.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "polygons",
+      shapes: [
+        { preset: "scaleneTriangle", sideLabels: ["5 cm", "6 cm", "7 cm"], label: "triangle, slid across the desk" },
+      ],
+      caption: "Sliding moved it — it did not stretch it. The sides are still 5, 6 and 7 cm.",
+    } satisfies VisualSpec,
+  },
+  teaching2: {
+    workedExample:
+      "Take a paper right triangle: one right angle, sides 3 cm, 4 cm, 5 cm. Flip it over like a pancake (a reflection). It now points the other way - a mirror image. Check the properties: the book corner still fits exactly one angle - still ONE right angle, just on the other side now. The sides still measure 3, 4, and 5 cm. And the distance between any two corners (vertices) is unchanged, because each side IS a distance between two vertices, and no side changed. Say it plainly: flipping makes a mirror image, not a new shape. Every property is carried across the flip.",
+    selfExplanation: {
+      prompt: "The flipped triangle looks different from the original. What stayed the same?",
+      choices: [
+        "All of its properties: side lengths, its one right angle, and the distances between its vertices",
+        "Only its colour",
+      ],
+      answer: "All of its properties: side lengths, its one right angle, and the distances between its vertices",
+    },
+    paired: "A regular pentagon is flipped over. Is it still a regular pentagon? -> Yes (sides still all equal, angles still all equal)",
+    faded:
+      "\"After a flip, the distance between two vertices of a shape stays the ___.\" -> same",
+  },
 };
 
 export const G3U08L5_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "A square is slid across the table to a new spot. How many right angles does it have now?",
+    question: "A rectangle is slid across the table to a new spot. How many right angles does it have now?",
     answer: "4", accept: ["4 right angles"],
     hints: [
       "What does a slide change - the shape, or the shape's spot?",
@@ -102,21 +135,31 @@ export const G3U08L5_ITEMS: PracticeItem[] = [
   },
   {
     n: 7, type: "short",
-    question: "A square tile is turned so it sits point-up like a diamond. How many right angles does the tile have now?",
-    answer: "4", accept: ["4 right angles"],
+    question: "A square tile is turned so it sits point-up like a diamond. Are its sides still all equal? Answer yes or no.",
+    answer: "Yes", accept: ["yes"],
     hints: [
       "'Diamond' describes how the tile sits. What is the tile's actual shape?",
-      "A square turned is still a square. Its angle count travels with it.",
-      "Four corners, four book-corner fits - before and after.",
+      "A square turned is still a square. Its side lengths travel with it.",
+      "Four equal sides before the turn - and a turn does not stretch or shrink any side.",
     ],
     wrongFeedback:
-      "Point-up is a new direction, not a new shape. The book corner would still fit all four corners exactly.",
+      "Point-up is a new direction, not a new shape. Turning cannot change a side's length, so all four sides are still equal.",
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "After flipping a right triangle over, Mo says: \"It is not a right triangle anymore, because the right angle is on the left side now instead of the right side.\" Find Mo's error.",
-    answer: "Flipping does not change any angle - the book corner still fits exactly one angle, so it is still a right triangle; where the right angle sits does not matter", accept: ["Mo's error: he judged by position instead of property. Flipping does not change any angle - the book corner still fits exactly one angle of the flipped triangle, so it is still a right triangle. Where the right angle sits does not matter."],
+      "After flipping a right triangle over, Mo says: \"It is not a right triangle anymore, because the right angle is on the left side now instead of the right side.\" What is Mo's error?",
+    choices: ["Flipping changes no angle — one angle still fits the book corner, so it is still a right triangle", "Mo is right — the right angle must stay on the right side", "A flipped triangle becomes a different kind of triangle"], answer: "Flipping changes no angle — one angle still fits the book corner, so it is still a right triangle",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        // Drawn as the item describes the flipped state: the right angle
+        // (vertex 2) sits on the left — the preset's own orientation, so no
+        // flip transform (which would mirror it to the right). See Stage D log.
+        { preset: "rightTriangle", rightAngles: [2], label: "the same right triangle, flipped" },
+      ],
+      caption: "Flipped over, the right angle sits on the left now. It is still a right angle — the book corner still fits it exactly.",
+    },
     hints: [
       "Mo's claim is about WHERE the right angle is. Is position a property that defines a right triangle?",
       "Test the flipped shape with the book corner: how many exact fits?",
@@ -140,7 +183,7 @@ export const G3U08L5_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "A quadrilateral has two pairs of parallel sides and 4 right angles. It is rotated half a turn. Name two properties that are still true after the turn.",
-    answer: "It still has two pairs of parallel sides and still has 4 right angles", accept: ["Its side lengths and the distances between its vertices are unchanged"],
+    answer: "It still has two pairs of parallel sides and still has 4 right angles", accept: ["It still has two pairs of parallel sides and still has 4 right angles", "Two pairs of parallel sides and 4 right angles", "Parallel sides and right angles", "Its side lengths and the distances between its vertices are unchanged", "Side lengths unchanged and angles unchanged", "4 right angles and side lengths unchanged", "Parallel sides still parallel and 4 right angles still", "Distances between vertices unchanged and angles unchanged"],
     hints: [
       "List the shape's properties BEFORE the turn.",
       "Cross out anything about position or direction - keep only properties.",

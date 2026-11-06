@@ -19,6 +19,7 @@ export const G1U12L1_TEACHING = {
     choices: [
       "Sun, moon",
       "Sun, moon, sun",
+      "Moon, sun",
     ],
     answer: "Sun, moon",
   },
@@ -30,11 +31,11 @@ export const G1U12L1_TEACHING = {
 export const G1U12L1_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "Pattern: red, blue, red, blue, red, blue. What is the core?",
-    answer: "Red, blue", accept: ["red, blue"],
+    question: "Pattern: green, yellow, green, yellow, green, yellow. What is the core?",
+    answer: "Green, yellow", accept: ["green, yellow"],
     hints: [
       "Read the pattern slowly. Where does it start over?",
-      "Red, blue - then red, blue again.",
+      "Green, yellow - then green, yellow again.",
       "The part that repeats is the first two colours: ___ , ___.",
     ],
     wrongFeedback:
@@ -89,10 +90,10 @@ export const G1U12L1_ITEMS: PracticeItem[] = [
       "Find where the pattern starts over. Everything from the start to that point is the core.",
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Pattern: cat, dog, bird, cat, dog, bird. Mia says the core is \"cat, dog.\" Why is Mia wrong?",
-    answer: "The part that repeats is cat, dog, bird - all three parts. \"Cat, dog\" leaves out the bird.", accept: ["The core is cat, dog, bird", "the core is cat, dog, bird", "Cat, dog, bird"],
+    choices: ["The core is cat, dog, bird — she left out the bird", "The core is cat, dog — Mia is right", "The core is just bird"], answer: "The core is cat, dog, bird — she left out the bird",
     hints: [
       "What comes after dog in the pattern?",
       "Bird comes after dog - then the pattern starts over at cat.",
@@ -114,10 +115,10 @@ export const G1U12L1_ITEMS: PracticeItem[] = [
       "The pattern starts over at the second A. Count the parts before it: A, B, C, D.",
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - must-pass",
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "Pattern: drum, bell, bell, drum, bell, bell. What is the core? Write all of it.",
-    answer: "Drum, bell, bell", accept: ["drum, bell, bell"],
+      "Pattern: drum, bell, bell, drum, bell, bell. What is the core?",
+    choices: ["Drum, bell, bell", "Drum, bell", "Bell, bell, drum"], answer: "Drum, bell, bell",
     hints: [
       "Read it slowly: drum, bell, bell - what comes next?",
       "Drum comes again. That is the start-over point.",

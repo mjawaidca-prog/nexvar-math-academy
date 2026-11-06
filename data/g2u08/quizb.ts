@@ -48,10 +48,10 @@ export const G2U08_QUIZB_ITEMS: PracticeItem[] = [
     hints: ["", "", ""],
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Gia measures a ribbon with a ruler. She starts at the 2 mark. The ribbon ends at the 11 mark. Gia says the ribbon is 11 cm long. Why is Gia wrong?",
-    answer: "Gia started at the 2 mark, not at 0. The ribbon covers the marks from 2 to 11, which is 11 - 2 = 9 centimetres. The ribbon is 9 cm long.", accept: ["9 cm - she started at 2, not 0"],
+    choices: ["She started at 2, not at 0 — the ribbon covers 11 - 2 = 9 cm", "Gia is right — the end mark is the length", "Rulers cannot measure ribbons"], answer: "She started at 2, not at 0 — the ribbon covers 11 - 2 = 9 cm",
     hints: ["", "", ""],
   },
   {
@@ -64,7 +64,7 @@ export const G2U08_QUIZB_ITEMS: PracticeItem[] = [
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
       "A plant is tiled with centimetre cubes, end to end, no gaps: 15 cubes. (a) How long is the plant? (b) A seedling is 11 cm long. Which is longer, the plant or the seedling?",
-    answer: "(a) 15 cm (each cube is 1 cm). (b) The plant (15 cm > 11 cm).", accept: ["15 cm; the plant"],
+    answer: "(a) 15 cm (each cube is 1 cm). (b) The plant (15 cm > 11 cm).", accept: ["15 cm; the plant", "15 cm. The plant", "15 cm, the plant is longer", "15; plant"],
     hints: ["", "", ""],
   },
 ];

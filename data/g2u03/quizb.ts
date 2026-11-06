@@ -58,7 +58,6 @@ export const G2U03_QUIZB_ITEMS: PracticeItem[] = [
     answer: "No, 14 is even",
     accept: [
       "No. Pairing 14 makes 7 pairs with none left over, so 14 is even.",
-      "No",
     ],
     hints: ["", "", ""],
   },
@@ -71,7 +70,7 @@ export const G2U03_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "Share 9 counters into 2 equal groups. How many in each group, and how many left over?",
-    answer: "4 in each group, 1 left over", accept: ["4 each, 1 left over"],
+    answer: "4 in each group, 1 left over", accept: ["4 each, 1 left over", "4 in each group and 1 left over", "4 each with 1 left over", "4 and 4 with 1 left over"],
     hints: ["", "", ""],
   },
 ];

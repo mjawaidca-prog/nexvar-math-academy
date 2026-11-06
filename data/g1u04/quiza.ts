@@ -13,8 +13,8 @@ export const G1U04_QUIZA_ITEMS: PracticeItem[] = [
   },
   {
     n: 2, type: "short",
-    question: "Two parts: 6 and 4. What is the whole?",
-    answer: "10",
+    question: "Two parts: 8 and 4. What is the whole?",
+    answer: "12",
     hints: ["", "", ""],
   },
   {
@@ -38,14 +38,14 @@ export const G1U04_QUIZA_ITEMS: PracticeItem[] = [
   {
     n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "The whole is 12. One part is 8. Kim says: \"The other part is 5.\" What is wrong?",
-    answer: "Kim is wrong. 8 and 5 make 13, not 12. The other part is 4.", accept: ["4", "The other part is 4"],
+      "For 9 + 4, Ana moves 1 counter to the 9. Then Ana writes: 10 + 4 = 14. Write the right sum: ___",
+    answer: "Ana forgot: after moving 1, the 4 becomes 3. It is 10 + 3 = 13, not 14.", accept: ["13", "After moving 1, the 4 becomes 3, so it is 10 + 3 = 13"],
     hints: ["", "", ""],
   },
   {
     n: 7, type: "short",
-    question: "The whole is 15. One part is 10. What is the other part?",
-    answer: "5",
+    question: "The whole is 12. One part is 8. Kim says: \"The other part is 5.\" Write the right number: ___",
+    answer: "8 and 4 make 12. The other part is 4.", accept: ["4", "The other part is 4"],
     hints: ["", "", ""],
   },
   {

@@ -1,5 +1,6 @@
 // Lesson G4U04 L1 - transcribed from curriculum/content/G4U04-multiply-divide.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G4U04L1_GOAL =
   "I can recall multiplication and division facts with factors up to 12, flip a multiplication fact into its related division facts, and use the patterns when I multiply or divide by 10, 100 and 1000.";
@@ -25,20 +26,34 @@ export const G4U04L1_TEACHING = {
   paired: "Write the two divisions in the family of 9 x 6 = 54. -> 54 / 9 = 6 and 54 / 6 = 9.",
   faded:
     "\"Family of 12 x 4 = 48: 48 / 12 = ___ and 48 / 4 = ___.\" -> 4; 12",
+  visuals: {
+    workedExample: {
+      kind: "array",
+      layout: "grid",
+      rows: 7, cols: 8,
+      caption: "7 rows of 8 is 56. Turn the array and it is 8 rows of 7 — one fact, four family facts: 7 x 8 = 56, 8 x 7 = 56, 56 / 7 = 8, 56 / 8 = 7.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "array",
+      layout: "grid",
+      rows: 9, cols: 6,
+      caption: "9 rows of 6 is 54. The same array answers the family's two divisions: 54 / 9 = 6 and 54 / 6 = 9.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G4U04L1_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "8 x 7 = ___",
-    answer: "56",
+    question: "9 x 7 = ___",
+    answer: "63",
     hints: [
-      "Is this a fact you can anchor to a neighbour? 8 x 7 sits beside 8 x 5 = 40 and 8 x 10 = 80.",
-      "Count by 8s seven times, tapping fingers: 8, 16, 24, 32, 40, 48...",
-      "One more tap lands the product - it is also 7 x 8 from the family triangle.",
+      "Split 9 x 7 into two easier facts: 9 x 5 + 9 x 2.",
+      "9 x 5 = 45 and 9 x 2 = 18.",
+      "Add the parts: 45 + 18.",
     ],
     wrongFeedback:
-      "Use the family anchor: 8 x 7 is the same as 7 x 8. Count by 8s if needed - but this fact must become instant.",
+      "Split it: 9 x 7 = 9 x 5 + 9 x 2 = 45 + 18 = 63. Or anchor to 10: 10 x 7 = 70, minus one group of 7 is 70 - 7 = 63.",
   },
   {
     n: 2, type: "short",
@@ -80,6 +95,12 @@ export const G4U04L1_ITEMS: PracticeItem[] = [
     n: 5, type: "short",
     question: "There are 11 rows of chairs with 6 chairs in each row. How many chairs are there in total?",
     answer: "66 chairs", accept: ["66"],
+    visual: {
+      kind: "array",
+      layout: "grid",
+      rows: 11, cols: 6,
+      caption: "11 rows of 6 chairs. The total is the product — count it by multiplying, not by ones: ?",
+    },
     hints: [
       "Equal rows - multiply or add 6 eleven times? Multiplication is the shortcut.",
       "11 x 6 = (10 x 6) + (1 x 6).",
@@ -117,6 +138,12 @@ export const G4U04L1_ITEMS: PracticeItem[] = [
     question:
       "Leo computes 35 x 100 and gets 350. Find Leo's mistake and give the correct product.",
     answer: "3,500", accept: ["Leo used the x 10 pattern (one slide, one zero). x 100 slides the digits TWO places, so the correct product is 3,500", "3500"],
+    visual: {
+      kind: "placeValue",
+      variant: "compare",
+      numbers: ["35", "350"],
+      caption: "Leo's 350 is 35 slid ONE place — that is the x 10 landing. x 100 slides the digits two places, so 35 must slide once more: ?",
+    },
     hints: [
       "What does x 100 do to digits - how many places?",
       "Leo's 350 is what you get from 35 x 10. He slid once instead of twice.",

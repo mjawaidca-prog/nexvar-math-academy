@@ -1,8 +1,9 @@
 // Lesson G2U11 L3 - transcribed from curriculum/content/G2U11-data-graphs.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G2U11L3_GOAL =
-  "I can build a pictograph, a bar graph, and a dot plot from a table - with one picture, one bar step, or one dot for each item - and give my graph a title.";
+  "I can build a pictograph with one picture for each item.";
 
 export const G2U11L3_VOCAB = [
   { term: "Pictograph", def: "a graph that uses pictures to show data. Each picture stands for one item." },
@@ -13,41 +14,58 @@ export const G2U11L3_VOCAB = [
 
 export const G2U11L3_TEACHING = {
   workedExample:
-    "Build a pictograph for books read. Title: \"Books Read This Week.\" One star stands for one book. Step 1: Mia read 4 books - draw 4 stars beside Mia. Step 2: Sam read 6 books - draw 6 stars beside Sam. Step 3: Count the stars in each row to check against the table: 4 and 6. Now the same data as a bar graph: the bar for Mia climbs to 4, and the bar for Sam climbs to 6. The taller bar matches the bigger count. Say it plainly: one picture for one item, every time - that is what makes the graph true.",
+    "Build a pictograph for books read. Title: \"Books Read This Week.\" One star stands for one book. Step 1: Mia read 4 books - draw 4 stars beside Mia. Step 2: Sam read 6 books - draw 6 stars beside Sam. Step 3: Count the stars in each row to check against the table: 4 and 6. Say it plainly: one picture for one item, every time - that is what makes the graph true.",
   selfExplanation: {
     prompt: "Why does each picture stand for exactly one book?",
     choices: [
       "So counting the pictures gives the true count",
-      "Pictures are small",
+      "Because big pictures would count for more",
+      "Pictures can stand for any number of books",
     ],
     answer: "So counting the pictures gives the true count",
   },
-  paired: "Leo read 5 books. In the pictograph, Leo's row has ___ stars. -> 5",
+  paired: "Leo read 5 books. In the pictograph, Leo's row has ___ stars. -> 5. Same data, a bar graph: the bar for Mia climbs to 4, and the bar for Sam climbs to 6. The taller bar matches the bigger count.",
   faded:
     "\"A bar graph shows 7 votes. The bar must climb up to ___.\" -> 7",
+  visuals: {
+    workedExample: {
+      kind: "array",
+      layout: "grid",
+      rowCounts: [4, 6],
+      rowLabels: ["Mia", "Sam"],
+      caption: "The pictograph \"Books Read This Week\": one picture for one book. Mia's row has 4, Sam's row has 6 \u2014 count them against the table.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "array",
+      layout: "grid",
+      rowCounts: [5],
+      rowLabels: ["Leo"],
+      caption: "Leo read 5 books, so Leo's row gets 5 pictures.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G2U11L3_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "One star stands for one book. Mia read 4 books. How many stars go beside Mia's name?",
-    answer: "4 stars", accept: ["4"],
+    question: "One star stands for one book. Zoe read 5 books. How many stars go beside Zoe's name?",
+    answer: "5 stars", accept: ["5"],
     hints: [
       "What does one star stand for?",
-      "One star = one book. Mia's count in the data box is 4 books.",
-      "So Mia's row needs ___ stars - the same number as her books.",
+      "One star = one book. Zoe's count in the data box is 5 books.",
+      "So Zoe's row needs ___ stars - the same number as her books.",
     ],
     wrongFeedback:
       "One star for each book: the number of stars must equal the number of books.",
   },
   {
     n: 2, type: "short",
-    question: "The bar for Sam's books climbs to 6. How many books did Sam read?",
-    answer: "6 books", accept: ["6"],
+    question: "The bar for Kim's books climbs to 8. How many books did Kim read?",
+    answer: "8 books", accept: ["8"],
     hints: [
       "How do bars count in our graphs?",
       "Bars count by 1s, so the number where the bar stops is the count.",
-      "The bar stops at 6, so Sam read ___ books.",
+      "The bar stops at 8, so Kim read ___ books.",
     ],
     wrongFeedback:
       "Bars count by 1s, so where the bar stops is the count.",
@@ -136,13 +154,25 @@ export const G2U11L3_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "Find both counts in the data box, then subtract: 6 - 3.",
+    visual: {
+      kind: "graph",
+      xRange: [0, 0],
+      yRange: [0, 7],
+      bars: [
+        { label: "Mia", value: 4 },
+        { label: "Sam", value: 6 },
+        { label: "Ana", value: 3 },
+        { label: "Leo", value: 5 },
+      ],
+      caption: "The same books as bars. Sam's bar climbs to 6; Ana's stops at 3 \u2014 Sam read 3 more books than Ana.",
+    } satisfies VisualSpec,
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "Use the recess votes: tag 8, swings 5, soccer 7, reading 2. (a) Which bar is tallest in a bar graph? (b) How many dots go above \"reading\" in a dot plot?",
+      "Use the recess votes: tag — 8; swings — 5; soccer — 7; reading — 2. (a) Which bar is tallest in a bar graph? (b) How many dots go above \"reading\" in a dot plot?",
     answer: "(a) Tag (b) 2 dots",
-    accept: ["Tag; 2 dots", "Tag; 2"],
+    accept: ["Tag; 2 dots", "Tag; 2", "Tag. 2 dots"],
     hints: [
       "Do (a) first: which recess count is the biggest?",
       "(a) The counts are 8, 5, 7, 2. The biggest is 8 - that activity's bar is tallest. (b) One dot per vote; reading has 2 votes.",
@@ -150,5 +180,17 @@ export const G2U11L3_ITEMS: PracticeItem[] = [
     ],
     wrongFeedback:
       "(a) The tallest bar matches the biggest count: 8. (b) One dot for each vote: reading has 2 votes.",
+    visual: {
+      kind: "graph",
+      xRange: [0, 0],
+      yRange: [0, 9],
+      bars: [
+        { label: "tag", value: 8 },
+        { label: "swings", value: 5 },
+        { label: "soccer", value: 7 },
+        { label: "reading", value: 2 },
+      ],
+      caption: "The recess votes as a bar graph: the tallest bar is tag (8). In a dot plot, \"reading\" would get 2 dots \u2014 one dot for each of its 2 votes.",
+    } satisfies VisualSpec,
   },
 ];

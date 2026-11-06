@@ -1,5 +1,6 @@
 // Lesson G5U04 L3 - transcribed from curriculum/content/G5U04-multiply-divide.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G5U04L3_GOAL =
   "I can divide a 3-digit number by a 1-digit number using the standard algorithm - sharing hundreds, then tens, then ones - and check my quotient by multiplying.";
@@ -18,13 +19,32 @@ export const G5U04L3_TEACHING = {
     prompt: "After step 1, why do we work with 27 tens instead of just the 7 tens in 672?",
     choices: [
       "The 2 leftover hundreds are unbundled into 20 tens and join the 7 tens",
-      "Because 27 is a nicer number than 7",
+      "Because the 2 hundreds are carried into the tens column as 2 extra tens",
+      "Because each leftover hundred becomes 2 tens, giving 4 tens to join the 7",
     ],
     answer: "The 2 leftover hundreds are unbundled into 20 tens and join the 7 tens",
   },
   paired: "Compute 945 / 5, then check by multiplying. -> Hundreds: 9 / 5 = 1 r 4, giving 45 tens; tens: 45 / 5 = 9 r 0, giving 5 ones; ones: 5 / 5 = 1. Quotient 189; check 189 x 5 = 945.",
   faded:
     "\"736 / 8: hundreds 7 / 8 = 0, so start with tens: 73 / 8 = 9 r 1; ones: 16 / 8 = ___. Quotient = ___\" -> 2; 92",
+  visuals: {
+    workedExample: {
+      kind: "placeValue",
+      variant: "read",
+      number: "672",
+      highlightPlace: "hundreds",
+      caption:
+        "672 on the chart, hundreds ringed — the sharing starts with the biggest pieces. Six hundreds shared by 4 give 1 hundred each, and the 2 leftover hundreds are unbundled into 20 tens before the tens round: the quotient is 168, and 168 × 4 = 672 checks it.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "placeValue",
+      variant: "read",
+      number: "945",
+      highlightPlace: "hundreds",
+      caption:
+        "945 on the chart: share the hundreds first (9 ÷ 5 = 1 r 4, and the leftovers become 45 tens), then the tens, then the ones. Quotient 189; check 189 × 5 = 945.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G5U04L3_ITEMS: PracticeItem[] = [
@@ -80,6 +100,14 @@ export const G5U04L3_ITEMS: PracticeItem[] = [
     n: 5, type: "short",
     question: "A school splits 828 students equally into 4 houses. How many students are in each house?",
     answer: "207 students", accept: ["207"],
+    visual: {
+      kind: "placeValue",
+      variant: "read",
+      number: "828",
+      highlightPlace: "tens",
+      caption:
+        "828 on the chart with the tens digit ringed. After the hundreds round, only 2 tens face 4 houses — too few to share, so the quotient's tens digit is 0 and the 2 tens are unbundled into the ones round.",
+    },
     hints: [
       "Which step of 828 / 4 needs a 0 in the quotient?",
       "The tens step: 2 / 4 cannot be shared, so write 0 and unbundle.",
@@ -92,6 +120,14 @@ export const G5U04L3_ITEMS: PracticeItem[] = [
     n: 6, type: "short",
     question: "Compute 576 / 8. Check by multiplying.",
     answer: "72", accept: ["72 (check 72 x 8 = 576)"],
+    visual: {
+      kind: "placeValue",
+      variant: "read",
+      number: "576",
+      highlightPlace: "tens",
+      caption:
+        "576 on the chart with the tens ringed: the 5 hundreds cannot be shared among 8, so the sharing starts here, with 57 tens. The quotient will have two digits, not three.",
+    },
     hints: [
       "Can the hundreds be shared among 8? What do you do instead?",
       "Start with 57 tens: 57 / 8 = 7 r 1.",
@@ -148,6 +184,6 @@ export const G5U04L3_ITEMS: PracticeItem[] = [
       "Quotient 293; the proof is 293 x 3 = 879.",
     ],
     wrongFeedback:
-      "Share by place value: 8 / 3 = 2 r 2, giving 27 tens; 27 / 3 = 9, giving 9 ones; 9 / 3 = 3. The item only counts with BOTH the quotient and the check shown.",
+      "The quotient is the grade; the check is how you protect it. Share by place value: 8 / 3 = 2 r 2, giving 27 tens; 27 / 3 = 9, giving 9 ones; 9 / 3 = 3 - quotient 293. Run 293 x 3 before you trust it: it must rebuild 879.",
   },
 ];

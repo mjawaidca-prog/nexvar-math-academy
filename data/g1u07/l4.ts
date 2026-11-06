@@ -2,7 +2,7 @@
 import type { PracticeItem } from "../u04";
 
 export const G1U07L4_GOAL =
-  "I can find a pattern in an addition or subtraction table and use it to find the next fact.";
+  "I can spot a pattern in a table and find the next fact.";
 
 export const G1U07L4_VOCAB = [
   { term: "Pattern", def: "something that changes (or stays) in the same way, again and again." },
@@ -17,7 +17,7 @@ export const G1U07L4_TEACHING = {
     prompt: "Why does the sum grow by 1 each time?",
     choices: [
       "We add 1 more each time",
-      "The sums are just lucky",
+      "The first number grows by 1 each time",
     ],
     answer: "We add 1 more each time",
   },
@@ -73,7 +73,7 @@ export const G1U07L4_ITEMS: PracticeItem[] = [
   },
   {
     n: 5, type: "short",
-    question: "A table row shows: 9 − 5 = 4, 9 − 4 = 5, 9 − 3 = 6. The number we take away gets smaller by 1. What is 9 − 2?",
+    question: "A row shows: 9 − 5 = 4, 9 − 4 = 5, 9 − 3 = 6. We take away 1 less each time. What is 9 − 2?",
     answer: "7",
     hints: [
       "This row runs the other way: we take away less each time. What happens to what is left: 4, 5, 6?",
@@ -84,7 +84,7 @@ export const G1U07L4_ITEMS: PracticeItem[] = [
   },
   {
     n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
-    question: "Ben looks at 4 + 1 = 5, 4 + 2 = 6, 4 + 3 = 7. He says: \"Next is 4 + 4 = 9, because the sum jumps by 2.\" What went wrong?",
+    question: "Ben looks at 4 + 1 = 5, 4 + 2 = 6, 4 + 3 = 7. He says: \"Next is 4 + 4 = 9.\" What is 4 + 4 really?",
     answer: "4 + 4 = 8",
     accept: ["The sums grow by 1, not 2: 5, 6, 7, so the next sum is 8. 4 + 4 = 8.", "8"],
     hints: [

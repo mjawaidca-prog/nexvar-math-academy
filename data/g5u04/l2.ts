@@ -1,5 +1,6 @@
 // Lesson G5U04 L2 - transcribed from curriculum/content/G5U04-multiply-divide.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G5U04L2_GOAL =
   "I can multiply a 3-digit number by a 2-digit number using the standard algorithm - and I can explain what each row of the algorithm means in partial products.";
@@ -19,12 +20,29 @@ export const G5U04L2_TEACHING = {
     choices: [
       "Because that row multiplies by the tens digit - its true value is x 30, not x 3",
       "Because every second row must end in 0 by the rules",
+      "Because row 2 multiplies by the ones digit of the second number",
     ],
     answer: "Because that row multiplies by the tens digit - its true value is x 30, not x 3",
   },
   paired: "Compute 183 x 25 with the algorithm. -> Row 1: 183 x 5 = 915; Row 2: 183 x 20 = 3,660; total 4,575.",
   faded:
     "\"324 x 16: Row 1 is 324 x 6 = 1,944. Row 2 is 324 x 10 = ___. Total = ___\" -> 3,240; 5,184",
+  visuals: {
+    workedExample: {
+      kind: "placeValue",
+      variant: "algorithm",
+      algorithm: { op: "mul", top: "246", bottom: "37", result: "9102" },
+      caption:
+        "246 × 37 in the algorithm — the area model's two strips written as rows. Row 1: 246 × 7 = 1,722. Row 2: 246 × 30 = 7,380 — the placeholder zero is there because the 3 in 37 is 3 tens. Add the rows: 9,102, sensibly close to the estimate 250 × 40 = 10,000.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "placeValue",
+      variant: "algorithm",
+      algorithm: { op: "mul", top: "183", bottom: "25", result: "4575" },
+      caption:
+        "183 × 25: row 1 is 183 × 5 = 915; row 2 is 183 × 20 = 3,660, placeholder zero first. Total: 4,575.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G5U04L2_ITEMS: PracticeItem[] = [

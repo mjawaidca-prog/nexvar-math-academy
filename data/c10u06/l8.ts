@@ -19,6 +19,7 @@ export const C10U06L8_TEACHING = {
     choices: [
       "The bracket x^2 - 9 still factors (difference of squares) - a factorization is complete only when NO remaining factor can be factored further",
       "Answers must always have three factors",
+      "Because three factors appear only when the leading coefficient is composite",
     ],
     answer: "The bracket x^2 - 9 still factors (difference of squares) - a factorization is complete only when NO remaining factor can be factored further",
   },
@@ -37,6 +38,7 @@ export const C10U06L8_ITEMS: PracticeItem[] = [
       "GCF = 5x. Quotients: 10x^2 / 5x and 25x / 5x.",
       "Quotients 2x and 5; the bracket (2x + 5) shares nothing further. Write the complete form.",
     ],
+    wrongFeedback: "GCF first: both terms share 5x, and dividing gives 2x and 5: 5x(2x + 5). A strategy-order miss - expanding is not factoring.",
   },
   {
     n: 2, type: "short",
@@ -47,6 +49,7 @@ export const C10U06L8_ITEMS: PracticeItem[] = [
       "Pair of -28 summing to -3: list pairs of 28 and take differences: 7 and 4 are 3 apart.",
       "-7 and +4 (bigger wears b's sign: negative). Write the factors and expand to verify.",
     ],
+    wrongFeedback: "No common factor; the pair for -28 adding to -3 is -7 and +4: (x - 7)(x + 4). Check both tests - product -28, sum -3.",
   },
   {
     n: 3, type: "short",
@@ -90,16 +93,33 @@ export const C10U06L8_ITEMS: PracticeItem[] = [
       "ac = 30, b = 17: pair 15 and 2. Split: 5x^2 + 15x + 2x + 6.",
       "Group: 5x(x + 3) + 2(x + 3). Write the factors.",
     ],
+    wrongFeedback: "ac = 30; the pair adding to 17 is 15 and 2: split 5x^2 + 15x + 2x + 6 = 5x(x + 3) + 2(x + 3) = (5x + 2)(x + 3).",
   },
   {
     n: 7, type: "short",
     question: "A rectangular deck's area is 4x^2 - 36. Factor completely to find its side lengths (as expressions), including the constant factor as part of one side.",
     answer: "4(x - 3)(x + 3): sides 4(x - 3) and (x + 3), or equivalently 4(x + 3) and (x - 3)", accept: ["4(x - 3)(x + 3)"],
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "rectangle",
+          w: 6,
+          h: 4,
+          sideLabels: ["?", "?", "?", "?"],
+          areaLabel: "4x² - 36",
+          label: "the deck",
+        },
+      ],
+      caption:
+        "The deck as given: its area is 4x² - 36, and the ? sides are its two side lengths. Factor the area completely, in stages, and assign the constant factor to one side.",
+    },
     hints: [
       "Factor the area fully, in stages: GCF first.",
       "4(x^2 - 9). The bracket is a familiar pattern.",
       "4(x - 3)(x + 3). Assign the 4 to either side - the product of the two side expressions must rebuild 4x^2 - 36; verify by expanding.",
     ],
+    wrongFeedback: "Strategy order: GCF 4 first - 4(x^2 - 9) - then the bracket is a difference of squares: 4(x - 3)(x + 3). Stopping after the GCF leaves the job half done.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
@@ -122,6 +142,7 @@ export const C10U06L8_ITEMS: PracticeItem[] = [
       "Pair 3 and 7. Attach y to both.",
       "(3y)(7y) = 21y^2; cross sum 7xy + 3xy = 10xy. Write the factors.",
     ],
+    wrongFeedback: "Two-variable form of x^2 + bx + c: the pair for +21y^2 adding to +10xy is +3y and +7y: (x + 3y)(x + 7y).",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
@@ -133,5 +154,6 @@ export const C10U06L8_ITEMS: PracticeItem[] = [
       "Pair: +9 and -2 (product -18, sum +7). Split: 6x^2 + 9x - 2x - 3.",
       "Group: 3x(2x + 3) - 1(2x + 3). Write the factors, expand all four partials, and match (6, +7, -3).",
     ],
+    wrongFeedback: "No common factor, so split the middle: ac = -18, pair -2 and +9. 6x^2 - 2x + 9x - 3 = 2x(3x - 1) + 3(3x - 1) = (3x - 1)(2x + 3).",
   },
 ];

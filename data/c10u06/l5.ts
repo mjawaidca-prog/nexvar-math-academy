@@ -19,6 +19,7 @@ export const C10U06L5_TEACHING = {
     choices: [
       "Their product must be +21 (positive) AND their sum must be -10 (negative) - only two negatives do both",
       "Negative answers are expected whenever a minus sign appears",
+      "Because a positive c means both constants must be positive",
     ],
     answer: "Their product must be +21 (positive) AND their sum must be -10 (negative) - only two negatives do both",
   },
@@ -37,16 +38,18 @@ export const C10U06L5_ITEMS: PracticeItem[] = [
       "Pairs: (1, 15) -> 16; (3, 5) -> 8. Only one pair satisfies both conditions.",
       "The pair is 3 and 5 - write (x + p)(x + q) with them, then expand to double-check the middle term.",
     ],
+    wrongFeedback: "Hunt the pair for +15 that adds to +8: 3 and 5 (1 and 15 add to 16). Both positive, since b and c are both positive: (x + 3)(x + 5).",
   },
   {
     n: 2, type: "short",
-    question: "Factor x^2 - 10x + 21 completely.",
-    answer: "(x - 3)(x - 7)",
+    question: "Factor x^2 - 11x + 28 completely.",
+    answer: "(x - 4)(x - 7)",
     hints: [
-      "c > 0 and b < 0 - what signs must p and q have (Chunk A's rule)?",
-      "Both negative. Pairs of 21: (1, 21), (3, 7). Which pair sums to -10 when both are negative?",
-      "-3 and -7: product +21, sum -10. Write the two binomials.",
+      "c > 0 and b < 0 - what signs must p and q have (the sign rule at the end of the worked example)?",
+      "Both negative. Pairs of 28: (1, 28), (2, 14), (4, 7). Which pair sums to -11 when both are negative?",
+      "-4 and -7: product +28, sum -11. Write the two binomials.",
     ],
+    wrongFeedback: "The pair must pass BOTH tests: product +28 and sum -11. (1, 28) sums to 29 and (2, 14) to 16 - only (4, 7) sums to 11, and both constants are negative because b is negative while c is positive: (x - 4)(x - 7).",
   },
   {
     n: 3, type: "short",
@@ -57,6 +60,7 @@ export const C10U06L5_ITEMS: PracticeItem[] = [
       "Pairs of 15 with a difference of 2: 5 and 3. Assign the signs.",
       "+5 and -3: product -15, sum +2. Write the factors and expand to verify.",
     ],
+    wrongFeedback: "c is negative, so the constants have opposite signs; the pair for -15 adding to +2 is +5 and -3: (x + 5)(x - 3). The larger constant carries b's sign.",
   },
   {
     n: 4, type: "mc",
@@ -67,6 +71,7 @@ export const C10U06L5_ITEMS: PracticeItem[] = [
       "All four multiply to -12 - so the middle decides. B's sum is +4 (sign flipped); C's pair is (-4, 3), sum -1; D's pair is (-12, 1), sum -11.",
       "The pair with sum -4 is (-6, +2). Write the match.",
     ],
+    wrongFeedback: "Only (x - 6)(x + 2) passes both tests: product -12 and sum -4. (x + 6)(x - 2) sums to +4 - the same pair with the signs swapped lands on the wrong middle.",
   },
   {
     n: 5, type: "short",
@@ -83,11 +88,27 @@ export const C10U06L5_ITEMS: PracticeItem[] = [
     n: 6, type: "short",
     question: "A rectangle's area is x^2 + 11x + 30. Find expressions for its two side lengths.",
     answer: "(x + 5) and (x + 6)", accept: ["(x + 5)(x + 6)"],
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "rectangle",
+          w: 6,
+          h: 4,
+          sideLabels: ["?", "?", "?", "?"],
+          areaLabel: "x² + 11x + 30",
+          label: "the rectangle",
+        },
+      ],
+      caption:
+        "The rectangle as given: its area is x² + 11x + 30, and the ? sides are its two side lengths. The sides are the factors — hunt the pair that multiplies to 30 and adds to 11, then dress each side as a binomial.",
+    },
     hints: [
       "The sides are the factors (tiles in reverse). You need a pair multiplying to 30 and adding to 11.",
       "Pairs of 30: (1, 30), (2, 15), (3, 10), (5, 6).",
       "5 + 6 = 11. Write the sides as two binomials.",
     ],
+    wrongFeedback: "The sides are the factors: the pair for +30 adding to +11 is 5 and 6, both positive: (x + 5) and (x + 6). Expand to check the middle before you commit.",
   },
   {
     n: 7, type: "short",
@@ -121,6 +142,7 @@ export const C10U06L5_ITEMS: PracticeItem[] = [
       "Pairs of 20: (1, 20), (2, 10), (4, 5). One pair is 1 apart.",
       "-5 and +4: product -20, sum -1. Write the factors.",
     ],
+    wrongFeedback: "c negative means opposite signs; the pair for -20 adding to -1 is -5 and +4: (x - 5)(x + 4). The negative constant is the larger one because b is negative.",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
@@ -132,5 +154,6 @@ export const C10U06L5_ITEMS: PracticeItem[] = [
       "(1, 35) -> 36; (5, 7) -> 12.",
       "The pair 5 and 7 meets both conditions. Write the factors, then run the four-partial expansion and match all three coefficients.",
     ],
+    wrongFeedback: "Hunt a pair that multiplies to +35 AND adds to +12: 5 and 7. So x^2 + 12x + 35 = (x + 5)(x + 7). A pair passing only one of the two tests is the classic miss.",
   },
 ];

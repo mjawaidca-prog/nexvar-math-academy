@@ -1,5 +1,6 @@
 // Lesson G4U12 L2 - transcribed from curriculum/content/G4U12-statistics-scale.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G4U12L2_GOAL =
   "I can use many-to-one correspondence: read the key to learn what ONE symbol stands for, use multiplication and division with the key to move between symbols and real counts, handle half symbols, and choose a sensible key or axis scale for big counts.";
@@ -17,28 +18,61 @@ export const G4U12L2_TEACHING = {
   selfExplanation: {
     prompt: "Why did the class choose a key of 10 instead of drawing all 140 books one by one?",
     choices: [
-      "With counts this big, one-to-one rows are too long to draw and count reliably - the key shrinks the graph without changing the data",
-      "Because 10 is everyone's favourite number",
+      "One-to-one rows would be too long to draw and count reliably for counts this big",
+      "Because a key of 10 makes the counts bigger",
     ],
-    answer: "With counts this big, one-to-one rows are too long to draw and count reliably - the key shrinks the graph without changing the data",
+    answer: "One-to-one rows would be too long to draw and count reliably for counts this big",
   },
   paired: "A new class, Aspen, read 60 books. With the same key (each symbol = 10 books), how many symbols go in Aspen's row? -> 6 symbols (60 / 10)",
   faded:
     "\"A row in this pictograph has 4 symbols. Real books = 4 x 10 = ___ books. The class with that row is ___.\" -> 40 books; Maple",
+  visuals: {
+    workedExample: {
+      kind: "pictograph",
+      symbol: "★", symbolName: "star",
+      rows: [
+        { label: "Maple", count: 4 },
+        { label: "Birch", count: 3 },
+        { label: "Cedar", count: 5 },
+        { label: "Pine", count: 2 },
+      ],
+      keyText: "each ★ stands for 10 books",
+      caption: "The books pictograph with its key: divide each count by 10 to get the rows — Maple 4 symbols, Birch 3, Cedar 5, Pine 2. Read a row back by multiplying its symbols by the key.",
+    } satisfies VisualSpec,
+    paired: {
+      kind: "pictograph",
+      symbol: "★", symbolName: "star",
+      rows: [{ label: "Aspen", count: 6 }],
+      keyText: "each ★ stands for 10 books",
+      caption: "Aspen's row in the same pictograph: 60 books ÷ the key of 10 makes 6 symbols.",
+    } satisfies VisualSpec,
+  },
 };
 
 export const G4U12L2_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "Books read in one month: Maple 40, Birch 30, Cedar 50, Pine 20. Using the books pictograph (key: each symbol = 10 books), how many symbols are in Cedar class's row?",
+    question: "Books read in one month: Maple 40, Birch 30, Cedar 50, Pine 20. Using the books pictograph (key: each symbol = 10 books), how many symbols are in the rows for Birch and Pine together?",
     answer: "5 symbols", accept: ["5"],
+    visual: {
+      kind: "pictograph",
+      symbol: "★", symbolName: "star",
+      rows: [
+        { label: "Maple", count: 4 },
+        { label: "Birch", count: 3 },
+        { label: "Cedar", count: 5 },
+        { label: "Pine", count: 2 },
+      ],
+      keyText: "each ★ stands for 10 books",
+      caption: "Real books -> symbols means divide by the key. Count the symbols in Birch's row and Pine's row and add them.",
+    },
     hints: [
       "Are you moving from real books to symbols, or symbols to real books? Which operation does the key demand?",
-      "Find Cedar's count in the data table (50) and the key (10).",
-      "Divide Cedar's count by the key: 50 / 10.",
+      "Find Birch's and Pine's counts in the data table (30 and 20) and the key (10).",
+      "Divide each count by the key and add: 30 / 10 + 20 / 10.",
     ],
     wrongFeedback:
-      "Real -> symbols means DIVIDE by the key. Cedar read 50 books and each symbol carries 10 of them.",
+      "Real -> symbols means DIVIDE by the key, for each class separately: Birch 30 / 10 = 3 symbols and Pine 20 / 10 = 2 symbols.",
   },
   {
     n: 2, type: "short",
@@ -66,15 +100,15 @@ export const G4U12L2_ITEMS: PracticeItem[] = [
   },
   {
     n: 4, type: "short",
-    question: "Books read in one month: Maple 40, Birch 30, Cedar 50, Pine 20. How many books did the four classes read in all?",
-    answer: "140 books", accept: ["140"],
+    question: "A fifth class, Aspen, read 60 books in the same month. How many books did the five classes read in all?",
+    answer: "200 books", accept: ["200"],
     hints: [
       "\"In all\" - but in all of WHAT: symbols or books? The question asks for books.",
-      "Use the data table's real counts: 40, 30, 50, 20. (Adding the symbols would give 14 - the trap.)",
-      "Add in pairs: 40 + 30 = 70 and 50 + 20 = 70, then add the pair totals.",
+      "Use the data table's real counts plus Aspen's: 40, 30, 50, 20, 60. (Adding the symbols would give 20 - the trap.)",
+      "Add in pairs: 40 + 60 = 100 and 30 + 50 + 20 = 100, then add the pair totals.",
     ],
     wrongFeedback:
-      "Add the REAL counts from the data table (40, 30, 50, 20) - not the symbols. The total number of symbols (14) is not the total number of books.",
+      "Add the REAL counts from the data table (40, 30, 50, 20) plus Aspen's 60 - not the symbols. The total number of symbols (20) is not the total number of books.",
   },
   {
     n: 5, type: "short",
@@ -115,8 +149,8 @@ export const G4U12L2_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Juice-box pictograph: key each symbol = 2 juice boxes; Monday 6, Tuesday 9, Wednesday 4, Thursday 7. Omar draws the juice-box pictograph but forgets to write the key. He says, \"The picture still shows everything - anyone can see Tuesday has 4½ symbols.\" Explain what is missing and why it matters, using Tuesday's row.",
-    answer: "The key is missing - without it, Tuesday's 4 1/2 symbols read as about 4 or 5 boxes instead of 9", accept: ["The key is missing, so nobody knows each symbol stands for 2 juice boxes. Without it, a reader would take 4½ symbols at face value - about 4 or 5 boxes - when Tuesday really sold 9. The counts cannot be recovered from the picture alone; the key is what turns symbols back into data."],
+      "Juice-box pictograph: key each symbol = 2 juice boxes; Monday 6, Tuesday 9, Wednesday 4, Thursday 7. Omar draws the juice-box pictograph but forgets to write the key. He says, \"The picture still shows everything - anyone can see Tuesday has 4½ symbols.\" How many juice boxes did Tuesday really sell?",
+    answer: "9 juice boxes", accept: ["9"],
     hints: [
       "A reader sees \"4½ symbols\" for Tuesday. What number would they GUESS for boxes sold, and what is the truth?",
       "The truth (9 boxes) only appears when you multiply by the key - which is written nowhere on Omar's graph.",
@@ -129,6 +163,13 @@ export const G4U12L2_ITEMS: PracticeItem[] = [
     n: 9, type: "short",
     question: "A bar graph's axis is labelled 0, 10, 20, 30, 40. A bar ends exactly halfway between the 20 and 30 lines. How many does the bar show?",
     answer: "25",
+    visual: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 30], yStep: 10,
+      bars: [{ label: "the bar", value: 25, tone: "a" }],
+      axisLabels: { y: "count" },
+      caption: "The bar ends halfway between the 20 line and the 30 line — halfway up a step of 10.",
+    },
     hints: [
       "The bar stops between two labels. What are the two labels, and what number sits exactly halfway between them?",
       "The labels are 20 and 30, a step of 10; halfway adds half the step.",
@@ -142,6 +183,18 @@ export const G4U12L2_ITEMS: PracticeItem[] = [
     question:
       "Four grades collected cans for recycling: Grade 1: 240 cans, Grade 2: 180 cans, Grade 3: 300 cans, Grade 4: 120 cans. (a) Why is a key of \"each symbol = 1 can\" a bad choice here? (b) Using a key of each symbol = 60 cans, how many symbols does each grade get?",
     answer: "(a) Rows would need 120 to 300 symbols each - far too many to draw or count reliably (b) Grade 1: 4 symbols, Grade 2: 3 symbols, Grade 3: 5 symbols, Grade 4: 2 symbols", accept: ["(a) Rows would need 120 to 300 symbols each - far too many to draw or count reliably; the graph would be huge and error-prone. (b) Grade 1: 4 symbols, Grade 2: 3 symbols, Grade 3: 5 symbols, Grade 4: 2 symbols (240 / 60 = 4; 180 / 60 = 3; 300 / 60 = 5; 120 / 60 = 2).", "4, 3, 5, 2 symbols"],
+    visual: {
+      kind: "graph",
+      xRange: [0, 0], yRange: [0, 360], yStep: 60,
+      bars: [
+        { label: "Grade 1", value: 240 },
+        { label: "Grade 2", value: 180 },
+        { label: "Grade 3", value: 300, tone: "a" },
+        { label: "Grade 4", value: 120 },
+      ],
+      axisLabels: { y: "cans" },
+      caption: "Read each bar in 60-can steps — the key's size: the number of steps a bar climbs is the number of symbols its grade would get.",
+    },
     hints: [
       "For (a): how long is the longest row if every can gets its own symbol? For (b): which operation turns cans into symbols?",
       "(a) Grade 3 alone would need 300 symbols. (b) Divide each grade's cans by 60.",

@@ -1,8 +1,9 @@
 // Lesson G2U07 L5 - transcribed from curriculum/content/G2U07-shapes-attributes.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G2U07L5_GOAL =
-  "I can tell if a shape slid, turned, or flipped - and I know its sides and vertices do not change.";
+  "I can tell if a shape slid, turned, or flipped.";
 
 export const G2U07L5_VOCAB = [
   { term: "Slide", def: "a move straight across, up, or down. The shape does not turn." },
@@ -26,25 +27,29 @@ export const G2U07L5_TEACHING = {
   paired: "A triangle has 3 vertices. The triangle slides down the page. How many vertices does it have now? -> 3 vertices",
   faded:
     "\"A square turns. It still has ___ sides and ___ vertices.\" -> 4; 4",
+  visuals: {
+    workedExample: { kind: "polygons", shapes: [{ preset: "scaleneTriangle", label: "the shape" }, { preset: "scaleneTriangle", rotate: 90, label: "after a quarter turn" }], caption: "The same shape, slid and then turned a quarter turn. Its place and its pointing changed — its sides and vertices did not." } satisfies VisualSpec,
+  },
 };
 
 export const G2U07L5_ITEMS: PracticeItem[] = [
   {
     n: 1, type: "short",
-    question: "An arrow points up. It slides to the right. Which way does it point now?",
-    answer: "Up", accept: ["up"],
+    question: "A flag points left. It slides down the page. Which way does it point now?",
+    answer: "Left", accept: ["left"],
     hints: [
       "In a slide, does the shape turn?",
-      "The arrow moves across but keeps pointing the same way.",
-      "After the slide, the arrow points ___.",
+      "The flag moves down the page but keeps pointing the same way.",
+      "After the slide, the flag points ___.",
     ],
     wrongFeedback:
-      "A slide moves a shape without turning it. The arrow only changed its place, so it still points up.",
+      "A slide moves a shape without turning it. The flag only changed its place, so it still points left.",
   },
   {
     n: 2, type: "short",
     question: "A triangle has 3 sides. It turns on the page. How many sides does it have now?",
     answer: "3 sides", accept: ["3"],
+    visual: { kind: "polygons", shapes: [{ preset: "scaleneTriangle", rotate: 180, label: "after a turn" }], caption: "The triangle turned on the page. Count its sides now: still 3." },
     hints: [
       "Does turning a shape add any sides?",
       "Count the triangle's sides before and after in your mind: the count cannot change.",
@@ -117,7 +122,7 @@ export const G2U07L5_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Jay slides a triangle. Jay says: \"It has 4 sides now, because it moved.\" Is Jay right?",
-    answer: "No", accept: ["No. It still has 3 sides", "3 sides"],
+    answer: "No", accept: ["No. It still has 3 sides", "3 sides", "No - 3 sides", "No, still 3 sides"],
     hints: [
       "Jay's claim: moving added a side. Can a move add a side?",
       "Slide the triangle in your mind and count: 1, 2, 3 - no new side appears.",
@@ -142,6 +147,7 @@ export const G2U07L5_ITEMS: PracticeItem[] = [
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "A pentagon is flipped. How many vertices does it have after the flip?",
     answer: "5 vertices", accept: ["5"],
+    visual: { kind: "polygons", shapes: [{ preset: "regularPentagon", vertexDots: true, flip: true, label: "after the flip" }], caption: "The pentagon flipped over. Count the vertices (the dots): still 5. Moving a shape never changes its counts." },
     hints: [
       "How many vertices does a pentagon have before any move?",
       "A flip mirrors the shape; every vertex is still there.",

@@ -18,6 +18,7 @@ export const G1U12L4_TEACHING = {
     choices: [
       "Their letter cores match",
       "They use the same colours",
+      "They use the same number of parts",
     ],
     answer: "Their letter cores match",
   },
@@ -49,12 +50,12 @@ export const G1U12L4_ITEMS: PracticeItem[] = [
       "Only one choice takes turns with exactly two parts - which one?",
     ],
     wrongFeedback:
-      "Only B takes turns with two different parts: big = A, small = B. A repeats sun twice; C has three different parts.",
+      "Only \"big, small, big, small\" takes turns with two parts. The sun choice repeats sun twice in a row, and the cat choice has three different parts.",
   },
   {
     n: 3, type: "short",
     question: "Show the pattern \"up, down, up, down\" with letters. Use A for up and B for down. Write the letters.",
-    answer: "A, B, A, B",
+    answer: "A, B, A, B", accept: ["A B A B"],
     hints: [
       "Go part by part. What letter stands for up? For down?",
       "Up -> A, down -> B, up -> A, down -> B.",
@@ -77,7 +78,7 @@ export const G1U12L4_ITEMS: PracticeItem[] = [
   },
   {
     n: 5, type: "short",
-    question: "Mia made a pattern with shapes: circle, circle, square, circle, circle, square. She wants the same pattern with sounds. A circle means clap. A square means stomp. What sounds does she make?",
+    question: "Mia made a pattern with shapes: circle, circle, square, circle, circle, square. She wants the same pattern with sounds. A circle means clap. A square means stomp. What sounds does she make? Words to use: clap, stomp.",
     answer: "Clap, clap, stomp, clap, clap, stomp", accept: ["clap, clap, stomp, clap, clap, stomp"],
     hints: [
       "What is the letter core of Mia's shape pattern?",
@@ -88,10 +89,10 @@ export const G1U12L4_ITEMS: PracticeItem[] = [
       "Swap each shape for its sound, in the same order. The core stays A, A, B: clap, clap, stomp.",
   },
   {
-    n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 6, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Pattern 1: A, B, C, A, B, C. Pattern 2: red, red, blue, red, red, blue. Jay says, \"They are the same pattern - both cores have three parts.\" Why is Jay wrong?",
-    answer: "Three parts is not enough. In Pattern 1 all three parts are different (A, B, C). In Pattern 2 the first two parts are the same (A, A, B). The patterns do not match.", accept: ["The parts repeat in different ways (A, B, C vs A, A, B)", "the parts repeat in different ways", "Three parts is not enough"],
+      "Pattern 1: A, B, C, A, B, C. Pattern 2: red, red, blue, red, red, blue. Jay says, \"They are the same pattern — both cores have three parts.\" Why is Jay wrong?",
+    choices: ["Pattern 1 is A, B, C but Pattern 2 is A, A, B — the parts repeat in different ways", "Three parts is always enough", "Jay is right — both have three parts"], answer: "Pattern 1 is A, B, C but Pattern 2 is A, A, B — the parts repeat in different ways",
     hints: [
       "Write the letter core of Pattern 2.",
       "Pattern 2 is A, A, B: the first two parts are the same part. Pattern 1 is A, B, C: all different.",
@@ -113,10 +114,10 @@ export const G1U12L4_ITEMS: PracticeItem[] = [
       "Clap repeats first: clap = A, clap = A, then a new part: stomp = B.",
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - must-pass",
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "Make the same pattern as \"sun, moon, moon\" using shapes. Use a star for sun and a heart for moon. Write the pattern two times.",
-    answer: "Star, heart, heart, star, heart, heart", accept: ["star, heart, heart, star, heart, heart"],
+      "Sun is a star. Moon is a heart. Pattern: star, heart, heart, star, ___, ___. What two parts come next?",
+    choices: ["Heart, heart", "Star, heart", "Heart, star"], answer: "Heart, heart",
     hints: [
       "What is the core shape of sun, moon, moon?",
       "It is A, B, B: one of the first, two of the second. Swap in the shapes: sun -> star, moon -> heart.",

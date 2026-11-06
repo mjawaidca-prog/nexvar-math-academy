@@ -1,14 +1,34 @@
 // Lesson G1U07 L1 - transcribed from curriculum/content/G1U07-missing-numbers.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G1U07L1_GOAL =
   "I can find the missing part in an addition sentence.";
 
 export const G1U07L1_VOCAB = [
-  { term: "Part", def: "one piece of a whole number. In 5 + 4 = 9, the parts are 5 and 4." },
-  { term: "Whole", def: "the number the parts make together. In 5 + 4 = 9, the whole is 9." },
+  { term: "Part", def: "one piece of a whole. In 5 + 4 = 9, the parts are 5 and 4." },
+  { term: "Whole", def: "what the parts make together. In 5 + 4 = 9, the whole is 9." },
   { term: "Missing part (•)", def: "the dot stands for a part we do not know yet." },
 ];
+
+const G1U07L1_VISUALS: {
+  workedExample?: VisualSpec;
+  paired?: VisualSpec;
+  faded?: VisualSpec;
+} = {
+  workedExample: {
+    kind: "tenFrame",
+    filledA: 5,
+    filledB: 4,
+    caption: "The whole is 9. One part is 5 red dots. Count the blue part: 4. 5 + 4 = 9 — the missing part is 4.",
+  },
+  paired: {
+    kind: "tenFrame",
+    filledA: 4,
+    filledB: 3,
+    caption: "The whole is 7: 4 red and 3 blue. 4 + 3 = 7.",
+  },
+};
 
 export const G1U07L1_TEACHING = {
   workedExample:
@@ -18,12 +38,14 @@ export const G1U07L1_TEACHING = {
     choices: [
       "Counting on finds the missing part",
       "Counting on makes the whole bigger",
+      "Counting on is faster than counting all",
     ],
     answer: "Counting on finds the missing part",
   },
   paired: "Find • in 4 + • = 7 -> 3 (count on from 4: 5, 6, 7 - 3 counts; check: 4 + 3 = 7)",
   faded:
     "\"6 + • = 10. Count on from 6: 7, 8, 9, 10. That is 4 counts, so the missing part is ___\" -> 4",
+  visuals: G1U07L1_VISUALS,
 };
 
 export const G1U07L1_ITEMS: PracticeItem[] = [
@@ -42,12 +64,17 @@ export const G1U07L1_ITEMS: PracticeItem[] = [
     n: 2, type: "short",
     question: "A ten frame has 7 boxes filled. It holds 10: 7 + • = 10. Find •.",
     answer: "3",
+    visual: {
+      kind: "tenFrame",
+      filledA: 7,
+      caption: "7 boxes are filled. The missing part is hiding in the empty boxes — count them: 7 + 3 = 10.",
+    },
     hints: [
       "How many boxes are empty in the ten frame?",
       "Count on from 7 to 10: 8, 9, 10.",
       "That is 3 counts: 7 + 3 = 10.",
     ],
-    wrongFeedback: "If you said 7, you counted the filled boxes. The missing part is the empty boxes.",
+    wrongFeedback: "7 is the filled boxes. The missing part is the empty boxes: 3.",
   },
   {
     n: 3, type: "mc",
@@ -58,7 +85,7 @@ export const G1U07L1_ITEMS: PracticeItem[] = [
       "Count on from 4: 5, 6, 7, 8, 9. Count your steps.",
       "You counted 5 steps: 5 + 4 = 9.",
     ],
-    wrongFeedback: "A copies the known part. C is bigger than the whole - a part can never be bigger than its whole.",
+    wrongFeedback: "4 just copies the known part, and 13 is bigger than the whole 9. A part can never be bigger than its whole.",
   },
   {
     n: 4, type: "short",
@@ -75,6 +102,14 @@ export const G1U07L1_ITEMS: PracticeItem[] = [
     n: 5, type: "short",
     question: "Sam has 5 red pens. He has 11 pens in all. The rest are blue: 5 + • = 11. How many blue pens?",
     answer: "6",
+    visual: {
+      kind: "tenFrame",
+      filledA: 5,
+      filledB: 5,
+      extras: 1,
+      extrasTone: "b",
+      caption: "11 pens in all. The frame holds 10 — 5 red and 5 blue — and 1 more blue pen sits beside it. Blue pens: 5 + 1 = 6.",
+    },
     hints: [
       "The whole is 11 pens. One part is the 5 red pens. What is the other part?",
       "Count on from 5: 6, 7, 8, 9, 10, 11.",
@@ -84,7 +119,7 @@ export const G1U07L1_ITEMS: PracticeItem[] = [
   },
   {
     n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
-    question: "Mia solves 6 + • = 10. She says • = 16. What went wrong?",
+    question: "Mia solves 6 + • = 10. She says • = 16. What is • really?",
     answer: "4",
     accept: ["Mia added 6 + 10 = 16. The missing part must make 10 in all: 6 + 4 = 10, so • = 4."],
     hints: [
@@ -109,6 +144,14 @@ export const G1U07L1_ITEMS: PracticeItem[] = [
     n: 8, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "Find •: 8 + • = 12.",
     answer: "4",
+    visual: {
+      kind: "tenFrame",
+      filledA: 8,
+      filledB: 2,
+      extras: 2,
+      extrasTone: "b",
+      caption: "8 + • = 12. Two more fill the frame, and 2 more sit beside it: the missing part is 4.",
+    },
     hints: [
       "The whole is 12. One part is 8. Find the other part.",
       "Count on from 8: 9, 10, 11, 12.",

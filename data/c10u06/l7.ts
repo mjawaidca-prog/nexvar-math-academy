@@ -17,10 +17,11 @@ export const C10U06L7_TEACHING = {
   selfExplanation: {
     prompt: "Why do the constants have to carry y (2y, 3y) rather than being plain 2 and 3?",
     choices: [
-      "Their product must be the c-term 6y^2 - plain 2 and 3 would multiply to 6, losing the y^2, and their cross terms would give 5x instead of 5xy",
+      "Their product must be 6y^2 — plain 2 and 3 lose the y^2, and their cross terms would give 5x, not 5xy",
       "Because every term in the answer must contain y",
+      "Because the y belongs only to terms that already show one",
     ],
-    answer: "Their product must be the c-term 6y^2 - plain 2 and 3 would multiply to 6, losing the y^2, and their cross terms would give 5x instead of 5xy",
+    answer: "Their product must be 6y^2 — plain 2 and 3 lose the y^2, and their cross terms would give 5x, not 5xy",
   },
   paired: "Factor x^2 - 7xy + 12y^2 -> (x - 3y)(x - 4y) (pair -3, -4 with y attached: product +12y^2, cross sum -7xy)",
   faded:
@@ -37,6 +38,7 @@ export const C10U06L7_ITEMS: PracticeItem[] = [
       "Skeleton pair: 3 and 5. Attach y to each constant and re-test both conditions with y present: product must be 15y^2.",
       "(3y)(5y) = 15y^2 and cross partials 5xy + 3xy = 8xy. Write the factors.",
     ],
+    wrongFeedback: "The y-skeleton is x^2 + 8x + 15 in disguise: the pair for +15 adding to +8 is 3 and 5, and each constant carries a y: (x + 3y)(x + 5y).",
   },
   {
     n: 2, type: "short",
@@ -47,6 +49,7 @@ export const C10U06L7_ITEMS: PracticeItem[] = [
       "Pair of 20 summing to -9 (both negative): -4 and -5.",
       "Attach y: -4y and -5y. Write the factors and expand to verify the cross sum is -9xy.",
     ],
+    wrongFeedback: "Set y = 1 mentally: x^2 - 9x + 20 factors with the pair -4, -5. Restore the y on each constant: (x - 4y)(x - 5y) - their product must be +20y^2, not 20.",
   },
   {
     n: 3, type: "short",
@@ -57,6 +60,7 @@ export const C10U06L7_ITEMS: PracticeItem[] = [
       "Pair of 6 with difference 1: 3 and 2 -> +3y and -2y.",
       "Check: (3y)(-2y) = -6y^2; cross: -2xy + 3xy = +xy. Write the factors.",
     ],
+    wrongFeedback: "c is negative (in y terms): the pair for -6 adding to +1 is +3 and -2, carrying y: (x + 3y)(x - 2y).",
   },
   {
     n: 4, type: "mc",
@@ -67,6 +71,7 @@ export const C10U06L7_ITEMS: PracticeItem[] = [
       "D's pair (-4y, -2y) gives +8y^2 - out. B's cross sum is +2xy (wrong sign of the middle); C's pair multiplies to -8y^2 but its cross sum is -7xy.",
       "A's pair: (-4y)(2y) = -8y^2 and cross partials 2xy - 4xy = -2xy. Confirm by expanding.",
     ],
+    wrongFeedback: "Only (x - 4y)(x + 2y) gives product -8y^2 AND cross sum -2xy. Dropping the y from a constant breaks the y^2 product; swapping signs breaks the cross term.",
   },
   {
     n: 5, type: "short",
@@ -77,6 +82,7 @@ export const C10U06L7_ITEMS: PracticeItem[] = [
       "Pair: 6 and 1. Split: 2x^2 + 6xy + xy + 3y^2.",
       "Group: 2x(x + 3y) + y(x + 3y). Write the factors - note the second factor pulled out is y itself.",
     ],
+    wrongFeedback: "Treat it as a one-variable problem in x with y riding along: ac = 6y^2, and the pair +6y, +y splits the middle: 2x^2 + 6xy + xy + 3y^2 = 2x(x + 3y) + y(x + 3y) = (2x + y)(x + 3y).",
   },
   {
     n: 6, type: "short",
@@ -87,6 +93,7 @@ export const C10U06L7_ITEMS: PracticeItem[] = [
       "Pair: +4 and -6. Split: 3x^2 + 4xy - 6xy - 8y^2.",
       "Group: x(3x + 4y) - 2y(3x + 4y). Write the factors.",
     ],
+    wrongFeedback: "ac = -24 (in y terms): the pair adding to -2 is -6 and +4, carrying y: split 3x^2 - 6xy + 4xy - 8y^2 = 3x(x - 2y) + 4y(x - 2y) = (3x + 4y)(x - 2y).",
   },
   {
     n: 7, type: "short",
@@ -120,6 +127,7 @@ export const C10U06L7_ITEMS: PracticeItem[] = [
       "Roots: x and 4y.",
       "Write (root - root)(root + root) and verify the middle partials cancel (+4xy - 4xy).",
     ],
+    wrongFeedback: "Difference of squares in two variables: x^2 and 16y^2 = (4y)^2. The roots with opposite signs: (x - 4y)(x + 4y).",
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
@@ -131,5 +139,6 @@ export const C10U06L7_ITEMS: PracticeItem[] = [
       "Pair: +3 and -6. Split: 2x^2 + 3xy - 6xy - 9y^2.",
       "Group: x(2x + 3y) - 3y(2x + 3y). Write the factors, then expand all four partials and match all three terms of the original.",
     ],
+    wrongFeedback: "The constants are y-multiples: the pair must multiply to -9y^2 and cross to -3xy - that is +3y and -3y. (2x + 3y)(x - 3y). Expand to verify every term carries its y's.",
   },
 ];

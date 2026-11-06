@@ -2,6 +2,7 @@
 // Data transcribed from curriculum/content/G4U09-area-angles.md
 
 import type { Lesson, PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 import { G4U09L1_GOAL, G4U09L1_ITEMS, G4U09L1_TEACHING, G4U09L1_VOCAB } from "./l1";
 import { G4U09L2_GOAL, G4U09L2_ITEMS, G4U09L2_TEACHING, G4U09L2_VOCAB } from "./l2";
 import { G4U09L3_GOAL, G4U09L3_ITEMS, G4U09L3_TEACHING, G4U09L3_VOCAB } from "./l3";
@@ -36,6 +37,7 @@ export interface G4U09LessonData {
     selfExplanation: { prompt: string; choices: string[]; answer: string };
     paired: string;
     faded: string;
+    visuals?: { workedExample?: VisualSpec; paired?: VisualSpec };
   };
   items: PracticeItem[];
 }

@@ -2,6 +2,7 @@
 // Data transcribed from curriculum/content/C10U02-surface-area-volume.md
 
 import type { Lesson, PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 import { C10U02L1_GOAL, C10U02L1_ITEMS, C10U02L1_TEACHING, C10U02L1_VOCAB } from "./l1";
 import { C10U02L2_GOAL, C10U02L2_ITEMS, C10U02L2_TEACHING, C10U02L2_VOCAB } from "./l2";
 import { C10U02L3_GOAL, C10U02L3_ITEMS, C10U02L3_TEACHING, C10U02L3_VOCAB } from "./l3";
@@ -40,6 +41,11 @@ export interface C10U02LessonData {
     selfExplanation: { prompt: string; choices: string[]; answer: string };
     paired: string;
     faded: string;
+    visuals?: {
+      workedExample?: VisualSpec;
+      paired?: VisualSpec;
+      faded?: VisualSpec;
+    };
   };
   items: PracticeItem[];
 }

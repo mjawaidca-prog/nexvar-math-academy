@@ -48,10 +48,10 @@ export const G2U07_QUIZA_ITEMS: PracticeItem[] = [
     hints: ["", "", ""],
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Max says: \"A square has 5 vertices: 4 corners and 1 in the middle.\" Is Max right?",
-    answer: "No", accept: ["No. A vertex is a corner where 2 sides meet. A square has exactly 4 vertices - there is no vertex in the middle.", "4 vertices"],
+    choices: ["No — a vertex is a corner, and a square has exactly 4 corners", "Yes — the middle counts as a vertex", "No — a square has 3 vertices"], answer: "No — a vertex is a corner, and a square has exactly 4 corners",
     hints: ["", "", ""],
   },
   {

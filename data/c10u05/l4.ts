@@ -17,10 +17,11 @@ export const C10U05L4_TEACHING = {
   selfExplanation: {
     prompt: "Why must 16^(1/4) mean the fourth root of 16, rather than 16 / 4?",
     choices: [
-      "The exponent laws force it: (16^(1/4))^4 must come back to 16^1 = 16, and 2^4 = 16, so 16^(1/4) = 2 - a root. Division would give 4, and 4^4 = 256, not 16",
+      "The exponent laws force it: (16^(1/4))^4 must give back 16, and 2^4 = 16, so 16^(1/4) = 2",
       "Fractions in exponents are just a notation for dividing by the denominator",
+      "Because a^(1/n) means a divided into n equal parts",
     ],
-    answer: "The exponent laws force it: (16^(1/4))^4 must come back to 16^1 = 16, and 2^4 = 16, so 16^(1/4) = 2 - a root. Division would give 4, and 4^4 = 256, not 16",
+    answer: "The exponent laws force it: (16^(1/4))^4 must give back 16, and 2^4 = 16, so 16^(1/4) = 2",
   },
   paired: "Evaluate 27^(1/3) -> 3 (the number whose cube is 27)",
   faded:
@@ -64,7 +65,7 @@ export const C10U05L4_ITEMS: PracticeItem[] = [
   {
     n: 4, type: "short",
     question: "Express the cube root of -27 as a power, then evaluate it.",
-    answer: "(-27)^(1/3) = -3", accept: ["-3"],
+    answer: "(-27)^(1/3) = -3",
     hints: [
       "Radical to power: what exponent corresponds to a cube root?",
       "The power form is (-27)^(1/3); now ask: is a negative allowed here - what is the index's parity?",
@@ -75,7 +76,19 @@ export const C10U05L4_ITEMS: PracticeItem[] = [
   {
     n: 5, type: "short",
     question: "A square has area 144 cm^2. Write the side length as a power of 144, then evaluate it.",
-    answer: "144^(1/2) = 12 cm", accept: ["12 cm", "12"],
+    answer: "144^(1/2) = 12 cm",
+    visual: {
+      kind: "polygons",
+      shapes: [
+        {
+          preset: "square",
+          sideLabels: ["?", "?", "?", "?"],
+          areaLabel: "144 cm²",
+        },
+      ],
+      caption:
+        "The square as given: its area is 144 cm², so each side is the number whose square is 144. Write that side as a power of 144 first — the exponent is this lesson's notation for the root — then evaluate it.",
+    },
     hints: [
       "Side and area of a square are linked by which operation - and what undoes it?",
       "The side is the square root of 144; in this lesson's notation that is 144 raised to the 1/2.",
@@ -86,7 +99,7 @@ export const C10U05L4_ITEMS: PracticeItem[] = [
   {
     n: 6, type: "short",
     question: "A cube-shaped water tank holds 512 litres, and 1 litre fills a cube 1 dm on edge, so the tank's volume is 512 dm^3. Express the tank's edge length using a rational exponent, then evaluate it.",
-    answer: "512^(1/3) = 8 dm", accept: ["8 dm", "8"],
+    answer: "512^(1/3) = 8 dm",
     hints: [
       "Edge and volume of a cube: which root undoes a cubing?",
       "The edge is the cube root of 512 - in power form, 512 to the one-third.",
@@ -108,8 +121,8 @@ export const C10U05L4_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question: "Sofia evaluates 8^(1/3) by computing 8 / 3, about 2.67. Identify her error and give the correct value, with the reasoning that proves it.",
-    answer: "Sofia read the fractional exponent as a division instruction. The exponent 1/3 denotes the cube root: 8^(1/3) = 2, proved by the law that forces the meaning - (8^(1/3))^3 must equal 8, and 2^3 = 8 (while 2.67^3 is about 19, not 8).",
-    accept: ["8^(1/3) = 2", "Her error: a fractional exponent is a root, not a division; the correct value is 2"],
+    answer: "8^(1/3) = 2",
+    accept: ["Sofia read the fractional exponent as a division instruction. The exponent 1/3 denotes the cube root: 8^(1/3) = 2, proved by the law that forces the meaning - (8^(1/3))^3 must equal 8, and 2^3 = 8 (while 2.67^3 is about 19, not 8).", "Her error: a fractional exponent is a root, not a division; the correct value is 2"],
     hints: [
       "Apply Sofia's own number as a test: does 2.67 cubed give back 8?",
       "The forcing argument: the true value v must satisfy v^3 = 8. Hunt the small cube that works.",
@@ -121,7 +134,7 @@ export const C10U05L4_ITEMS: PracticeItem[] = [
     n: 9, type: "short",
     question: "Exactly one of (-25)^(1/2) and (-125)^(1/3) has a real value. Say which one, evaluate it, and explain the other one's failure in one sentence.",
     answer: "(-125)^(1/3) = -5, since (-5)^3 = -125 and odd indices keep the sign. (-25)^(1/2) has no real value: squaring any real number gives a non-negative result, never -25.",
-    accept: ["(-125)^(1/3) = -5; (-25)^(1/2) has no real value"],
+    accept: ["(-125)^(1/3) = -5; (-25)^(1/2) has no real value", "(-125)^(1/3) = -5; (-25)^(1/2) is not real"],
     hints: [
       "Sort by index parity first: which index is even, which is odd?",
       "The even index on a negative base hits the wall; the odd index proceeds - hunt its cube.",
@@ -132,8 +145,8 @@ export const C10U05L4_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "A student claims (-36)^(1/2) = -6, arguing: \"(-6)^2 is 36, so -6 is the square root of -36.\" Take the claim apart: state what (-6)^2 actually equals, state the restriction on a in a^(1/n) when n is even, and then evaluate (-27)^(1/3) as the contrasting case.",
-    answer: "(-6)^2 = +36, not -36 - squaring erases the sign, so -6 is a square root of +36, and no real number squares to -36 at all. The restriction: for even n, a^(1/n) is real only when a >= 0. In contrast (-27)^(1/3) = -3, because the index 3 is odd and (-3)^3 = -27.",
-    accept: ["(-6)^2 = 36; for even n, a >= 0 is required; (-27)^(1/3) = -3"],
+    answer: "(-6)^2 = 36; for even n, a >= 0 is required; (-27)^(1/3) = -3",
+    accept: ["(-6)^2 = +36, not -36 - squaring erases the sign, so -6 is a square root of +36, and no real number squares to -36 at all. The restriction: for even n, a^(1/n) is real only when a >= 0. In contrast (-27)^(1/3) = -3, because the index 3 is odd and (-3)^3 = -27.", "(-6)^2 = 36; a >= 0 for even n; (-27)^(1/3) = -3"],
     hints: [
       "Check the student's arithmetic before his logic: multiply (-6) * (-6) carefully, watching the signs.",
       "His product is +36 - so his premise hands him a root of the wrong number. Now state the general rule his error illustrates: even index, negative base.",

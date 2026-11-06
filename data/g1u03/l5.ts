@@ -1,5 +1,6 @@
 // Lesson G1U03 L5 - transcribed from curriculum/content/G1U03-comparing-sharing.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G1U03L5_GOAL =
   "I can compare two numbers and write = or ≠ to show what I found.";
@@ -18,7 +19,7 @@ export const G1U03L5_TEACHING = {
     prompt: "Why does 6 = 6 use the equal sign?",
     choices: [
       "Both numbers are 6, the same.",
-      "The numbers are in two groups.",
+      "An equal sign needs adding first.",
     ],
     answer: "Both numbers are 6, the same.",
   },
@@ -29,9 +30,9 @@ export const G1U03L5_TEACHING = {
 
 export const G1U03L5_ITEMS: PracticeItem[] = [
   {
-    n: 1, type: "short",
-    question: "Write = or ≠: 7 ___ 7.",
-    answer: "=",
+    n: 1, type: "mc",
+    question: "Which sign fits: 7 ___ 7?",
+    choices: ["=", "≠"], answer: "=",
     hints: [
       "Are the two numbers the same or different?",
       "Same numbers take the equal sign; different numbers take the not equal sign.",
@@ -41,9 +42,9 @@ export const G1U03L5_ITEMS: PracticeItem[] = [
       "7 and 7 are the same number. Same numbers take the equal sign: 7 = 7.",
   },
   {
-    n: 2, type: "short",
-    question: "Write = or ≠: 4 ___ 9.",
-    answer: "≠",
+    n: 2, type: "mc",
+    question: "Which sign fits: 4 ___ 9?",
+    choices: ["=", "≠"], answer: "≠",
     hints: [
       "Are the two numbers the same or different?",
       "Picture two ten frames: one shows 4 dots, one shows 9 dots. They do not match.",
@@ -68,6 +69,12 @@ export const G1U03L5_ITEMS: PracticeItem[] = [
     n: 4, type: "short",
     question: "A balance has 5 cubes on the left and 5 cubes on the right. Write the sign that fits: 5 ___ 5.",
     answer: "=",
+    visual: {
+      kind: "balance",
+      left: { groups: [{ count: 5, tone: "a" }], label: "5" },
+      right: { groups: [{ count: 5, tone: "a" }], label: "5" },
+      caption: "The pans sit level: 5 and 5 are equal, so the sign that fits is =.",
+    } satisfies VisualSpec,
     hints: [
       "What do level pans tell you about the two numbers?",
       "Level pans mean the numbers are equal - the same on both sides, 5 and 5.",
@@ -79,7 +86,7 @@ export const G1U03L5_ITEMS: PracticeItem[] = [
   {
     n: 5, type: "short",
     question: "Write = or ≠: 15 ___ 9. Also say: is 15 more or less than 9?",
-    answer: "≠; 15 is more than 9", accept: ["≠, 15 is more than 9", "≠; more"],
+    answer: "≠; 15 is more than 9", accept: ["≠, 15 is more than 9", "≠; more", "≠ more", "≠, more", "not equal; more"],
     hints: [
       "First: are 15 and 9 the same number?",
       "They are different, so the sign says \"not equal.\" Then ask: which number is bigger?",
@@ -91,8 +98,8 @@ export const G1U03L5_ITEMS: PracticeItem[] = [
   {
     n: 6, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Rex writes: 6 ≠ 6. What is wrong with Rex's sign?",
-    answer: "6 and 6 are equal, so it must be 6 = 6. The ≠ sign is wrong here.", accept: ["It must be 6 = 6", "=", "6 and 6 are equal, so the sign should be ="],
+      "Rex writes: 6 ≠ 6. Write the sign that fits: 6 ___ 6.",
+    answer: "=", accept: ["It must be 6 = 6", "6 and 6 are equal, so the sign should be ="],
     hints: [
       "What does Rex's sign, ≠, claim about the numbers?",
       "≠ claims the numbers are NOT the same. But look: the numbers are 6 and 6.",
@@ -102,9 +109,9 @@ export const G1U03L5_ITEMS: PracticeItem[] = [
       "≠ means NOT equal. But 6 and 6 are the same number, so Rex needed the equal sign.",
   },
   {
-    n: 7, type: "short",
-    question: "One group has 13 counters. Another group has 10 counters. Write = or ≠: 13 ___ 10.",
-    answer: "≠",
+    n: 7, type: "mc",
+    question: "One group has 13 counters. Another group has 10 counters. Which sign fits: 13 ___ 10?",
+    choices: ["=", "≠"], answer: "≠",
     hints: [
       "What are the two numbers you are comparing?",
       "13 dots and 10 dots would not match on two ten frames - the numbers are different.",
@@ -116,7 +123,7 @@ export const G1U03L5_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question: "Write = or ≠: 8 ___ 14. Also say: is 8 more or less than 14?",
-    answer: "≠; 8 is less than 14", accept: ["≠, 8 is less than 14", "≠; less"],
+    answer: "≠; 8 is less than 14", accept: ["≠, 8 is less than 14", "≠; less", "≠ less", "≠, less", "not equal; less"],
     hints: [
       "First: are 8 and 14 the same number?",
       "They are different, so start with the \"not equal\" sign. Then ask: which number is smaller?",

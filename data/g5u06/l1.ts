@@ -1,8 +1,9 @@
 // Lesson G5U06 L1 - transcribed from curriculum/content/G5U06-fraction-add-subtract.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G5U06L1_GOAL =
-  "I can add two fractions that share a denominator by composing unit fractions - the denominator stays the same because the size of the parts does not change - and I give the sum in simplest form, as a mixed number when it is greater than 1.";
+  "I can add two fractions that share a denominator by counting unit fractions - the denominator stays the same because the size of the parts does not change. I give the sum in simplest form, as a mixed number when it is greater than 1.";
 
 export const G5U06L1_VOCAB = [
   { term: "Unit fraction", def: "one equal part of a whole, like 1/8. Every fraction is a count of unit fractions." },
@@ -13,18 +14,21 @@ export const G5U06L1_VOCAB = [
 
 export const G5U06L1_TEACHING = {
   workedExample:
-    "3/8 + 2/8. Step 1: Both fractions count eighths - the same size of part. The unit fraction is 1/8. Step 2: 3/8 is composed of three 1/8 parts; 2/8 is two more. Put them together: 3 parts + 2 parts = 5 parts, and every part is still an eighth. Step 3: 3/8 + 2/8 = 5/8. The denominator stays 8 because adding parts does not change the size of the parts. The same idea builds a whole: eight 1/8 parts compose 8/8 = 1. Model both ways, side by side: a bar in eighths with 3 shaded, then 2 more shaded, AND a 0-2 number line marked in eighths: jump 3/8 from 0, then jump 2/8 more, land on 5/8. Say it plainly: adding fractions with a common denominator is counting - and counting never changes what you are counting.",
+    "3/8 + 2/8. Step 1: Both fractions count eighths - the same size of part. The unit fraction is 1/8. Step 2: 3/8 is composed of three 1/8 parts; 2/8 is two more. Put them together: 3 parts + 2 parts = 5 parts, and every part is still an eighth. Step 3: 3/8 + 2/8 = 5/8. The denominator stays 8 because adding parts does not change the size of the parts. The same idea builds a whole: eight 1/8 parts compose 8/8 = 1. On the number line the same count looks like jumps: 3/8 from 0, then 2/8 more, landing on 5/8. Say it plainly: adding fractions with a common denominator is counting - and counting never changes what you are counting.",
   selfExplanation: {
     prompt: "Why does the denominator stay 8 in 3/8 + 2/8 = 5/8?",
     choices: [
       "The size of the parts does not change - we are counting eighths, and only the count grows",
-      "Denominators are never allowed to change in any question",
+      "The denominator stays because it counts all the parts that were shaded",
     ],
     answer: "The size of the parts does not change - we are counting eighths, and only the count grows",
   },
   paired: "1/6 + 4/6 -> count the sixths: 5/6",
   faded:
-    "\"2/9 + 5/9: both fractions name ninths, so add the counts: ___ ninths, written as ___/9.\" -> 7; 7/9",
+    "\"2/9 + 5/9: both fractions name ___ - the same size of part - so only the ___ changes: 2 + 5 = ___ ninths, written ___/9.\" -> ninths; count; 7; 7/9",
+  visuals: {
+    workedExample: { kind: "fraction", bars: [{ label: "3/8 + 2/8", parts: 8, shaded: 3, shadedB: 2 }], line: { divisions: 8, points: [{ at: { n: 5, d: 8 }, label: "5/8", tone: "result" }], jumps: [{ from: { n: 0, d: 1 }, to: { n: 3, d: 8 }, label: "+ 3/8" }, { from: { n: 3, d: 8 }, to: { n: 5, d: 8 }, label: "+ 2/8" }] }, caption: "Jump 3 eighths, then 2 more eighths: 5/8. The parts stayed eighths — the denominator never gets added." } satisfies VisualSpec,
+  },
 };
 
 export const G5U06L1_ITEMS: PracticeItem[] = [
@@ -43,14 +47,14 @@ export const G5U06L1_ITEMS: PracticeItem[] = [
   {
     n: 2, type: "short",
     question: "1/10 + 4/10 = ___ (give the sum in simplest form)",
-    answer: "1/2", accept: ["5/10"],
+    answer: "1/2",
     hints: [
       "Count the tenths first - how many tenths altogether?",
       "On the line in tenths, that total lands exactly on the halfway post between 0 and 1.",
       "The halfway amount has a simpler name: divide the numerator and denominator of the tenths total by 5 and write it.",
     ],
     wrongFeedback:
-      "5/10 is the right amount but not the finished form - it is exactly one half. Simplify.",
+      "Stop and compare: first count the tenths - 1/10 + 4/10 makes 5/10. That amount is exactly one half, so the finished form is simpler: divide both numbers by 5.",
   },
   {
     n: 3, type: "mc",
@@ -67,14 +71,14 @@ export const G5U06L1_ITEMS: PracticeItem[] = [
   {
     n: 4, type: "short",
     question: "5/12 + 5/12 = ___ (simplest form)",
-    answer: "5/6", accept: ["10/12"],
+    answer: "5/6",
     hints: [
       "Count the twelfths: 5 + 5.",
       "On the line, 10 twelfths is the same point as 5 sixths - each sixth covers 2 twelfths.",
       "Divide the numerator and denominator of the twelfths total by 2 and write the sum.",
     ],
     wrongFeedback:
-      "10/12 is correct but unfinished. Both 10 and 12 divide by 2.",
+      "Count the twelfths first: 5 + 5 = 10/12. Stop and compare: 10 and 12 both divide by 2 - simplify to finish.",
   },
   {
     n: 5, type: "short",
@@ -91,7 +95,7 @@ export const G5U06L1_ITEMS: PracticeItem[] = [
   {
     n: 6, type: "short",
     question: "45/100 + 37/100 = ___ (simplest form)",
-    answer: "41/50", accept: ["82/100"],
+    answer: "41/50",
     hints: [
       "Both fractions count hundredths - add the counts, carefully: 45 + 37.",
       "On a hundredths bar, the total covers 82 of the 100 parts.",
@@ -103,20 +107,20 @@ export const G5U06L1_ITEMS: PracticeItem[] = [
   {
     n: 7, type: "short",
     question: "7/9 + 5/9 = ___ (give a mixed number in simplest form)",
-    answer: "1 1/3", accept: ["12/9", "1 3/9"],
+    answer: "1 1/3",
     hints: [
       "Count the ninths: 7 + 5. Is the total more than one whole?",
       "On the line in ninths, 9/9 = 1; the total lands 3 ninths past it.",
       "Write the total as 1 whole plus the leftover ninths, then simplify the fraction part by dividing by 3.",
     ],
     wrongFeedback:
-      "12 ninths is 1 whole (9 ninths) and 3 ninths more. Write it as a mixed number, then simplify 3/9 to 1/3.",
+      "Count the ninths first: 7 + 5 = 12 ninths. 9 ninths rebuild 1 whole, leaving 3 ninths - and 3/9 simplifies to 1/3. Finish both steps.",
   },
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Ravi adds 2/5 + 1/5 and writes 3/10, \"because you add the numerators and add the denominators.\" Find Ravi's mistake and write the correct sum.",
-    answer: "3/5", accept: ["Ravi added the denominators, which would change the size of the parts. The denominator names the part size and never changes in addition: 2/5 + 1/5 = 3/5.", "2/5 + 1/5 = 3/5"],
+    answer: "3/5", accept: ["Ravi added the denominators, which would change the size of the parts. When the parts already match, the denominator names the part size and stays: 2/5 + 1/5 = 3/5.", "2/5 + 1/5 = 3/5"],
     hints: [
       "Check the size: is 3/10 bigger or smaller than 2/5 alone? Can a sum be smaller than one of the amounts added?",
       "On a bar in fifths, shade 2 fifths and 1 more fifth - how many fifths, and did the parts change size?",

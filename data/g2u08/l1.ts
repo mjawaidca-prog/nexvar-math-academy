@@ -1,8 +1,9 @@
 // Lesson G2U08 L1 - transcribed from curriculum/content/G2U08-measuring-length.md
 import type { PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 
 export const G2U08L1_GOAL =
-  "I can measure a length by tiling many copies of a unit, end to end with no gaps and no overlaps, and by iterating one copy of a unit along the length.";
+  "I can measure a length by tiling units end to end, with no gaps and no overlaps.";
 
 export const G2U08L1_VOCAB = [
   { term: "Length", def: "how long something is, from one end to the other end." },
@@ -17,14 +18,19 @@ export const G2U08L1_TEACHING = {
   selfExplanation: {
     prompt: "Why must the clips have no gaps?",
     choices: [
-      "Gaps would leave part of the length uncounted, so the count would not tell the true length",
-      "Gaps make the clips look neat",
+      "Gaps leave part of the length uncounted, so the count is too small",
+      "So the clips stay in a straight line",
+      "Gaps make the count bigger, so the book looks longer",
     ],
-    answer: "Gaps would leave part of the length uncounted, so the count would not tell the true length",
+    answer: "Gaps leave part of the length uncounted, so the count is too small",
   },
   paired: "Tom tiles his pencil with clips, end to end, no gaps. He uses 7 clips. How long is his pencil? -> 7 clips long",
   faded:
     "\"Mia tiles a ribbon with cubes, no gaps, no overlaps. She counts 6 cubes. The ribbon is ___ cubes long.\" -> 6",
+  visuals: {
+    workedExample: { kind: "numberLine", min: 0, max: 6, start: 0, jumps: [{ from: 0, to: 5, hops: 5 }], caption: "Each hop is 1 paper clip, laid end to end with no gaps and no overlaps: 5 clips cover the crayon. The crayon is 5 clips long." } satisfies VisualSpec,
+    paired: { kind: "numberLine", min: 0, max: 8, start: 0, jumps: [{ from: 0, to: 7, hops: 7 }], caption: "7 clips end to end: Tom's pencil is 7 clips long." } satisfies VisualSpec,
+  },
 };
 
 export const G2U08L1_ITEMS: PracticeItem[] = [
@@ -44,6 +50,7 @@ export const G2U08L1_ITEMS: PracticeItem[] = [
     n: 2, type: "short",
     question: "A ribbon is tiled with cubes: 7 cubes. A string is tiled with the same cubes: 5 cubes. Which is longer, the ribbon or the string?",
     answer: "The ribbon", accept: ["ribbon"],
+    visual: { kind: "numberLine", min: 0, max: 8, points: [{ value: 7, label: "ribbon — 7 cubes", tone: "a" }, { value: 5, label: "string — 5 cubes", tone: "b" }], caption: "Same cubes, same start: the ribbon takes 7 cubes, the string takes 5. More cubes means longer — the ribbon is longer." },
     hints: [
       "Were both measured with the same unit?",
       "Same cubes, so the counts can be compared directly.",
@@ -66,7 +73,7 @@ export const G2U08L1_ITEMS: PracticeItem[] = [
   },
   {
     n: 4, type: "short",
-    question: "Mia has 1 clip. She lays it down, marks the end, and moves it along her desk. She moves it 9 times. How many clips long is her desk?",
+    question: "Mia has 1 clip. She lays it down, marks the end, and moves it along her desk. She lays it down 9 times in all. How many clips long is her desk?",
     answer: "9 clips", accept: ["9"],
     hints: [
       "Mia has 1 clip but moves it. What does each move cover?",
@@ -113,10 +120,11 @@ export const G2U08L1_ITEMS: PracticeItem[] = [
       "The count only tells the length if every copy is the same size. Colour and weight do not matter.",
   },
   {
-    n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
+    n: 8, type: "mc", gate: true, gateLabel: "Gate - error analysis",
     question:
       "Kai tiles his book with clips. He leaves gaps between the clips. He counts 6 clips and says the book is 6 clips long. Why is his count wrong?",
-    answer: "The gaps leave part of the length uncounted; clips must be end to end, no gaps", accept: ["The gaps are part of the book's length, but the clips do not cover them, so they are not counted. Clips must be end to end with no gaps for the count to tell the length."],
+    choices: ["The gaps are part of the book's length, but no clip covers them, so that part is not counted", "Clips can never measure a book", "He should have counted the gaps as clips"], answer: "The gaps are part of the book's length, but no clip covers them, so that part is not counted",
+    visual: { kind: "numberLine", min: 0, max: 7, start: 0, jumps: [{ from: 0, to: 6, hops: 6 }], caption: "Tiled right, every clip touches the next — no length hides in a gap. Kai left gaps, so part of his book was never covered by a clip: his count of 6 does not measure the book." },
     hints: [
       "What part of the book do the gaps belong to?",
       "The gaps are book length that no clip covers.",
@@ -127,7 +135,7 @@ export const G2U08L1_ITEMS: PracticeItem[] = [
   },
   {
     n: 9, type: "short",
-    question: "Lily has 1 cube. She iterates it along a ribbon: lay, mark, move. She moves it 7 times. How many cubes long is the ribbon?",
+    question: "Lily has 1 cube. She iterates it along a ribbon: lay, mark, move. She lays it down 7 times in all. How many cubes long is the ribbon?",
     answer: "7 cubes", accept: ["7"],
     hints: [
       "How many cubes does Lily move - and how many times?",
@@ -140,8 +148,8 @@ export const G2U08L1_ITEMS: PracticeItem[] = [
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
     question:
-      "Sam tiles a straw with clips from one end, no gaps, no overlaps. He counts 5 clips. (a) How long is the straw? (b) Sam tiles a second straw the same way and counts 9 clips. Which straw is longer?",
-    answer: "(a) 5 clips long. (b) The second straw (9 clips).", accept: ["5 clips long; the second straw", "5 clips, the second straw"],
+      "Sam tiles a straw with clips, no gaps, no overlaps. He counts 5 clips. (a) How long is the straw? (b) A second straw takes 9 clips. Which straw is longer?",
+    answer: "(a) 5 clips long. (b) The second straw (9 clips).", accept: ["5 clips long; the second straw", "5 clips, the second straw", "5 clips long. The second straw", "5 clips long, the second straw is longer", "5 clips; second straw", "The straw is 5 clips long and the second straw is longer"],
     hints: [
       "(a) What does a tiling count tell you? (b) Both straws used clips - what can you compare?",
       "(a) The count IS the length. (b) Compare 5 and 9.",

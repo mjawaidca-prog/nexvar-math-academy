@@ -50,8 +50,8 @@ export const G2U02_QUIZB_ITEMS: PracticeItem[] = [
   {
     n: 8, type: "short", gate: true, gateLabel: "Gate - error analysis",
     question:
-      "Leo counts by 10s from 62: 62, 72, 82, 93, 103. Is Leo right? What number was counted wrong?",
-    answer: "92", accept: ["Leo is wrong. Counting by 10s from 62, after 82 comes 92, not 93. Adding 10 never changes the ones digit - every landing from 62 ends in 2."],
+      "Mia counts by 2s from 71: 71, 73, 75, 76, 78. Is Mia right? What number was counted wrong?",
+    answer: "77", accept: ["Mia is wrong. Counting by 2s from 71, after 75 comes 77, not 76. Landings from an odd start stay odd.", "No, 77", "No - 77"],
     hints: ["", "", ""],
   },
   {
@@ -62,8 +62,8 @@ export const G2U02_QUIZB_ITEMS: PracticeItem[] = [
   },
   {
     n: 10, type: "short", gate: true, gateLabel: "Gate - must-pass",
-    question: "Count by 50s: 200, 250, ___, ___, ___.",
-    answer: "300, 350, 400", accept: ["300,350,400"],
+    question: "Count by 25s: 150, 175, ___, ___, ___.",
+    answer: "200, 225, 250", accept: ["200,225,250"],
     hints: ["", "", ""],
   },
 ];

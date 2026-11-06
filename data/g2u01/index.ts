@@ -2,6 +2,7 @@
 // Data transcribed from curriculum/content/G2U01-place-value-1000.md
 
 import type { Lesson, PracticeItem } from "../u04";
+import type { VisualSpec } from "../visuals";
 import { G2U01L1_GOAL, G2U01L1_ITEMS, G2U01L1_TEACHING, G2U01L1_VOCAB } from "./l1";
 import { G2U01L2_GOAL, G2U01L2_ITEMS, G2U01L2_TEACHING, G2U01L2_VOCAB } from "./l2";
 import { G2U01L3_GOAL, G2U01L3_ITEMS, G2U01L3_TEACHING, G2U01L3_VOCAB } from "./l3";
@@ -34,6 +35,11 @@ export interface G2U01LessonData {
     selfExplanation: { prompt: string; choices: string[]; answer: string };
     paired: string;
     faded: string;
+    visuals?: {
+      workedExample?: VisualSpec;
+      paired?: VisualSpec;
+      faded?: VisualSpec;
+    };
   };
   items: PracticeItem[];
 }
