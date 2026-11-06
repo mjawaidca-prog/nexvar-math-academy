@@ -19,10 +19,15 @@ export const STUDENT_COOKIE = "mm_student";
  *
  * Signed-in: the Clerk user is resolved to a `users` row (by `clerkId`,
  * falling back to email, creating the row on first sight with role
- * "parent"). The account's student record then governs:
- *  - If the account already has a student, that record wins on every
- *    device: the caller is switched to it (and this device's cookie is
- *    repointed to it), so progress follows the account, not the browser.
+ * "parent"). The account's student records (its child profiles) govern:
+ *  - If this device's cookie already points at one of the account's own
+ *    profiles, that profile is the active one and wins — this is how a
+ *    parent switches children on a shared device (POST /api/profiles/switch
+ *    just repoints the cookie).
+ *  - Otherwise, if the account already has a student, its OLDEST record
+ *    wins on every device: the caller is switched to it (and this device's
+ *    cookie is repointed to it), so progress follows the account, not the
+ *    browser.
  *  - If the account has no student yet and this device's student is
  *    unlinked, the device student is linked to the account in place —
  *    the common "played as a guest, then created an account" path, so
@@ -75,6 +80,11 @@ async function resolveStudentContext(
   const user = await resolveAccountUser();
   if (!user) return { ...device, user: null };
 
+  // Child profiles: a cookie that already points at one of THIS account's
+  // profiles selects the active profile (the profile switcher works by
+  // repointing the cookie). It wins over the oldest-profile default below.
+  if (device.student.userId === user.id) return { ...device, user };
+
   const accountStudent = await prisma.student.findFirst({
     where: { userId: user.id },
     orderBy: { createdAt: "asc" },
@@ -103,7 +113,6 @@ async function resolveStudentContext(
     });
     return { student: linked, setCookieValue: device.setCookieValue, user };
   }
-  if (device.student.userId === user.id) return { ...device, user };
 
   // This device's record belongs to another account: start fresh here
   // rather than taking it over.

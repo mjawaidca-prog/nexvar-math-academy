@@ -1,6 +1,8 @@
 import Link from "next/link";
 import AppShell from "@/components/AppShell";
 import DashboardStats from "@/components/DashboardStats";
+import DashboardGreeting from "@/components/DashboardGreeting";
+import ProfileSwitcher from "@/components/ProfileSwitcher";
 import TrialBanner from "@/components/TrialBanner";
 import ProgressBar from "@/components/ProgressBar";
 
@@ -22,8 +24,9 @@ function GoalRing() {
 
 export default function Dashboard() {
   return (
-    <AppShell title="Good morning, Ava 🍁">
+    <AppShell title={<DashboardGreeting />}>
       <TrialBanner />
+      <ProfileSwitcher />
       <div className="grid lg:grid-cols-[1fr_340px] gap-6 items-start">
         <div className="space-y-5">
           <section className="bg-gradient-to-br from-maple to-maple-deep text-white rounded-[24px] p-7 shadow-[0_22px_50px_rgba(200,57,43,0.28)]">

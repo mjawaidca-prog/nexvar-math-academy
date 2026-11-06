@@ -1,6 +1,6 @@
 import AppSidebar from "./AppSidebar";
 
-export default function AppShell({ children, title }: { children: React.ReactNode; title?: string }) {
+export default function AppShell({ children, title }: { children: React.ReactNode; title?: React.ReactNode }) {
   return (
     <div className="flex min-h-screen">
       <AppSidebar />

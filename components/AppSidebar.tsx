@@ -2,6 +2,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import MapleLeafMark from "./MapleLeafMark";
+import { useProfiles, profileDisplayName } from "@/lib/useProfiles";
+import { useProgress } from "@/lib/useProgress";
 
 const ITEMS = [
   { href: "/dashboard", label: "Dashboard", icon: "▦" },
@@ -23,6 +25,16 @@ const ITEMS = [
 
 export default function AppSidebar() {
   const pathname = usePathname();
+  // The chip names the ACTIVE child profile (plan §5). Until real data
+  // loads it shows the same neutral defaults the mocked surfaces use.
+  const { data: profilesData } = useProfiles();
+  const progress = useProgress();
+  const activeProfile = profilesData?.profiles.find(
+    (p) => p.id === profilesData.activeId
+  );
+  const chipName = activeProfile ? profileDisplayName(activeProfile) : "Student";
+  const chipGrade = activeProfile?.grade ?? 6;
+  const chipStreak = progress?.student.streak ?? 5;
   return (
     <aside className="hidden lg:flex flex-col w-[248px] shrink-0 bg-white border-r border-line min-h-screen sticky top-0 h-screen p-5">
       <Link href="/" className="flex items-center gap-2.5 px-1">
@@ -32,12 +44,14 @@ export default function AppSidebar() {
         </span>
       </Link>
       <div className="mt-6 flex items-center gap-3 bg-cream border border-line rounded-[14px] p-3">
-        <div className="w-10 h-10 rounded-full bg-maple text-white font-display font-bold flex items-center justify-center">A</div>
-        <div>
-          <div className="font-bold text-[14px] leading-tight">Ava</div>
-          <div className="text-[12px] text-ink2 font-semibold">Grade 6 · Alberta</div>
+        <div className="w-10 h-10 rounded-full bg-maple text-white font-display font-bold flex items-center justify-center">
+          {chipName.charAt(0).toUpperCase()}
         </div>
-        <div className="ml-auto text-gold font-extrabold text-[13px]">⚡ 5</div>
+        <div>
+          <div className="font-bold text-[14px] leading-tight">{chipName}</div>
+          <div className="text-[12px] text-ink2 font-semibold">Grade {chipGrade} · Alberta</div>
+        </div>
+        <div className="ml-auto text-gold font-extrabold text-[13px]">⚡ {chipStreak}</div>
       </div>
       <nav className="mt-6 flex flex-col gap-1">
         {ITEMS.map((it) => {

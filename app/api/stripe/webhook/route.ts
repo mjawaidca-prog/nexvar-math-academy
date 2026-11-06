@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import type Stripe from "stripe";
 import { dbReady, prisma } from "@/lib/db";
-import { getStripe } from "@/lib/stripe";
+import { getStripe, planForSubscription } from "@/lib/stripe";
 
 /**
  * Stripe webhook — the one writer of subscription truth on the user row.
@@ -10,8 +10,10 @@ import { getStripe } from "@/lib/stripe";
  *
  * Events handled:
  * - checkout.session.completed — link the subscription to the account
- * - customer.subscription.created / updated — status + period end
- * - customer.subscription.deleted — access ends (status → expired)
+ * - customer.subscription.created / updated — status, period end, and the
+ *   child-profiles plan derived from the price (users.plan)
+ * - customer.subscription.deleted — access ends (status → expired, plan
+ *   cleared)
  * Failed payments surface as subscription "past_due" on the updated
  * event; past_due keeps access (short grace while Stripe retries the
  * card) and only a cancellation or final failure locks the account.
@@ -51,8 +53,15 @@ async function applySubscription(
   const status = mapStatus(sub.status);
   if (!status) return;
   const customerId = typeof sub.customer === "string" ? sub.customer : null;
+  // Child profiles: record which plan was bought, derived from the
+  // subscription's price (monthly and annual prices map to the same
+  // plan). Only overwrite when the price is one of ours — a subscription
+  // for another product on the shared Stripe account must not clear or
+  // invent a plan here.
+  const plan = planForSubscription(sub);
   const data = {
     ...(customerId ? { stripeCustomerId: customerId } : {}),
+    ...(plan ? { plan } : {}),
     stripeSubscriptionId: sub.id,
     subscriptionStatus: status,
     currentPeriodEnd: periodEndOf(sub),
@@ -129,6 +138,8 @@ export async function POST(req: NextRequest) {
           const data = {
             subscriptionStatus: "expired",
             currentPeriodEnd: periodEndOf(sub),
+            // The subscription is gone, so the plan it conferred is too.
+            plan: null,
           };
           if (userId) {
             await prisma.user.update({ where: { id: userId }, data });

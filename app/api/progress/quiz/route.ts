@@ -3,6 +3,7 @@ import { dbReady, prisma } from "@/lib/db";
 import { getAccessContext, STUDENT_COOKIE, STUDENT_COOKIE_OPTIONS } from "@/lib/student";
 import { buildProgressSummary } from "@/lib/progress";
 import { accessInfoFor } from "@/lib/access";
+import { profileContextFor, type ProfileContext } from "@/lib/profiles";
 
 
 interface QuizBody {
@@ -54,12 +55,33 @@ export async function POST(req: NextRequest) {
       return res;
     }
 
+    // Child profiles: same recording lock as practice — a profile beyond
+    // the plan allowance stays readable but does not record (plan §2/§4).
+    let profile: ProfileContext | null = null;
+    if (user) {
+      profile = await profileContextFor(user, student.id);
+      if (profile.profileLocked) {
+        const res = NextResponse.json({
+          ok: false,
+          reason: "profile_locked",
+          access: accessInfoFor(user, profile.accessProfile),
+        });
+        if (setCookieValue) {
+          res.cookies.set(STUDENT_COOKIE, setCookieValue, STUDENT_COOKIE_OPTIONS);
+        }
+        return res;
+      }
+    }
+
     await prisma.quizResult.create({
       data: { studentId: student.id, unitSlug, form, scorePct, correct, total, passed },
     });
 
     const summary = await buildProgressSummary(student.id);
-    const res = NextResponse.json({ ...summary, access: accessInfoFor(user) });
+    const res = NextResponse.json({
+      ...summary,
+      access: accessInfoFor(user, profile?.accessProfile),
+    });
     if (setCookieValue) {
       res.cookies.set(STUDENT_COOKIE, setCookieValue, STUDENT_COOKIE_OPTIONS);
     }

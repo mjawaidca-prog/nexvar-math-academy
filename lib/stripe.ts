@@ -21,11 +21,51 @@ export function getStripe(): Stripe | null {
 
 export type PlanKey = "student" | "family";
 
-/** The configured Stripe price id for a plan, or null when unset. */
-export function priceIdFor(plan: PlanKey): string | null {
+export type BillingPeriod = "monthly" | "annual";
+
+/** The configured Stripe price id for a plan + period, or null when unset. */
+export function priceIdFor(
+  plan: PlanKey,
+  period: BillingPeriod = "monthly",
+): string | null {
   const id =
-    plan === "student"
-      ? process.env.STRIPE_PRICE_STUDENT
-      : process.env.STRIPE_PRICE_FAMILY;
+    period === "annual"
+      ? plan === "student"
+        ? process.env.STRIPE_PRICE_STUDENT_ANNUAL
+        : process.env.STRIPE_PRICE_FAMILY_ANNUAL
+      : plan === "student"
+        ? process.env.STRIPE_PRICE_STUDENT
+        : process.env.STRIPE_PRICE_FAMILY;
   return id && id.trim() ? id.trim() : null;
+}
+
+/**
+ * Reverse lookup: which plan a Stripe price id belongs to, across BOTH
+ * billing periods (monthly and annual prices map to the same plan).
+ * Returns null for any other price — including prices of other products
+ * on the shared Stripe account — so callers can leave the stored plan
+ * untouched when a subscription is not one of ours.
+ */
+export function planForPriceId(
+  priceId: string | null | undefined,
+): PlanKey | null {
+  if (!priceId) return null;
+  if (
+    priceId === priceIdFor("student") ||
+    priceId === priceIdFor("student", "annual")
+  ) {
+    return "student";
+  }
+  if (
+    priceId === priceIdFor("family") ||
+    priceId === priceIdFor("family", "annual")
+  ) {
+    return "family";
+  }
+  return null;
+}
+
+/** The plan a subscription bought, from its first item's price. */
+export function planForSubscription(sub: Stripe.Subscription): PlanKey | null {
+  return planForPriceId(sub.items?.data?.[0]?.price?.id);
 }

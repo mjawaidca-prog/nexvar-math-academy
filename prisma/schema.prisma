@@ -23,6 +23,12 @@ model User {
   // manual 'comped' activation) is required for full access.
   trialEndsAt          DateTime? @map("trial_ends_at")
   subscriptionStatus   String    @default("trialing") @map("subscription_status") // trialing | active | expired | comped
+  // Child-profiles plan (2026-11-06): which plan the account's Stripe
+  // subscription bought — 'student' (1 child profile) | 'family' (up to 4)
+  // | null (no subscription on file). Written only by the Stripe webhook,
+  // derived from the subscription's price id; see lib/access.ts for the
+  // allowance rules that read it.
+  plan                 String?   @map("plan")
   stripeCustomerId     String?   @map("stripe_customer_id")
   stripeSubscriptionId String?   @map("stripe_subscription_id")
   currentPeriodEnd     DateTime? @map("current_period_end")

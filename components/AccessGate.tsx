@@ -58,6 +58,13 @@ const SIGNUP_QUIZ = {
   href: "/sign-in",
 };
 
+const PROFILE_LOCKED = {
+  title: "This profile is paused on your current plan",
+  body: "This child profile is beyond your plan's profile limit, so new work can't be saved for it yet — everything already earned is safe and waiting. Switch to an active profile from the dashboard, or upgrade to the Family plan to unlock up to 4 children.",
+  cta: "Switch profile",
+  href: "/dashboard",
+};
+
 function Checking() {
   return (
     <div className="text-center text-ink3 font-semibold text-[14px] py-10">
@@ -76,6 +83,7 @@ export function PracticeGate({
   const { settled, access } = useAccess();
   if (!settled) return <Checking />;
   if (access?.state === "expired") return <LockCard {...EXPIRED} />;
+  if (access?.profileLocked) return <LockCard {...PROFILE_LOCKED} />;
   if (access?.state === "guest" && !isTasteLesson(lessonSlug)) {
     return <LockCard {...SIGNUP_PRACTICE} />;
   }
@@ -86,6 +94,7 @@ export function QuizGate({ children }: { children: ReactNode }) {
   const { settled, access } = useAccess();
   if (!settled) return <Checking />;
   if (access?.state === "expired") return <LockCard {...EXPIRED} />;
+  if (access?.profileLocked) return <LockCard {...PROFILE_LOCKED} />;
   if (access?.state === "guest") return <LockCard {...SIGNUP_QUIZ} />;
   return <>{children}</>;
 }
