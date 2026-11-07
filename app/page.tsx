@@ -159,7 +159,7 @@ export default function Home() {
       <footer className="border-t border-line">
         <div className="max-w-[1240px] mx-auto px-5 py-7 flex flex-wrap items-center gap-4">
           <span className="flex items-center gap-2 font-display font-bold"><MapleLeafMark size={22} /> Nexvar Math Academy</span>
-          <span className="ml-auto text-ink3 text-[13.5px] font-medium">© 2026 Nexvar Math Academy · Privacy · Terms · Built for Canadian families 🍁</span>
+          <span className="ml-auto text-ink3 text-[13.5px] font-medium">© 2026 Nexvar Math Academy · <Link href="/privacy" className="hover:text-maple">Privacy</Link> · <Link href="/terms" className="hover:text-maple">Terms</Link> · Built for Canadian families 🍁</span>
         </div>
       </footer>
     </div>
