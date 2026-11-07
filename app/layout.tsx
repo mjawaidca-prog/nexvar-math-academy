@@ -1,7 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
 import { clerkEnabled } from "@/lib/clerk";
+import PwaSetup from "@/components/PwaSetup";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -18,7 +19,17 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: "Nexvar Math Academy — Canadian K–10 Math, Alberta Curriculum",
   description:
-    "Curriculum-aligned video lessons, guided practice, quizzes and Maple, a hint-first math coach, for Canadian students. Built for Alberta Grade 6 first.",
+    "Alberta-curriculum math for Grades 1–10: guided lessons, hint-first practice, quizzes and Maple, a math coach who gives hints — never answers.",
+  appleWebApp: {
+    capable: true,
+    title: "Math Academy",
+    statusBarStyle: "default",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#C8392B",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -26,6 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body className={`${bricolage.variable} ${jakarta.variable}`}>
         {clerkEnabled ? <ClerkProvider>{children}</ClerkProvider> : children}
+        <PwaSetup />
       </body>
     </html>
   );
