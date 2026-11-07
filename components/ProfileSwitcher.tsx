@@ -2,6 +2,7 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useProfiles, profileDisplayName } from "@/lib/useProfiles";
+import { useInAppShell } from "@/lib/useInAppShell";
 
 /**
  * Dashboard child-profile switcher (plan §5). A profile is a child; the
@@ -16,6 +17,7 @@ import { useProfiles, profileDisplayName } from "@/lib/useProfiles";
  */
 export default function ProfileSwitcher() {
   const { settled, data } = useProfiles();
+  const inShell = useInAppShell();
   const [busyId, setBusyId] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -201,9 +203,11 @@ export default function ProfileSwitcher() {
               The Family plan covers up to 4 children for $34/mo.
             </span>
           </p>
-          <Link href="/#pricing" className="font-bold text-maple text-[14px]">
-            Upgrade to Family →
-          </Link>
+          {inShell ? null : (
+            <Link href="/#pricing" className="font-bold text-maple text-[14px]">
+              Upgrade to Family →
+            </Link>
+          )}
         </div>
       )}
       {atCap && plan === "family" && (

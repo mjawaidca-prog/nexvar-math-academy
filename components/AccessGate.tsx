@@ -2,6 +2,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { useAccess } from "@/lib/useAccess";
+import { useInAppShell } from "@/lib/useInAppShell";
 import { isTasteLesson } from "@/lib/access";
 
 /**
@@ -19,20 +20,22 @@ function LockCard({
 }: {
   title: string;
   body: string;
-  cta: string;
-  href: string;
+  cta?: string;
+  href?: string;
 }) {
   return (
     <section className="bg-white border border-line rounded-[20px] p-8 max-w-[560px] mx-auto text-center">
       <div className="text-[34px]">🔒</div>
       <h2 className="font-display font-extrabold text-[22px] mt-3">{title}</h2>
       <p className="text-ink2 text-[14.5px] mt-2 leading-relaxed">{body}</p>
-      <Link
-        href={href}
-        className="inline-block mt-5 bg-maple text-white font-bold px-6 py-3 rounded-[13px]"
-      >
-        {cta}
-      </Link>
+      {cta && href ? (
+        <Link
+          href={href}
+          className="inline-block mt-5 bg-maple text-white font-bold px-6 py-3 rounded-[13px]"
+        >
+          {cta}
+        </Link>
+      ) : null}
     </section>
   );
 }
@@ -42,6 +45,13 @@ const EXPIRED = {
   body: "Everything your child has earned is saved and waiting — nothing is lost. Subscribe to a plan to continue right where they left off.",
   cta: "See plans",
   href: "/#pricing",
+};
+
+// Inside the store shell there is no purchase path: the expired card is
+// informational only (no plans link, no subscribe wording).
+const EXPIRED_IN_SHELL = {
+  title: "Your free month has ended",
+  body: "Everything your child has earned is saved and waiting — nothing is lost. Once your plan is active again, they can continue right where they left off.",
 };
 
 const SIGNUP_PRACTICE = {
@@ -65,6 +75,13 @@ const PROFILE_LOCKED = {
   href: "/dashboard",
 };
 
+const PROFILE_LOCKED_IN_SHELL = {
+  title: "This profile is paused on your current plan",
+  body: "This child profile is beyond your plan's profile limit, so new work can't be saved for it yet — everything already earned is safe and waiting. Switch to an active profile from the dashboard to keep learning.",
+  cta: "Switch profile",
+  href: "/dashboard",
+};
+
 function Checking() {
   return (
     <div className="text-center text-ink3 font-semibold text-[14px] py-10">
@@ -81,9 +98,12 @@ export function PracticeGate({
   children: ReactNode;
 }) {
   const { settled, access } = useAccess();
+  const inShell = useInAppShell();
   if (!settled) return <Checking />;
-  if (access?.state === "expired") return <LockCard {...EXPIRED} />;
-  if (access?.profileLocked) return <LockCard {...PROFILE_LOCKED} />;
+  if (access?.state === "expired")
+    return <LockCard {...(inShell ? EXPIRED_IN_SHELL : EXPIRED)} />;
+  if (access?.profileLocked)
+    return <LockCard {...(inShell ? PROFILE_LOCKED_IN_SHELL : PROFILE_LOCKED)} />;
   if (access?.state === "guest" && !isTasteLesson(lessonSlug)) {
     return <LockCard {...SIGNUP_PRACTICE} />;
   }
@@ -92,9 +112,12 @@ export function PracticeGate({
 
 export function QuizGate({ children }: { children: ReactNode }) {
   const { settled, access } = useAccess();
+  const inShell = useInAppShell();
   if (!settled) return <Checking />;
-  if (access?.state === "expired") return <LockCard {...EXPIRED} />;
-  if (access?.profileLocked) return <LockCard {...PROFILE_LOCKED} />;
+  if (access?.state === "expired")
+    return <LockCard {...(inShell ? EXPIRED_IN_SHELL : EXPIRED)} />;
+  if (access?.profileLocked)
+    return <LockCard {...(inShell ? PROFILE_LOCKED_IN_SHELL : PROFILE_LOCKED)} />;
   if (access?.state === "guest") return <LockCard {...SIGNUP_QUIZ} />;
   return <>{children}</>;
 }

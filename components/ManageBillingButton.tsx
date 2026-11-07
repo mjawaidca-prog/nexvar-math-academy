@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { useInAppShell } from "@/lib/useInAppShell";
 
 /**
  * Opens the hosted Stripe Customer Portal for a subscribed account —
@@ -10,7 +11,11 @@ export default function ManageBillingButton({
 }: {
   className?: string;
 }) {
+  const inShell = useInAppShell();
   const [busy, setBusy] = useState(false);
+
+  // Billing is managed on the web; the store shell shows no billing path.
+  if (inShell) return null;
   const [error, setError] = useState(false);
 
   async function open() {

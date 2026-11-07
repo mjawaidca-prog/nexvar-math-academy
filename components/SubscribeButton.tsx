@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useAccess } from "@/lib/useAccess";
+import { useInAppShell } from "@/lib/useInAppShell";
 import type { BillingPeriod, PlanKey } from "@/lib/stripe";
 
 /**
@@ -25,10 +26,15 @@ export default function SubscribeButton({
   className?: string;
 }) {
   const { settled, access } = useAccess();
+  const inShell = useInAppShell();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
 
   const state = settled && access ? access.state : "guest";
+
+  // Inside the store shell there is no purchase path at all (sign-in only):
+  // trialing/expired accounts see no subscribe button here.
+  if (inShell && (state === "trialing" || state === "expired")) return null;
 
   if (state === "active") {
     return (
