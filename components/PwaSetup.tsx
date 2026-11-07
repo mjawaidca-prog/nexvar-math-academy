@@ -22,6 +22,13 @@ export default function PwaSetup() {
   const [dismissed, setDismissed] = useState(true); // until localStorage is read
 
   useEffect(() => {
+    // Inside the native store shell there is nothing to install — the user
+    // already has the app. Never register the SW or show install prompts.
+    if (window.navigator.userAgent.includes("NexvarMathApp")) {
+      setDismissed(true);
+      return;
+    }
+
     if (process.env.NODE_ENV === "production" && "serviceWorker" in navigator) {
       navigator.serviceWorker.register("/sw.js").catch(() => {
         /* offline support is a progressive enhancement; ignore failures */
