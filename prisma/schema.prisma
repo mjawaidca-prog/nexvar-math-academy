@@ -34,6 +34,7 @@ model User {
   currentPeriodEnd     DateTime? @map("current_period_end")
   students             Student[] @relation("StudentUser")
   children             Student[] @relation("StudentParent")
+  classesTeaching      Class[]   @relation("ClassTeacher")
 
   @@map("users")
 }
@@ -56,6 +57,7 @@ model Student {
   practiceSessions PracticeSession[]
   quizResults      QuizResult[]
   tutorDailyUsage  TutorDailyUsage[]
+  enrollments      ClassEnrollment[]
 
   @@map("students")
 }
@@ -119,4 +121,51 @@ model TutorDailyUsage {
 
   @@unique([studentId, day])
   @@map("tutor_daily_usage")
+}
+
+// Teacher version (2026-11-08, week 1): classes join a teacher (a users
+// row with role 'teacher') to EXISTING child profiles. Enrollments are
+// the only link — the child's progress stays in the normal tables, and
+// deleting an enrollment (parent leaves, or either side is deleted)
+// removes the teacher's view without touching the child's record.
+model Class {
+  id          String            @id @default(uuid())
+  teacherId   String            @map("teacher_id")
+  teacher     User              @relation("ClassTeacher", fields: [teacherId], references: [id], onDelete: Cascade)
+  name        String
+  grade       Int?
+  code        String            @unique
+  createdAt   DateTime          @default(now()) @map("created_at")
+  enrollments ClassEnrollment[]
+  assignments Assignment[]
+
+  @@map("classes")
+}
+
+model ClassEnrollment {
+  id        String   @id @default(uuid())
+  classId   String   @map("class_id")
+  class     Class    @relation(fields: [classId], references: [id], onDelete: Cascade)
+  studentId String   @map("student_id")
+  student   Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@unique([classId, studentId])
+  @@map("class_enrollments")
+}
+
+// Week 2 will write these; the table ships with week 1 to avoid a
+// second migration. kind: 'unit' | 'lesson' | 'quiz' (quizForm 'A'|'B').
+model Assignment {
+  id         String    @id @default(uuid())
+  classId    String    @map("class_id")
+  class      Class     @relation(fields: [classId], references: [id], onDelete: Cascade)
+  kind       String
+  unitSlug   String    @map("unit_slug")
+  lessonSlug String?   @map("lesson_slug")
+  quizForm   String?   @map("quiz_form")
+  dueDate    DateTime? @map("due_date")
+  createdAt  DateTime  @default(now()) @map("created_at")
+
+  @@map("assignments")
 }

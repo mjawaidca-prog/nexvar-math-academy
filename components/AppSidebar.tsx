@@ -21,6 +21,7 @@ const ITEMS = [
   { href: "/ai-tutor", label: "Maple", icon: "✦" },
   { href: "/live", label: "Live", icon: "●" },
   { href: "/parent", label: "Parent", icon: "♥" },
+  { href: "/teach", label: "For Teachers", icon: "✿" },
 ];
 
 export default function AppSidebar() {
