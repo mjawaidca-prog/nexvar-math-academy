@@ -26,10 +26,13 @@ export interface CurriculumLesson {
   id: string;
   code: string;
   title: string;
+  outcome: string;
 }
 export interface CurriculumUnit {
   unitId: string;
   title: string;
+  outcome: string;
+  badge: string;
   lessons: CurriculumLesson[];
 }
 export interface CurriculumGrade {
@@ -56,7 +59,14 @@ export const CURRICULUM: CurriculumGrade[] = GRADE_LINES.map((g) => ({
   units: g.units.map((u) => ({
     unitId: u.meta.unitId,
     title: u.meta.title,
-    lessons: u.lessons.map((l) => ({ id: l.id, code: l.code, title: l.title })),
+    outcome: u.meta.outcome,
+    badge: u.meta.badge,
+    lessons: u.lessons.map((l) => ({
+      id: l.id,
+      code: l.code,
+      title: l.title,
+      outcome: l.outcome ?? u.meta.outcome,
+    })),
   })),
 }));
 
@@ -69,7 +79,14 @@ if (G6_LINE && !G6_LINE.units.some((u) => u.unitId === "u04")) {
   const u04: CurriculumUnit = {
     unitId: "u04",
     title: "Fractions",
-    lessons: U04_LESSONS.map((l) => ({ id: l.id, code: l.code, title: l.title })),
+    outcome: "AB-MAT6-N5/N6",
+    badge: "Fraction Master",
+    lessons: U04_LESSONS.map((l) => ({
+      id: l.id,
+      code: l.code,
+      title: l.title,
+      outcome: l.outcome ?? "AB-MAT6-N5/N6",
+    })),
   };
   const at = G6_LINE.units.findIndex((u) => u.unitId === "u05");
   G6_LINE.units.splice(at >= 0 ? at : G6_LINE.units.length, 0, u04);

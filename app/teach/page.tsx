@@ -23,6 +23,13 @@ export default function TeachPage() {
           here. Families keep their own accounts and progress — your
           class simply connects to them. Teacher accounts are free.
         </p>
+        <p className="text-ink2 text-[15px] leading-relaxed mt-2">
+          Wondering exactly what is covered? Browse the full{" "}
+          <a href="/curriculum" className="text-maple-deep font-bold hover:underline">
+            Alberta curriculum map
+          </a>{" "}
+          — every unit and lesson, with its outcome code.
+        </p>
       </div>
       <TeacherPanel />
     </AppShell>

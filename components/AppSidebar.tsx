@@ -22,6 +22,7 @@ const ITEMS = [
   { href: "/live", label: "Live", icon: "●" },
   { href: "/parent", label: "Parent", icon: "♥" },
   { href: "/teach", label: "For Teachers", icon: "✿" },
+  { href: "/curriculum", label: "Curriculum Map", icon: "▦" },
 ];
 
 export default function AppSidebar() {
