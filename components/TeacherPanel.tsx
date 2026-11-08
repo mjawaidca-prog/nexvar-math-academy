@@ -193,6 +193,145 @@ function AssignForm({
   );
 }
 
+interface ReportStudent {
+  studentId: string;
+  name: string | null;
+  grade: number;
+  xp: number;
+  lessonsMastered: number;
+  lessonsCompleted: number;
+  quizzesTaken: number;
+  quizzesPassed: number;
+  lastActiveAt: string | null;
+  units: {
+    unitSlug: string;
+    title: string;
+    lessonsDone: number;
+    lessonsTotal: number;
+    quizA: number | null;
+    quizB: number | null;
+  }[];
+  recent: { kind: string; label: string; scorePct: number; at: string }[];
+}
+
+function ClassProgress({ classId }: { classId: string }) {
+  const [students, setStudents] = useState<ReportStudent[] | null>(null);
+  const [open, setOpen] = useState<string | null>(null);
+
+  useEffect(() => {
+    let live = true;
+    fetch(`/api/classes/report?classId=${classId}`)
+      .then((r) => r.json())
+      .then((json) => {
+        if (live) {
+          setStudents(
+            json?.ok && json.report ? (json.report.students as ReportStudent[]) : []
+          );
+        }
+      })
+      .catch(() => {
+        if (live) setStudents([]);
+      });
+    return () => {
+      live = false;
+    };
+  }, [classId]);
+
+  if (students === null || students.length === 0) return null;
+
+  return (
+    <div className="mt-5 border-t border-line pt-4">
+      <div className="flex items-center justify-between gap-3">
+        <h4 className="font-display font-bold text-[16px]">Class progress</h4>
+        <Link
+          href={`/teach/report?classId=${classId}`}
+          className="font-bold text-[13px] text-maple-deep border border-maple/40 px-3 py-1.5 rounded-[9px]"
+        >
+          Printable report
+        </Link>
+      </div>
+      <ul className="mt-3 divide-y divide-line">
+        {students.map((s) => (
+          <li key={s.studentId} className="py-3">
+            <button
+              type="button"
+              onClick={() => setOpen(open === s.studentId ? null : s.studentId)}
+              className="w-full flex flex-wrap items-center justify-between gap-2 text-left"
+            >
+              <span className="font-semibold text-[14.5px]">
+                {s.name ?? "Student"} · Grade {s.grade}
+                <span className="text-ink3 text-[12.5px] font-bold">
+                  {" "}
+                  · {open === s.studentId ? "Hide detail ▲" : "Detail ▼"}
+                </span>
+              </span>
+              <span className="text-ink3 text-[13px] font-bold">
+                {s.xp} XP · {s.lessonsMastered} mastered · Quizzes{" "}
+                {s.quizzesPassed}/{s.quizzesTaken} passed
+                {s.lastActiveAt
+                  ? ` · Last active ${new Date(s.lastActiveAt).toLocaleDateString("en-CA", { month: "short", day: "numeric" })}`
+                  : " · No activity yet"}
+              </span>
+            </button>
+            {open === s.studentId ? (
+              <div className="mt-3 grid gap-4 md:grid-cols-2">
+                <div>
+                  <div className="text-[11px] font-bold uppercase tracking-[0.1em] text-ink3">
+                    Units
+                  </div>
+                  {s.units.length === 0 ? (
+                    <p className="text-ink3 text-[13px] font-medium mt-1.5">
+                      No units started yet.
+                    </p>
+                  ) : (
+                    <ul className="mt-1.5 space-y-1.5">
+                      {s.units.map((u) => (
+                        <li key={u.unitSlug} className="text-[13.5px] font-medium text-ink2">
+                          <span className="font-semibold text-ink">
+                            {u.unitSlug.toUpperCase()}
+                          </span>{" "}
+                          {u.title} — {u.lessonsDone}/{u.lessonsTotal} lessons
+                          {u.quizA !== null ? ` · Quiz A ${u.quizA}%` : ""}
+                          {u.quizB !== null ? ` · Quiz B ${u.quizB}%` : ""}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+                <div>
+                  <div className="text-[11px] font-bold uppercase tracking-[0.1em] text-ink3">
+                    Recent activity
+                  </div>
+                  {s.recent.length === 0 ? (
+                    <p className="text-ink3 text-[13px] font-medium mt-1.5">
+                      Nothing yet.
+                    </p>
+                  ) : (
+                    <ul className="mt-1.5 space-y-1.5">
+                      {s.recent.map((r, i) => (
+                        <li key={i} className="text-[13.5px] font-medium text-ink2">
+                          <span className="font-semibold text-ink">
+                            {r.kind === "quiz" ? "Quiz" : "Practice"} · {r.label}
+                          </span>{" "}
+                          — {r.scorePct}% ·{" "}
+                          {new Date(r.at).toLocaleDateString("en-CA", {
+                            month: "short",
+                            day: "numeric",
+                          })}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </div>
+            ) : null}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function ClassAssignments({ classId }: { classId: string }) {
   const [items, setItems] = useState<TeacherAssignment[] | null>(null);
   const [tick, setTick] = useState(0);
@@ -463,6 +602,7 @@ export default function TeacherPanel() {
               ))}
             </ul>
           )}
+          <ClassProgress classId={c.id} />
           <ClassAssignments classId={c.id} />
         </div>
       ))}

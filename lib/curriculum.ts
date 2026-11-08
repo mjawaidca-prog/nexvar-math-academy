@@ -88,6 +88,35 @@ export function lessonIdsOfUnit(unitId: string): string[] {
   return UNIT_INDEX.get(unitId)?.lessons.map((l) => l.id) ?? [];
 }
 
+const LESSON_INDEX = new Map<
+  string,
+  { unitId: string; unitTitle: string; code: string; title: string }
+>();
+for (const g of CURRICULUM) {
+  for (const u of g.units) {
+    for (const l of u.lessons) {
+      LESSON_INDEX.set(l.id, {
+        unitId: u.unitId,
+        unitTitle: u.title,
+        code: l.code,
+        title: l.title,
+      });
+    }
+  }
+}
+
+export function lessonInfo(lessonId: string) {
+  return LESSON_INDEX.get(lessonId) ?? null;
+}
+
+/** The grade line (label + units) whose units include this unit id. */
+export function gradeLabelOfUnit(unitId: string): string | null {
+  for (const g of CURRICULUM) {
+    if (g.units.some((u) => u.unitId === unitId)) return g.label;
+  }
+  return null;
+}
+
 /** URL prefix for a unit: "g4" | "c10" | "t3" | "" (legacy Grade 6). */
 export function prefixOf(unitId: string): string {
   if (/^u\d{2}$/.test(unitId)) return "";
