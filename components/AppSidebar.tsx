@@ -22,6 +22,7 @@ const ITEMS = [
   { href: "/live", label: "Live", icon: "●" },
   { href: "/parent", label: "Parent", icon: "♥" },
   { href: "/teach", label: "For Teachers", icon: "✿" },
+  { href: "/guided", label: "Guided Class", icon: "★" },
   { href: "/curriculum", label: "Curriculum Map", icon: "▦" },
 ];
 

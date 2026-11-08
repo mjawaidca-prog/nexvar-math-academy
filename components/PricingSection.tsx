@@ -29,6 +29,7 @@ const plans: {
       "1 child",
       "All 604 lessons & practice",
       "Quizzes & badges",
+      "Free Guided Class — a weekly plan set & monitored for your child",
       "Hint ladders — help, never answers",
       "Progress saved on any device",
     ],
@@ -42,6 +43,7 @@ const plans: {
     features: [
       "Up to 4 children",
       "Everything in Student",
+      "Free Guided Class for every child",
       "Parent dashboard",
       "XP, streaks & mastery tracking",
     ],
