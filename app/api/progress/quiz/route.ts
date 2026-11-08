@@ -62,10 +62,12 @@ export async function POST(req: NextRequest) {
 
     // Child profiles: same recording lock as practice — a profile beyond
     // the plan allowance stays readable but does not record (plan §2/§4).
+    // Same week-2 note as practice: the assignment override carries
+    // through this check for an expired account (allowance 0).
     let profile: ProfileContext | null = null;
     if (user) {
       profile = await profileContextFor(user, student.id);
-      if (profile.profileLocked) {
+      if (profile.profileLocked && !assigned) {
         const res = NextResponse.json({
           ok: false,
           reason: "profile_locked",

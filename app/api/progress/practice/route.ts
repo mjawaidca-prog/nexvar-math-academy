@@ -72,11 +72,14 @@ export async function POST(req: NextRequest) {
 
     // Child profiles: a profile beyond the plan allowance stays readable
     // but does not record — the earliest profiles keep working, later
-    // ones pause (plan §2/§4).
+    // ones pause (plan §2/§4). An expired account's allowance is 0, so
+    // every profile reads as locked; the assignment override above
+    // must carry through this check too, or assigned work would open
+    // in the UI yet never record (found in week-2 verification).
     let profile: ProfileContext | null = null;
     if (user) {
       profile = await profileContextFor(user, student.id);
-      if (profile.profileLocked) {
+      if (profile.profileLocked && !assigned) {
         const res = NextResponse.json({
           ok: false,
           reason: "profile_locked",
