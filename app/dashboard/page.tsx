@@ -3,6 +3,7 @@ import AppShell from "@/components/AppShell";
 import DashboardStats from "@/components/DashboardStats";
 import DashboardGreeting from "@/components/DashboardGreeting";
 import ProfileSwitcher from "@/components/ProfileSwitcher";
+import DeleteAccountButton from "@/components/DeleteAccountButton";
 import TrialBanner from "@/components/TrialBanner";
 import ProgressBar from "@/components/ProgressBar";
 
@@ -173,6 +174,16 @@ export default function Dashboard() {
           </section>
         </aside>
       </div>
+      <section className="bg-white border border-line rounded-[20px] p-6 mt-6">
+        <h3 className="font-display font-bold text-[19px]">Account</h3>
+        <p className="text-ink2 text-[14px] mt-1.5 mb-4 max-w-[640px]">
+          Deleting your account permanently removes your sign-in, every
+          child profile, and all learning progress. If you only need a
+          break, your progress is kept even after a trial or subscription
+          ends — there is no need to delete.
+        </p>
+        <DeleteAccountButton />
+      </section>
     </AppShell>
   );
 }

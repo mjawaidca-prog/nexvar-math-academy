@@ -136,8 +136,10 @@ export default function PrivacyPage() {
             </h2>
             <p className="mt-2">
               The account holder can edit or delete child profiles at any time
-              from the dashboard, and can ask us to access, correct, export or
-              delete the account&rsquo;s information by emailing{" "}
+              from the dashboard, and can delete the whole account — sign-in,
+              profiles and progress — at any time from the dashboard&rsquo;s
+              Account section. The account holder can also ask us to access,
+              correct or export the account&rsquo;s information by emailing{" "}
               <a href="mailto:hello@nexvarlab.com" className="text-maple font-semibold">
                 hello@nexvarlab.com
               </a>
