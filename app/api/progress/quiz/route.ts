@@ -4,6 +4,7 @@ import { getAccessContext, STUDENT_COOKIE, STUDENT_COOKIE_OPTIONS } from "@/lib/
 import { buildProgressSummary } from "@/lib/progress";
 import { accessInfoFor } from "@/lib/access";
 import { profileContextFor, type ProfileContext } from "@/lib/profiles";
+import { coversQuiz } from "@/lib/assignments";
 
 
 interface QuizBody {
@@ -43,7 +44,11 @@ export async function POST(req: NextRequest) {
 
     // Trial-model gate: quizzes are account territory — guests get the
     // taste lessons only, and an expired account locks until it subscribes.
-    if (access === "expired" || access === "guest") {
+    // Teacher-version override (week 2): an assigned quiz stays open
+    // even after the family plan lapses.
+    const assigned =
+      access === "expired" ? await coversQuiz(student.id, unitSlug, form) : false;
+    if ((access === "expired" && !assigned) || access === "guest") {
       const res = NextResponse.json({
         ok: false,
         reason: access === "expired" ? "trial_expired" : "signup_required",

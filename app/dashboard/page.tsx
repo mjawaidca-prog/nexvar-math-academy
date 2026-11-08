@@ -5,6 +5,7 @@ import DashboardGreeting from "@/components/DashboardGreeting";
 import ProfileSwitcher from "@/components/ProfileSwitcher";
 import DeleteAccountButton from "@/components/DeleteAccountButton";
 import JoinClassCard from "@/components/JoinClassCard";
+import AssignmentsCard from "@/components/AssignmentsCard";
 import TrialBanner from "@/components/TrialBanner";
 import ProgressBar from "@/components/ProgressBar";
 
@@ -175,6 +176,7 @@ export default function Dashboard() {
           </section>
         </aside>
       </div>
+      <AssignmentsCard />
       <JoinClassCard />
       <section className="bg-white border border-line rounded-[20px] p-6 mt-6">
         <h3 className="font-display font-bold text-[19px]">Account</h3>

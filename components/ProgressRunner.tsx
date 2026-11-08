@@ -70,7 +70,7 @@ export function QuizRunner({
   ...runner
 }: RunnerProps & { unitSlug?: string; form: "A" | "B" }) {
   return (
-    <QuizGate>
+    <QuizGate unitSlug={unitSlug} form={form}>
       <QuestionRunner
         {...runner}
         band={bandFor(unitSlug)}

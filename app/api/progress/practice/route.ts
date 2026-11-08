@@ -4,6 +4,7 @@ import { getAccessContext, STUDENT_COOKIE, STUDENT_COOKIE_OPTIONS } from "@/lib/
 import { buildProgressSummary, utcDateKey, utcDateOnly } from "@/lib/progress";
 import { accessInfoFor, isTasteLesson } from "@/lib/access";
 import { profileContextFor, type ProfileContext } from "@/lib/profiles";
+import { coversPractice } from "@/lib/assignments";
 
 
 interface PracticeBody {
@@ -49,7 +50,15 @@ export async function POST(req: NextRequest) {
     // Trial-model gate: an expired account locks (progress stays readable
     // via GET, nothing is recorded); a guest may only record the taste
     // lessons — everything else needs an account in its free month.
-    if (access === "expired" || (access === "guest" && !isTasteLesson(lessonSlug))) {
+    // Teacher-version override (week 2): work a teacher assigned stays
+    // open even after the family plan lapses — a school cannot depend
+    // on a tool that locks mid-assignment.
+    const assigned =
+      access === "expired" ? await coversPractice(student.id, lessonSlug) : false;
+    if (
+      (access === "expired" && !assigned) ||
+      (access === "guest" && !isTasteLesson(lessonSlug))
+    ) {
       const res = NextResponse.json({
         ok: false,
         reason: access === "expired" ? "trial_expired" : "signup_required",

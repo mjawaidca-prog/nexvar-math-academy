@@ -2,6 +2,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { useAccess } from "@/lib/useAccess";
+import { useAssignments } from "@/lib/useAssignments";
 import { useInAppShell } from "@/lib/useInAppShell";
 import { isTasteLesson } from "@/lib/access";
 
@@ -98,10 +99,18 @@ export function PracticeGate({
   children: ReactNode;
 }) {
   const { settled, access } = useAccess();
+  const { settled: aSettled, assignments } = useAssignments();
   const inShell = useInAppShell();
   if (!settled) return <Checking />;
-  if (access?.state === "expired")
+  if (access?.state === "expired") {
+    // Teacher-version override (week 2): assigned practice stays open
+    // after the family plan lapses; the API enforces the same rule.
+    if (!aSettled) return <Checking />;
+    if (assignments.some((a) => a.coversLessons.includes(lessonSlug))) {
+      return <>{children}</>;
+    }
     return <LockCard {...(inShell ? EXPIRED_IN_SHELL : EXPIRED)} />;
+  }
   if (access?.profileLocked)
     return <LockCard {...(inShell ? PROFILE_LOCKED_IN_SHELL : PROFILE_LOCKED)} />;
   if (access?.state === "guest" && !isTasteLesson(lessonSlug)) {
@@ -110,12 +119,30 @@ export function PracticeGate({
   return <>{children}</>;
 }
 
-export function QuizGate({ children }: { children: ReactNode }) {
+export function QuizGate({
+  unitSlug,
+  form,
+  children,
+}: {
+  unitSlug?: string;
+  form?: string;
+  children: ReactNode;
+}) {
   const { settled, access } = useAccess();
+  const { settled: aSettled, assignments } = useAssignments();
   const inShell = useInAppShell();
   if (!settled) return <Checking />;
-  if (access?.state === "expired")
+  if (access?.state === "expired") {
+    if (!aSettled) return <Checking />;
+    if (
+      unitSlug &&
+      form &&
+      assignments.some((a) => a.coversQuizzes.includes(`${unitSlug}:${form}`))
+    ) {
+      return <>{children}</>;
+    }
     return <LockCard {...(inShell ? EXPIRED_IN_SHELL : EXPIRED)} />;
+  }
   if (access?.profileLocked)
     return <LockCard {...(inShell ? PROFILE_LOCKED_IN_SHELL : PROFILE_LOCKED)} />;
   if (access?.state === "guest") return <LockCard {...SIGNUP_QUIZ} />;

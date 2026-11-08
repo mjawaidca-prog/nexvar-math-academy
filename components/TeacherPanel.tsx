@@ -21,11 +21,256 @@ interface ClassesResponse {
   role?: string;
   teaching?: TeacherClass[];
 }
+interface TeacherAssignment {
+  id: string;
+  label: string;
+  dueDate: string | null;
+  doneCount: number;
+  enrolledCount: number;
+}
+interface CurriculumGrade {
+  label: string;
+  units: {
+    unitId: string;
+    title: string;
+    lessons: { id: string; code: string; title: string }[];
+  }[];
+}
+
+const inputCls =
+  "text-[14.5px] font-semibold text-ink bg-cream border border-line rounded-[10px] px-3 py-2.5";
+
+function AssignForm({
+  classId,
+  onAssigned,
+}: {
+  classId: string;
+  onAssigned: () => void;
+}) {
+  const [grades, setGrades] = useState<CurriculumGrade[]>([]);
+  const [gradeIdx, setGradeIdx] = useState(3); // Grade 4 default-ish
+  const [unitId, setUnitId] = useState("");
+  const [kind, setKind] = useState<"unit" | "lesson" | "quiz">("unit");
+  const [lessonId, setLessonId] = useState("");
+  const [form, setForm] = useState<"A" | "B" | "">("A");
+  const [due, setDue] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    fetch("/api/curriculum")
+      .then((r) => r.json())
+      .then((json) => {
+        if (json?.ok && Array.isArray(json.grades)) {
+          setGrades(json.grades as CurriculumGrade[]);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const grade = grades[gradeIdx];
+  const unit = grade?.units.find((u) => u.unitId === unitId) ?? grade?.units[0];
+
+  async function assign() {
+    if (!unit) return;
+    setBusy(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/assignments", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          classId,
+          kind,
+          unitSlug: unit.unitId,
+          lessonSlug: kind === "lesson" ? lessonId || unit.lessons[0]?.id : undefined,
+          quizForm: kind === "quiz" ? form || undefined : undefined,
+          dueDate: due || undefined,
+        }),
+      });
+      const json = (await res.json()) as { ok?: boolean };
+      if (json.ok) {
+        onAssigned();
+      } else {
+        setError("That assignment could not be saved — please try again.");
+      }
+    } catch {
+      setError("That assignment could not be saved — please try again.");
+    }
+    setBusy(false);
+  }
+
+  if (grades.length === 0 || !grade || !unit) {
+    return <p className="text-ink3 text-[13.5px] font-semibold mt-4">Loading curriculum…</p>;
+  }
+
+  return (
+    <div className="mt-5 border-t border-line pt-4">
+      <h4 className="font-display font-bold text-[16px]">Assign work</h4>
+      <div className="flex flex-wrap gap-2.5 mt-3">
+        <select
+          value={gradeIdx}
+          onChange={(e) => {
+            setGradeIdx(Number(e.target.value));
+            setUnitId("");
+            setLessonId("");
+          }}
+          className={inputCls}
+        >
+          {grades.map((g, i) => (
+            <option key={g.label} value={i}>
+              {g.label}
+            </option>
+          ))}
+        </select>
+        <select
+          value={unit.unitId}
+          onChange={(e) => {
+            setUnitId(e.target.value);
+            setLessonId("");
+          }}
+          className={inputCls + " max-w-[280px]"}
+        >
+          {grade.units.map((u) => (
+            <option key={u.unitId} value={u.unitId}>
+              {u.unitId.toUpperCase()} · {u.title}
+            </option>
+          ))}
+        </select>
+        <select
+          value={kind}
+          onChange={(e) => setKind(e.target.value as typeof kind)}
+          className={inputCls}
+        >
+          <option value="unit">Whole unit</option>
+          <option value="lesson">One lesson</option>
+          <option value="quiz">Quiz</option>
+        </select>
+        {kind === "lesson" ? (
+          <select
+            value={lessonId || unit.lessons[0]?.id || ""}
+            onChange={(e) => setLessonId(e.target.value)}
+            className={inputCls + " max-w-[280px]"}
+          >
+            {unit.lessons.map((l) => (
+              <option key={l.id} value={l.id}>
+                {l.code} · {l.title}
+              </option>
+            ))}
+          </select>
+        ) : null}
+        {kind === "quiz" ? (
+          <select
+            value={form}
+            onChange={(e) => setForm(e.target.value as typeof form)}
+            className={inputCls}
+          >
+            <option value="A">Quiz A</option>
+            <option value="B">Quiz B</option>
+            <option value="">Quiz A or B</option>
+          </select>
+        ) : null}
+        <input
+          type="date"
+          value={due}
+          onChange={(e) => setDue(e.target.value)}
+          className={inputCls}
+          aria-label="Due date (optional)"
+        />
+        <button
+          type="button"
+          onClick={assign}
+          disabled={busy}
+          className="bg-maple text-white font-bold px-5 py-2.5 rounded-[12px] disabled:opacity-50"
+        >
+          {busy ? "Assigning…" : "Assign"}
+        </button>
+      </div>
+      {error ? (
+        <p className="mt-2.5 text-[13.5px] font-semibold text-maple-deep">{error}</p>
+      ) : null}
+    </div>
+  );
+}
+
+function ClassAssignments({ classId }: { classId: string }) {
+  const [items, setItems] = useState<TeacherAssignment[] | null>(null);
+  const [tick, setTick] = useState(0);
+
+  const load = useCallback(async () => {
+    try {
+      const res = await fetch(`/api/assignments?classId=${classId}`);
+      const json = (await res.json()) as {
+        ok?: boolean;
+        assignments?: TeacherAssignment[];
+      };
+      setItems(json.ok ? (json.assignments ?? []) : []);
+    } catch {
+      setItems([]);
+    }
+  }, [classId]);
+
+  useEffect(() => {
+    void load();
+  }, [load, tick]);
+
+  async function remove(id: string) {
+    try {
+      await fetch("/api/assignments/delete", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ assignmentId: id }),
+      });
+    } catch {
+      /* reload shows the truth either way */
+    }
+    setTick((t) => t + 1);
+  }
+
+  return (
+    <>
+      {items && items.length > 0 ? (
+        <ul className="mt-4 divide-y divide-line border-t border-line">
+          {items.map((a) => (
+            <li key={a.id} className="py-2.5 flex flex-wrap items-center justify-between gap-2">
+              <span className="font-semibold text-[14.5px]">
+                {a.label}
+                {a.dueDate ? (
+                  <span className="text-ink3 text-[13px] font-medium">
+                    {" "}
+                    · Due{" "}
+                    {new Date(a.dueDate).toLocaleDateString("en-CA", {
+                      month: "short",
+                      day: "numeric",
+                    })}
+                  </span>
+                ) : null}
+              </span>
+              <span className="flex items-center gap-3">
+                <span className="text-ink3 text-[13px] font-bold">
+                  {a.doneCount}/{a.enrolledCount} done
+                </span>
+                <button
+                  type="button"
+                  onClick={() => remove(a.id)}
+                  className="font-bold text-[13px] text-maple-deep border border-maple/40 px-3 py-1 rounded-[9px]"
+                >
+                  Remove
+                </button>
+              </span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      <AssignForm classId={classId} onAssigned={() => setTick((t) => t + 1)} />
+    </>
+  );
+}
 
 /**
- * The teacher home (teacher version, week 1): become a teacher, create
- * classes, hand out the class code, see who has joined. Assignments
- * and the full teacher dashboard arrive in weeks 2–3.
+ * The teacher home (teacher version): become a teacher, create
+ * classes, hand out the class code, see who has joined, assign work
+ * (week 2) and watch completion counts.
  */
 export default function TeacherPanel() {
   const [data, setData] = useState<ClassesResponse | null>(null);
@@ -101,9 +346,9 @@ export default function TeacherPanel() {
         <h3 className="font-display font-bold text-[19px]">Teach with Nexvar Math Academy</h3>
         <p className="text-ink2 text-[14.5px] leading-relaxed mt-2">
           Create a class, share one short code with your students&rsquo;
-          families, and watch their practice and quiz results in one
-          place — every lesson follows the Alberta curriculum. Teacher
-          accounts are free.
+          families, assign units, lessons and quizzes, and watch their
+          progress in one place — every lesson follows the Alberta
+          curriculum. Teacher accounts are free.
         </p>
         <Link
           href="/sign-in"
@@ -218,6 +463,7 @@ export default function TeacherPanel() {
               ))}
             </ul>
           )}
+          <ClassAssignments classId={c.id} />
         </div>
       ))}
     </div>
