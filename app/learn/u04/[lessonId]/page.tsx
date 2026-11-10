@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import AppShell from "@/components/AppShell";
 import ProgressRail from "@/components/ProgressRail";
 import TeachingCycle from "@/components/TeachingCycle";
+import WatchLearn from "@/components/WatchLearn";
+import { lessonVideo } from "@/lib/videos";
 import { ALL_LESSON_IDS, getLesson } from "@/data/lessons";
 
 export function generateStaticParams() {
@@ -18,6 +20,7 @@ export default async function LessonPage({
   const content = getLesson(lessonId);
   if (!content) notFound();
   const { lesson, goal, vocab, teaching, items } = content;
+  const video = lessonVideo(lessonId);
 
   return (
     <AppShell title="Grade 6 › U04 Fractions">
@@ -49,6 +52,9 @@ export default async function LessonPage({
               </div>
             ))}
           </div>
+          {video ? (
+            <WatchLearn lessonSlug={lessonId} src={video.src} poster={video.poster} />
+          ) : null}
           <div className="mt-7">
             <TeachingCycle teaching={teaching} />
           </div>

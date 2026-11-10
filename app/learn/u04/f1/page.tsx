@@ -1,6 +1,8 @@
 import Link from "next/link";
 import AppShell from "@/components/AppShell";
 import LessonTabs from "./LessonTabs";
+import WatchLearn from "@/components/WatchLearn";
+import { lessonVideo } from "@/lib/videos";
 import { F1_GOAL, F1_VOCAB, U04_LESSONS } from "@/data/u04";
 
 export default function LessonF1() {
@@ -25,6 +27,12 @@ export default function LessonF1() {
               </div>
             ))}
           </div>
+          {(() => {
+            const video = lessonVideo("f1");
+            return video ? (
+              <WatchLearn lessonSlug="f1" src={video.src} poster={video.poster} />
+            ) : null;
+          })()}
           <div className="mt-7"><LessonTabs /></div>
           <div className="bg-gold-soft border border-gold/40 rounded-[16px] p-5 mt-6">
             <div className="font-display font-bold text-[17px]">Guided practice preview</div>

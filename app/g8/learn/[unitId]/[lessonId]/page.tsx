@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import AppShell from "@/components/AppShell";
 import TeachingCycle from "@/components/TeachingCycle";
 import UnitProgressRail from "@/components/UnitProgressRail";
+import WatchLearn from "@/components/WatchLearn";
+import { lessonVideo } from "@/lib/videos";
 import { G8_ALL_UNITS, getG8UnitLesson } from "@/data/g8catalog";
 
 export function generateStaticParams() {
@@ -21,6 +23,7 @@ export default async function G8UnitLessonPage({
   if (!found) notFound();
   const { unit, lesson, content } = found;
   const { goal, vocab, teaching, items } = content;
+  const video = lessonVideo(lessonId);
   const unitLabel = `${unitId.toUpperCase()} ${unit.meta.title}`;
 
   return (
@@ -53,6 +56,9 @@ export default async function G8UnitLessonPage({
               </div>
             ))}
           </div>
+          {video ? (
+            <WatchLearn lessonSlug={lessonId} src={video.src} poster={video.poster} />
+          ) : null}
           <div className="mt-7">
             <TeachingCycle teaching={teaching} />
           </div>

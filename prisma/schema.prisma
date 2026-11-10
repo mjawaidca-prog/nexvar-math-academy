@@ -58,6 +58,7 @@ model Student {
   quizResults      QuizResult[]
   tutorDailyUsage  TutorDailyUsage[]
   enrollments      ClassEnrollment[]
+  videoViews       VideoView[]
 
   @@map("students")
 }
@@ -112,6 +113,20 @@ model QuizResult {
 // counting tutor exchanges, so /api/tutor can enforce a server-side daily
 // message limit per student (TUTOR_DAILY_LIMIT, default 100). The day key
 // is the UTC YYYY-MM-DD string from lib/progress.ts utcDateKey.
+// Watch & Learn (2026-11-09 pilot): one row per completed video view
+// (the player reports at >=90% watched or at the end). Used to measure
+// whether watching the lesson video improves practice completion.
+model VideoView {
+  id         String   @id @default(uuid())
+  studentId  String   @map("student_id")
+  student    Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  lessonSlug String   @map("lesson_slug")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@index([lessonSlug])
+  @@map("video_views")
+}
+
 model TutorDailyUsage {
   id        String  @id @default(uuid())
   studentId String  @map("student_id")
