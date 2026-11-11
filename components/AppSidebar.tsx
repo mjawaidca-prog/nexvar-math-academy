@@ -25,6 +25,7 @@ const ITEMS = [
   { href: "/guided", label: "Guided Class", icon: "★" },
   { href: "/curriculum", label: "Curriculum Map", icon: "▦" },
   { href: "/videos", label: "Watch & Learn", icon: "▶" },
+  { href: "/worksheets", label: "Worksheets", icon: "⎙" },
 ];
 
 export default function AppSidebar() {

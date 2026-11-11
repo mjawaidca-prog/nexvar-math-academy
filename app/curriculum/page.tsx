@@ -82,6 +82,14 @@ export default function CurriculumPage() {
                       </li>
                     ))}
                   </ol>
+                  <p className="mt-3">
+                    <Link
+                      href={`/worksheets/${unit.unitId}`}
+                      className="font-semibold text-[13.5px] text-maple-deep hover:underline"
+                    >
+                      Print this unit&rsquo;s worksheet →
+                    </Link>
+                  </p>
                 </details>
               ))}
             </div>
