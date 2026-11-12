@@ -171,6 +171,11 @@ export default function Dashboard() {
             </div>
           </section>
           <section className="bg-white border border-line rounded-[20px] p-6">
+            <h3 className="font-display font-bold text-[17px]">Certificates</h3>
+            <p className="text-ink2 text-[13.5px] mt-1">A printable certificate for every unit quiz passed — name, unit, and the day it was mastered.</p>
+            <Link href="/certificates" className="inline-block mt-3 font-bold text-maple text-[14.5px]">View mastery certificates →</Link>
+          </section>
+          <section className="bg-white border border-line rounded-[20px] p-6">
             <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-maple">Next live class (mocked)</div>
             <h3 className="font-display font-bold text-[18px] mt-2">Fractions Clinic — Grade 6</h3>
             <p className="text-ink2 text-[14px] mt-1">Tue 4:00 PM MT · Ms. Claire Tremblay · 45 min</p>

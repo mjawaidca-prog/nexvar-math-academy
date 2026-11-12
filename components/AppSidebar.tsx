@@ -27,6 +27,7 @@ const ITEMS = [
   { href: "/videos", label: "Watch & Learn", icon: "▶" },
   { href: "/worksheets", label: "Worksheets", icon: "⎙" },
   { href: "/placement", label: "Find Your Level", icon: "⌖" },
+  { href: "/certificates", label: "Certificates", icon: "🏅" },
 ];
 
 export default function AppSidebar() {
