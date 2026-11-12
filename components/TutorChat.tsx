@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import MapleLeafMark from "./MapleLeafMark";
+import { ReadAloudToggle } from "./ReadAloudButton";
 import { useAccess } from "@/lib/useAccess";
 
 /**
@@ -424,6 +425,7 @@ export default function TutorChat() {
             on={settings.dailyLimit}
             onChange={(v) => updateSettings({ dailyLimit: v })}
           />
+          <ReadAloudToggle />
         </div>
         <div className="mt-4">
           <div className="flex justify-between text-[12.5px] font-bold mb-1.5">
