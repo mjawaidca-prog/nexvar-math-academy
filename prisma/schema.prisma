@@ -59,6 +59,7 @@ model Student {
   tutorDailyUsage  TutorDailyUsage[]
   enrollments      ClassEnrollment[]
   videoViews       VideoView[]
+  reviewItems      ReviewItem[]
 
   @@map("students")
 }
@@ -167,6 +168,31 @@ model ClassEnrollment {
 
   @@unique([classId, studentId])
   @@map("class_enrollments")
+}
+
+// Spaced Review round (2026-11-11): one row per practice question a
+// student has missed, keyed by (lesson, item index) — the question
+// itself is re-resolved from the lesson's item list in code, never
+// copied into the database. Stage ladder: a fresh miss is stage 0,
+// due tomorrow; a correct review answer advances a stage (due +3d,
+// then +7d, then +21d); clearing the final stage retires the row
+// (deleted); a wrong review answer resets to stage 0, due tomorrow.
+model ReviewItem {
+  id         String   @id @default(uuid())
+  studentId  String   @map("student_id")
+  student    Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  lessonSlug String   @map("lesson_slug")
+  unitSlug   String   @map("unit_slug")
+  itemIndex  Int      @map("item_index")
+  stage      Int      @default(0)
+  dueDate    DateTime @map("due_date") @db.Date
+  lastResult Boolean? @map("last_result")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  @@unique([studentId, lessonSlug, itemIndex])
+  @@index([studentId, dueDate])
+  @@map("review_items")
 }
 
 // Week 2 will write these; the table ships with week 1 to avoid a

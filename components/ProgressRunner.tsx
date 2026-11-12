@@ -57,6 +57,14 @@ export function PracticeRunner({
             total: r.total,
             gatesPassed: r.gatesPassed,
             hintsUsed: r.hintsUsed,
+            // Spaced Review round capture: per-question final results
+            // by position in this lesson's item list. Optional and
+            // additive — older payloads simply omit it, and the API
+            // ignores it when absent.
+            perQuestion: runner.items.map((item, index) => ({
+              index,
+              correct: r.results?.[item.n] === true,
+            })),
           })
         }
       />

@@ -10,6 +10,9 @@ export interface RunnerCompleteResult {
   total: number;
   gatesPassed: boolean;
   hintsUsed: number;
+  /** Per-question final results, keyed by item `n` (Review round
+   *  capture reads this; aggregate-only callers may ignore it). */
+  results: Record<number, boolean>;
 }
 
 export interface RunnerItem {
@@ -241,6 +244,7 @@ export default function QuestionRunner({
       total,
       gatesPassed: gateItems.every((g) => results[g]),
       hintsUsed,
+      results,
     });
     // Fire once per completed run; the retake button re-arms the ref.
     // eslint-disable-next-line react-hooks/exhaustive-deps

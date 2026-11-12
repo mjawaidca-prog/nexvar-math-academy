@@ -5,6 +5,7 @@ import { buildProgressSummary, utcDateKey, utcDateOnly } from "@/lib/progress";
 import { accessInfoFor, isTasteLesson } from "@/lib/access";
 import { profileContextFor, type ProfileContext } from "@/lib/profiles";
 import { coversPractice } from "@/lib/assignments";
+import { captureMissedQuestions } from "@/lib/review";
 
 
 interface PracticeBody {
@@ -14,11 +15,36 @@ interface PracticeBody {
   total?: unknown;
   gatesPassed?: unknown;
   hintsUsed?: unknown;
+  perQuestion?: unknown;
 }
 
 function asInt(v: unknown): number | null {
   const n = Number(v);
   return Number.isFinite(n) ? Math.round(n) : null;
+}
+
+/**
+ * Spaced Review round capture payload: an optional per-question array
+ * ({index, correct} by position in the lesson's item list). Absent or
+ * malformed → null, and recording proceeds exactly as before.
+ */
+function parsePerQuestion(
+  v: unknown
+): { index: number; correct: boolean }[] | null {
+  if (!Array.isArray(v)) return null;
+  const out: { index: number; correct: boolean }[] = [];
+  for (const e of v.slice(0, 64)) {
+    if (e && typeof e === "object") {
+      const idx = asInt((e as { index?: unknown }).index);
+      if (idx !== null && idx >= 0) {
+        out.push({
+          index: idx,
+          correct: (e as { correct?: unknown }).correct === true,
+        });
+      }
+    }
+  }
+  return out.length ? out : null;
 }
 
 /**
@@ -135,6 +161,25 @@ export async function POST(req: NextRequest) {
       where: { id: student.id },
       data: { xpTotal: { increment: correct * 10 }, streak, streakLast },
     });
+
+    // Spaced Review round: file this set's missed questions for
+    // later review. Strictly additive and defensive — the payload
+    // field is optional, and any failure here (including the
+    // review_items table not existing yet) is swallowed so progress
+    // recording can never be disturbed by review capture.
+    const perQuestion = parsePerQuestion(body?.perQuestion);
+    if (perQuestion) {
+      try {
+        await captureMissedQuestions({
+          studentId: student.id,
+          lessonSlug,
+          unitSlug,
+          perQuestion,
+        });
+      } catch {
+        // Review capture is best-effort only.
+      }
+    }
 
     const summary = await buildProgressSummary(student.id);
     const res = NextResponse.json({

@@ -18,6 +18,7 @@ const ITEMS = [
   { href: "/grades/9", label: "Grade 9", icon: "▤" },
   { href: "/grades/10", label: "Grade 10", icon: "▤" },
   { href: "/practice", label: "Practice", icon: "✎" },
+  { href: "/review", label: "Review", icon: "↻" },
   { href: "/ai-tutor", label: "Maple", icon: "✦" },
   { href: "/live", label: "Live", icon: "●" },
   { href: "/parent", label: "Parent", icon: "♥" },

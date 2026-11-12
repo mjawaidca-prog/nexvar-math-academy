@@ -8,6 +8,7 @@ import JoinClassCard from "@/components/JoinClassCard";
 import AssignmentsCard from "@/components/AssignmentsCard";
 import GuidedClassCard from "@/components/GuidedClassCard";
 import PlacementCard from "@/components/PlacementCard";
+import ReviewCard from "@/components/ReviewCard";
 import TrialBanner from "@/components/TrialBanner";
 import ProgressBar from "@/components/ProgressBar";
 
@@ -186,6 +187,7 @@ export default function Dashboard() {
       <PlacementCard />
       <GuidedClassCard />
       <AssignmentsCard />
+      <ReviewCard />
       <JoinClassCard />
       <section className="bg-white border border-line rounded-[20px] p-6 mt-6">
         <h3 className="font-display font-bold text-[19px]">Account</h3>
