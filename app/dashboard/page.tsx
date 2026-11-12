@@ -7,6 +7,7 @@ import DeleteAccountButton from "@/components/DeleteAccountButton";
 import JoinClassCard from "@/components/JoinClassCard";
 import AssignmentsCard from "@/components/AssignmentsCard";
 import GuidedClassCard from "@/components/GuidedClassCard";
+import PlacementCard from "@/components/PlacementCard";
 import TrialBanner from "@/components/TrialBanner";
 import ProgressBar from "@/components/ProgressBar";
 
@@ -177,6 +178,7 @@ export default function Dashboard() {
           </section>
         </aside>
       </div>
+      <PlacementCard />
       <GuidedClassCard />
       <AssignmentsCard />
       <JoinClassCard />

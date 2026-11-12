@@ -151,7 +151,7 @@ function asNumberWords(s: string): number | null {
   return thousands + tail;
 }
 
-function isCorrect(item: RunnerItem, given: string) {
+export function isCorrect(item: RunnerItem, given: string) {
   const g = normalize(given);
   if (!g) return false;
   const accepted = [item.answer, ...(item.accept ?? [])].map(normalize);
