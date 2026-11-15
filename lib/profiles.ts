@@ -13,8 +13,8 @@ export interface ProfileView {
    *  original profile predates naming; UIs apply their own fallback). */
   name: string | null;
   grade: number;
-  /** The profile's province ("Alberta" | "BC") — the profile sees
-   *  that province's grades/units/lessons (BC-0, lib/provinces.ts). */
+  /** The profile's region ("Alberta" | "BC" | "United States") — the
+   *  profile sees that region's grades/units/lessons (lib/provinces.ts). */
   province: string;
   xp: number;
   /** True when this profile is beyond the account's recording allowance. */

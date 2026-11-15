@@ -396,7 +396,8 @@ export interface BalanceScaleSpec {
 // text on the face. Coins are objects, not quantities — palette tones stay
 // out of this component entirely (never colour-code a denomination).
 // Wave 3 (G-1): nickel + $5 / $20 bills complete the denominations the
-// Grades 3–4 money lessons name.
+// Grades 3–4 money lessons name. US variants add the penny and the
+// $1 bill (the US dollar is paper; loonie/toonie remain Canadian-only).
 
 export type CoinKind =
   | "nickel"
@@ -404,6 +405,8 @@ export type CoinKind =
   | "quarter"
   | "loonie"
   | "toonie"
+  | "penny"
+  | "bill1"
   | "bill5"
   | "bill10"
   | "bill20";

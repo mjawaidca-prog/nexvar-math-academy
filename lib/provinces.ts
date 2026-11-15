@@ -9,14 +9,25 @@
  * 2026-11-14 by Muhammad's decision, after the mapping audit and the
  * independent QA pass (518 keys re-solved; 5 defects found and fixed).
  * The profiles API enforces the same gate server-side.
+ *
+ * US REGION (US-0, 2026-11-15): "United States" is a third region on
+ * the same machinery — one national US catalogue mapped to the Common
+ * Core State Standards (lib/us-placements.ts), never state variants.
+ * It ships DARK exactly as BC did: every US band is CLOSED in this
+ * phase, so the profile dropdown shows the United States as
+ * not-yet-available and the profiles API refuses it server-side. A
+ * band opens only after its US content passes the same audit standard
+ * as Alberta (US-EXPANSION-PLAN.md phases US-1…US-4, Decision 9:
+ * elementary → middle → high-school courses). The Student.province
+ * column is a plain string, so the new region needs no migration.
  */
 
-export type Province = "Alberta" | "BC";
+export type Province = "Alberta" | "BC" | "United States";
 
-export const PROVINCES: Province[] = ["Alberta", "BC"];
+export const PROVINCES: Province[] = ["Alberta", "BC", "United States"];
 
 export function isProvince(v: unknown): v is Province {
-  return v === "Alberta" || v === "BC";
+  return v === "Alberta" || v === "BC" || v === "United States";
 }
 
 export type BCBand = "elementary" | "junior" | "grade10";
@@ -41,8 +52,36 @@ export function bcOpenForGrade(grade: number): boolean {
   return BC_OPEN_BANDS[bandOfGrade(grade)];
 }
 
+export type USBand = "elementary" | "middle" | "highschool";
+
+/**
+ * US switch-on bands (US-EXPANSION-PLAN.md Decision 9): elementary
+ * (Grades 1–5) → middle (Grades 6–8) → high-school courses
+ * (Algebra I / Geometry, profile grades 9–10). ALL CLOSED in US-0 —
+ * the US region is machinery-only until each band's adapted/new
+ * content passes the Alberta-standard audit, videos included.
+ */
+export const US_OPEN_BANDS: Record<USBand, boolean> = {
+  elementary: false,
+  middle: false,
+  highschool: false,
+};
+
+/** US band for an academy grade number (1–10). */
+export function usBandOfGrade(grade: number): USBand {
+  if (grade >= 9) return "highschool";
+  if (grade >= 6) return "middle";
+  return "elementary";
+}
+
+/** May a profile of this grade currently select the United States? */
+export function usOpenForGrade(grade: number): boolean {
+  return US_OPEN_BANDS[usBandOfGrade(grade)];
+}
+
 /** Server-side gate for profile create/update. Alberta is always fine. */
 export function provinceSelectable(province: Province, grade: number): boolean {
   if (province === "Alberta") return true;
+  if (province === "United States") return usOpenForGrade(grade);
   return bcOpenForGrade(grade);
 }

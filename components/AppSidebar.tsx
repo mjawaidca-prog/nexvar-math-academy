@@ -26,6 +26,7 @@ const ITEMS = [
   { href: "/guided", label: "Guided Class", icon: "★" },
   { href: "/curriculum", label: "Curriculum Map", icon: "▦" },
   { href: "/curriculum/bc", label: "BC Curriculum", icon: "▦" },
+  { href: "/curriculum/us", label: "US Curriculum", icon: "▦" },
   { href: "/videos", label: "Watch & Learn", icon: "▶" },
   { href: "/worksheets", label: "Worksheets", icon: "⎙" },
   { href: "/placement", label: "Find Your Level", icon: "⌖" },

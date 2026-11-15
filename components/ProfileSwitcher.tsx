@@ -3,7 +3,7 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useProfiles, profileDisplayName } from "@/lib/useProfiles";
 import { useInAppShell } from "@/lib/useInAppShell";
-import { bcOpenForGrade } from "@/lib/provinces";
+import { bcOpenForGrade, isProvince, usOpenForGrade, type Province } from "@/lib/provinces";
 
 /**
  * Dashboard child-profile switcher (plan §5). A profile is a child; the
@@ -24,7 +24,7 @@ export default function ProfileSwitcher() {
   const [error, setError] = useState<string | null>(null);
   const [name, setName] = useState("");
   const [grade, setGrade] = useState(6);
-  const [province, setProvince] = useState<"Alberta" | "BC">("Alberta");
+  const [province, setProvince] = useState<Province>("Alberta");
   const [changingProvince, setChangingProvince] = useState(false);
 
   if (!settled || !data || !data.signedIn) return null;
@@ -37,7 +37,7 @@ export default function ProfileSwitcher() {
 
   async function changeProvince(next: string) {
     if (!activeProfile || changingProvince) return;
-    if (next !== "Alberta" && next !== "BC") return;
+    if (!isProvince(next)) return;
     if (next === activeProfile.province) return;
     setChangingProvince(true);
     setError(null);
@@ -54,7 +54,9 @@ export default function ProfileSwitcher() {
       }
       setError(
         json?.reason === "province_coming_soon"
-          ? "British Columbia is coming soon for this grade band — it opens once its lessons pass the same checks as Alberta's."
+          ? next === "United States"
+            ? "The United States is coming soon for this grade band — it opens once its lessons pass the same checks as the Canadian catalogues."
+            : "British Columbia is coming soon for this grade band — it opens once its lessons pass the same checks as Alberta's."
           : "That province change could not be saved. Please try again."
       );
     } catch {
@@ -97,9 +99,14 @@ export default function ProfileSwitcher() {
         body: JSON.stringify({
           name: name.trim(),
           grade,
-          // BC is only sent when its band is open for the chosen grade;
-          // the API enforces the same gate server-side.
-          province: province === "BC" && bcOpenForGrade(grade) ? "BC" : "Alberta",
+          // A gated region is only sent when its band is open for the
+          // chosen grade; the API enforces the same gate server-side.
+          province:
+            province === "BC" && bcOpenForGrade(grade)
+              ? "BC"
+              : province === "United States" && usOpenForGrade(grade)
+                ? "United States"
+                : "Alberta",
         }),
       });
       const json = await r.json();
@@ -201,6 +208,11 @@ export default function ProfileSwitcher() {
                   ? "British Columbia"
                   : "British Columbia — coming soon"}
               </option>
+              <option value="United States" disabled={!usOpenForGrade(activeProfile.grade)}>
+                {usOpenForGrade(activeProfile.grade)
+                  ? "United States"
+                  : "United States — coming soon"}
+              </option>
             </select>
           </label>
           <span className="text-[13px] text-ink2 font-medium">
@@ -209,6 +221,11 @@ export default function ProfileSwitcher() {
           {activeProfile.province === "BC" && (
             <Link href="/bc" className="font-bold text-maple text-[14px]">
               Open the BC catalogue →
+            </Link>
+          )}
+          {activeProfile.province === "United States" && (
+            <Link href="/us" className="font-bold text-maple text-[14px]">
+              Open the US catalogue →
             </Link>
           )}
         </div>
@@ -258,8 +275,13 @@ export default function ProfileSwitcher() {
               Province
             </span>
             <select
-              value={province === "BC" && !bcOpenForGrade(grade) ? "Alberta" : province}
-              onChange={(e) => setProvince(e.target.value === "BC" ? "BC" : "Alberta")}
+              value={
+                (province === "BC" && !bcOpenForGrade(grade)) ||
+                (province === "United States" && !usOpenForGrade(grade))
+                  ? "Alberta"
+                  : province
+              }
+              onChange={(e) => setProvince(isProvince(e.target.value) ? e.target.value : "Alberta")}
               className="border border-line rounded-[11px] px-3.5 py-2.5 text-[14.5px] font-semibold bg-cream/60 focus:outline-none focus:border-maple"
             >
               <option value="Alberta">Alberta</option>
@@ -267,6 +289,11 @@ export default function ProfileSwitcher() {
                 {bcOpenForGrade(grade)
                   ? "British Columbia"
                   : "British Columbia — coming soon"}
+              </option>
+              <option value="United States" disabled={!usOpenForGrade(grade)}>
+                {usOpenForGrade(grade)
+                  ? "United States"
+                  : "United States — coming soon"}
               </option>
             </select>
           </label>

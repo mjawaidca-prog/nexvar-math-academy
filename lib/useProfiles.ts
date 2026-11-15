@@ -6,7 +6,7 @@ export interface ProfileViewData {
   id: string;
   name: string | null;
   grade: number;
-  /** "Alberta" | "BC" (BC-0 province machinery). */
+  /** "Alberta" | "BC" | "United States" (province machinery, lib/provinces.ts). */
   province: string;
   xp: number;
   locked: boolean;

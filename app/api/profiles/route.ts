@@ -102,7 +102,8 @@ export async function POST(req: NextRequest) {
     if (!name || name.length > 40 || !Number.isInteger(grade) || grade < 1 || grade > 10) {
       return NextResponse.json({ ok: false, reason: "bad_request" });
     }
-    // Province (BC-0): optional, defaults to Alberta. BC is refused
+    // Province (BC-0; US region added US-0): optional, defaults to
+    // Alberta. A gated region (BC, United States) is refused
     // server-side while the profile's band is closed (lib/provinces.ts).
     const province: Province = isProvince(body?.province) ? body.province : "Alberta";
     if (!provinceSelectable(province, grade)) {
@@ -149,9 +150,10 @@ interface UpdateBody {
  * PATCH — change a profile's province (parent settings, BC-0).
  * Body: { studentId, province }. The profile must belong to the
  * account. Switching province never touches progress: lessons are
- * shared across provinces and keep one progress record each — only
- * the catalogue view changes. BC is refused while the profile's
- * grade band is closed (lib/provinces.ts BC_OPEN_BANDS).
+ * shared across regions and keep one progress record each — only
+ * the catalogue view changes. A gated region (BC, United States) is
+ * refused while the profile's grade band is closed
+ * (lib/provinces.ts BC_OPEN_BANDS / US_OPEN_BANDS).
  */
 export async function PATCH(req: NextRequest) {
   if (!dbReady) {

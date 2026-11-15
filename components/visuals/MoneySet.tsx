@@ -35,12 +35,18 @@ const KIND_INFO: Record<CoinKind, KindInfo> = {
   quarter: { plural: "quarters", face: "25¢", cents: 25, rel: 1.0, step: "25s" },
   loonie: { plural: "loonies", face: "$1", cents: 100, rel: 1.1, step: "1s" },
   toonie: { plural: "toonies", face: "$2", cents: 200, rel: 1.18, step: "2s" },
+  // Penny (US variants): real diameter 19.05 mm — between the dime
+  // (17.91) and the nickel (21.2) on the shared scale, rel 0.83.
+  penny: { plural: "pennies", face: "1¢", cents: 1, rel: 0.83, step: "1s" },
+  // $1 bill (US variants): the US dollar is paper, not a coin; drawn
+  // as a bill at the same size as the other bills.
+  bill1: { plural: "one-dollar bills", face: "$1", cents: 100, rel: 2.2, step: "1s" },
   bill5: { plural: "five-dollar bills", face: "$5", cents: 500, rel: 2.2, step: "5s" },
   bill10: { plural: "ten-dollar bills", face: "$10", cents: 1000, rel: 2.2, step: "10s" },
   bill20: { plural: "twenty-dollar bills", face: "$20", cents: 2000, rel: 2.2, step: "20s" },
 };
 
-const BILL_KINDS: CoinKind[] = ["bill5", "bill10", "bill20"];
+const BILL_KINDS: CoinKind[] = ["bill1", "bill5", "bill10", "bill20"];
 const isBill = (kind: CoinKind) => BILL_KINDS.includes(kind);
 
 const pieceW = (kind: CoinKind) => KIND_INFO[kind].rel * UNIT;
