@@ -20,14 +20,28 @@
  * as Alberta (US-EXPANSION-PLAN.md phases US-1…US-4, Decision 9:
  * elementary → middle → high-school courses). The Student.province
  * column is a plain string, so the new region needs no migration.
+ *
+ * SASKATCHEWAN (SK-0, 2026-11-15): a third province on the same
+ * machinery — one SK catalogue mapped lesson-by-lesson to
+ * Saskatchewan's outcomes (lib/sk-placements.ts; 589 of 624 lessons
+ * have an SK home, the highest carry-over of any expansion so far).
+ * Grade 10 is pathway-based: the combined Foundations of Mathematics
+ * and Pre-calculus 10 (FP10) and Workplace and Apprenticeship
+ * Mathematics 10 (WA10) — SK has no separate Foundations 10 /
+ * Pre-calculus 10 courses. It ships DARK exactly as BC and the US
+ * did: every SK band is CLOSED in this phase, so the profile
+ * dropdown shows Saskatchewan as not-yet-available and the profiles
+ * API refuses it server-side. A band opens only after its SK content
+ * passes the same audit standard as Alberta (mapping audit +
+ * independent QA re-solve of the new SK-only keys).
  */
 
-export type Province = "Alberta" | "BC" | "United States";
+export type Province = "Alberta" | "BC" | "United States" | "Saskatchewan";
 
-export const PROVINCES: Province[] = ["Alberta", "BC", "United States"];
+export const PROVINCES: Province[] = ["Alberta", "BC", "United States", "Saskatchewan"];
 
 export function isProvince(v: unknown): v is Province {
-  return v === "Alberta" || v === "BC" || v === "United States";
+  return v === "Alberta" || v === "BC" || v === "United States" || v === "Saskatchewan";
 }
 
 export type BCBand = "elementary" | "junior" | "grade10";
@@ -79,9 +93,37 @@ export function usOpenForGrade(grade: number): boolean {
   return US_OPEN_BANDS[usBandOfGrade(grade)];
 }
 
+export type SKBand = "elementary" | "middle" | "highschool";
+
+/**
+ * SK switch-on bands: elementary (Grades 1–5) → middle (Grades 6–8)
+ * → high school (Grade 9 + the two Grade 10 pathways, FP10/WA10).
+ * ALL CLOSED in SK-0 — Saskatchewan is machinery-only until each
+ * band's content passes the Alberta-standard audit, the SK-only gap
+ * lessons included.
+ */
+export const SK_OPEN_BANDS: Record<SKBand, boolean> = {
+  elementary: false,
+  middle: false,
+  highschool: false,
+};
+
+/** SK band for an academy grade number (1–10). */
+export function skBandOfGrade(grade: number): SKBand {
+  if (grade >= 9) return "highschool";
+  if (grade >= 6) return "middle";
+  return "elementary";
+}
+
+/** May a profile of this grade currently select Saskatchewan? */
+export function skOpenForGrade(grade: number): boolean {
+  return SK_OPEN_BANDS[skBandOfGrade(grade)];
+}
+
 /** Server-side gate for profile create/update. Alberta is always fine. */
 export function provinceSelectable(province: Province, grade: number): boolean {
   if (province === "Alberta") return true;
   if (province === "United States") return usOpenForGrade(grade);
+  if (province === "Saskatchewan") return skOpenForGrade(grade);
   return bcOpenForGrade(grade);
 }
