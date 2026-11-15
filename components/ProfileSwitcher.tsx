@@ -3,6 +3,7 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useProfiles, profileDisplayName } from "@/lib/useProfiles";
 import { useInAppShell } from "@/lib/useInAppShell";
+import { bcOpenForGrade } from "@/lib/provinces";
 
 /**
  * Dashboard child-profile switcher (plan §5). A profile is a child; the
@@ -23,6 +24,8 @@ export default function ProfileSwitcher() {
   const [error, setError] = useState<string | null>(null);
   const [name, setName] = useState("");
   const [grade, setGrade] = useState(6);
+  const [province, setProvince] = useState<"Alberta" | "BC">("Alberta");
+  const [changingProvince, setChangingProvince] = useState(false);
 
   if (!settled || !data || !data.signedIn) return null;
 
@@ -30,6 +33,35 @@ export default function ProfileSwitcher() {
   const canAdd = creationCap !== null && profiles.length < creationCap;
   const atCap = creationCap !== null && profiles.length >= creationCap;
   const anyLocked = profiles.some((p) => p.locked);
+  const activeProfile = profiles.find((p) => p.id === activeId) ?? null;
+
+  async function changeProvince(next: string) {
+    if (!activeProfile || changingProvince) return;
+    if (next !== "Alberta" && next !== "BC") return;
+    if (next === activeProfile.province) return;
+    setChangingProvince(true);
+    setError(null);
+    try {
+      const r = await fetch("/api/profiles", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ studentId: activeProfile.id, province: next }),
+      });
+      const json = await r.json();
+      if (json && json.ok === true) {
+        window.location.reload();
+        return;
+      }
+      setError(
+        json?.reason === "province_coming_soon"
+          ? "British Columbia is coming soon for this grade band — it opens once its lessons pass the same checks as Alberta's."
+          : "That province change could not be saved. Please try again."
+      );
+    } catch {
+      setError("That province change could not be saved. Please try again.");
+    }
+    setChangingProvince(false);
+  }
 
   async function switchTo(id: string) {
     if (id === activeId || busyId) return;
@@ -62,7 +94,13 @@ export default function ProfileSwitcher() {
       const r = await fetch("/api/profiles", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: name.trim(), grade }),
+        body: JSON.stringify({
+          name: name.trim(),
+          grade,
+          // BC is only sent when its band is open for the chosen grade;
+          // the API enforces the same gate server-side.
+          province: province === "BC" && bcOpenForGrade(grade) ? "BC" : "Alberta",
+        }),
       });
       const json = await r.json();
       if (json && json.ok === true) {
@@ -114,7 +152,7 @@ export default function ProfileSwitcher() {
                 <div className="min-w-0">
                   <div className="font-bold text-[15px] leading-tight truncate">{display}</div>
                   <div className="text-[12.5px] text-ink2 font-semibold">
-                    Grade {p.grade} · {p.xp} XP
+                    Grade {p.grade} · {p.province} · {p.xp} XP
                   </div>
                 </div>
               </div>
@@ -144,6 +182,37 @@ export default function ProfileSwitcher() {
           );
         })}
       </div>
+
+      {activeProfile && (
+        <div className="flex flex-wrap items-center gap-3 mt-5 pt-5 border-t border-line">
+          <label className="flex items-center gap-2.5">
+            <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-ink3">
+              Province for {profileDisplayName(activeProfile)}
+            </span>
+            <select
+              value={activeProfile.province}
+              onChange={(e) => changeProvince(e.target.value)}
+              disabled={changingProvince}
+              className="border border-line rounded-[11px] px-3.5 py-2.5 text-[14.5px] font-semibold bg-cream/60 focus:outline-none focus:border-maple"
+            >
+              <option value="Alberta">Alberta</option>
+              <option value="BC" disabled={!bcOpenForGrade(activeProfile.grade)}>
+                {bcOpenForGrade(activeProfile.grade)
+                  ? "British Columbia"
+                  : "British Columbia — coming soon"}
+              </option>
+            </select>
+          </label>
+          <span className="text-[13px] text-ink2 font-medium">
+            Province changes the catalogue order only — progress and XP carry over.
+          </span>
+          {activeProfile.province === "BC" && (
+            <Link href="/bc" className="font-bold text-maple text-[14px]">
+              Open the BC catalogue →
+            </Link>
+          )}
+        </div>
+      )}
 
       {anyLocked && (
         <p className="text-[13px] text-ink2 mt-3">
@@ -182,6 +251,23 @@ export default function ProfileSwitcher() {
                   Grade {g}
                 </option>
               ))}
+            </select>
+          </label>
+          <label className="flex flex-col gap-1.5">
+            <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-ink3">
+              Province
+            </span>
+            <select
+              value={province === "BC" && !bcOpenForGrade(grade) ? "Alberta" : province}
+              onChange={(e) => setProvince(e.target.value === "BC" ? "BC" : "Alberta")}
+              className="border border-line rounded-[11px] px-3.5 py-2.5 text-[14.5px] font-semibold bg-cream/60 focus:outline-none focus:border-maple"
+            >
+              <option value="Alberta">Alberta</option>
+              <option value="BC" disabled={!bcOpenForGrade(grade)}>
+                {bcOpenForGrade(grade)
+                  ? "British Columbia"
+                  : "British Columbia — coming soon"}
+              </option>
             </select>
           </label>
           <button

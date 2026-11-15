@@ -13,6 +13,9 @@ export interface ProfileView {
    *  original profile predates naming; UIs apply their own fallback). */
   name: string | null;
   grade: number;
+  /** The profile's province ("Alberta" | "BC") — the profile sees
+   *  that province's grades/units/lessons (BC-0, lib/provinces.ts). */
+  province: string;
   xp: number;
   /** True when this profile is beyond the account's recording allowance. */
   locked: boolean;
@@ -41,6 +44,7 @@ function toView(student: Student, index: number, allowance: number): ProfileView
     id: student.id,
     name: student.displayName,
     grade: student.grade,
+    province: student.province,
     xp: student.xpTotal,
     locked: index >= allowance,
   };

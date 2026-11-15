@@ -25,6 +25,7 @@ const ITEMS = [
   { href: "/teach", label: "For Teachers", icon: "✿" },
   { href: "/guided", label: "Guided Class", icon: "★" },
   { href: "/curriculum", label: "Curriculum Map", icon: "▦" },
+  { href: "/curriculum/bc", label: "BC Curriculum", icon: "▦" },
   { href: "/videos", label: "Watch & Learn", icon: "▶" },
   { href: "/worksheets", label: "Worksheets", icon: "⎙" },
   { href: "/placement", label: "Find Your Level", icon: "⌖" },
@@ -57,7 +58,7 @@ export default function AppSidebar() {
         </div>
         <div>
           <div className="font-bold text-[14px] leading-tight">{chipName}</div>
-          <div className="text-[12px] text-ink2 font-semibold">Grade {chipGrade} · Alberta</div>
+          <div className="text-[12px] text-ink2 font-semibold">Grade {chipGrade} · {activeProfile?.province ?? "Alberta"}</div>
         </div>
         <div className="ml-auto text-gold font-extrabold text-[13px]">⚡ {chipStreak}</div>
       </div>

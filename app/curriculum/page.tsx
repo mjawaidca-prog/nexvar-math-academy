@@ -37,6 +37,11 @@ export default function CurriculumPage() {
           Expand any unit to see its lessons and the Alberta outcome
           each one serves.
         </p>
+        <p className="text-[15px] leading-relaxed mt-3">
+          <Link href="/curriculum/bc" className="font-bold text-maple-deep hover:underline">
+            Teaching in British Columbia? See the BC Curriculum Map →
+          </Link>
+        </p>
       </div>
 
       <div className="space-y-10">

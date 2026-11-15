@@ -6,6 +6,8 @@ export interface ProfileViewData {
   id: string;
   name: string | null;
   grade: number;
+  /** "Alberta" | "BC" (BC-0 province machinery). */
+  province: string;
   xp: number;
   locked: boolean;
 }

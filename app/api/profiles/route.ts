@@ -15,6 +15,7 @@ import {
   profileCreationCapFor,
 } from "@/lib/access";
 import { profileContextFor, type ProfileContext } from "@/lib/profiles";
+import { isProvince, provinceSelectable, type Province } from "@/lib/provinces";
 
 /**
  * Child profiles (a profile is a Student row on the account).
@@ -63,6 +64,7 @@ export async function GET(req: NextRequest) {
             id: student.id,
             name: student.displayName,
             grade: student.grade,
+            province: student.province,
             xp: student.xpTotal,
             locked: false,
           },
@@ -86,6 +88,7 @@ export async function GET(req: NextRequest) {
 interface CreateBody {
   name?: unknown;
   grade?: unknown;
+  province?: unknown;
 }
 
 export async function POST(req: NextRequest) {
@@ -98,6 +101,12 @@ export async function POST(req: NextRequest) {
     const grade = Number(body?.grade);
     if (!name || name.length > 40 || !Number.isInteger(grade) || grade < 1 || grade > 10) {
       return NextResponse.json({ ok: false, reason: "bad_request" });
+    }
+    // Province (BC-0): optional, defaults to Alberta. BC is refused
+    // server-side while the profile's band is closed (lib/provinces.ts).
+    const province: Province = isProvince(body?.province) ? body.province : "Alberta";
+    if (!provinceSelectable(province, grade)) {
+      return NextResponse.json({ ok: false, reason: "province_coming_soon" });
     }
 
     const { student, user } = await getAccessContext(req);
@@ -118,7 +127,7 @@ export async function POST(req: NextRequest) {
 
     const anonKey = randomUUID();
     const created = await prisma.student.create({
-      data: { userId: user.id, displayName: name, grade, anonKey },
+      data: { userId: user.id, displayName: name, grade, province, anonKey },
     });
 
     // The new profile becomes active: repoint this device's cookie at it.
@@ -126,6 +135,56 @@ export async function POST(req: NextRequest) {
     const res = NextResponse.json(payload(ctx, user));
     res.cookies.set(STUDENT_COOKIE, anonKey, STUDENT_COOKIE_OPTIONS);
     return res;
+  } catch {
+    return NextResponse.json({ ok: false, reason: "db_error" });
+  }
+}
+
+interface UpdateBody {
+  studentId?: unknown;
+  province?: unknown;
+}
+
+/**
+ * PATCH — change a profile's province (parent settings, BC-0).
+ * Body: { studentId, province }. The profile must belong to the
+ * account. Switching province never touches progress: lessons are
+ * shared across provinces and keep one progress record each — only
+ * the catalogue view changes. BC is refused while the profile's
+ * grade band is closed (lib/provinces.ts BC_OPEN_BANDS).
+ */
+export async function PATCH(req: NextRequest) {
+  if (!dbReady) {
+    return NextResponse.json({ ok: false, reason: "db_not_configured" });
+  }
+  try {
+    const body = (await req.json().catch(() => null)) as UpdateBody | null;
+    const studentId = typeof body?.studentId === "string" ? body.studentId : "";
+    if (!studentId || !isProvince(body?.province)) {
+      return NextResponse.json({ ok: false, reason: "bad_request" });
+    }
+    const province: Province = body.province;
+
+    const { student, user } = await getAccessContext(req);
+    if (!user) {
+      return NextResponse.json({ ok: false, reason: "signup_required" });
+    }
+    const target = await prisma.student.findFirst({
+      where: { id: studentId, userId: user.id },
+    });
+    if (!target) {
+      return NextResponse.json({ ok: false, reason: "not_found" });
+    }
+    if (!provinceSelectable(province, target.grade)) {
+      return NextResponse.json({ ok: false, reason: "province_coming_soon" });
+    }
+    await prisma.student.update({
+      where: { id: target.id },
+      data: { province },
+    });
+
+    const ctx = await profileContextFor(user, student.id);
+    return NextResponse.json(payload(ctx, user));
   } catch {
     return NextResponse.json({ ok: false, reason: "db_error" });
   }
