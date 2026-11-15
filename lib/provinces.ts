@@ -3,11 +3,12 @@
  * province is a property of the child profile (Student.province), and
  * lessons carry per-province placement (lib/bc-placements.ts).
  *
- * GATE: BC ships DARK. A band opens only when its BC content has passed
- * the same audit standard as Alberta (mapping audit + independent QA
- * re-solve of the new BC-only keys). Ren flips these flags per band —
- * never enable a band from the client; the profiles API enforces the
- * same gate server-side.
+ * GATE: BC shipped DARK on 2026-11-14. A band opens only when its BC
+ * content has passed the same audit standard as Alberta (mapping audit
+ * + independent QA re-solve of the new BC-only keys). ALL BANDS OPENED
+ * 2026-11-14 by Muhammad's decision, after the mapping audit and the
+ * independent QA pass (518 keys re-solved; 5 defects found and fixed).
+ * The profiles API enforces the same gate server-side.
  */
 
 export type Province = "Alberta" | "BC";
@@ -20,11 +21,11 @@ export function isProvince(v: unknown): v is Province {
 
 export type BCBand = "elementary" | "junior" | "grade10";
 
-/** All bands closed at BC-0 ship time. Flip per band after QA only. */
+/** Opened for all bands 2026-11-14 (Muhammad's decision, post-QA). */
 export const BC_OPEN_BANDS: Record<BCBand, boolean> = {
-  elementary: false,
-  junior: false,
-  grade10: false,
+  elementary: true,
+  junior: true,
+  grade10: true,
 };
 
 /** Band for an academy grade number (1–10). Grade 10 covers both BC
