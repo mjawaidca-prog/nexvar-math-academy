@@ -34,14 +34,28 @@
  * API refuses it server-side. A band opens only after its SK content
  * passes the same audit standard as Alberta (mapping audit +
  * independent QA re-solve of the new SK-only keys).
+ *
+ * ONTARIO (ON-0, 2026-11-15): a fourth province on the same
+ * machinery — one ON catalogue mapped lesson-by-lesson to Ontario's
+ * expectations (lib/on-placements.ts; 607 of 635 lessons have an
+ * Ontario home). Ontario never joined the WNCP, so its structure
+ * differs: coding (C3) and financial literacy (F1) run at every
+ * grade, Grade 9 is the single destreamed course MTH1W, and Grade
+ * 10 splits into Principles of Mathematics 10 (MPM2D) and
+ * Foundations of Mathematics 10 (MFM2P). It ships DARK exactly as
+ * BC, the US and SK did: every ON band is CLOSED in this phase, so
+ * the profile dropdown shows Ontario as not-yet-available and the
+ * profiles API refuses it server-side. A band opens only after its
+ * ON content passes the same audit standard as Alberta (mapping
+ * audit + independent QA re-solve of the new ON-only keys).
  */
 
-export type Province = "Alberta" | "BC" | "United States" | "Saskatchewan";
+export type Province = "Alberta" | "BC" | "United States" | "Saskatchewan" | "Ontario";
 
-export const PROVINCES: Province[] = ["Alberta", "BC", "United States", "Saskatchewan"];
+export const PROVINCES: Province[] = ["Alberta", "BC", "United States", "Saskatchewan", "Ontario"];
 
 export function isProvince(v: unknown): v is Province {
-  return v === "Alberta" || v === "BC" || v === "United States" || v === "Saskatchewan";
+  return v === "Alberta" || v === "BC" || v === "United States" || v === "Saskatchewan" || v === "Ontario";
 }
 
 export type BCBand = "elementary" | "junior" | "grade10";
@@ -120,10 +134,39 @@ export function skOpenForGrade(grade: number): boolean {
   return SK_OPEN_BANDS[skBandOfGrade(grade)];
 }
 
+export type ONBand = "elementary" | "middle" | "highschool";
+
+/**
+ * ON switch-on bands: elementary (Grades 1–5) → middle (Grades 6–8)
+ * → high school (Grade 9 MTH1W + the two Grade 10 courses,
+ * MPM2D/MFM2P). ALL CLOSED in ON-0 — Ontario is machinery-only
+ * until each band's content passes the Alberta-standard audit, the
+ * ON-only gap lessons (coding, quadratics, finance depth)
+ * included.
+ */
+export const ON_OPEN_BANDS: Record<ONBand, boolean> = {
+  elementary: false,
+  middle: false,
+  highschool: false,
+};
+
+/** ON band for an academy grade number (1–10). */
+export function onBandOfGrade(grade: number): ONBand {
+  if (grade >= 9) return "highschool";
+  if (grade >= 6) return "middle";
+  return "elementary";
+}
+
+/** May a profile of this grade currently select Ontario? */
+export function onOpenForGrade(grade: number): boolean {
+  return ON_OPEN_BANDS[onBandOfGrade(grade)];
+}
+
 /** Server-side gate for profile create/update. Alberta is always fine. */
 export function provinceSelectable(province: Province, grade: number): boolean {
   if (province === "Alberta") return true;
   if (province === "United States") return usOpenForGrade(grade);
   if (province === "Saskatchewan") return skOpenForGrade(grade);
+  if (province === "Ontario") return onOpenForGrade(grade);
   return bcOpenForGrade(grade);
 }

@@ -27,6 +27,7 @@ const ITEMS = [
   { href: "/curriculum", label: "Curriculum Map", icon: "▦" },
   { href: "/curriculum/bc", label: "BC Curriculum", icon: "▦" },
   { href: "/curriculum/sk", label: "SK Curriculum", icon: "▦" },
+  { href: "/curriculum/on", label: "ON Curriculum", icon: "▦" },
   { href: "/curriculum/us", label: "US Curriculum", icon: "▦" },
   { href: "/videos", label: "Watch & Learn", icon: "▶" },
   { href: "/worksheets", label: "Worksheets", icon: "⎙" },
