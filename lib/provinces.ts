@@ -103,9 +103,9 @@ export type SKBand = "elementary" | "middle" | "highschool";
  * lessons included.
  */
 export const SK_OPEN_BANDS: Record<SKBand, boolean> = {
-  elementary: false,
-  middle: false,
-  highschool: false,
+  elementary: true,
+  middle: true,
+  highschool: true,
 };
 
 /** SK band for an academy grade number (1–10). */
