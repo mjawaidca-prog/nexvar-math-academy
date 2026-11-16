@@ -1,0 +1,132 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import AppShell from "@/components/AppShell";
+import TeachingCycle from "@/components/TeachingCycle";
+import UnitProgressRail from "@/components/UnitProgressRail";
+import WatchLearn from "@/components/WatchLearn";
+import { lessonVideo } from "@/lib/videos";
+import {
+  MB_ALL_PLACEMENTS,
+  MB_GRADE_LABELS,
+  mbGradeParamOfLesson,
+  mbKeyOfGradeParam,
+} from "@/lib/mb";
+import { getMBUnitLesson, mbUnitIdOfLesson } from "@/data/mbregistry";
+
+// Generic learn route for the MB catalogue (MB-0 machinery). Like
+// the /sk and /us routes — and unlike /bc, which serves only BC-only
+// units while shared lessons keep canonical URLs — the /mb routes
+// serve EVERY placed lesson from the shared registry
+// (data/mbregistry.ts): Manitoba re-places 264 of its 639 lessons to
+// a different grade or course than their home, so the MB
+// path renders shared lessons itself. Progress is keyed by lesson
+// id, so a lesson keeps one progress record whichever province's
+// path renders it. Mirrors the ON learn page's structure.
+export function generateStaticParams() {
+  const params: { grade: string; unitId: string; lessonId: string }[] = [];
+  for (const lessonId of Object.keys(MB_ALL_PLACEMENTS)) {
+    const grade = mbGradeParamOfLesson(lessonId);
+    const unitId = mbUnitIdOfLesson(lessonId);
+    if (grade && unitId) params.push({ grade, unitId, lessonId });
+  }
+  // Cache Components requires ≥1 param at build time (Next 16 docs,
+  // generate-static-params): the placeholder resolves to notFound().
+  return params.length
+    ? params
+    : [{ grade: "g1", unitId: "__placeholder__", lessonId: "__placeholder__" }];
+}
+
+export default async function MBLessonPage({
+  params,
+}: {
+  params: Promise<{ grade: string; unitId: string; lessonId: string }>;
+}) {
+  const { grade, unitId, lessonId } = await params;
+  // The lesson must actually be placed at this MB grade/course.
+  if (mbGradeParamOfLesson(lessonId) !== grade) notFound();
+  const found = getMBUnitLesson(unitId, lessonId);
+  if (!found) notFound();
+  const { unit, lesson, content } = found;
+  const { goal, vocab, teaching, items } = content;
+  const placement = MB_ALL_PLACEMENTS[lessonId];
+  const key = mbKeyOfGradeParam(grade);
+  const gradeLabel = key ? MB_GRADE_LABELS[key] : grade;
+  const video = lessonVideo(lessonId);
+  const unitLabel = `${unitId.toUpperCase()} ${unit.meta.title}`;
+  const minScore = items.length >= 10 ? 8 : 7;
+  // Rail: this source unit's lessons that sit at the SAME ON
+  // grade/course (siblings placed elsewhere belong to other ON
+  // grades' rails; class C siblings are not in the MB view).
+  const railLessons = unit.lessons.filter(
+    (l) => mbGradeParamOfLesson(l.id) === grade,
+  );
+
+  return (
+    <AppShell title={`MB › ${gradeLabel} › ${unitLabel}`}>
+      <div className="grid lg:grid-cols-[1fr_320px] gap-7 items-start">
+        <div>
+          <div className="text-[13px] font-semibold text-ink3">
+            <Link href="/mb" className="hover:text-maple">Manitoba</Link>
+            {" › "}
+            <Link href="/mb" className="hover:text-maple">{gradeLabel}</Link>
+            {" › "}
+            <span className="text-ink2">{lesson.code}</span>
+          </div>
+          <div className="flex gap-2 flex-wrap mt-3.5">
+            <span className="bg-mblue-soft text-mblue text-[11.5px] font-bold px-3 py-1 rounded-full">MANITOBA</span>
+            <span className="bg-maple-soft text-maple text-[11.5px] font-bold px-3 py-1 rounded-full">MB {placement.codes.join(" · ")}</span>
+          </div>
+          <h1 className="font-display font-extrabold text-[32px] leading-tight tracking-tight mt-3.5">
+            {lesson.code} · {lesson.title}
+          </h1>
+          <div className="bg-mblue-soft border border-mblue/20 rounded-[16px] p-5 mt-4">
+            <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-mblue">Learning goal</div>
+            <p className="font-semibold text-[16px] mt-1.5 leading-relaxed">“{goal}”</p>
+          </div>
+          <div className="grid sm:grid-cols-2 gap-3 mt-4">
+            {vocab.map((v) => (
+              <div key={v.term} className="bg-white border border-line rounded-[14px] p-4">
+                <span className="font-display font-bold text-[15.5px] text-maple">{v.term}</span>
+                <span className="text-ink2 text-[14px]"> — {v.def}</span>
+              </div>
+            ))}
+          </div>
+          {video ? (
+            <WatchLearn lessonSlug={lessonId} src={video.src} poster={video.poster} />
+          ) : null}
+          <div className="mt-7">
+            <TeachingCycle teaching={teaching} />
+          </div>
+          <div className="bg-gold-soft border border-gold/40 rounded-[16px] p-5 mt-6">
+            <div className="font-display font-bold text-[17px]">Ready to practise?</div>
+            <p className="text-[15px] mt-1.5">
+              {items.length} scored questions with a 3-rung hint ladder. Mastery needs {minScore}/{items.length} plus both gate questions.
+            </p>
+            <div className="flex gap-3 mt-4 flex-wrap">
+              <Link href={`/mb/${grade}/practice/${unitId}/${lesson.id}`} className="bg-maple hover:bg-maple-deep text-white font-bold px-6 py-3 rounded-[13px]">
+                Start practice →
+              </Link>
+              <Link href={`/mb/${grade}/quiz/${unitId}`} className="bg-white border border-line3 font-bold px-6 py-3 rounded-[13px]">
+                Take the unit quiz
+              </Link>
+            </div>
+          </div>
+        </div>
+        <aside className="space-y-4 lg:sticky lg:top-24">
+          <Link href={`/ai-tutor?unit=${encodeURIComponent(unitLabel)}&lesson=${encodeURIComponent(lesson.title)}`} className="block bg-gradient-to-br from-mblue to-[#2c5f9e] text-white rounded-[20px] p-6">
+            <div className="font-display font-bold text-[18px]">Stuck? Ask Maple 🍁</div>
+            <p className="text-white/85 text-[13.5px] mt-1">Maple guides with hints and questions — hint first, never the answer.</p>
+            <span className="inline-block mt-3 bg-white text-mblue font-bold px-4 py-2 rounded-[11px] text-[13px]">Ask Maple</span>
+          </Link>
+          <UnitProgressRail
+            unitId={unitId}
+            unitTitle={unit.meta.title}
+            lessons={railLessons}
+            currentId={lessonId}
+            learnBase={`/mb/${grade}/learn`}
+          />
+        </aside>
+      </div>
+    </AppShell>
+  );
+}

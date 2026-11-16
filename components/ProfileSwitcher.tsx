@@ -3,7 +3,7 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useProfiles, profileDisplayName } from "@/lib/useProfiles";
 import { useInAppShell } from "@/lib/useInAppShell";
-import { bcOpenForGrade, isProvince, onOpenForGrade, skOpenForGrade, usOpenForGrade, type Province } from "@/lib/provinces";
+import { bcOpenForGrade, isProvince, mbOpenForGrade, onOpenForGrade, skOpenForGrade, usOpenForGrade, type Province } from "@/lib/provinces";
 
 /**
  * Dashboard child-profile switcher (plan §5). A profile is a child; the
@@ -60,7 +60,9 @@ export default function ProfileSwitcher() {
               ? "Saskatchewan is coming soon for this grade band — it opens once its lessons pass the same checks as Alberta's."
               : next === "Ontario"
                 ? "Ontario is coming soon for this grade band — it opens once its lessons pass the same checks as Alberta's."
-                : "British Columbia is coming soon for this grade band — it opens once its lessons pass the same checks as Alberta's."
+                : next === "Manitoba"
+                  ? "Manitoba is coming soon for this grade band — it opens once its lessons pass the same checks as Alberta's."
+                  : "British Columbia is coming soon for this grade band — it opens once its lessons pass the same checks as Alberta's."
           : "That province change could not be saved. Please try again."
       );
     } catch {
@@ -114,7 +116,9 @@ export default function ProfileSwitcher() {
                   ? "Saskatchewan"
                   : province === "Ontario" && onOpenForGrade(grade)
                     ? "Ontario"
-                    : "Alberta",
+                    : province === "Manitoba" && mbOpenForGrade(grade)
+                      ? "Manitoba"
+                      : "Alberta",
         }),
       });
       const json = await r.json();
@@ -231,6 +235,11 @@ export default function ProfileSwitcher() {
                   ? "Ontario"
                   : "Ontario — coming soon"}
               </option>
+              <option value="Manitoba" disabled={!mbOpenForGrade(activeProfile.grade)}>
+                {mbOpenForGrade(activeProfile.grade)
+                  ? "Manitoba"
+                  : "Manitoba — coming soon"}
+              </option>
             </select>
           </label>
           <span className="text-[13px] text-ink2 font-medium">
@@ -254,6 +263,11 @@ export default function ProfileSwitcher() {
           {activeProfile.province === "Ontario" && (
             <Link href="/on" className="font-bold text-maple text-[14px]">
               Open the ON catalogue →
+            </Link>
+          )}
+          {activeProfile.province === "Manitoba" && (
+            <Link href="/mb" className="font-bold text-maple text-[14px]">
+              Open the MB catalogue →
             </Link>
           )}
         </div>
@@ -307,7 +321,8 @@ export default function ProfileSwitcher() {
                 (province === "BC" && !bcOpenForGrade(grade)) ||
                 (province === "United States" && !usOpenForGrade(grade)) ||
                 (province === "Saskatchewan" && !skOpenForGrade(grade)) ||
-                (province === "Ontario" && !onOpenForGrade(grade))
+                (province === "Ontario" && !onOpenForGrade(grade)) ||
+                (province === "Manitoba" && !mbOpenForGrade(grade))
                   ? "Alberta"
                   : province
               }
@@ -334,6 +349,11 @@ export default function ProfileSwitcher() {
                 {onOpenForGrade(grade)
                   ? "Ontario"
                   : "Ontario — coming soon"}
+              </option>
+              <option value="Manitoba" disabled={!mbOpenForGrade(grade)}>
+                {mbOpenForGrade(grade)
+                  ? "Manitoba"
+                  : "Manitoba — coming soon"}
               </option>
             </select>
           </label>

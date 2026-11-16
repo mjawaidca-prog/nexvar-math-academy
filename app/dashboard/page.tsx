@@ -7,6 +7,7 @@ import BcDashboardLink from "@/components/BcDashboardLink";
 import UsDashboardLink from "@/components/UsDashboardLink";
 import SkDashboardLink from "@/components/SkDashboardLink";
 import OnDashboardLink from "@/components/OnDashboardLink";
+import MbDashboardLink from "@/components/MbDashboardLink";
 import DeleteAccountButton from "@/components/DeleteAccountButton";
 import JoinClassCard from "@/components/JoinClassCard";
 import AssignmentsCard from "@/components/AssignmentsCard";
@@ -41,6 +42,7 @@ export default function Dashboard() {
       <UsDashboardLink />
       <SkDashboardLink />
       <OnDashboardLink />
+      <MbDashboardLink />
       <div className="grid lg:grid-cols-[1fr_340px] gap-6 items-start">
         <div className="space-y-5">
           <section className="bg-gradient-to-br from-maple to-maple-deep text-white rounded-[24px] p-7 shadow-[0_22px_50px_rgba(200,57,43,0.28)]">

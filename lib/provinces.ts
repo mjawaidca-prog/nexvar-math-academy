@@ -48,14 +48,33 @@
  * profiles API refuses it server-side. A band opens only after its
  * ON content passes the same audit standard as Alberta (mapping
  * audit + independent QA re-solve of the new ON-only keys).
+ *
+ * MANITOBA (MB-0, 2026-11-16): a fifth province on the same
+ * machinery — one MB catalogue mapped lesson-by-lesson to
+ * Manitoba's outcomes (lib/mb-placements.ts; 639 of 737 lessons
+ * have a Manitoba home, the highest landing count of any expansion
+ * — Manitoba re-sorts more than it rejects). Manitoba's K-8 and
+ * Grade 9 (Mathematics 10F) are WNCP-lineage like Alberta's
+ * Grades 7-10, so the re-bucketing is heavy but the content is
+ * familiar. Grade 10 splits into Essential Mathematics 20S and
+ * Introduction to Applied and Pre-Calculus Mathematics 20S. The
+ * Grade 9 placements are against the current 10F; Manitoba has
+ * announced replacement Grade 9 courses for 2027/28, so those
+ * placements are provisional past September 2027 and will be
+ * re-audited. It ships DARK exactly as BC, the US, SK and ON did:
+ * every MB band is CLOSED in this phase, so the profile dropdown
+ * shows Manitoba as not-yet-available and the profiles API refuses
+ * it server-side. A band opens only after its MB content passes
+ * the same audit standard as Alberta (mapping audit + independent
+ * QA re-solve of the new MB-only keys).
  */
 
-export type Province = "Alberta" | "BC" | "United States" | "Saskatchewan" | "Ontario";
+export type Province = "Alberta" | "BC" | "United States" | "Saskatchewan" | "Ontario" | "Manitoba";
 
-export const PROVINCES: Province[] = ["Alberta", "BC", "United States", "Saskatchewan", "Ontario"];
+export const PROVINCES: Province[] = ["Alberta", "BC", "United States", "Saskatchewan", "Ontario", "Manitoba"];
 
 export function isProvince(v: unknown): v is Province {
-  return v === "Alberta" || v === "BC" || v === "United States" || v === "Saskatchewan" || v === "Ontario";
+  return v === "Alberta" || v === "BC" || v === "United States" || v === "Saskatchewan" || v === "Ontario" || v === "Manitoba";
 }
 
 export type BCBand = "elementary" | "junior" | "grade10";
@@ -162,11 +181,40 @@ export function onOpenForGrade(grade: number): boolean {
   return ON_OPEN_BANDS[onBandOfGrade(grade)];
 }
 
+export type MBBand = "elementary" | "middle" | "highschool";
+
+/**
+ * MB switch-on bands: elementary (Grades 1–5) → middle (Grades 6–8)
+ * → high school (Grade 9 10F + the two Grade 10 courses, 20S
+ * Essential and 20S Introduction to Applied and Pre-Calculus).
+ * ALL CLOSED in MB-0 — Manitoba is machinery-only until each band's
+ * content passes the Alberta-standard audit, the MB-only gap
+ * lessons included.
+ */
+export const MB_OPEN_BANDS: Record<MBBand, boolean> = {
+  elementary: false,
+  middle: false,
+  highschool: false,
+};
+
+/** MB band for an academy grade number (1–10). */
+export function mbBandOfGrade(grade: number): MBBand {
+  if (grade >= 9) return "highschool";
+  if (grade >= 6) return "middle";
+  return "elementary";
+}
+
+/** May a profile of this grade currently select Manitoba? */
+export function mbOpenForGrade(grade: number): boolean {
+  return MB_OPEN_BANDS[mbBandOfGrade(grade)];
+}
+
 /** Server-side gate for profile create/update. Alberta is always fine. */
 export function provinceSelectable(province: Province, grade: number): boolean {
   if (province === "Alberta") return true;
   if (province === "United States") return usOpenForGrade(grade);
   if (province === "Saskatchewan") return skOpenForGrade(grade);
   if (province === "Ontario") return onOpenForGrade(grade);
+  if (province === "Manitoba") return mbOpenForGrade(grade);
   return bcOpenForGrade(grade);
 }
