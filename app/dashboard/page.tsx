@@ -9,6 +9,7 @@ import SkDashboardLink from "@/components/SkDashboardLink";
 import OnDashboardLink from "@/components/OnDashboardLink";
 import MbDashboardLink from "@/components/MbDashboardLink";
 import DeleteAccountButton from "@/components/DeleteAccountButton";
+import SignOutButton from "@/components/SignOutButton";
 import JoinClassCard from "@/components/JoinClassCard";
 import AssignmentsCard from "@/components/AssignmentsCard";
 import GuidedClassCard from "@/components/GuidedClassCard";
@@ -201,13 +202,16 @@ export default function Dashboard() {
       <JoinClassCard />
       <section className="bg-white border border-line rounded-[20px] p-6 mt-6">
         <h3 className="font-display font-bold text-[19px]">Account</h3>
-        <p className="text-ink2 text-[14px] mt-1.5 mb-4 max-w-[640px]">
-          Deleting your account permanently removes your sign-in, every
-          child profile, and all learning progress. If you only need a
-          break, your progress is kept even after a trial or subscription
-          ends — there is no need to delete.
-        </p>
-        <DeleteAccountButton />
+        <SignOutButton />
+        <div className="border-t border-line mt-6 pt-5">
+          <p className="text-ink2 text-[14px] mb-4 max-w-[640px]">
+            Deleting your account permanently removes your sign-in, every
+            child profile, and all learning progress. If you only need a
+            break, your progress is kept even after a trial or subscription
+            ends — there is no need to delete.
+          </p>
+          <DeleteAccountButton />
+        </div>
       </section>
     </AppShell>
   );
