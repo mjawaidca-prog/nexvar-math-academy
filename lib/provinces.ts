@@ -139,15 +139,15 @@ export type ONBand = "elementary" | "middle" | "highschool";
 /**
  * ON switch-on bands: elementary (Grades 1–5) → middle (Grades 6–8)
  * → high school (Grade 9 MTH1W + the two Grade 10 courses,
- * MPM2D/MFM2P). ALL CLOSED in ON-0 — Ontario is machinery-only
- * until each band's content passes the Alberta-standard audit, the
- * ON-only gap lessons (coding, quadratics, finance depth)
- * included.
+ * MPM2D/MFM2P). ALL OPEN as of Nov 15, 2026 — Ontario switched on
+ * for all grades once the ON content passed the Alberta-standard
+ * audit and the 102 ON-only gap lessons (coding, quadratics,
+ * finance depth) shipped with videos.
  */
 export const ON_OPEN_BANDS: Record<ONBand, boolean> = {
-  elementary: false,
-  middle: false,
-  highschool: false,
+  elementary: true,
+  middle: true,
+  highschool: true,
 };
 
 /** ON band for an academy grade number (1–10). */
