@@ -192,9 +192,9 @@ export type MBBand = "elementary" | "middle" | "highschool";
  * lessons included.
  */
 export const MB_OPEN_BANDS: Record<MBBand, boolean> = {
-  elementary: false,
-  middle: false,
-  highschool: false,
+  elementary: true,
+  middle: true,
+  highschool: true,
 };
 
 /** MB band for an academy grade number (1–10). */

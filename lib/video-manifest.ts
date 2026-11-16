@@ -755,4 +755,14 @@ export const VIDEO_LESSON_IDS = new Set<string>([
   "onmpmu04-1",
   "onmpmu04-2",
   "onmpmu04-3",
+  // Manitoba wave (Nov 16, 2026): 9 new Manitoba-only lessons.
+  "mbg1u01-1",
+  "mbg2u01-1",
+  "mbg2u01-2",
+  "mbg2u02-1",
+  "mbg3u01-1",
+  "mbg3u01-2",
+  "mbg4u01-1",
+  "mbg6u01-1",
+  "mbg6u02-1",
 ]);
