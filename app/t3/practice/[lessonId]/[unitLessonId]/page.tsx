@@ -9,11 +9,19 @@ import { T3_ALL_UNITS, getT3UnitLesson } from "@/data/t3catalog";
 // different names). Here the first segment (param name "lessonId") actually
 // carries the T3 UNIT id (t3u01…t3u11) and "unitLessonId" carries the lesson
 // id (e.g. t3u01-1). The URLs are exactly /t3/practice/<unitId>/<lessonId>.
-export function generateStaticParams() {
-  return T3_ALL_UNITS.flatMap((u) =>
-    u.lessons.map((l) => ({ lessonId: u.meta.unitId, unitLessonId: l.id })),
-  );
-}
+// NOTE (2026-11-16): no generateStaticParams here on purpose.
+// Lesson pages render on demand: prerendering every (grade, unit)
+// pair emitted one Vercel route entry each and pushed the deployment
+// past Vercel's 2,048-route limit (2,503 at the Manitoba push).
+// Pages resolve lessons from the in-code registries and call
+// notFound() for unknown params, so dynamic rendering is correct.
+
+// These pages read the student session (AppShell/progress), which
+// cannot be prerendered into a static shell — Cache Components
+// requires opting out with instant = false so the route blocks on
+// the server and renders per request.
+export const instant = false;
+
 
 export default async function T3UnitLessonPracticePage({
   params,

@@ -12,19 +12,19 @@ import { getSKUnit, SK_ALL_UNITS } from "@/data/skregistry";
 // province, so there is one quiz record per unit. The grade param
 // is any SK grade/pathway at which one of the unit's lessons is
 // placed.
-export function generateStaticParams() {
-  const params: { grade: string; unitId: string }[] = [];
-  for (const unit of SK_ALL_UNITS) {
-    const grades = new Set<string>();
-    for (const l of unit.lessons) {
-      const g = skGradeParamOfLesson(l.id);
-      if (g) grades.add(g);
-    }
-    for (const grade of grades) params.push({ grade, unitId: unit.meta.unitId });
-  }
-  // Placeholder for the zero-unit case — see the learn route's note.
-  return params.length ? params : [{ grade: "g1", unitId: "__placeholder__" }];
-}
+// NOTE (2026-11-16): no generateStaticParams here on purpose.
+// Lesson pages render on demand: prerendering every (grade, unit)
+// pair emitted one Vercel route entry each and pushed the deployment
+// past Vercel's 2,048-route limit (2,503 at the Manitoba push).
+// Pages resolve lessons from the in-code registries and call
+// notFound() for unknown params, so dynamic rendering is correct.
+
+// These pages read the student session (AppShell/progress), which
+// cannot be prerendered into a static shell — Cache Components
+// requires opting out with instant = false so the route blocks on
+// the server and renders per request.
+export const instant = false;
+
 
 export default async function SKQuizPage({
   params,

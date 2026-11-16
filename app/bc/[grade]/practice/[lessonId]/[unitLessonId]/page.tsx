@@ -12,19 +12,19 @@ import {
 // the g3 practice page — including its param naming: the first segment
 // (param name "lessonId") carries the UNIT id and "unitLessonId" the
 // lesson id. URLs are /bc/<grade>/practice/<unitId>/<lessonId>.
-export function generateStaticParams() {
-  const params = BC_ONLY_UNITS.flatMap((u) =>
-    u.lessons.map((l) => ({
-      grade: bcGradeParamOfUnit(u.meta.unitId),
-      lessonId: u.meta.unitId,
-      unitLessonId: l.id,
-    })),
-  );
-  // Placeholder for the zero-unit case — see the learn route's note.
-  return params.length
-    ? params
-    : [{ grade: "g1", lessonId: "__placeholder__", unitLessonId: "__placeholder__" }];
-}
+// NOTE (2026-11-16): no generateStaticParams here on purpose.
+// Lesson pages render on demand: prerendering every (grade, unit)
+// pair emitted one Vercel route entry each and pushed the deployment
+// past Vercel's 2,048-route limit (2,503 at the Manitoba push).
+// Pages resolve lessons from the in-code registries and call
+// notFound() for unknown params, so dynamic rendering is correct.
+
+// These pages read the student session (AppShell/progress), which
+// cannot be prerendered into a static shell — Cache Components
+// requires opting out with instant = false so the route blocks on
+// the server and renders per request.
+export const instant = false;
+
 
 export default async function BCPracticePage({
   params,

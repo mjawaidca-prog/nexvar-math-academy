@@ -4,9 +4,19 @@ import { QuizRunner } from "@/components/ProgressRunner";
 import { gateItemsOfItems } from "@/data/catalog";
 import { G9_ALL_UNIT_IDS, getG9Unit } from "@/data/g9catalog";
 
-export function generateStaticParams() {
-  return G9_ALL_UNIT_IDS.map((unitId) => ({ unitId }));
-}
+// NOTE (2026-11-16): no generateStaticParams here on purpose.
+// Lesson pages render on demand: prerendering every (grade, unit)
+// pair emitted one Vercel route entry each and pushed the deployment
+// past Vercel's 2,048-route limit (2,503 at the Manitoba push).
+// Pages resolve lessons from the in-code registries and call
+// notFound() for unknown params, so dynamic rendering is correct.
+
+// These pages read the student session (AppShell/progress), which
+// cannot be prerendered into a static shell — Cache Components
+// requires opting out with instant = false so the route blocks on
+// the server and renders per request.
+export const instant = false;
+
 
 export default async function G9UnitQuizRetakePage({
   params,

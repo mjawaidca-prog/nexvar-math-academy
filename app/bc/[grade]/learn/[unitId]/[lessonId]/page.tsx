@@ -14,21 +14,19 @@ import {
 // Generic learn route for BC-ONLY units (BC-0 machinery). Shared
 // lessons keep their canonical /gN/... URLs — only lessons authored
 // for BC's gap statements are served here. Mirrors the g3 learn page.
-export function generateStaticParams() {
-  const params = BC_ONLY_UNITS.flatMap((u) =>
-    u.lessons.map((l) => ({
-      grade: bcGradeParamOfUnit(u.meta.unitId),
-      unitId: u.meta.unitId,
-      lessonId: l.id,
-    })),
-  );
-  // Cache Components requires ≥1 param at build time (Next 16 docs,
-  // generate-static-params): with zero BC-only units registered we
-  // return one placeholder, which the page resolves to notFound().
-  return params.length
-    ? params
-    : [{ grade: "g1", unitId: "__placeholder__", lessonId: "__placeholder__" }];
-}
+// NOTE (2026-11-16): no generateStaticParams here on purpose.
+// Lesson pages render on demand: prerendering every (grade, unit)
+// pair emitted one Vercel route entry each and pushed the deployment
+// past Vercel's 2,048-route limit (2,503 at the Manitoba push).
+// Pages resolve lessons from the in-code registries and call
+// notFound() for unknown params, so dynamic rendering is correct.
+
+// These pages read the student session (AppShell/progress), which
+// cannot be prerendered into a static shell — Cache Components
+// requires opting out with instant = false so the route blocks on
+// the server and renders per request.
+export const instant = false;
+
 
 export default async function BCLessonPage({
   params,

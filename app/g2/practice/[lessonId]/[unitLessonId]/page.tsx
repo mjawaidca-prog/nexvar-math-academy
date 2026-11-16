@@ -9,11 +9,19 @@ import { G2_ALL_UNITS, getG2UnitLesson } from "@/data/g2catalog";
 // different names). Here the first segment (param name "lessonId") actually
 // carries the G2 UNIT id (g2u01…g2u11) and "unitLessonId" carries the lesson
 // id (e.g. g2u01-1). The URLs are exactly /g2/practice/<unitId>/<lessonId>.
-export function generateStaticParams() {
-  return G2_ALL_UNITS.flatMap((u) =>
-    u.lessons.map((l) => ({ lessonId: u.meta.unitId, unitLessonId: l.id })),
-  );
-}
+// NOTE (2026-11-16): no generateStaticParams here on purpose.
+// Lesson pages render on demand: prerendering every (grade, unit)
+// pair emitted one Vercel route entry each and pushed the deployment
+// past Vercel's 2,048-route limit (2,503 at the Manitoba push).
+// Pages resolve lessons from the in-code registries and call
+// notFound() for unknown params, so dynamic rendering is correct.
+
+// These pages read the student session (AppShell/progress), which
+// cannot be prerendered into a static shell — Cache Components
+// requires opting out with instant = false so the route blocks on
+// the server and renders per request.
+export const instant = false;
+
 
 export default async function G2UnitLessonPracticePage({
   params,

@@ -11,14 +11,19 @@ import {
 
 // Generic Quiz A route for BC-ONLY units (BC-0 machinery), mirroring
 // the g3 quiz page.
-export function generateStaticParams() {
-  const params = BC_ONLY_UNITS.map((u) => ({
-    grade: bcGradeParamOfUnit(u.meta.unitId),
-    unitId: u.meta.unitId,
-  }));
-  // Placeholder for the zero-unit case — see the learn route's note.
-  return params.length ? params : [{ grade: "g1", unitId: "__placeholder__" }];
-}
+// NOTE (2026-11-16): no generateStaticParams here on purpose.
+// Lesson pages render on demand: prerendering every (grade, unit)
+// pair emitted one Vercel route entry each and pushed the deployment
+// past Vercel's 2,048-route limit (2,503 at the Manitoba push).
+// Pages resolve lessons from the in-code registries and call
+// notFound() for unknown params, so dynamic rendering is correct.
+
+// These pages read the student session (AppShell/progress), which
+// cannot be prerendered into a static shell — Cache Components
+// requires opting out with instant = false so the route blocks on
+// the server and renders per request.
+export const instant = false;
+
 
 export default async function BCQuizPage({
   params,
