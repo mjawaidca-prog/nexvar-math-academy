@@ -55,7 +55,62 @@ export default function SKCurriculumPage() {
           the rest of the catalogue. Saskatchewan Kindergarten (9
           outcomes) is out of scope — the Academy starts at Grade 1.
         </p>
+        <p className="text-ink2 text-[15px] leading-relaxed mt-3">
+          Saskatchewan frames all of its curricula with
+          Cross-curricular Competencies — Thinking; Identity and
+          Interdependence; Literacies; and Social Responsibility —
+          developed across every subject, with Numeracy sitting
+          inside Literacies. The map below lists the mathematics
+          outcomes; the competencies describe the kind of learner the
+          teaching builds, and the next section sets out the part our
+          math lessons carry.
+        </p>
       </div>
+
+      <section className="mb-10 max-w-[860px]">
+        <h3 className="font-display font-extrabold text-[21px]">
+          The Cross-curricular Competencies in our math lessons
+        </h3>
+        <p className="text-ink2 text-[15px] leading-relaxed mt-2">
+          The Cross-curricular Competencies are developed across
+          every subject a student studies, not inside one subject
+          alone. A mathematics program&rsquo;s share is chiefly
+          Thinking, and the Numeracy part of Literacies — and that is
+          the part our lessons are built to develop:
+        </p>
+        <div className="grid gap-3 mt-3.5 md:grid-cols-2">
+          <div className="bg-white border border-line rounded-[14px] px-5 py-4">
+            <h4 className="font-display font-extrabold text-[16px]">
+              Thinking
+            </h4>
+            <p className="text-ink2 text-[14.5px] leading-relaxed mt-1.5">
+              Lessons teach explicit strategies and pattern work, and
+              problems are modelled with bar models and number lines
+              before they are solved. Practice and both unit quizzes
+              include multi-step and real-world problems, scored
+              practice includes an error-analysis question, and help
+              arrives as a three-rung hint ladder — thinking is the
+              work, not a shortcut around it.
+            </p>
+          </div>
+          <div className="bg-white border border-line rounded-[14px] px-5 py-4">
+            <h4 className="font-display font-extrabold text-[16px]">
+              Literacies — Numeracy
+            </h4>
+            <p className="text-ink2 text-[14.5px] leading-relaxed mt-1.5">
+              Numeracy is mathematics used in daily life, and it is
+              practised in more than one form: bar models and number
+              lines in every lesson, tables and graphs wherever the
+              content calls for them, mathematical vocabulary named in
+              each lesson, and problems set in real-world contexts —
+              money, measurement, and everyday decisions. A
+              self-explanation step asks students to put their
+              reasoning into words, and a Review round brings back
+              the questions a student missed.
+            </p>
+          </div>
+        </div>
+      </section>
 
       <div className="space-y-10">
         {SK_COVERAGE.map((grade) => {

@@ -34,15 +34,92 @@ export default function BCCurriculumPage() {
           until it is built and checked.
         </p>
         <p className="text-ink2 text-[15px] leading-relaxed mt-3">
-          BC frames mathematics through Big Ideas and curricular
-          competencies — reasoning, problem solving, communicating, and
-          connecting — and its published examples weave in First
-          Peoples perspectives and ways of knowing. Our BC catalogue
-          carries that framing: lessons sit under the Content
-          statements above, and lessons written for BC are authored
-          with Canadian contexts and those perspectives in view.
+          BC frames mathematics through Big Ideas and four Curricular
+          Competencies — Reasoning and modelling, Understanding and
+          solving, Communicating and representing, and Connecting and
+          reflecting — and its published examples weave in First
+          Peoples perspectives and ways of knowing. As in BC&rsquo;s
+          own curriculum, the competencies are processes students
+          develop through the Content, not separate topics with
+          lessons of their own: the map below lists the Content
+          statements, and the next section sets out how each
+          competency is practiced inside our lessons. Lessons written
+          for BC are authored with Canadian contexts and those
+          perspectives in view.
         </p>
       </div>
+
+      <section className="mb-10 max-w-[860px]">
+        <h3 className="font-display font-extrabold text-[21px]">
+          How the Curricular Competencies are addressed
+        </h3>
+        <p className="text-ink2 text-[15px] leading-relaxed mt-2">
+          BC&rsquo;s competencies are developed through the Content
+          rather than taught as separate lessons, so they do not
+          appear as lines in the map that follows. Here is how each
+          one is practiced in the Academy:
+        </p>
+        <div className="grid gap-3 mt-3.5 md:grid-cols-2">
+          <div className="bg-white border border-line rounded-[14px] px-5 py-4">
+            <h4 className="font-display font-extrabold text-[16px]">
+              Reasoning and modelling
+            </h4>
+            <p className="text-ink2 text-[14.5px] leading-relaxed mt-1.5">
+              Students learn to think mathematically, not only to
+              produce answers. Lessons teach explicit strategies and
+              pattern work, and problems are modelled with bar models
+              and number lines before they are solved. Scored practice
+              includes an error-analysis question, where students find
+              and explain the mistake in a worked solution — reasoning
+              about the mathematics itself.
+            </p>
+          </div>
+          <div className="bg-white border border-line rounded-[14px] px-5 py-4">
+            <h4 className="font-display font-extrabold text-[16px]">
+              Understanding and solving
+            </h4>
+            <p className="text-ink2 text-[14.5px] leading-relaxed mt-1.5">
+              Every lesson opens with a Watch &amp; Learn video and a
+              worked example, then moves through a paired problem and
+              steps that gradually fade into independent work. Practice
+              and both unit quizzes (Quiz A and Quiz B) include
+              multi-step and real-world problems, and when a student is
+              stuck, help arrives as a three-rung hint ladder — an
+              orienting question, a representation, then a fuller
+              nudge — so the solving stays the student&rsquo;s own.
+            </p>
+          </div>
+          <div className="bg-white border border-line rounded-[14px] px-5 py-4">
+            <h4 className="font-display font-extrabold text-[16px]">
+              Communicating and representing
+            </h4>
+            <p className="text-ink2 text-[14.5px] leading-relaxed mt-1.5">
+              Mathematics is shown in more than one form: bar models
+              and number lines in every lesson, and tables and graphs
+              wherever the content calls for them. Each lesson names
+              its mathematical vocabulary, and a self-explanation step
+              asks students to put their reasoning into words. Maple,
+              our AI tutor, continues that conversation — it guides
+              with hints instead of answers, so students practise
+              explaining their thinking as they go.
+            </p>
+          </div>
+          <div className="bg-white border border-line rounded-[14px] px-5 py-4">
+            <h4 className="font-display font-extrabold text-[16px]">
+              Connecting and reflecting
+            </h4>
+            <p className="text-ink2 text-[14.5px] leading-relaxed mt-1.5">
+              Problems are set in real-world contexts — money,
+              measurement, and everyday decisions — and each unit
+              builds on the concepts before it, so students keep
+              meeting earlier ideas in new settings. A Review round
+              brings back the questions a student missed, and a
+              printable worksheet for every unit gives space to
+              revisit the work on paper.
+            </p>
+          </div>
+        </div>
+      </section>
 
       <div className="space-y-10">
         {BC_CATALOGUE.map((grade) => {

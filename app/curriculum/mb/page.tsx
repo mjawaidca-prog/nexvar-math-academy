@@ -53,7 +53,115 @@ export default function MBCurriculumPage() {
           their own. Manitoba Kindergarten is out of scope — the
           Academy starts at Grade 1.
         </p>
+        <p className="text-ink2 text-[15px] leading-relaxed mt-3">
+          Manitoba&rsquo;s framework also names seven Mathematical
+          Processes that run through every outcome — Communication;
+          Connections; Mental Mathematics and Estimation; Problem
+          Solving; Reasoning; Technology; and Visualization. The
+          processes are ways of working, not outcomes of their own,
+          so they are not lines in the map below; the next section
+          sets out how each one is practiced inside our lessons.
+        </p>
       </div>
+
+      <section className="mb-10 max-w-[860px]">
+        <h3 className="font-display font-extrabold text-[21px]">
+          How the Mathematical Processes are addressed
+        </h3>
+        <p className="text-ink2 text-[15px] leading-relaxed mt-2">
+          Manitoba&rsquo;s processes describe how students work with
+          mathematics across every outcome. They are developed inside
+          lessons rather than taught as separate topics:
+        </p>
+        <div className="grid gap-3 mt-3.5 md:grid-cols-2">
+          <div className="bg-white border border-line rounded-[14px] px-5 py-4">
+            <h4 className="font-display font-extrabold text-[16px]">
+              Communication
+            </h4>
+            <p className="text-ink2 text-[14.5px] leading-relaxed mt-1.5">
+              Each lesson names its mathematical vocabulary, and a
+              self-explanation step asks students to put their
+              reasoning into words. Maple, our AI tutor, continues
+              that conversation — it guides with hints instead of
+              answers, so students practise explaining their thinking
+              as they go.
+            </p>
+          </div>
+          <div className="bg-white border border-line rounded-[14px] px-5 py-4">
+            <h4 className="font-display font-extrabold text-[16px]">
+              Connections
+            </h4>
+            <p className="text-ink2 text-[14.5px] leading-relaxed mt-1.5">
+              Problems are set in real-world contexts — money,
+              measurement, and everyday decisions — and each unit
+              builds on the concepts before it. A Review round brings
+              back the questions a student missed, so earlier learning
+              keeps connecting to what comes next.
+            </p>
+          </div>
+          <div className="bg-white border border-line rounded-[14px] px-5 py-4">
+            <h4 className="font-display font-extrabold text-[16px]">
+              Mental Mathematics and Estimation
+            </h4>
+            <p className="text-ink2 text-[14.5px] leading-relaxed mt-1.5">
+              Mental-math strategies and estimation are taught as
+              lesson content across the grades, and strategy work runs
+              through practice, so students learn to compute — and to
+              judge whether an answer is reasonable — in their heads
+              as well as on paper.
+            </p>
+          </div>
+          <div className="bg-white border border-line rounded-[14px] px-5 py-4">
+            <h4 className="font-display font-extrabold text-[16px]">
+              Problem Solving
+            </h4>
+            <p className="text-ink2 text-[14.5px] leading-relaxed mt-1.5">
+              Practice and both unit quizzes (Quiz A and Quiz B)
+              include multi-step and real-world problems. Every lesson
+              moves from a worked example through a paired problem and
+              steps that gradually fade into independent solving, and
+              help arrives as a three-rung hint ladder, so the solving
+              stays the student&rsquo;s own.
+            </p>
+          </div>
+          <div className="bg-white border border-line rounded-[14px] px-5 py-4">
+            <h4 className="font-display font-extrabold text-[16px]">
+              Reasoning
+            </h4>
+            <p className="text-ink2 text-[14.5px] leading-relaxed mt-1.5">
+              Lessons teach explicit strategies and pattern work, and
+              scored practice includes an error-analysis question,
+              where students find and explain the mistake in a worked
+              solution — reasoning about the mathematics itself, not
+              only producing answers.
+            </p>
+          </div>
+          <div className="bg-white border border-line rounded-[14px] px-5 py-4">
+            <h4 className="font-display font-extrabold text-[16px]">
+              Technology
+            </h4>
+            <p className="text-ink2 text-[14.5px] leading-relaxed mt-1.5">
+              The Academy itself is the technology: interactive
+              lessons with on-screen models, a Watch &amp; Learn video
+              opening every lesson, and Maple, an AI tutor students
+              can question as they work — digital tools used in the
+              service of learning mathematics.
+            </p>
+          </div>
+          <div className="bg-white border border-line rounded-[14px] px-5 py-4">
+            <h4 className="font-display font-extrabold text-[16px]">
+              Visualization
+            </h4>
+            <p className="text-ink2 text-[14.5px] leading-relaxed mt-1.5">
+              Mathematics is made visible: bar models and number
+              lines in every lesson, tables and graphs wherever the
+              content calls for them, and a Watch &amp; Learn video at
+              the front of every lesson that works the example on
+              screen, step by step.
+            </p>
+          </div>
+        </div>
+      </section>
 
       <div className="space-y-10">
         {MB_COVERAGE.map((grade) => {

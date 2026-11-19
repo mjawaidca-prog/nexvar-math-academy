@@ -57,7 +57,131 @@ export default function ONCurriculumPage() {
           catalogue. Ontario Kindergarten is out of scope — the
           Academy starts at Grade 1.
         </p>
+        <p className="text-ink2 text-[15px] leading-relaxed mt-3">
+          Ontario also frames every grade with Strand A —
+          Social-Emotional Learning Skills and the Mathematical
+          Processes (Strands AA and A in Grade 9): Problem Solving;
+          Reasoning and Proving; Reflecting; Connecting;
+          Communicating; Representing; and Selecting Tools and
+          Computational Strategies. Those strands carry no content
+          expectations of their own, so they are not lines in the map
+          below — they describe how mathematics is learned and used,
+          and the next section sets out how that learning is built
+          into our lessons.
+        </p>
       </div>
+
+      <section className="mb-10 max-w-[860px]">
+        <h3 className="font-display font-extrabold text-[21px]">
+          How Strand A — the mathematical processes and
+          social-emotional learning — is addressed
+        </h3>
+        <p className="text-ink2 text-[15px] leading-relaxed mt-2">
+          Ontario&rsquo;s seven mathematical processes are ways of
+          working that run through every strand, and its
+          social-emotional learning skills describe how students grow
+          as learners. Both are developed inside lessons rather than
+          taught as separate topics:
+        </p>
+        <div className="grid gap-3 mt-3.5 md:grid-cols-2">
+          <div className="bg-white border border-line rounded-[14px] px-5 py-4">
+            <h4 className="font-display font-extrabold text-[16px]">
+              Problem Solving
+            </h4>
+            <p className="text-ink2 text-[14.5px] leading-relaxed mt-1.5">
+              Practice and both unit quizzes (Quiz A and Quiz B)
+              include multi-step and real-world problems. Every lesson
+              moves from a worked example through a paired problem and
+              steps that gradually fade into independent solving, and
+              help arrives as a three-rung hint ladder, so the solving
+              stays the student&rsquo;s own.
+            </p>
+          </div>
+          <div className="bg-white border border-line rounded-[14px] px-5 py-4">
+            <h4 className="font-display font-extrabold text-[16px]">
+              Reasoning and Proving
+            </h4>
+            <p className="text-ink2 text-[14.5px] leading-relaxed mt-1.5">
+              Lessons teach explicit strategies and pattern work, and
+              scored practice includes an error-analysis question,
+              where students find and explain the mistake in a worked
+              solution — justifying why an answer is right or wrong,
+              not only producing one.
+            </p>
+          </div>
+          <div className="bg-white border border-line rounded-[14px] px-5 py-4">
+            <h4 className="font-display font-extrabold text-[16px]">
+              Reflecting
+            </h4>
+            <p className="text-ink2 text-[14.5px] leading-relaxed mt-1.5">
+              A self-explanation step in every lesson asks students to
+              stop and put their reasoning into words. A Review round
+              brings back the questions a student missed, and retakes
+              use a parallel form — the same skill in fresh questions —
+              so students look again at their own thinking.
+            </p>
+          </div>
+          <div className="bg-white border border-line rounded-[14px] px-5 py-4">
+            <h4 className="font-display font-extrabold text-[16px]">
+              Connecting
+            </h4>
+            <p className="text-ink2 text-[14.5px] leading-relaxed mt-1.5">
+              Problems are set in real-world contexts — money,
+              measurement, and everyday decisions — and each unit
+              builds on the concepts before it, so students keep
+              meeting earlier ideas in new settings and subjects.
+            </p>
+          </div>
+          <div className="bg-white border border-line rounded-[14px] px-5 py-4">
+            <h4 className="font-display font-extrabold text-[16px]">
+              Communicating
+            </h4>
+            <p className="text-ink2 text-[14.5px] leading-relaxed mt-1.5">
+              Each lesson names its mathematical vocabulary, and the
+              self-explanation step asks students to express their
+              reasoning in words. Maple, our AI tutor, continues that
+              conversation — it guides with hints instead of answers,
+              so students practise explaining their thinking as they
+              go.
+            </p>
+          </div>
+          <div className="bg-white border border-line rounded-[14px] px-5 py-4">
+            <h4 className="font-display font-extrabold text-[16px]">
+              Representing
+            </h4>
+            <p className="text-ink2 text-[14.5px] leading-relaxed mt-1.5">
+              Mathematics is shown in more than one form: bar models
+              and number lines in every lesson, and tables and graphs
+              wherever the content calls for them, so students learn
+              to move between a situation, a model, and symbols.
+            </p>
+          </div>
+          <div className="bg-white border border-line rounded-[14px] px-5 py-4">
+            <h4 className="font-display font-extrabold text-[16px]">
+              Selecting Tools and Computational Strategies
+            </h4>
+            <p className="text-ink2 text-[14.5px] leading-relaxed mt-1.5">
+              Lessons teach a range of strategies — mental math,
+              estimation, and written methods — and show when each is
+              the efficient choice. On-screen models serve as the
+              manipulatives students select and use as they work.
+            </p>
+          </div>
+        </div>
+        <h4 className="font-display font-extrabold text-[17px] mt-6">
+          Social-emotional learning skills
+        </h4>
+        <p className="text-ink2 text-[14.5px] leading-relaxed mt-1.5 max-w-[760px]">
+          The Academy does not run a separate social-emotional
+          program; the support is in the lesson design. Mistakes are
+          treated as information: an error-analysis question, corrective
+          work in a different representation, and parallel-form retakes
+          mean a missed question leads to another way in, not a dead
+          end. Hint ladders ask for an attempt before help arrives, and
+          mastery gates mean progress is earned step by step —
+          persistence, and confidence built on real achievement.
+        </p>
+      </section>
 
       <div className="space-y-10">
         {ON_COVERAGE.map((grade) => {
