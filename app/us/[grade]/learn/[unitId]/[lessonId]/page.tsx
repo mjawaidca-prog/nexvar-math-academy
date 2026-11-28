@@ -53,7 +53,7 @@ export default async function USLessonPage({
   const placement = US_ALL_PLACEMENTS[lessonId];
   const key = usKeyOfGradeParam(grade);
   const gradeLabel = key ? US_GRADE_LABELS[key] : grade;
-  const video = lessonVideo(lessonId);
+  const video = lessonVideo(lessonId, "United States");
   const unitLabel = `${unitId.toUpperCase()} ${unit.meta.title}`;
   const minScore = items.length >= 10 ? 8 : 7;
   // Rail: this source unit's lessons that sit at the SAME US

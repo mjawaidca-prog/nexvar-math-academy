@@ -43,18 +43,21 @@ export async function POST(req: NextRequest) {
   } catch {
     return NextResponse.json({ ok: false, reason: "bad_request" });
   }
-  const price = priceIdFor(plan, period);
-  if (!price) {
-    return NextResponse.json({ ok: false, reason: "stripe_unconfigured" });
-  }
-
   try {
-    const { user, setCookieValue } = await getAccessContext(req);
+    const { user, student, setCookieValue } = await getAccessContext(req);
     if (!user) {
       return NextResponse.json({ ok: false, reason: "signup_required" });
     }
     if (user.subscriptionStatus === "active" || user.subscriptionStatus === "comped") {
       return NextResponse.json({ ok: false, reason: "already_subscribed" });
+    }
+
+    // Province-aware price: the active profile's province picks the
+    // currency — United States profiles check out on the USD prices,
+    // everyone else on the CAD prices exactly as before.
+    const price = priceIdFor(plan, period, student.province);
+    if (!price) {
+      return NextResponse.json({ ok: false, reason: "stripe_unconfigured" });
     }
 
     // One Stripe customer per account, created on first checkout.

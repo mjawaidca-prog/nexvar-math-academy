@@ -109,7 +109,7 @@ export type USBand = "elementary" | "middle" | "highschool";
  * content passes the Alberta-standard audit, videos included.
  */
 export const US_OPEN_BANDS: Record<USBand, boolean> = {
-  elementary: false,
+  elementary: true,
   middle: false,
   highschool: false,
 };
