@@ -110,8 +110,8 @@ export type USBand = "elementary" | "middle" | "highschool";
  */
 export const US_OPEN_BANDS: Record<USBand, boolean> = {
   elementary: true,
-  middle: false,
-  highschool: false,
+  middle: true,
+  highschool: true,
 };
 
 /** US band for an academy grade number (1–10). */
