@@ -13,10 +13,10 @@ export default function ManageBillingButton({
 }) {
   const inShell = useInAppShell();
   const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(false);
 
   // Billing is managed on the web; the store shell shows no billing path.
   if (inShell) return null;
-  const [error, setError] = useState(false);
 
   async function open() {
     setBusy(true);
