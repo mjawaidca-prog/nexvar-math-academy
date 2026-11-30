@@ -1,6 +1,5 @@
 import Link from "next/link";
 import MarketingNav from "@/components/MarketingNav";
-import ProgressBar from "@/components/ProgressBar";
 import { GRADE3_UNITS, getG3Unit } from "@/data/g3catalog";
 
 export default function Grade3Map() {
@@ -13,11 +12,7 @@ export default function Grade3Map() {
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <h1 className="font-display font-extrabold text-[40px] tracking-tight">Grade 3 · Alberta</h1>
-              <p className="text-ink2 mt-1">{GRADE3_UNITS.length} units · {totalLessons} lessons · mapped outcome-by-outcome from Alberta's renewed K–6 Mathematics curriculum (implemented September 2022).</p>
-            </div>
-            <div className="text-right">
-              <div className="font-display font-extrabold text-[26px] text-mgreen">0%</div>
-              <div className="text-[12.5px] font-semibold text-ink2">overall mastery (mocked)</div>
+              <p className="text-ink2 mt-1">{GRADE3_UNITS.length} units · {totalLessons} lessons · mapped outcome-by-outcome from Alberta&rsquo;s renewed K–6 Mathematics curriculum (implemented September 2022).</p>
             </div>
           </div>
           <div className="flex gap-2 mt-6 flex-wrap">
@@ -65,21 +60,9 @@ export default function Grade3Map() {
           </div>
         </div>
         <aside className="space-y-4 lg:sticky lg:top-24">
-          <div className="bg-white border border-line rounded-[20px] p-6">
-            <h3 className="font-display font-bold text-[18px]">Mastery by strand</h3>
-            <div className="space-y-3.5 mt-4">
-              {[["Number", 0, "#3FAE6E"], ["Measurement", 0, "#E0A23C"], ["Algebra & Geometry", 0, "#3E7BC9"], ["Patterns, Time & Statistics", 0, "#C8392B"]].map(([label, v, c]) => (
-                <div key={label as string}>
-                  <div className="flex justify-between text-[13px] font-bold mb-1"><span>{label}</span><span className="text-ink2">{v}%</span></div>
-                  <ProgressBar value={v as number} color={c as string} height={7} />
-                </div>
-              ))}
-            </div>
-            <p className="text-[12.5px] text-ink3 font-medium mt-4">Mocked progress — connects to real tracking in a later phase.</p>
-          </div>
           <div className="bg-gradient-to-b from-maple to-maple-deep text-white rounded-[20px] p-6">
             <h3 className="font-display font-bold text-[18px]">Not sure where to start?</h3>
-            <p className="text-white/85 text-[14px] mt-1.5 leading-relaxed">Take an 10-question diagnostic and we'll place you on the path.</p>
+            <p className="text-white/85 text-[14px] mt-1.5 leading-relaxed">Take an 10-question diagnostic and we&rsquo;ll place you on the path.</p>
             <span className="inline-block mt-4 bg-white text-maple font-bold px-4 py-2 rounded-[11px] text-[13.5px]">Start diagnostic (preview)</span>
           </div>
         </aside>

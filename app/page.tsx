@@ -32,7 +32,7 @@ export default function Home() {
               Master Canadian math, <span className="text-maple">one lesson at a time.</span>
             </h1>
             <p className="text-[18px] text-ink2 leading-relaxed mt-5 max-w-[520px]">
-              Guided lessons, practice with hint ladders, and Maple — a hint-first coach who never hands over the answer — built outcome-by-outcome from Alberta's official curriculum, now covering Grades 1–10.
+              Guided lessons, practice with hint ladders, and Maple — a hint-first coach who never hands over the answer — built outcome-by-outcome from Alberta&rsquo;s official curriculum, now covering Grades 1–10.
             </p>
             <div className="flex flex-wrap gap-3 mt-7">
               <Link href="/grades" className="bg-maple hover:bg-maple-deep text-white font-bold px-7 py-3.5 rounded-[14px] text-[16px]">Explore grades</Link>
@@ -105,7 +105,7 @@ export default function Home() {
         </div>
         <div className="bg-white border border-line rounded-[22px] p-7">
           <h3 className="font-display font-bold text-[24px]">Parent dashboard</h3>
-          <p className="text-ink2 mt-2 leading-relaxed text-[15px]">Plain-language summaries of what your child mastered, where they're stuck, and what Maple helped with — no math degree required.</p>
+          <p className="text-ink2 mt-2 leading-relaxed text-[15px]">Plain-language summaries of what your child mastered, where they&rsquo;re stuck, and what Maple helped with — no math degree required.</p>
           <Link href="/parent" className="inline-block mt-4 font-bold text-maple">See a sample dashboard →</Link>
         </div>
       </section>
@@ -114,7 +114,7 @@ export default function Home() {
       {/* BUILT ON THE ALBERTA CURRICULUM */}
       <section className="max-w-[1240px] mx-auto px-5 pb-16">
         <h2 className="font-display font-extrabold text-[36px] tracking-tight">Built on the Alberta curriculum</h2>
-        <p className="text-ink2 mt-2 max-w-[720px] leading-relaxed">No borrowed scope-and-sequence: every lesson was written against Alberta's official programs of study and checked, item by item, before it went live.</p>
+        <p className="text-ink2 mt-2 max-w-[720px] leading-relaxed">No borrowed scope-and-sequence: every lesson was written against Alberta&rsquo;s official programs of study and checked, item by item, before it went live.</p>
         <div className="grid md:grid-cols-3 gap-4 mt-7">
           {[
             ["Grades 1–10, complete", "The whole Alberta path is built — from Grade 1 number sense through Grade 10, in both Mathematics 10C and Mathematics 10-3."],
@@ -132,7 +132,7 @@ export default function Home() {
         </div>
         <div className="mt-4 bg-gold-soft border border-gold/40 rounded-[20px] p-6">
           <h3 className="font-display font-bold text-[19px]">Your first month is free</h3>
-          <p className="text-ink2 text-[14.5px] leading-relaxed mt-1.5">Create a free account and all 604 lessons are unlocked for 30 days — no card needed. If you subscribe, learning continues seamlessly; if not, everything your child earned stays saved. And honestly: we don't have testimonials or ratings to show you yet — when real families have learned with it, their words will appear here, with their permission.</p>
+          <p className="text-ink2 text-[14.5px] leading-relaxed mt-1.5">Create a free account and all 604 lessons are unlocked for 30 days — no card needed. If you subscribe, learning continues seamlessly; if not, everything your child earned stays saved. And honestly: we don&rsquo;t have testimonials or ratings to show you yet — when real families have learned with it, their words will appear here, with their permission.</p>
         </div>
       </section>
       {/* FAQ */}

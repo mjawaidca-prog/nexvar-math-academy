@@ -73,3 +73,26 @@ export function utcDateKey(d: Date): string {
 export function utcDateOnly(key: string): Date {
   return new Date(`${key}T00:00:00.000Z`);
 }
+
+/**
+ * The streak after a practice session on `now`'s UTC day: same day →
+ * unchanged; yesterday → +1; anything older (or never) → restarts
+ * at 1. Extracted from POST /api/progress/practice so the date math
+ * is unit-testable; behaviour is identical to the inline version it
+ * replaced.
+ */
+export function nextStreak(
+  current: { streak: number; streakLast: Date | null },
+  now: Date = new Date()
+): { streak: number; streakLast: Date | null } {
+  const todayKey = utcDateKey(now);
+  const lastKey = current.streakLast ? utcDateKey(current.streakLast) : null;
+  if (lastKey === todayKey) {
+    return { streak: current.streak, streakLast: current.streakLast };
+  }
+  const yesterdayKey = utcDateKey(new Date(now.getTime() - 24 * 60 * 60 * 1000));
+  return {
+    streak: lastKey === yesterdayKey ? current.streak + 1 : 1,
+    streakLast: utcDateOnly(todayKey),
+  };
+}

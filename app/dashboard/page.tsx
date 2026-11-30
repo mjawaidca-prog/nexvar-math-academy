@@ -55,7 +55,7 @@ export default function Dashboard() {
           </section>
           <div className="grid md:grid-cols-2 gap-4">
             <section className="bg-white border border-line rounded-[20px] p-6">
-              <span className="bg-mblue-soft text-mblue text-[11px] font-bold uppercase tracking-[0.1em] px-2.5 py-1 rounded-full">Today's lesson</span>
+              <span className="bg-mblue-soft text-mblue text-[11px] font-bold uppercase tracking-[0.1em] px-2.5 py-1 rounded-full">Today&rsquo;s lesson</span>
               <h3 className="font-display font-bold text-[19px] mt-3">Fractions as quotients — bars & the number line</h3>
               <p className="text-ink2 text-[14px] mt-1.5">Goal: name a fair share as a fraction, in both directions.</p>
               <Link href="/learn/u04/f1" className="inline-block mt-4 font-bold text-mblue text-[14.5px]">Open lesson →</Link>
@@ -69,18 +69,12 @@ export default function Dashboard() {
           </div>
           <section className="bg-white border border-line rounded-[20px] p-6">
             <h3 className="font-display font-bold text-[19px]">Topics to review</h3>
-            <p className="text-[13px] text-ink3 font-medium">Spaced-repetition queue (mocked)</p>
-            <div className="space-y-4 mt-4">
-              {[["Equivalent fractions — same quotient, new name", 45, "#3E7BC9"], ["Placing fractions on the 0–2 number line", 30, "#E0A23C"]].map(([t, v, c]) => (
-                <div key={t as string} className="flex items-center gap-4">
-                  <div className="flex-1">
-                    <div className="font-semibold text-[14.5px] mb-1.5">{t}</div>
-                    <ProgressBar value={v as number} color={c as string} height={7} />
-                  </div>
-                  <span className="font-bold text-maple text-[13.5px] border border-maple/40 px-3.5 py-1.5 rounded-full">Review</span>
-                </div>
-              ))}
-            </div>
+            <p className="text-ink2 text-[14px] mt-1.5 leading-relaxed">
+              Questions missed in practice come back in the Review round,
+              spaced out over days so they stick. When a round is waiting,
+              it appears on this dashboard with the real questions.
+            </p>
+            <Link href="/review" className="inline-block mt-4 font-bold text-mgreen text-[14.5px]">Open the Review round →</Link>
           </section>
           <DashboardStats />
         </div>
@@ -94,7 +88,7 @@ export default function Dashboard() {
             <GoalRing />
             <div>
               <h3 className="font-display font-bold text-[17px]">Weekly goal</h3>
-              <p className="text-ink2 text-[13.5px] mt-0.5">5 of 7 days active. Two more days to hit this week's goal.</p>
+              <p className="text-ink2 text-[13.5px] mt-0.5">5 of 7 days active. Two more days to hit this week&rsquo;s goal.</p>
             </div>
           </section>
           <section className="bg-white border border-line rounded-[20px] p-6">
@@ -188,10 +182,10 @@ export default function Dashboard() {
             <Link href="/certificates" className="inline-block mt-3 font-bold text-maple text-[14.5px]">View mastery certificates →</Link>
           </section>
           <section className="bg-white border border-line rounded-[20px] p-6">
-            <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-maple">Next live class (mocked)</div>
-            <h3 className="font-display font-bold text-[18px] mt-2">Fractions Clinic — Grade 6</h3>
-            <p className="text-ink2 text-[14px] mt-1">Tue 4:00 PM MT · Ms. Claire Tremblay · 45 min</p>
-            <span className="inline-block mt-3.5 bg-mgreen text-white font-bold px-4 py-2 rounded-[11px] text-[13.5px]">Add to calendar</span>
+            <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-maple">Guided classes</div>
+            <h3 className="font-display font-bold text-[18px] mt-2">A weekly plan, set for you</h3>
+            <p className="text-ink2 text-[14px] mt-1">Guided Classes are live: join the free class for your grade and Maple follows a weekly plan set by our learning team.</p>
+            <Link href="/guided" className="inline-block mt-3.5 bg-mgreen text-white font-bold px-4 py-2 rounded-[11px] text-[13.5px]">See Guided Classes →</Link>
           </section>
         </aside>
       </div>

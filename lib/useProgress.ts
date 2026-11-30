@@ -7,7 +7,7 @@ export type ProgressData = ProgressSummary;
 /**
  * Fetches /api/progress once on mount. Returns null while loading, when the
  * database is not configured, or on any failure — callers fall back to their
- * mocked / position-based display in that case.
+ * neutral placeholder display in that case.
  */
 export function useProgress(): ProgressData | null {
   const [data, setData] = useState<ProgressData | null>(null);

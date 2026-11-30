@@ -37,6 +37,16 @@ interface CurriculumGrade {
   }[];
 }
 
+/** One read of the teacher's classes payload; { ok: false } on failure. */
+async function fetchClasses(): Promise<ClassesResponse> {
+  try {
+    const res = await fetch("/api/classes");
+    return (await res.json()) as ClassesResponse;
+  } catch {
+    return { ok: false };
+  }
+}
+
 const inputCls =
   "text-[14.5px] font-semibold text-ink bg-cream border border-line rounded-[10px] px-3 py-2.5";
 
@@ -332,26 +342,33 @@ function ClassProgress({ classId }: { classId: string }) {
   );
 }
 
+/** One read of a class's assignments; [] on any failure. */
+async function fetchAssignments(classId: string): Promise<TeacherAssignment[]> {
+  try {
+    const res = await fetch(`/api/assignments?classId=${classId}`);
+    const json = (await res.json()) as {
+      ok?: boolean;
+      assignments?: TeacherAssignment[];
+    };
+    return json.ok ? (json.assignments ?? []) : [];
+  } catch {
+    return [];
+  }
+}
+
 function ClassAssignments({ classId }: { classId: string }) {
   const [items, setItems] = useState<TeacherAssignment[] | null>(null);
   const [tick, setTick] = useState(0);
 
-  const load = useCallback(async () => {
-    try {
-      const res = await fetch(`/api/assignments?classId=${classId}`);
-      const json = (await res.json()) as {
-        ok?: boolean;
-        assignments?: TeacherAssignment[];
-      };
-      setItems(json.ok ? (json.assignments ?? []) : []);
-    } catch {
-      setItems([]);
-    }
-  }, [classId]);
-
   useEffect(() => {
-    void load();
-  }, [load, tick]);
+    let live = true;
+    fetchAssignments(classId).then((list) => {
+      if (live) setItems(list);
+    });
+    return () => {
+      live = false;
+    };
+  }, [classId, tick]);
 
   async function remove(id: string) {
     try {
@@ -419,17 +436,18 @@ export default function TeacherPanel() {
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
-    try {
-      const res = await fetch("/api/classes");
-      setData((await res.json()) as ClassesResponse);
-    } catch {
-      setData({ ok: false });
-    }
+    setData(await fetchClasses());
   }, []);
 
   useEffect(() => {
-    void load();
-  }, [load]);
+    let live = true;
+    fetchClasses().then((d) => {
+      if (live) setData(d);
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
 
   async function becomeTeacher() {
     setBusy(true);

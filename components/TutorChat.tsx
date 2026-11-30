@@ -1,9 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import MapleLeafMark from "./MapleLeafMark";
-import { ReadAloudToggle } from "./ReadAloudButton";
 import { useAccess } from "@/lib/useAccess";
 
 /**
@@ -64,6 +63,98 @@ function loadUsageSeconds(): number {
   }
 }
 
+/**
+ * Browser-held values (lesson context, parent controls, today's usage)
+ * are read through useSyncExternalStore: the server snapshot is the
+ * neutral default, the client snapshot resolves after hydration — the
+ * same two-step the previous mount effects produced, without setting
+ * state from an effect. Snapshots are cached on their raw inputs so
+ * their identity is stable between renders.
+ */
+function subscribeNoop(): () => void {
+  return () => {};
+}
+
+const EMPTY_CTX: TutorCtx = {};
+let ctxCache: { key: string; val: TutorCtx } | null = null;
+
+function readCtxSnapshot(): TutorCtx {
+  let raw: string | null = null;
+  try {
+    raw = sessionStorage.getItem(CTX_KEY);
+  } catch {
+    raw = null;
+  }
+  const key = `${window.location.search}|${raw ?? ""}`;
+  if (ctxCache && ctxCache.key === key) return ctxCache.val;
+  const params = new URLSearchParams(window.location.search);
+  const next: TutorCtx = {};
+  const unit = params.get("unit");
+  const lesson = params.get("lesson");
+  if (unit) next.unitLabel = unit;
+  if (lesson) next.lessonTitle = lesson;
+  try {
+    if (raw) {
+      const saved = JSON.parse(raw) as TutorCtx & { ts?: number };
+      if (saved.ts && Date.now() - saved.ts < 2 * 60 * 60 * 1000) {
+        if (saved.question) next.question = saved.question;
+        if (saved.hints && saved.hints.length > 0) next.hints = saved.hints;
+        if (!next.lessonTitle && saved.lessonTitle) next.lessonTitle = saved.lessonTitle;
+        if (!next.unitLabel && saved.unitLabel) next.unitLabel = saved.unitLabel;
+      }
+    }
+  } catch {
+    // No handoff — general math help it is.
+  }
+  ctxCache = { key, val: next };
+  return next;
+}
+
+function getServerCtxSnapshot(): TutorCtx {
+  return EMPTY_CTX;
+}
+
+const DEFAULT_SETTINGS: Settings = {
+  hintFirst: true,
+  neverShowAnswer: true,
+  dailyLimit: false,
+};
+const SETTINGS_EVENT = "mm-tutor-settings";
+let settingsCache: { raw: string | null; val: Settings } | null = null;
+
+function readSettingsSnapshot(): Settings {
+  let raw: string | null = null;
+  try {
+    raw = localStorage.getItem(SETTINGS_KEY);
+  } catch {
+    raw = null;
+  }
+  if (settingsCache && settingsCache.raw === raw) return settingsCache.val;
+  let val = DEFAULT_SETTINGS;
+  if (raw) {
+    try {
+      val = { ...DEFAULT_SETTINGS, ...(JSON.parse(raw) as Partial<Settings>) };
+    } catch {
+      val = DEFAULT_SETTINGS;
+    }
+  }
+  settingsCache = { raw, val };
+  return val;
+}
+
+function getServerSettingsSnapshot(): Settings {
+  return DEFAULT_SETTINGS;
+}
+
+function subscribeSettings(onChange: () => void): () => void {
+  window.addEventListener("storage", onChange);
+  window.addEventListener(SETTINGS_EVENT, onChange);
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener(SETTINGS_EVENT, onChange);
+  };
+}
+
 function Toggle({
   label,
   note,
@@ -99,45 +190,29 @@ function Toggle({
 
 export default function TutorChat() {
   const { access } = useAccess();
-  const [ctx, setCtx] = useState<TutorCtx>({});
+  // Context: URL params from lesson pages, then the runner's session handoff.
+  const ctx = useSyncExternalStore(subscribeNoop, readCtxSnapshot, getServerCtxSnapshot);
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [hintRung, setHintRung] = useState(0);
-  const [settings, setSettings] = useState<Settings>({
-    hintFirst: true,
-    neverShowAnswer: true,
-    dailyLimit: false,
-  });
-  const [usedSeconds, setUsedSeconds] = useState(0);
+  // Parent controls: the stored values resolve through the external
+  // store; an in-session change is kept as an override on top.
+  const storedSettings = useSyncExternalStore(
+    subscribeSettings,
+    readSettingsSnapshot,
+    getServerSettingsSnapshot
+  );
+  const [settingsOverride, setSettingsOverride] = useState<Settings | null>(null);
+  const settings = settingsOverride ?? storedSettings;
+  // Usage clock: today's stored seconds resolve through the store; the
+  // ticking state takes over from the first interval tick.
+  const storedSeconds = useSyncExternalStore(subscribeNoop, loadUsageSeconds, () => 0);
+  const [tickSeconds, setTickSeconds] = useState<number | null>(null);
+  const usedSeconds = tickSeconds ?? storedSeconds;
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const greetedRef = useRef(false);
-
-  // Context: URL params from lesson pages, then the runner's session handoff.
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const next: TutorCtx = {};
-    const unit = params.get("unit");
-    const lesson = params.get("lesson");
-    if (unit) next.unitLabel = unit;
-    if (lesson) next.lessonTitle = lesson;
-    try {
-      const raw = sessionStorage.getItem(CTX_KEY);
-      if (raw) {
-        const saved = JSON.parse(raw) as TutorCtx & { ts?: number };
-        if (saved.ts && Date.now() - saved.ts < 2 * 60 * 60 * 1000) {
-          if (saved.question) next.question = saved.question;
-          if (saved.hints && saved.hints.length > 0) next.hints = saved.hints;
-          if (!next.lessonTitle && saved.lessonTitle) next.lessonTitle = saved.lessonTitle;
-          if (!next.unitLabel && saved.unitLabel) next.unitLabel = saved.unitLabel;
-        }
-      }
-    } catch {
-      // No handoff — general math help it is.
-    }
-    setCtx(next);
-  }, []);
 
   // Greeting once, after context resolves.
   useEffect(() => {
@@ -155,21 +230,13 @@ export default function TutorChat() {
         };
     setMessages([opening]);
     // Only the first resolved context greets.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [ctx.question, ctx.lessonTitle]);
 
   // Parent controls persist on this device.
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(SETTINGS_KEY);
-      if (raw) setSettings((s) => ({ ...s, ...(JSON.parse(raw) as Partial<Settings>) }));
-    } catch {
-      // Defaults stand.
-    }
-  }, []);
   const updateSettings = useCallback((patch: Partial<Settings>) => {
-    setSettings((s) => {
-      const next = { ...s, ...patch };
+    setSettingsOverride((prev) => {
+      const next = { ...(prev ?? readSettingsSnapshot()), ...patch };
       try {
         localStorage.setItem(SETTINGS_KEY, JSON.stringify(next));
       } catch {
@@ -177,15 +244,15 @@ export default function TutorChat() {
       }
       return next;
     });
+    window.dispatchEvent(new Event(SETTINGS_EVENT));
   }, []);
 
   // Real usage clock for the daily-limit control.
   useEffect(() => {
-    setUsedSeconds(loadUsageSeconds());
     const id = window.setInterval(() => {
       if (document.visibilityState !== "visible") return;
-      setUsedSeconds((prev) => {
-        const next = prev + 5;
+      setTickSeconds((prev) => {
+        const next = (prev ?? loadUsageSeconds()) + 5;
         try {
           localStorage.setItem(USAGE_KEY, JSON.stringify({ date: todayKey(), seconds: next }));
         } catch {
@@ -425,7 +492,6 @@ export default function TutorChat() {
             on={settings.dailyLimit}
             onChange={(v) => updateSettings({ dailyLimit: v })}
           />
-          <ReadAloudToggle />
         </div>
         <div className="mt-4">
           <div className="flex justify-between text-[12.5px] font-bold mb-1.5">

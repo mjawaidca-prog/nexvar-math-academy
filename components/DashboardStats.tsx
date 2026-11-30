@@ -3,9 +3,10 @@ import StatTile from "./StatTile";
 import { useProgress } from "@/lib/useProgress";
 
 /**
- * Dashboard stat tiles. Shows the Sprint 0 mocked numbers until real saved
- * progress loads from /api/progress; once it does, lessons done, XP, quiz
- * average and streak are the student's real values.
+ * Dashboard stat tiles. Until real saved progress loads from
+ * /api/progress the tiles show neutral placeholders — never sample
+ * numbers; once it loads, lessons done, XP, quiz average and streak
+ * are the student's real values.
  */
 export default function DashboardStats() {
   const data = useProgress();
@@ -13,9 +14,9 @@ export default function DashboardStats() {
   if (!data) {
     return (
       <div className="grid grid-cols-3 gap-4">
-        <StatTile label="Lessons done" value="7" delta="this month" />
-        <StatTile label="Avg quiz score" value="86%" color="#3FAE6E" />
-        <StatTile label="Day streak" value="5" color="#E0A23C" delta="keep it going ⚡" />
+        <StatTile label="Lessons done" value="—" delta="loading saved progress" />
+        <StatTile label="Avg quiz score" value="—" color="#3FAE6E" />
+        <StatTile label="Day streak" value="—" color="#E0A23C" />
       </div>
     );
   }

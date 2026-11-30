@@ -90,7 +90,7 @@ export default function LessonTabs() {
         {tab === "Visual model" && (
           <div className="bg-white border border-line rounded-[20px] p-7 space-y-6">
             <div>
-              <h4 className="font-display font-bold text-[17px] mb-3">Fraction bars — one friend's share of 3 pizzas ÷ 4 friends</h4>
+              <h4 className="font-display font-bold text-[17px] mb-3">Fraction bars — one friend&rsquo;s share of 3 pizzas ÷ 4 friends</h4>
               <div className="space-y-3">
                 <FractionBar label="Pizza 1 — your quarter" filled={1} total={4} color="#C8392B" />
                 <FractionBar label="Pizza 2 — your quarter" filled={1} total={4} color="#C8392B" />

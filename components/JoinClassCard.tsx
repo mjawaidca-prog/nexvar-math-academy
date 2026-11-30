@@ -14,6 +14,34 @@ interface Joined {
   studentName: string | null;
 }
 
+interface JoinState {
+  signedIn: boolean;
+  profiles: Profile[];
+  joined: Joined[];
+}
+
+/** One read of the join card's data; null when the read failed. */
+async function fetchJoinState(): Promise<JoinState | null> {
+  try {
+    const [pRes, cRes] = await Promise.all([
+      fetch("/api/profiles"),
+      fetch("/api/classes"),
+    ]);
+    const p = (await pRes.json()) as {
+      signedIn?: boolean;
+      profiles?: Profile[];
+    };
+    const c = (await cRes.json()) as { joined?: Joined[] };
+    return {
+      signedIn: Boolean(p.signedIn),
+      profiles: p.profiles ?? [],
+      joined: c.joined ?? [],
+    };
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Parent-side class joining (teacher version, week 1). Renders nothing
  * for guests. The disclosure is part of the flow: the parent sees
@@ -30,32 +58,37 @@ export default function JoinClassCard() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
 
-  const load = useCallback(async () => {
-    try {
-      const [pRes, cRes] = await Promise.all([
-        fetch("/api/profiles"),
-        fetch("/api/classes"),
-      ]);
-      const p = (await pRes.json()) as {
-        signedIn?: boolean;
-        profiles?: Profile[];
-      };
-      const c = (await cRes.json()) as { joined?: Joined[] };
-      setSignedIn(Boolean(p.signedIn));
-      const list = p.profiles ?? [];
-      setProfiles(list);
-      setJoined(c.joined ?? []);
-      if (list.length > 0) {
-        setStudentId((prev) => prev || list[0].id);
-      }
-    } catch {
+  // The fetch itself is a plain async helper returning the next state
+  // (null on failure); `apply` writes it into state. The mount effect
+  // applies the result from a .then with a liveness guard — the pattern
+  // the data hooks use — instead of calling a state-setting callback
+  // directly from the effect.
+  const apply = useCallback((s: JoinState | null) => {
+    if (!s) {
       setSignedIn(false);
+      return;
+    }
+    setSignedIn(s.signedIn);
+    setProfiles(s.profiles);
+    setJoined(s.joined);
+    if (s.profiles.length > 0) {
+      setStudentId((prev) => prev || s.profiles[0].id);
     }
   }, []);
 
+  const load = useCallback(async () => {
+    apply(await fetchJoinState());
+  }, [apply]);
+
   useEffect(() => {
-    void load();
-  }, [load]);
+    let live = true;
+    fetchJoinState().then((s) => {
+      if (live) apply(s);
+    });
+    return () => {
+      live = false;
+    };
+  }, [apply]);
 
   async function join() {
     setBusy(true);

@@ -1,6 +1,28 @@
 "use client";
 import Link from "next/link";
+import { useSyncExternalStore } from "react";
 import { useAssignments } from "@/lib/useAssignments";
+
+/**
+ * "Now" for the overdue check, read as an external value so render
+ * stays pure (no Date.now() during render). The snapshot is taken
+ * once, when the card first reads it on the client; the server
+ * snapshot (0) flags nothing overdue during the first paint.
+ */
+let nowCache: number | null = null;
+
+function subscribeNoop(): () => void {
+  return () => {};
+}
+
+function getNowSnapshot(): number {
+  if (nowCache === null) nowCache = Date.now();
+  return nowCache;
+}
+
+function getServerNowSnapshot(): number {
+  return 0;
+}
 
 /**
  * "From your teacher" — the active profile's assignments on the
@@ -10,9 +32,9 @@ import { useAssignments } from "@/lib/useAssignments";
  */
 export default function AssignmentsCard() {
   const { settled, assignments } = useAssignments();
-  if (!settled || assignments.length === 0) return null;
+  const now = useSyncExternalStore(subscribeNoop, getNowSnapshot, getServerNowSnapshot);
 
-  const now = Date.now();
+  if (!settled || assignments.length === 0) return null;
   return (
     <section className="bg-white border border-line rounded-[20px] p-6 mt-6">
       <h3 className="font-display font-bold text-[19px]">From your teacher</h3>

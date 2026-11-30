@@ -32,7 +32,7 @@ export default function TrialBanner() {
     return (
       <section className="bg-mblue-soft border border-mblue/30 rounded-[20px] p-6 mb-6 flex flex-wrap items-center gap-4 justify-between">
         <div>
-          <h3 className="font-display font-bold text-[17px]">You're browsing as a guest</h3>
+          <h3 className="font-display font-bold text-[17px]">You&rsquo;re browsing as a guest</h3>
           <p className="text-ink2 text-[14px] mt-1">
             The first lesson of every grade is free to try. Create a free account to start your
             free month — every lesson unlocked, and progress saved on any device.

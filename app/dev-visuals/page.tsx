@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import VisualModel from "@/components/VisualModel";
 import type { VisualSpec } from "@/data/visuals";
 
@@ -1343,6 +1344,9 @@ const SECTIONS: { title: string; note: string; specs: VisualSpec[] }[] = [
 ];
 
 export default function DevVisualsPage() {
+  // Dev-only proof page: in production it does not exist (404), so the
+  // visual test surface is never exposed on the live site.
+  if (process.env.NODE_ENV === "production") notFound();
   return (
     <main className="min-h-screen bg-cream py-10 px-4">
       <div className="max-w-[780px] mx-auto">

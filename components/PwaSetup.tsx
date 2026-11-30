@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import MapleLeafMark from "./MapleLeafMark";
 
 type BeforeInstallPromptEvent = Event & {
@@ -8,6 +8,7 @@ type BeforeInstallPromptEvent = Event & {
 };
 
 const DISMISS_KEY = "nma_pwa_dismissed";
+const DISMISS_EVENT = "nma-pwa-dismissed";
 
 /**
  * Stage 1 PWA client setup:
@@ -15,19 +16,79 @@ const DISMISS_KEY = "nma_pwa_dismissed";
  * - shows a dismissible "install the app" banner when the browser offers
  *   installation (Android/Chrome), or the Share → Add to Home Screen hint
  *   on iOS Safari; never shows inside an already-installed (standalone) app.
+ *
+ * Browser facts (user agent, standalone mode) and the stored dismissal
+ * flag are external, session/browser-held values, so they are read
+ * through useSyncExternalStore — server snapshots keep the banner
+ * hidden until the client values resolve, exactly as the previous
+ * effect-set state did.
  */
+function subscribeNoop(): () => void {
+  return () => {};
+}
+
+/** "<user agent>\n<standalone 0|1>" — one stable string per session. */
+function getBrowserSnapshot(): string {
+  const standalone =
+    window.matchMedia("(display-mode: standalone)").matches ||
+    (window.navigator as unknown as { standalone?: boolean }).standalone === true;
+  return `${window.navigator.userAgent}\n${standalone ? "1" : "0"}`;
+}
+
+function getServerBrowserSnapshot(): string {
+  return "\n0";
+}
+
+function subscribeDismissed(onChange: () => void): () => void {
+  window.addEventListener("storage", onChange);
+  window.addEventListener(DISMISS_EVENT, onChange);
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener(DISMISS_EVENT, onChange);
+  };
+}
+
+function getDismissedSnapshot(): boolean {
+  try {
+    return window.localStorage.getItem(DISMISS_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function getServerDismissedSnapshot(): boolean {
+  return true; // hidden until localStorage is read
+}
+
 export default function PwaSetup() {
   const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(null);
-  const [showIosHint, setShowIosHint] = useState(false);
-  const [dismissed, setDismissed] = useState(true); // until localStorage is read
+  // A dismissal in this visit hides the banner even when the storage
+  // write itself failed (private mode) — as the old state flag did.
+  const [dismissedHere, setDismissedHere] = useState(false);
+
+  const browser = useSyncExternalStore(
+    subscribeNoop,
+    getBrowserSnapshot,
+    getServerBrowserSnapshot
+  );
+  const [ua, standaloneFlag] = browser.split("\n");
+  const inShell = ua.includes("NexvarMathApp");
+  const standalone = standaloneFlag === "1";
+  const isIos = /iphone|ipad|ipod/i.test(ua);
+  const isSafari = /safari/i.test(ua) && !/crios|fxios|chrome/i.test(ua);
+  const showIosHint = isIos && isSafari && !standalone && !inShell;
+
+  const storedDismissed = useSyncExternalStore(
+    subscribeDismissed,
+    getDismissedSnapshot,
+    getServerDismissedSnapshot
+  );
+  const dismissed = dismissedHere || storedDismissed;
 
   useEffect(() => {
     // Inside the native store shell there is nothing to install — the user
     // already has the app. Never register the SW or show install prompts.
-    if (window.navigator.userAgent.includes("NexvarMathApp")) {
-      setDismissed(true);
-      return;
-    }
+    if (inShell) return;
 
     if (process.env.NODE_ENV === "production" && "serviceWorker" in navigator) {
       navigator.serviceWorker.register("/sw.js").catch(() => {
@@ -35,41 +96,24 @@ export default function PwaSetup() {
       });
     }
 
-    let dismissedFlag = false;
-    try {
-      dismissedFlag = window.localStorage.getItem(DISMISS_KEY) === "1";
-    } catch {
-      dismissedFlag = false;
-    }
-    setDismissed(dismissedFlag);
-    if (dismissedFlag) return;
-
-    const standalone =
-      window.matchMedia("(display-mode: standalone)").matches ||
-      (window.navigator as unknown as { standalone?: boolean }).standalone === true;
-    if (standalone) return;
+    if (dismissed || standalone) return;
 
     const onPrompt = (e: Event) => {
       e.preventDefault();
       setDeferred(e as BeforeInstallPromptEvent);
     };
     window.addEventListener("beforeinstallprompt", onPrompt);
-
-    const ua = window.navigator.userAgent;
-    const isIos = /iphone|ipad|ipod/i.test(ua);
-    const isSafari = /safari/i.test(ua) && !/crios|fxios|chrome/i.test(ua);
-    if (isIos && isSafari) setShowIosHint(true);
-
     return () => window.removeEventListener("beforeinstallprompt", onPrompt);
-  }, []);
+  }, [inShell, dismissed, standalone]);
 
   const dismiss = () => {
-    setDismissed(true);
+    setDismissedHere(true);
     try {
       window.localStorage.setItem(DISMISS_KEY, "1");
     } catch {
       /* private mode — banner simply returns next visit */
     }
+    window.dispatchEvent(new Event(DISMISS_EVENT));
   };
 
   const install = async () => {

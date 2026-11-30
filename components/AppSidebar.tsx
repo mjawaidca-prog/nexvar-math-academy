@@ -39,7 +39,7 @@ const ITEMS = [
 export default function AppSidebar() {
   const pathname = usePathname();
   // The chip names the ACTIVE child profile (plan §5). Until real data
-  // loads it shows the same neutral defaults the mocked surfaces use.
+  // loads it shows the same neutral defaults the placeholder surfaces use.
   const { data: profilesData } = useProfiles();
   const progress = useProgress();
   const activeProfile = profilesData?.profiles.find(
