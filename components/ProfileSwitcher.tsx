@@ -139,7 +139,7 @@ export default function ProfileSwitcher() {
   }
 
   return (
-    <section className="bg-white border border-line rounded-[20px] p-6 mb-6">
+    <section id="profile-switcher" className="bg-white border border-line rounded-[20px] p-6 mb-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="font-display font-bold text-[19px]">Who&apos;s learning?</h3>
         <span className="text-[12.5px] font-semibold text-ink3">

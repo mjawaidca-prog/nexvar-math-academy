@@ -45,9 +45,12 @@ export default function AppSidebar() {
   const activeProfile = profilesData?.profiles.find(
     (p) => p.id === profilesData.activeId
   );
-  const chipName = activeProfile ? profileDisplayName(activeProfile) : "Student";
-  const chipGrade = activeProfile?.grade ?? 6;
-  const chipStreak = progress?.student.streak ?? 5;
+  const chipName = activeProfile
+    ? profileDisplayName(activeProfile)
+    : profilesData
+      ? "Student"
+      : "Loading…";
+  const chipStreak = progress?.student.streak;
   return (
     <aside className="hidden lg:flex flex-col w-[248px] shrink-0 bg-white border-r border-line min-h-screen sticky top-0 h-screen p-5">
       <Link href="/" className="flex items-center gap-2.5 px-1">
@@ -62,9 +65,15 @@ export default function AppSidebar() {
         </div>
         <div>
           <div className="font-bold text-[14px] leading-tight">{chipName}</div>
-          <div className="text-[12px] text-ink2 font-semibold">Grade {chipGrade} · {activeProfile?.province ?? "Alberta"}</div>
+          <div className="text-[12px] text-ink2 font-semibold">
+            {activeProfile
+              ? `Grade ${activeProfile.grade} · ${activeProfile.province}`
+              : profilesData
+                ? "No profile set up yet"
+                : "Loading…"}
+          </div>
         </div>
-        <div className="ml-auto text-gold font-extrabold text-[13px]">⚡ {chipStreak}</div>
+        <div className="ml-auto text-gold font-extrabold text-[13px]">⚡ {chipStreak ?? "—"}</div>
       </div>
       <nav className="mt-6 flex flex-col gap-1">
         {ITEMS.map((it) => {
@@ -83,12 +92,19 @@ export default function AppSidebar() {
         })}
       </nav>
       <div className="mt-auto">
-        <Link
-          href="/sign-in"
-          className="flex items-center gap-3 px-3.5 py-2.5 mb-3 rounded-[12px] font-semibold text-[14.5px] text-ink2 hover:bg-cream hover:text-ink"
-        >
-          <span className="w-5 text-center">⚿</span> Sign in
-        </Link>
+        {profilesData && !profilesData.signedIn && (
+          <Link
+            href="/sign-in"
+            className="flex items-center gap-3 px-3.5 py-2.5 mb-3 rounded-[12px] font-semibold text-[14.5px] text-ink2 hover:bg-cream hover:text-ink"
+          >
+            <span className="w-5 text-center">⚿</span> Sign in
+          </Link>
+        )}
+        {profilesData?.signedIn && (
+          <div className="px-3.5 py-2.5 mb-3 text-[13px] font-semibold text-ink3">
+            ✓ Signed in
+          </div>
+        )}
         <div className="bg-ink text-white rounded-[14px] p-4">
           <div className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-gold">Teacher Studio</div>
           <p className="text-[13px] mt-1.5 text-white/80 leading-snug">Class overview, assignments and analytics.</p>
