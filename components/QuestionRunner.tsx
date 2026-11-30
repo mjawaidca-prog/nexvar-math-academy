@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import ProgressBar from "./ProgressBar";
+import ReadAloudButton from "./ReadAloudButton";
 import VisualModel from "./VisualModel";
 import type { VisualSpec } from "@/data/visuals";
 import { isCorrect } from "@/lib/grade";
@@ -12,6 +13,9 @@ export interface RunnerCompleteResult {
   total: number;
   gatesPassed: boolean;
   hintsUsed: number;
+  /** Per-question final results, keyed by item `n` (Review round
+   *  capture reads this; aggregate-only callers may ignore it). */
+  results: Record<number, boolean>;
 }
 
 export interface RunnerItem {
@@ -77,6 +81,7 @@ export default function QuestionRunner({
       total,
       gatesPassed: gateItems.every((g) => results[g]),
       hintsUsed,
+      results,
     });
     // Fire once per completed run; the retake button re-arms the ref.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -134,9 +139,14 @@ export default function QuestionRunner({
         </div>
         <div className="mt-3"><ProgressBar value={((idx) / total) * 100} color="#3FAE6E" height={8} /></div>
         <div className="mt-6">
-          <span className="bg-mblue-soft text-mblue text-[11px] font-bold uppercase tracking-[0.1em] px-2.5 py-1 rounded-full">
-            {item.choices ? "Multiple choice" : "Short answer"}
-          </span>
+          <div className="flex items-center justify-between gap-3 flex-wrap">
+            <span className="bg-mblue-soft text-mblue text-[11px] font-bold uppercase tracking-[0.1em] px-2.5 py-1 rounded-full">
+              {item.choices ? "Multiple choice" : "Short answer"}
+            </span>
+            {band === "young" && (
+              <ReadAloudButton key={item.n} question={item.question} choices={item.choices} />
+            )}
+          </div>
           <p className="font-display font-semibold text-[21px] leading-snug mt-3">{item.question}</p>
         </div>
         {item.visual && (
