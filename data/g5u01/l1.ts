@@ -14,7 +14,7 @@ export const G5U01L1_VOCAB = [
 
 export const G5U01L1_TEACHING = {
   workedExample:
-    "Read and take apart 4,072,531. Step 1 (read the periods): the commas split the number into millions, thousands, ones: 4 million, 72 thousand, 531. Step 2 (name each digit's value): 4 is 4,000,000; 0 is 0 hundred-thousands; 7 is 70,000; 2 is 2,000; 5 is 500; 3 is 30; 1 is 1. Step 3 (the pattern): moving one place left multiplies the value by 10. The 7 is worth 70,000 because it stands one place left of the 2 (worth 2,000), and 70,000 = 10 x 2,000. Say it plainly: a digit's value is the digit times the value of its place. Place first, digit second.",
+    "Read and take apart 4,072,531. Step 1 (read the periods): the commas split the number into millions, thousands, ones: 4 million, 72 thousand, 531. Step 2 (name each digit's value): 4 is 4,000,000; 0 is 0 hundred-thousands; 7 is 70,000; 2 is 2,000; 5 is 500; 3 is 30; 1 is 1. Step 3 (the pattern): moving one place left multiplies the value of the place by 10 - the ten-thousands place is worth 10 x the thousands place (10 x 1,000 = 10,000). The 7 stands in the ten-thousands place, one place left of the 2, so the 7 is worth 7 x 10,000 = 70,000 while the 2 is worth 2 x 1,000 = 2,000. Say it plainly: a digit's value is the digit times the value of its place. Place first, digit second.",
   selfExplanation: {
     prompt: "The 7 in 4,072,531 is worth 70,000 because...",
     choices: [
@@ -35,7 +35,7 @@ export const G5U01L1_TEACHING = {
       highlightPlace: "tenThousands",
       showExpanded: true,
       caption:
-        "4,072,531 on the chart, read in periods: 4 million, 72 thousand, 531. The ringed 7 sits in the ten-thousands place, so it is worth 7 × 10,000 = 70,000 — one place left of the 2 (worth 2,000), and ten times its value.",
+        "4,072,531 on the chart, read in periods: 4 million, 72 thousand, 531. The ringed 7 sits in the ten-thousands place, so it is worth 7 × 10,000 = 70,000 — one place left of the 2 (worth 2,000), in a place worth ten times as much.",
     } satisfies VisualSpec,
     paired: {
       kind: "placeValue",

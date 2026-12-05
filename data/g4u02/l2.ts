@@ -13,14 +13,14 @@ export const G4U02L2_VOCAB = [
 
 export const G4U02L2_TEACHING = {
   workedExample:
-    "5,032 - 1,847. Step 1 (estimate): 5,000 - 1,800 is about 3,200. Step 2 (align and subtract right to left): ones 2 - 7 will not go - the ones need a trade. But the tens place is 0 and the hundreds place is 0 too, so the trade has to travel all the way from the thousands. Full chain: regroup 1 thousand into 10 hundreds (thousands 5 -> 4, hundreds 0 -> 10); regroup 1 of those hundreds into 10 tens (hundreds 10 -> 9, tens 0 -> 10); regroup 1 of those tens into 10 ones (tens 10 -> 9, ones 2 -> 12). Now every column can subtract. Step 3 (subtract): ones 12 - 7 = 5; tens 9 - 4 = 5; hundreds 9 - 8 = 1; thousands 4 - 1 = 3. Step 4: Difference = 3,185. Check by adding: 3,185 + 1,847 = 5,032. Estimate about 3,200 - reasonable.",
+    "5,032 - 1,847. Step 1 (estimate): 5,000 - 1,800 is about 3,200. Step 2 (align and subtract right to left): ones 2 - 7 will not go - the ones need a trade from the tens: regroup 1 ten into 10 ones (tens 3 -> 2, ones 2 -> 12). Now look at the tens: 2 - 4 will not go either, and the hundreds place is 0, so the tens trade has to travel from the thousands: regroup 1 thousand into 10 hundreds (thousands 5 -> 4, hundreds 0 -> 10), then regroup 1 of those hundreds into 10 tens (hundreds 10 -> 9, tens 2 -> 12). Now every column can subtract. Step 3 (subtract): ones 12 - 7 = 5; tens 12 - 4 = 8; hundreds 9 - 8 = 1; thousands 4 - 1 = 3. Step 4: Difference = 3,185. Check by adding: 3,185 + 1,847 = 5,032. Estimate about 3,200 - reasonable.",
   selfExplanation: {
-    prompt: "Before subtracting, the ones column of 5,032 - 1,847 needed a chain of trades because...",
+    prompt: "In 5,032 - 1,847, one of the trades had to travel all the way from the thousands place because...",
     choices: [
-      "Both the tens and hundreds places were 0, so the trade had to come from the thousands place and pass through",
+      "The tens place lent to the ones first (3 -> 2), leaving the tens too small to subtract 4, and the hundreds place was 0 - so the tens trade came from the thousands, passing through the hundreds",
       "Subtraction is not allowed with zeros",
     ],
-    answer: "Both the tens and hundreds places were 0, so the trade had to come from the thousands place and pass through",
+    answer: "The tens place lent to the ones first (3 -> 2), leaving the tens too small to subtract 4, and the hundreds place was 0 - so the tens trade came from the thousands, passing through the hundreds",
   },
   paired: "6,403 - 2,568 -> 3,835 (regroup chain through the 0 tens: ones 13 - 8 = 5; tens 9 - 6 = 3; hundreds needs a regroup from the thousands: 13 - 5 = 8; thousands 5 - 2 = 3)",
   faded:
@@ -29,9 +29,9 @@ export const G4U02L2_TEACHING = {
     workedExample: {
       kind: "placeValue",
       variant: "algorithm",
-      algorithm: { op: "sub", top: "5032", bottom: "1847", digitOverrides: { 0: "12", 1: "9", 2: "9", 3: "4" }, result: "3185" },
+      algorithm: { op: "sub", top: "5032", bottom: "1847", digitOverrides: { 0: "12", 1: "12", 2: "9", 3: "4" }, result: "3185" },
       caption:
-        "The trade travels all the way from the thousands: 5 thousands become 4, the hundreds and tens fill to 9 and 9, and the ones grow to 12. Now every column can subtract: difference 3,185.",
+        "Two trades: the ones borrow from the tens (tens 3 become 2, ones grow to 12), then the tens borrow through the empty hundreds from the thousands (thousands 5 become 4, hundreds fill to 9, tens grow to 12). Now every column can subtract: difference 3,185.",
     } satisfies VisualSpec,
     paired: {
       kind: "placeValue",
