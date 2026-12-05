@@ -51,7 +51,11 @@ function Scratchpad() {
   const [tool, setTool] = useState<"pen" | "eraser">("pen");
   const [hasInk, setHasInk] = useState(false);
   const penRef = useRef({ color, tool });
-  penRef.current = { color, tool };
+  // Keep the ref the pointer handlers read in sync with the selected
+  // pen — updated in an effect, never during render (react-hooks/refs).
+  useEffect(() => {
+    penRef.current = { color, tool };
+  }, [color, tool]);
 
   // Size the backing store for the device pixel ratio (crisp lines on
   // retina / tablets) and preserve the bitmap across resizes (rotation,
