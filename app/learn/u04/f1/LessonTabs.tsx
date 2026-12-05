@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { lessonVideo } from "@/lib/videos";
 
 const TABS = ["Video", "Explanation", "Worked example", "Visual model"] as const;
 
@@ -45,6 +46,7 @@ export function NumberLine() {
 
 export default function LessonTabs() {
   const [tab, setTab] = useState<(typeof TABS)[number]>("Video");
+  const video = lessonVideo("f1");
   return (
     <div>
       <div className="bg-line2 rounded-full p-1.5 flex gap-1 w-fit max-w-full overflow-x-auto">
@@ -55,14 +57,14 @@ export default function LessonTabs() {
         ))}
       </div>
       <div className="mt-6">
-        {tab === "Video" && (
-          <div className="bg-ink text-white rounded-[20px] aspect-video flex flex-col items-center justify-center relative overflow-hidden">
-            <div className="w-[74px] h-[74px] rounded-full bg-maple flex items-center justify-center text-[28px] pl-1.5">▶</div>
-            <div className="font-display font-bold text-[19px] mt-4">Sharing Fairly — lesson video</div>
-            <div className="text-white/70 text-[13.5px] font-semibold mt-1">3–5 min · hand-drawn bars + number line · checks at ~1:30 and ~3:30</div>
-            <span className="absolute top-4 left-4 bg-white/15 text-[11px] font-bold px-2.5 py-1 rounded-full">PLACEHOLDER — video not yet produced</span>
-            <span className="absolute bottom-4 right-4 bg-white/15 text-[12px] font-bold px-2.5 py-1 rounded-full">4:48</span>
-          </div>
+        {tab === "Video" && video && (
+          <video
+            className="w-full rounded-[20px] bg-black aspect-video"
+            controls
+            preload="none"
+            poster={video.poster}
+            src={video.src}
+          />
         )}
         {tab === "Explanation" && (
           <div className="bg-white border border-line rounded-[20px] p-7 space-y-4 text-[15.5px] leading-relaxed text-ink2">
