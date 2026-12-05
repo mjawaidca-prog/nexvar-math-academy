@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import ProgressBar from "./ProgressBar";
 import ReadAloudButton from "./ReadAloudButton";
 import VisualModel from "./VisualModel";
@@ -28,6 +28,180 @@ export interface RunnerItem {
   gate?: boolean;
   wrongFeedback?: string;
   visual?: VisualSpec;
+}
+
+const SCRATCH_COLORS = [
+  { hex: "#C8392B", name: "Red" },
+  { hex: "#3E7BC9", name: "Blue" },
+  { hex: "#2A2520", name: "Black" },
+] as const;
+
+/** Working drawing scratchpad (sidebar card). Session-local only: the
+ *  bitmap lives in the canvas and nothing is saved or sent anywhere.
+ *  QuestionRunner keys it by question index, so each question starts
+ *  with a clean pad. The grid is a CSS background under a transparent
+ *  canvas; the eraser strokes with destination-out so it reveals the
+ *  grid again instead of painting over it. */
+function Scratchpad() {
+  const wrapRef = useRef<HTMLDivElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const drawingRef = useRef(false);
+  const lastRef = useRef<{ x: number; y: number } | null>(null);
+  const [color, setColor] = useState<string>(SCRATCH_COLORS[2].hex);
+  const [tool, setTool] = useState<"pen" | "eraser">("pen");
+  const [hasInk, setHasInk] = useState(false);
+  const penRef = useRef({ color, tool });
+  penRef.current = { color, tool };
+
+  // Size the backing store for the device pixel ratio (crisp lines on
+  // retina / tablets) and preserve the bitmap across resizes (rotation,
+  // window resize) by copying it aside before the canvas is resized.
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    const canvas = canvasRef.current;
+    if (!wrap || !canvas) return;
+    const fit = () => {
+      const rect = wrap.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const nw = Math.max(1, Math.round(rect.width * dpr));
+      const nh = Math.max(1, Math.round(rect.height * dpr));
+      if (canvas.width === nw && canvas.height === nh) return;
+      let prev: HTMLCanvasElement | null = null;
+      if (canvas.width > 0 && canvas.height > 0) {
+        prev = document.createElement("canvas");
+        prev.width = canvas.width;
+        prev.height = canvas.height;
+        prev.getContext("2d")?.drawImage(canvas, 0, 0);
+      }
+      canvas.width = nw;
+      canvas.height = nh;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (prev) {
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.drawImage(prev, 0, 0, nw, nh);
+        ctx.restore();
+      }
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(wrap);
+    return () => ro.disconnect();
+  }, []);
+
+  function point(e: ReactPointerEvent<HTMLCanvasElement>) {
+    const rect = e.currentTarget.getBoundingClientRect();
+    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+  }
+
+  function stroke(a: { x: number; y: number }, b: { x: number; y: number }) {
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !ctx) return;
+    const { color: c, tool: t } = penRef.current;
+    ctx.save();
+    ctx.globalCompositeOperation = t === "eraser" ? "destination-out" : "source-over";
+    ctx.strokeStyle = c;
+    ctx.lineWidth = t === "eraser" ? 16 : 2.5;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(a.x, a.y);
+    ctx.lineTo(b.x, b.y);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function onDown(e: ReactPointerEvent<HTMLCanvasElement>) {
+    e.preventDefault();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    drawingRef.current = true;
+    const p = point(e);
+    lastRef.current = p;
+    stroke(p, { x: p.x + 0.01, y: p.y + 0.01 });
+    if (penRef.current.tool === "pen") setHasInk(true);
+  }
+  function onMove(e: ReactPointerEvent<HTMLCanvasElement>) {
+    if (!drawingRef.current || !lastRef.current) return;
+    const p = point(e);
+    stroke(lastRef.current, p);
+    lastRef.current = p;
+  }
+  function onUp(e: ReactPointerEvent<HTMLCanvasElement>) {
+    drawingRef.current = false;
+    lastRef.current = null;
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+  }
+  function clear() {
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !ctx) return;
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.restore();
+    setHasInk(false);
+  }
+
+  return (
+    <div className="bg-white border border-line rounded-[20px] p-5">
+      <div className="font-display font-bold text-[16px] mb-2">✎ Scratchpad</div>
+      <p className="text-[12.5px] text-ink3 font-medium -mt-1 mb-3">Use it to think — rough work is never graded.</p>
+      <div
+        ref={wrapRef}
+        className="h-[170px] rounded-[12px] border border-line2 overflow-hidden"
+        style={{ backgroundImage: "linear-gradient(#F0E9E0 1px, transparent 1px), linear-gradient(90deg, #F0E9E0 1px, transparent 1px)", backgroundSize: "22px 22px" }}
+      >
+        <canvas
+          ref={canvasRef}
+          className="block w-full h-full cursor-crosshair"
+          style={{ touchAction: "none" }}
+          onPointerDown={onDown}
+          onPointerMove={onMove}
+          onPointerUp={onUp}
+          onPointerCancel={onUp}
+        />
+      </div>
+      <div className="flex gap-2 mt-3 items-center">
+        {SCRATCH_COLORS.map(({ hex, name }) => {
+          const active = tool === "pen" && color === hex;
+          return (
+            <button
+              key={hex}
+              type="button"
+              aria-label={`${name} pen`}
+              aria-pressed={active}
+              onClick={() => { setColor(hex); setTool("pen"); }}
+              className={`w-6 h-6 rounded-full border-2 shadow ${active ? "border-ink scale-110" : "border-white"}`}
+              style={{ background: hex }}
+            />
+          );
+        })}
+        <span className="ml-auto flex gap-2">
+          <button
+            type="button"
+            aria-pressed={tool === "eraser"}
+            onClick={() => setTool("eraser")}
+            className={`text-[12px] font-bold px-2.5 py-1.5 rounded-[9px] border ${tool === "eraser" ? "bg-ink text-white border-ink" : "text-ink3 border-line2 bg-white"}`}
+          >
+            Eraser
+          </button>
+          <button
+            type="button"
+            onClick={clear}
+            disabled={!hasInk}
+            className="text-[12px] font-bold px-2.5 py-1.5 rounded-[9px] border text-ink3 border-line2 bg-white disabled:opacity-40"
+          >
+            Clear
+          </button>
+        </span>
+      </div>
+    </div>
+  );
 }
 
 
@@ -231,15 +405,7 @@ export default function QuestionRunner({
         {!attempted && withHints && <p className="text-[12.5px] text-ink3 font-medium mt-3">Hints unlock after your first attempt — pick or type an answer to start the ladder.</p>}
       </div>
       <aside className="space-y-4 lg:sticky lg:top-24">
-        <div className="bg-white border border-line rounded-[20px] p-5">
-          <div className="font-display font-bold text-[16px] mb-2">Scratchpad</div>
-          <div className="h-[170px] rounded-[12px] border border-line2" style={{ backgroundImage: "linear-gradient(#F0E9E0 1px, transparent 1px), linear-gradient(90deg, #F0E9E0 1px, transparent 1px)", backgroundSize: "22px 22px" }} />
-          <div className="flex gap-2 mt-3">
-            {["#C8392B", "#3E7BC9", "#2A2520"].map((c) => <span key={c} className="w-6 h-6 rounded-full border-2 border-white shadow" style={{ background: c }} />)}
-            <span className="ml-auto text-[12px] font-bold text-ink3 self-center">Eraser · Clear · Equation</span>
-          </div>
-          <p className="text-[12px] text-ink3 font-medium mt-2">Visual placeholder — drawing arrives with the interactive whiteboard phase.</p>
-        </div>
+        <Scratchpad key={idx} />
         <div className="bg-mblue-soft border border-mblue/20 rounded-[20px] p-5">
           <div className="font-display font-bold text-[16px]">Stuck? Ask Maple</div>
           <p className="text-[13.5px] text-ink2 mt-1">Maple walks this exact question&rsquo;s hint ladder with you.</p>
