@@ -3,7 +3,7 @@
  *
  * Each video is generated from the lesson's own teaching content
  * (goal, worked example, self-explanation, paired problem) and hosted
- * in the public Supabase Storage bucket "lesson-videos". A lesson
+ * on Cloudflare R2 behind videos.nexvarlab.com. A lesson
  * shows a player only when its id is in VIDEO_LESSON_IDS
  * (lib/video-manifest.ts) — i.e. only once its video has actually
  * been rendered and uploaded. File naming is uniform for every
@@ -12,7 +12,7 @@
 import { VIDEO_LESSON_IDS, US_VIDEO_LESSON_IDS } from "./video-manifest";
 
 const VIDEO_BASE =
-  "https://hwdzpvdlfzaldagkrxuo.supabase.co/storage/v1/object/public/lesson-videos";
+  "https://videos.nexvarlab.com";
 
 export interface LessonVideo {
   src: string;
