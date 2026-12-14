@@ -67,7 +67,7 @@ const F1_TEACHING: Teaching = {
   },
   paired: "Paired problem (worked example still visible): 3 bars shared equally among 8 students. → 3 ÷ 8 = 3/8 of a bar each.",
   faded:
-    "“7 muffins shared equally among 8 kids: 7 ÷ 8 = 7/8 — now finish this sentence: each kid gets ___ of a muffin, because 7 is the amount shared and 8 is ___.” → 7/8; the number sharing.",
+    "7 muffins shared equally among 8 kids. How much muffin does each kid get? Write it as a fraction before you check, then finish this sentence: each kid gets ___ of a muffin, because 7 is the amount shared and 8 is ___.",
 };
 
 function build(id: string, goal: string, vocab: VocabTerm[], teaching: Teaching, items: PracticeItem[]): LessonContent {

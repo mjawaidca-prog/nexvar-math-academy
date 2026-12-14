@@ -38,7 +38,7 @@ export default function LessonF1() {
             <div className="font-display font-bold text-[17px]">Guided practice preview</div>
             <p className="text-[15px] mt-1.5">9 cookies shared equally among 6 kids — can a share be bigger than 1? Try the full set: 10 scored questions with a 3-rung hint ladder.</p>
             <div className="flex gap-3 mt-4 flex-wrap">
-              <Link href="/practice" className="bg-maple hover:bg-maple-deep text-white font-bold px-6 py-3 rounded-[13px]">Start practice →</Link>
+              <Link href="/practice/f1" className="bg-maple hover:bg-maple-deep text-white font-bold px-6 py-3 rounded-[13px]">Start practice →</Link>
               <Link href="/quiz/u04" className="bg-white border border-line3 font-bold px-6 py-3 rounded-[13px]">Take the unit quiz</Link>
             </div>
           </div>

@@ -1,6 +1,11 @@
 "use client";
 import { useState } from "react";
 import { lessonVideo } from "@/lib/videos";
+import {
+  checkF1MuffinAnswer,
+  F1_MUFFIN_FLIPPED_PROMPT,
+  type F1MuffinResult,
+} from "@/lib/f1-muffin-check";
 
 const TABS = ["Video", "Explanation", "Worked example", "Visual model"] as const;
 
@@ -41,6 +46,73 @@ export function NumberLine() {
         </g>
       ))}
     </svg>
+  );
+}
+
+/**
+ * "Now you" check under the worked example: the student names the share
+ * for 7 muffins among 8 kids BEFORE 7/8 is revealed. The flipped answer
+ * 8/7 prompts about size and allows a retry; only a correct answer
+ * reveals the completed sentence. The worked example above stays visible
+ * the whole time.
+ */
+function MuffinCheck() {
+  const [answer, setAnswer] = useState("");
+  const [result, setResult] = useState<F1MuffinResult | null>(null);
+
+  function check() {
+    if (!answer.trim()) return;
+    setResult(checkF1MuffinAnswer(answer));
+  }
+
+  return (
+    <div className="mt-3">
+      <p>
+        <strong>Your turn:</strong> 7 muffins shared equally among 8 kids.
+        How much muffin does each kid get? Write it as a fraction.
+      </p>
+      <div className="flex gap-2.5 mt-3 flex-wrap items-center">
+        <label htmlFor="f1-muffin-answer" className="sr-only">
+          How much muffin does each kid get, as a fraction?
+        </label>
+        <input
+          id="f1-muffin-answer"
+          value={answer}
+          onChange={(e) => setAnswer(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") check();
+          }}
+          placeholder="Your fraction"
+          autoComplete="off"
+          className="bg-white border border-line3 rounded-[11px] px-4 py-2.5 font-bold text-[15px] w-[160px]"
+        />
+        <button
+          type="button"
+          onClick={check}
+          className="bg-maple hover:bg-maple-deep text-white font-bold px-5 py-2.5 rounded-[11px] text-[14.5px]"
+        >
+          Check
+        </button>
+      </div>
+      <div aria-live="polite">
+        {result === "flipped" && (
+          <p className="font-semibold mt-3">{F1_MUFFIN_FLIPPED_PROMPT}</p>
+        )}
+        {result === "wrong" && (
+          <p className="font-semibold mt-3">
+            Not quite — look at the worked example above: what is shared,
+            and how many share? Try again.
+          </p>
+        )}
+        {result === "correct" && (
+          <p className="font-semibold mt-3">
+            Yes — 7 muffins shared equally among 8 kids: 7 ÷ 8 ={" "}
+            <strong>7/8</strong> — each kid gets 7/8 of a muffin, because 7
+            is the amount shared and 8 is <em>the number sharing</em>.
+          </p>
+        )}
+      </div>
+    </div>
   );
 }
 
@@ -85,7 +157,8 @@ export default function LessonTabs() {
               <strong>Check yourself:</strong> Why is 8 the denominator in 5/8? <em>Because 8 students are sharing</em> — not because 8 bars are shared.
             </div>
             <div className="bg-gold-soft rounded-[14px] p-4 mt-3 text-[14.5px]">
-              <strong>Now you (example stays visible):</strong> 3 bars shared equally among 8 students → <strong>3/8</strong>. Then complete: “7 muffins shared among 8 kids: 7 ÷ 8 = 7/8 — each kid gets 7/8 of a muffin, because 7 is the amount shared and 8 is <em>the number sharing</em>.”
+              <strong>Now you (example stays visible):</strong> 3 bars shared equally among 8 students → <strong>3/8</strong>.
+              <MuffinCheck />
             </div>
           </div>
         )}
