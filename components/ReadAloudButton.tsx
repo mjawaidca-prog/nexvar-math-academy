@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 /**
  * Read-aloud for Grades 1–3 (built 2026-11-11).
@@ -33,6 +33,55 @@ export function setReadAloudEnabled(on: boolean) {
   } catch {
     // Non-fatal.
   }
+}
+
+/**
+ * The parent setting (localStorage) and speech-synthesis support are external
+ * state, so the components below read them with useSyncExternalStore instead
+ * of copying them into useState from an effect. The server snapshots keep the
+ * first render empty — no Listen button, toggle unresolved — exactly as the
+ * old ready flags did, and React re-reads the client snapshot right after
+ * hydration, so there is no hydration mismatch. Same-tab changes arrive via
+ * the mm-readaloud-change event dispatched by setReadAloudEnabled; other tabs
+ * arrive via the storage event.
+ */
+function subscribeReadAloud(onStoreChange: () => void): () => void {
+  window.addEventListener("storage", onStoreChange);
+  window.addEventListener("mm-readaloud-change", onStoreChange);
+  try {
+    // Voice lists often load async; re-checking once they arrive is harmless
+    // (the snapshot is unchanged) and matches the previous subscription.
+    window.speechSynthesis?.addEventListener?.("voiceschanged", onStoreChange);
+  } catch {
+    // Non-fatal.
+  }
+  return () => {
+    window.removeEventListener("storage", onStoreChange);
+    window.removeEventListener("mm-readaloud-change", onStoreChange);
+    try {
+      window.speechSynthesis?.removeEventListener?.("voiceschanged", onStoreChange);
+    } catch {
+      // Non-fatal.
+    }
+  };
+}
+
+/** Listen button shows only when speech synthesis exists and the setting is on. */
+function listenVisibleSnapshot(): boolean {
+  return "speechSynthesis" in window && readAloudEnabled();
+}
+
+function listenVisibleServerSnapshot(): boolean {
+  return false;
+}
+
+/** Toggle value; null on the server means "not resolved yet, render nothing". */
+function readAloudSettingSnapshot(): boolean | null {
+  return readAloudEnabled();
+}
+
+function readAloudSettingServerSnapshot(): boolean | null {
+  return null;
 }
 
 /**
@@ -91,31 +140,23 @@ export default function ReadAloudButton({
   question: string;
   choices?: string[];
 }) {
-  const [ready, setReady] = useState(false);
-  const [enabled, setEnabled] = useState(true);
+  // Support and the parent setting resolve client-side only — the button
+  // renders nothing on the server, when unsupported, or when turned off.
+  const visible = useSyncExternalStore(
+    subscribeReadAloud,
+    listenVisibleSnapshot,
+    listenVisibleServerSnapshot,
+  );
   const [speaking, setSpeaking] = useState(false);
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
 
-  // Support and the parent setting resolve client-side only — the button
-  // renders nothing on the server, when unsupported, or when turned off.
+  // Voice lists often load async; warm the cache so pickVoice sees them.
   useEffect(() => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-    const sync = () => setEnabled(readAloudEnabled());
-    sync();
-    setReady(true);
-    // Voice lists often load async; warm the cache so pickVoice sees them.
     try {
-      window.speechSynthesis.getVoices();
-      window.speechSynthesis.addEventListener?.("voiceschanged", sync);
+      window.speechSynthesis?.getVoices();
     } catch {
       // Non-fatal.
     }
-    window.addEventListener("storage", sync);
-    window.addEventListener("mm-readaloud-change", sync);
-    return () => {
-      window.removeEventListener("storage", sync);
-      window.removeEventListener("mm-readaloud-change", sync);
-    };
   }, []);
 
   // Stop speaking whenever the question changes or the button unmounts.
@@ -159,7 +200,7 @@ export default function ReadAloudButton({
     }
   }, [question, choices, speaking]);
 
-  if (!ready || !enabled) return null;
+  if (!visible) return null;
 
   return (
     <button
@@ -183,18 +224,14 @@ export default function ReadAloudButton({
  * (/ai-tutor) alongside the tutor toggles. Shares the mm_readaloud setting.
  */
 export function ReadAloudToggle() {
-  const [on, setOn] = useState(true);
-  const [ready, setReady] = useState(false);
+  // Null until the client snapshot resolves after hydration.
+  const on = useSyncExternalStore(
+    subscribeReadAloud,
+    readAloudSettingSnapshot,
+    readAloudSettingServerSnapshot,
+  );
 
-  useEffect(() => {
-    setOn(readAloudEnabled());
-    setReady(true);
-    const sync = () => setOn(readAloudEnabled());
-    window.addEventListener("mm-readaloud-change", sync);
-    return () => window.removeEventListener("mm-readaloud-change", sync);
-  }, []);
-
-  if (!ready) return null;
+  if (on === null) return null;
 
   return (
     <div className="flex items-center gap-3 py-2.5 border-b border-line2 last:border-0">
@@ -210,9 +247,9 @@ export function ReadAloudToggle() {
         aria-checked={on}
         aria-label="Read questions aloud"
         onClick={() => {
-          const next = !on;
-          setOn(next);
-          setReadAloudEnabled(next);
+          // Persists the choice and dispatches mm-readaloud-change, which
+          // re-reads the snapshot above (and every Listen button).
+          setReadAloudEnabled(!on);
         }}
         className={`w-11 h-6 rounded-full relative shrink-0 transition-colors ${on ? "bg-mgreen" : "bg-line3"}`}
       >
