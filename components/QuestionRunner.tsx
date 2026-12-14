@@ -218,6 +218,10 @@ export default function QuestionRunner({
   finishNote,
   band = "standard",
   onComplete,
+  onRetake,
+  saveStatus,
+  saving = false,
+  saveUnconfirmed = false,
 }: {
   items: RunnerItem[];
   withHints: boolean;
@@ -229,6 +233,10 @@ export default function QuestionRunner({
   band?: "young" | "standard";
   /** Fired exactly once each time the results screen is reached. */
   onComplete?: (r: RunnerCompleteResult) => void;
+  onRetake?: () => void;
+  saveStatus?: React.ReactNode;
+  saving?: boolean;
+  saveUnconfirmed?: boolean;
 }) {
   const [idx, setIdx] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
@@ -295,15 +303,16 @@ export default function QuestionRunner({
     return (
       <div className="bg-white border border-line rounded-[22px] p-8 text-center">
         <div className={`text-[52px] ${mastered ? "animate-pop inline-block" : ""}`}>{mastered ? "🏅" : "🍁"}</div>
-        <h2 className="font-display font-extrabold text-[28px] mt-2">{mastered ? "Mastery badge earned!" : "Not quite yet — here's the path"}</h2>
+        <h2 className="font-display font-extrabold text-[28px] mt-2">{mastered ? (saveStatus ? "You reached the mastery score!" : "Mastery badge earned!") : "Not quite yet — here's the path"}</h2>
         <p className="text-ink2 mt-2 text-[16px]">
           You scored <strong className="text-ink">{correctCount} / {total}</strong>. Mastery needs {minScore}/{total}
           {gateItems.length > 0 && <> plus both gate questions (Q{gateItems.join(" and Q")})</>}.
           {!gatesOk && <> A gate question was missed — that idea gets a corrective first.</>}
         </p>
         <p className="text-ink2 text-[14.5px] mt-3 max-w-[520px] mx-auto">{finishNote}</p>
-        <button onClick={() => { completionFired.current = false; setIdx(0); setResults({}); setDone(false); setSelected(null); setText(""); setChecked(null); setHintsShown(0); setHintsUsed(0); setAttempted(false); setAttempts(0); setRetry(false); }} className="mt-6 bg-maple hover:bg-maple-deep text-white font-bold px-6 py-3 rounded-[13px]">
-          {mastered ? "Practise again" : "Retake with new questions"}
+        {saveStatus}
+        <button type="button" disabled={saving} onClick={() => { onRetake?.(); completionFired.current = false; setIdx(0); setResults({}); setDone(false); setSelected(null); setText(""); setChecked(null); setHintsShown(0); setHintsUsed(0); setAttempted(false); setAttempts(0); setRetry(false); }} className="mt-6 bg-maple hover:bg-maple-deep text-white font-bold px-6 py-3 rounded-[13px] disabled:opacity-60">
+          {saveUnconfirmed ? "Start over without save confirmation" : "Try again"}
         </button>
       </div>
     );

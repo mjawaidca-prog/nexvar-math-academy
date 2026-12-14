@@ -8,10 +8,13 @@ import type { AccessInfo } from "./access";
  * null when the API is unavailable (callers fail open for display — the
  * API itself is the enforcement point).
  */
-export function useAccess(): { settled: boolean; access: AccessInfo | null } {
-  const [state, setState] = useState<{ settled: boolean; access: AccessInfo | null }>({
+type AccessCheck = { settled: boolean; access: AccessInfo | null; studentId: string | null };
+
+export function useAccess(): AccessCheck {
+  const [state, setState] = useState<AccessCheck>({
     settled: false,
     access: null,
+    studentId: null,
   });
 
   useEffect(() => {
@@ -22,12 +25,13 @@ export function useAccess(): { settled: boolean; access: AccessInfo | null } {
         if (live) {
           setState({
             settled: true,
-            access: json && json.ok === true ? (json.access ?? null) : null,
+            access: json?.ok === true ? (json.access ?? null) : null,
+            studentId: json?.ok === true && typeof json.studentId === "string" ? json.studentId : null,
           });
         }
       })
       .catch(() => {
-        if (live) setState({ settled: true, access: null });
+        if (live) setState({ settled: true, access: null, studentId: null });
       });
     return () => {
       live = false;

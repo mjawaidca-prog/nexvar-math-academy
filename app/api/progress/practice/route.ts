@@ -1,14 +1,17 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { dbReady, prisma } from "@/lib/db";
+import { dbReady } from "@/lib/db";
 import { getAccessContext, STUDENT_COOKIE, STUDENT_COOKIE_OPTIONS } from "@/lib/student";
 import { buildProgressSummary, nextStreak } from "@/lib/progress";
 import { accessInfoFor, isTasteLesson } from "@/lib/access";
 import { profileContextFor, type ProfileContext } from "@/lib/profiles";
 import { coversPractice } from "@/lib/assignments";
 import { captureMissedQuestions } from "@/lib/review";
+import { AttemptConflict, readAttempt, writeProgress } from "@/lib/progress-attempt";
 
 
 interface PracticeBody {
+  attemptId?: unknown;
+  studentId?: unknown;
   lessonSlug?: unknown;
   unitSlug?: unknown;
   correct?: unknown;
@@ -68,10 +71,16 @@ export async function POST(req: NextRequest) {
     if (!lessonSlug || correct === null || total === null || total <= 0) {
       return NextResponse.json({ ok: false, reason: "bad_request" });
     }
+    const attempt = readAttempt(body);
+    if (attempt === null) return NextResponse.json({ ok: false, reason: "bad_request" });
     const scorePct = Math.max(0, Math.min(100, Math.round((correct / total) * 100)));
     const masteredNow = scorePct >= 80 && gatesPassed;
 
     const { student, setCookieValue, user, access } = await getAccessContext(req);
+    if (attempt && attempt.studentId !== student.id) {
+      return NextResponse.json({ ok: false, reason: "profile_changed" });
+    }
+
 
     // Trial-model gate: an expired account locks (progress stays readable
     // via GET, nothing is recorded); a guest may only record the taste
@@ -118,40 +127,55 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    await prisma.practiceSession.create({
-      data: { studentId: student.id, lessonSlug, scorePct, correct, total, gatesPassed, hintsUsed },
-    });
+    const inserted = await writeProgress(async (tx) => {
+      if (attempt) {
+        const prior = await tx.practiceSession.findUnique({ where: { id: attempt.id } });
+        if (prior) {
+          if (prior.studentId !== student.id || prior.lessonSlug !== lessonSlug ||
+              prior.correct !== correct || prior.total !== total ||
+              prior.gatesPassed !== gatesPassed || prior.hintsUsed !== hintsUsed) {
+            throw new AttemptConflict();
+          }
+          return false;
+        }
+      }
+      await tx.practiceSession.create({
+        data: { id: attempt?.id, studentId: student.id, lessonSlug, scorePct, correct, total, gatesPassed, hintsUsed },
+      });
 
-    const existing = await prisma.lessonProgress.findUnique({
-      where: { studentId_lessonSlug: { studentId: student.id, lessonSlug } },
-    });
-    const alreadyMastered = existing?.status === "mastered";
-    await prisma.lessonProgress.upsert({
-      where: { studentId_lessonSlug: { studentId: student.id, lessonSlug } },
-      create: {
-        studentId: student.id,
-        lessonSlug,
-        unitSlug,
-        status: masteredNow ? "mastered" : "in_progress",
-        scorePct,
-        attempts: 1,
-        completedAt: masteredNow ? new Date() : null,
-      },
-      update: {
-        unitSlug,
-        // Never demote a mastered lesson on a later weaker attempt.
-        status: masteredNow || alreadyMastered ? "mastered" : "in_progress",
-        scorePct: Math.max(existing?.scorePct ?? 0, scorePct),
-        attempts: { increment: 1 },
-        completedAt: masteredNow && !existing?.completedAt ? new Date() : existing?.completedAt ?? null,
-      },
-    });
+      const existing = await tx.lessonProgress.findUnique({
+        where: { studentId_lessonSlug: { studentId: student.id, lessonSlug } },
+      });
+      const alreadyMastered = existing?.status === "mastered";
+      await tx.lessonProgress.upsert({
+        where: { studentId_lessonSlug: { studentId: student.id, lessonSlug } },
+        create: {
+          studentId: student.id,
+          lessonSlug,
+          unitSlug,
+          status: masteredNow ? "mastered" : "in_progress",
+          scorePct,
+          attempts: 1,
+          completedAt: masteredNow ? new Date() : null,
+        },
+        update: {
+          unitSlug,
+          // Never demote a mastered lesson on a later weaker attempt.
+          status: masteredNow || alreadyMastered ? "mastered" : "in_progress",
+          scorePct: Math.max(existing?.scorePct ?? 0, scorePct),
+          attempts: { increment: 1 },
+          completedAt: masteredNow && !existing?.completedAt ? new Date() : existing?.completedAt ?? null,
+        },
+      });
 
-    // XP + streak (the date math lives in lib/progress.nextStreak).
-    const { streak, streakLast } = nextStreak(student);
-    await prisma.student.update({
-      where: { id: student.id },
-      data: { xpTotal: { increment: correct * 10 }, streak, streakLast },
+      // XP + streak (the date math lives in lib/progress.nextStreak).
+      const currentStudent = await tx.student.findUniqueOrThrow({ where: { id: student.id } });
+      const { streak, streakLast } = nextStreak(currentStudent);
+      await tx.student.update({
+        where: { id: student.id },
+        data: { xpTotal: { increment: correct * 10 }, streak, streakLast },
+      });
+      return true;
     });
 
     // Spaced Review round: file this set's missed questions for
@@ -160,7 +184,7 @@ export async function POST(req: NextRequest) {
     // review_items table not existing yet) is swallowed so progress
     // recording can never be disturbed by review capture.
     const perQuestion = parsePerQuestion(body?.perQuestion);
-    if (perQuestion) {
+    if (inserted && perQuestion) {
       try {
         await captureMissedQuestions({
           studentId: student.id,
@@ -173,16 +197,20 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    const summary = await buildProgressSummary(student.id);
-    const res = NextResponse.json({
-      ...summary,
-      access: accessInfoFor(user, profile?.accessProfile),
-    });
+    const res = attempt
+      ? NextResponse.json({ ok: true, attemptId: attempt.id })
+      : NextResponse.json({
+          ...await buildProgressSummary(student.id),
+          access: accessInfoFor(user, profile?.accessProfile),
+        });
     if (setCookieValue) {
       res.cookies.set(STUDENT_COOKIE, setCookieValue, STUDENT_COOKIE_OPTIONS);
     }
     return res;
-  } catch {
-    return NextResponse.json({ ok: false, reason: "db_error" });
+  } catch (error) {
+    return NextResponse.json({
+      ok: false,
+      reason: error instanceof AttemptConflict ? "attempt_conflict" : "db_error",
+    });
   }
 }
