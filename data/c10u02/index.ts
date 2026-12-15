@@ -18,19 +18,19 @@ export const C10U02_META = {
   unitId: "c10u02",
   unitSlug: "c10u02",
   title: "Surface Area & Volume",
-  outcome: "AB-MAT10C-M2",
+  outcome: "AB-MAT10C-M3",
   badge: "Surface & Volume",
 };
 
 export const C10U02_LESSONS: Lesson[] = [
-  { id: "c10u02-1", code: "L1", title: "Surface Area of Right Prisms", outcome: "AB-MAT10C-M2" },
-  { id: "c10u02-2", code: "L2", title: "Surface Area of Right Pyramids", outcome: "AB-MAT10C-M2" },
-  { id: "c10u02-3", code: "L3", title: "Surface Area of Right Cylinders", outcome: "AB-MAT10C-M2" },
-  { id: "c10u02-4", code: "L4", title: "Surface Area of Right Cones", outcome: "AB-MAT10C-M2" },
-  { id: "c10u02-5", code: "L5", title: "Surface Area of Spheres and Composite Objects", outcome: "AB-MAT10C-M2" },
-  { id: "c10u02-6", code: "L6", title: "Volume of Right Prisms and Pyramids", outcome: "AB-MAT10C-M2" },
-  { id: "c10u02-7", code: "L7", title: "Volume of Right Cylinders, Cones and Spheres", outcome: "AB-MAT10C-M2" },
-  { id: "c10u02-8", code: "L8", title: "Surface Area and Volume Clinic", outcome: "AB-MAT10C-M2" },
+  { id: "c10u02-1", code: "L1", title: "Surface Area of Right Prisms", outcome: "AB-MAT10C-M3" },
+  { id: "c10u02-2", code: "L2", title: "Surface Area of Right Pyramids", outcome: "AB-MAT10C-M3" },
+  { id: "c10u02-3", code: "L3", title: "Surface Area of Right Cylinders", outcome: "AB-MAT10C-M3" },
+  { id: "c10u02-4", code: "L4", title: "Surface Area of Right Cones", outcome: "AB-MAT10C-M3" },
+  { id: "c10u02-5", code: "L5", title: "Surface Area of Spheres and Composite Objects", outcome: "AB-MAT10C-M3" },
+  { id: "c10u02-6", code: "L6", title: "Volume of Right Prisms and Pyramids", outcome: "AB-MAT10C-M3" },
+  { id: "c10u02-7", code: "L7", title: "Volume of Right Cylinders, Cones and Spheres", outcome: "AB-MAT10C-M3" },
+  { id: "c10u02-8", code: "L8", title: "Surface Area and Volume Clinic", outcome: "AB-MAT10C-M3" },
 ];
 
 export interface C10U02LessonData {

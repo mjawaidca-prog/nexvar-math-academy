@@ -65,7 +65,7 @@ export function getC10UnitLesson(
 // META data above (short outcome codes and one-line notes per unit).
 export const GRADE10C_UNITS: UnitInfo[] = [
   { id: "c10u01", title: C10U01_META.title, outcomes: "M1", lessons: C10U01_LESSONS.length, notes: "SI and imperial linear measurement with referents; converting within and between systems with factors provided; perimeter, circumference and composite perimeters" },
-  { id: "c10u02", title: C10U02_META.title, outcomes: "M2", lessons: C10U02_LESSONS.length, notes: "Surface area of right prisms, pyramids, cylinders, cones and spheres; volume of the same solids, including composite objects" },
+  { id: "c10u02", title: C10U02_META.title, outcomes: "M3", lessons: C10U02_LESSONS.length, notes: "Surface area of right prisms, pyramids, cylinders, cones and spheres; volume of the same solids, including composite objects" },
   { id: "c10u03", title: C10U03_META.title, outcomes: "M4", lessons: C10U03_LESSONS.length, notes: "Primary trigonometric ratios from similar right triangles; finding sides and angles with inverse ratios; angles of elevation and depression; solving complete right triangles" },
   { id: "c10u04", title: C10U04_META.title, outcomes: "AN1, AN2", lessons: C10U04_LESSONS.length, notes: "Prime factorization, greatest common factor and lowest common multiple; perfect squares and cubes and their roots; irrational numbers and ordering real numbers" },
   { id: "c10u05", title: C10U05_META.title, outcomes: "AN3", lessons: C10U05_LESSONS.length, notes: "Exponent laws for products, quotients and powers; the zero exponent and negative integral exponents; rational exponents as roots; simplifying expressions" },
