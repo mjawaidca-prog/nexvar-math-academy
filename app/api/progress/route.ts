@@ -21,6 +21,7 @@ export async function GET(req: NextRequest) {
     const profile = user ? await profileContextFor(user, student.id) : null;
     const res = NextResponse.json({
       ...summary,
+      studentId: student.id,
       access: accessInfoFor(user, profile?.accessProfile),
     });
     if (setCookieValue) {

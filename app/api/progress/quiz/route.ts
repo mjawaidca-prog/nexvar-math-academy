@@ -1,13 +1,16 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { dbReady, prisma } from "@/lib/db";
+import { dbReady } from "@/lib/db";
 import { getAccessContext, STUDENT_COOKIE, STUDENT_COOKIE_OPTIONS } from "@/lib/student";
 import { buildProgressSummary } from "@/lib/progress";
 import { accessInfoFor } from "@/lib/access";
 import { profileContextFor, type ProfileContext } from "@/lib/profiles";
 import { coversQuiz } from "@/lib/assignments";
+import { AttemptConflict, readAttempt, writeProgress } from "@/lib/progress-attempt";
 
 
 interface QuizBody {
+  attemptId?: unknown;
+  studentId?: unknown;
   unitSlug?: unknown;
   form?: unknown;
   correct?: unknown;
@@ -38,9 +41,15 @@ export async function POST(req: NextRequest) {
     if (!form || correct === null || total === null || total <= 0) {
       return NextResponse.json({ ok: false, reason: "bad_request" });
     }
+    const attempt = readAttempt(body);
+    if (attempt === null) return NextResponse.json({ ok: false, reason: "bad_request" });
     const scorePct = Math.max(0, Math.min(100, Math.round((correct / total) * 100)));
 
     const { student, setCookieValue, user, access } = await getAccessContext(req);
+    if (attempt && attempt.studentId !== student.id) {
+      return NextResponse.json({ ok: false, reason: "profile_changed" });
+    }
+
 
     // Trial-model gate: quizzes are account territory — guests get the
     // taste lessons only, and an expired account locks until it subscribes.
@@ -80,20 +89,37 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    await prisma.quizResult.create({
-      data: { studentId: student.id, unitSlug, form, scorePct, correct, total, passed },
+    await writeProgress(async (tx) => {
+      if (attempt) {
+        const prior = await tx.quizResult.findUnique({ where: { id: attempt.id } });
+        if (prior) {
+          if (prior.studentId !== student.id || prior.unitSlug !== unitSlug ||
+              prior.form !== form || prior.correct !== correct ||
+              prior.total !== total || prior.passed !== passed) {
+            throw new AttemptConflict();
+          }
+          return;
+        }
+      }
+      await tx.quizResult.create({
+        data: { id: attempt?.id, studentId: student.id, unitSlug, form, scorePct, correct, total, passed },
+      });
     });
 
-    const summary = await buildProgressSummary(student.id);
-    const res = NextResponse.json({
-      ...summary,
-      access: accessInfoFor(user, profile?.accessProfile),
-    });
+    const res = attempt
+      ? NextResponse.json({ ok: true, attemptId: attempt.id })
+      : NextResponse.json({
+          ...await buildProgressSummary(student.id),
+          access: accessInfoFor(user, profile?.accessProfile),
+        });
     if (setCookieValue) {
       res.cookies.set(STUDENT_COOKIE, setCookieValue, STUDENT_COOKIE_OPTIONS);
     }
     return res;
-  } catch {
-    return NextResponse.json({ ok: false, reason: "db_error" });
+  } catch (error) {
+    return NextResponse.json({
+      ok: false,
+      reason: error instanceof AttemptConflict ? "attempt_conflict" : "db_error",
+    });
   }
 }

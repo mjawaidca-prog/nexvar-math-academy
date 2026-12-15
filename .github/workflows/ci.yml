@@ -48,3 +48,7 @@ jobs:
         env:
           DRIFT_DATABASE_URL: postgresql://drift:drift@localhost:5432/drift
         run: bash scripts/check-schema-drift.sh
+      - name: Verify progress saves against scratch Postgres
+        env:
+          PROGRESS_TEST_DATABASE_URL: postgresql://drift:drift@localhost:5432/drift
+        run: npm test -- tests/progress-recording.test.ts

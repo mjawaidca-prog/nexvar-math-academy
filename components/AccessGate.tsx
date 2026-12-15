@@ -96,9 +96,9 @@ export function PracticeGate({
   children,
 }: {
   lessonSlug: string;
-  children: ReactNode;
+  children: (studentId: string | null) => ReactNode;
 }) {
-  const { settled, access } = useAccess();
+  const { settled, access, studentId } = useAccess();
   const { settled: aSettled, assignments } = useAssignments();
   const inShell = useInAppShell();
   if (!settled) return <Checking />;
@@ -107,7 +107,7 @@ export function PracticeGate({
     // after the family plan lapses; the API enforces the same rule.
     if (!aSettled) return <Checking />;
     if (assignments.some((a) => a.coversLessons.includes(lessonSlug))) {
-      return <>{children}</>;
+      return <>{children(studentId)}</>;
     }
     return <LockCard {...(inShell ? EXPIRED_IN_SHELL : EXPIRED)} />;
   }
@@ -116,7 +116,7 @@ export function PracticeGate({
   if (access?.state === "guest" && !isTasteLesson(lessonSlug)) {
     return <LockCard {...SIGNUP_PRACTICE} />;
   }
-  return <>{children}</>;
+  return <>{children(studentId)}</>;
 }
 
 export function QuizGate({
@@ -126,9 +126,9 @@ export function QuizGate({
 }: {
   unitSlug?: string;
   form?: string;
-  children: ReactNode;
+  children: (studentId: string | null) => ReactNode;
 }) {
-  const { settled, access } = useAccess();
+  const { settled, access, studentId } = useAccess();
   const { settled: aSettled, assignments } = useAssignments();
   const inShell = useInAppShell();
   if (!settled) return <Checking />;
@@ -139,12 +139,12 @@ export function QuizGate({
       form &&
       assignments.some((a) => a.coversQuizzes.includes(`${unitSlug}:${form}`))
     ) {
-      return <>{children}</>;
+      return <>{children(studentId)}</>;
     }
     return <LockCard {...(inShell ? EXPIRED_IN_SHELL : EXPIRED)} />;
   }
   if (access?.profileLocked)
     return <LockCard {...(inShell ? PROFILE_LOCKED_IN_SHELL : PROFILE_LOCKED)} />;
   if (access?.state === "guest") return <LockCard {...SIGNUP_QUIZ} />;
-  return <>{children}</>;
+  return <>{children(studentId)}</>;
 }
