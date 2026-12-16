@@ -103,6 +103,75 @@ export function profileCreationCapFor(
   return planOf(user) === "student" ? 1 : MAX_PROFILES;
 }
 
+/**
+ * Which channel owns the account's subscription (iOS IAP, 2026-12-16):
+ * 'stripe' (web checkout), 'apple' (App Store via RevenueCat), 'comped'
+ * (granted by hand), or null (trial / never subscribed). Stored on
+ * users.entitlement_source by the two webhooks; rows that predate the
+ * column are inferred from the fields that already exist so the
+ * double-billing guards work before any backfill.
+ */
+export type EntitlementSource = "stripe" | "apple" | "comped";
+
+export function entitlementSourceOf(
+  user: Pick<
+    User,
+    "subscriptionStatus" | "entitlementSource" | "stripeSubscriptionId"
+  >
+): EntitlementSource | null {
+  if (
+    user.entitlementSource === "stripe" ||
+    user.entitlementSource === "apple" ||
+    user.entitlementSource === "comped"
+  ) {
+    return user.entitlementSource;
+  }
+  if (user.subscriptionStatus === "comped") return "comped";
+  if (user.stripeSubscriptionId) return "stripe";
+  return null;
+}
+
+/**
+ * What the iOS shell should do about the in-app purchase paywall for
+ * this account — the contract the mobile shell reads from the access
+ * block (GET /api/progress → access.iap.offer):
+ *
+ *   "show"   offer the IAP paywall (guest, trialing, expired). Guests
+ *            must sign in / create the account first: the purchase
+ *            binds to the Academy user id as RevenueCat app_user_id.
+ *   "hide"   never offer IAP — the account already subscribes through
+ *            Stripe or is comped; selling IAP would double-bill.
+ *            The shell shows no purchase path and no steering copy
+ *            (Canada storefront, Guideline 3.1.1).
+ *   "manage" the live subscription is Apple's — show "Manage
+ *            subscription" (App Store account settings), not a paywall.
+ *
+ * An active account with no recorded source (manually activated before
+ * sources existed) is "hide": never sell a second subscription on
+ * missing bookkeeping.
+ */
+export type IapOffer = "show" | "hide" | "manage";
+
+export function iapOfferFor(
+  user:
+    | Pick<
+        User,
+        | "subscriptionStatus"
+        | "trialEndsAt"
+        | "entitlementSource"
+        | "stripeSubscriptionId"
+      >
+    | null,
+  now: Date = new Date()
+): IapOffer {
+  if (!user) return "show";
+  if (user.subscriptionStatus === "comped") return "hide";
+  if (accessStateFor(user, now) === "active") {
+    return entitlementSourceOf(user) === "apple" ? "manage" : "hide";
+  }
+  return "show";
+}
+
 /** The access block the progress API returns so the UI can render
  *  trial banners and paywalls without guessing. */
 export interface AccessInfo {
@@ -125,6 +194,19 @@ export interface AccessInfo {
    *  the caller did not compute them (or for guests). */
   profileAllowance: number | null;
   profileCount: number | null;
+  /** Which channel owns the subscription ('stripe' | 'apple' |
+   *  'comped'), or null for trial/never-subscribed. Lets the UI send
+   *  billing management to the right place (Stripe portal vs App
+   *  Store settings) without guessing. */
+  entitlementSource: EntitlementSource | null;
+  /** In-app-purchase contract for the iOS shell (see iapOfferFor):
+   *  whether to offer the paywall, hide it, or show subscription
+   *  management; billingIssue flags an Apple renewal in its grace
+   *  period so the shell can prompt for a payment-method fix. */
+  iap: {
+    offer: IapOffer;
+    billingIssue: boolean;
+  };
 }
 
 export function accessInfoFor(
@@ -142,6 +224,8 @@ export function accessInfoFor(
       profileLocked: false,
       profileAllowance: null,
       profileCount: null,
+      entitlementSource: null,
+      iap: { offer: iapOfferFor(null), billingIssue: false },
     };
   }
   return {
@@ -154,5 +238,10 @@ export function accessInfoFor(
     profileLocked: profile?.locked ?? false,
     profileAllowance: profile?.allowance ?? null,
     profileCount: profile?.count ?? null,
+    entitlementSource: entitlementSourceOf(user),
+    iap: {
+      offer: iapOfferFor(user),
+      billingIssue: Boolean(user.iapBillingIssueAt),
+    },
   };
 }
