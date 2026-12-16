@@ -12,6 +12,7 @@ import {
   type BillingPeriod,
   type PlanKey,
 } from "@/lib/stripe";
+import { appleManagedBlock } from "@/lib/revenuecat";
 
 /**
  * Starts a hosted Stripe Checkout for a plan and returns its URL.
@@ -47,6 +48,16 @@ export async function POST(req: NextRequest) {
     const { user, student, setCookieValue } = await getAccessContext(req);
     if (!user) {
       return NextResponse.json({ ok: false, reason: "signup_required" });
+    }
+    // Double-billing guard (iOS IAP): an account whose live subscription
+    // is managed through the App Store must not also start a Stripe
+    // subscription. Checked before the generic already-subscribed
+    // refusal so the parent gets copy that points at the right place.
+    // An EXPIRED Apple subscription does not block — switching to web
+    // billing after the App Store period ends is legitimate.
+    const appleBlock = appleManagedBlock(user);
+    if (appleBlock) {
+      return NextResponse.json({ ok: false, ...appleBlock });
     }
     if (user.subscriptionStatus === "active" || user.subscriptionStatus === "comped") {
       return NextResponse.json({ ok: false, reason: "already_subscribed" });

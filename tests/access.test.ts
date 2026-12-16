@@ -28,6 +28,10 @@ function fakeUser(overrides: Partial<User> = {}): User {
     stripeCustomerId: null,
     stripeSubscriptionId: null,
     currentPeriodEnd: null,
+    entitlementSource: null,
+    appleOriginalTransactionId: null,
+    revenuecatAppUserId: null,
+    iapBillingIssueAt: null,
     ...overrides,
   };
 }

@@ -65,6 +65,14 @@ async function applySubscription(
     stripeSubscriptionId: sub.id,
     subscriptionStatus: status,
     currentPeriodEnd: periodEndOf(sub),
+    // Entitlement source (iOS IAP double-billing guards): a Stripe
+    // subscription owns the account while it is live — including when
+    // the parent switched here after an App Store period expired, so a
+    // stale 'apple' source never points billing management at the
+    // wrong store. When Stripe reports the subscription ended, the
+    // source clears with it.
+    entitlementSource: status === "active" ? "stripe" : null,
+    ...(status === "active" ? { iapBillingIssueAt: null } : {}),
   };
   if (userId) {
     await prisma.user.update({ where: { id: userId }, data });
@@ -140,12 +148,26 @@ export async function POST(req: NextRequest) {
             currentPeriodEnd: periodEndOf(sub),
             // The subscription is gone, so the plan it conferred is too.
             plan: null,
+            entitlementSource: null,
+          };
+          // Never expire an account whose live subscription is Apple's:
+          // a late Stripe deletion (the parent switched channels) must
+          // not lock out App Store access. The RevenueCat webhook owns
+          // expiry for those rows.
+          const notAppleActive = {
+            NOT: {
+              entitlementSource: "apple",
+              subscriptionStatus: "active",
+            },
           };
           if (userId) {
-            await prisma.user.update({ where: { id: userId }, data });
+            await prisma.user.updateMany({
+              where: { id: userId, ...notAppleActive },
+              data,
+            });
           } else if (typeof sub.customer === "string") {
             await prisma.user.updateMany({
-              where: { stripeCustomerId: sub.customer },
+              where: { stripeCustomerId: sub.customer, ...notAppleActive },
               data,
             });
           }

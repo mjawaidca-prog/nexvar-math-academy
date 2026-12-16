@@ -28,7 +28,7 @@ export default function SubscribeButton({
   const { settled, access } = useAccess();
   const inShell = useInAppShell();
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const state = settled && access ? access.state : "guest";
 
@@ -56,22 +56,31 @@ export default function SubscribeButton({
 
   async function subscribe() {
     setBusy(true);
-    setError(false);
+    setError(null);
     try {
       const res = await fetch("/api/stripe/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ plan, period }),
       });
-      const json = (await res.json()) as { ok?: boolean; url?: string };
+      const json = (await res.json()) as {
+        ok?: boolean;
+        url?: string;
+        message?: string;
+      };
       if (json.ok && json.url) {
         window.location.href = json.url;
         return;
       }
-      setError(true);
+      // The checkout route sends parent-readable copy for refusals it
+      // can explain (e.g. subscription managed through the App Store);
+      // anything else gets the generic retry line.
+      setError(
+        json.message ?? "Checkout could not open — please try again in a moment."
+      );
       setBusy(false);
     } catch {
-      setError(true);
+      setError("Checkout could not open — please try again in a moment.");
       setBusy(false);
     }
   }
@@ -88,7 +97,7 @@ export default function SubscribeButton({
       </button>
       {error ? (
         <span className="block mt-2 text-[13px] font-semibold text-maple-deep">
-          Checkout could not open — please try again in a moment.
+          {error}
         </span>
       ) : null}
     </span>

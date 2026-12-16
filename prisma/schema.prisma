@@ -32,10 +32,24 @@ model User {
   stripeCustomerId     String?   @map("stripe_customer_id")
   stripeSubscriptionId String?   @map("stripe_subscription_id")
   currentPeriodEnd     DateTime? @map("current_period_end")
+  // iOS in-app purchase (2026-12-16, RevenueCat): which channel owns the
+  // subscription — 'stripe' | 'apple' | 'comped' | null (trial / never
+  // subscribed). Written by the Stripe and RevenueCat webhooks; read by
+  // the double-billing guards (lib/access.ts iapOfferFor, Stripe
+  // checkout appleManagedBlock). The Apple identifiers bind the App
+  // Store subscription to this account; revenuecatAppUserId is the
+  // Academy user id the shell logs in to RevenueCat with.
+  // iapBillingIssueAt flags an Apple renewal in its billing grace
+  // period (access kept, payment method needs fixing).
+  entitlementSource          String?   @map("entitlement_source")
+  appleOriginalTransactionId String?   @map("apple_original_transaction_id")
+  revenuecatAppUserId        String?   @map("revenuecat_app_user_id")
+  iapBillingIssueAt          DateTime? @map("iap_billing_issue_at")
   students             Student[] @relation("StudentUser")
   children             Student[] @relation("StudentParent")
   classesTeaching      Class[]   @relation("ClassTeacher")
 
+  @@index([entitlementSource], map: "users_entitlement_source_idx")
   @@map("users")
 }
 
