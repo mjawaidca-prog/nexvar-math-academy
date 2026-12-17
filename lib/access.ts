@@ -176,6 +176,10 @@ export function iapOfferFor(
  *  trial banners and paywalls without guessing. */
 export interface AccessInfo {
   signedIn: boolean;
+  /** The Academy user id (users.id), or null for guests. The iOS shell
+   *  uses it as the RevenueCat app_user_id when opening the IAP paywall
+   *  (see lib/iapBridge.ts), so the purchase binds to this account. */
+  userId: string | null;
   state: AccessState | "guest";
   trialEndsAt: string | null;
   daysLeft: number | null;
@@ -216,6 +220,7 @@ export function accessInfoFor(
   if (!user) {
     return {
       signedIn: false,
+      userId: null,
       state: "guest",
       trialEndsAt: null,
       daysLeft: null,
@@ -230,6 +235,7 @@ export function accessInfoFor(
   }
   return {
     signedIn: true,
+    userId: user.id,
     state: accessStateFor(user),
     trialEndsAt: user.trialEndsAt ? user.trialEndsAt.toISOString() : null,
     daysLeft: trialDaysLeft(user),

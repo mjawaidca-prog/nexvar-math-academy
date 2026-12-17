@@ -457,6 +457,7 @@ describe("double-billing guards", () => {
 
   it("accessInfoFor exposes the iap contract for guest and Apple user", () => {
     const guest = accessInfoFor(null);
+    expect(guest.userId).toBeNull();
     expect(guest.entitlementSource).toBeNull();
     expect(guest.iap).toEqual({ offer: "show", billingIssue: false });
 
@@ -479,6 +480,7 @@ describe("double-billing guards", () => {
       iapBillingIssueAt: NOW,
     };
     const info = accessInfoFor(appleUser);
+    expect(info.userId).toBe("user-1");
     expect(info.entitlementSource).toBe("apple");
     expect(info.iap).toEqual({ offer: "manage", billingIssue: true });
   });

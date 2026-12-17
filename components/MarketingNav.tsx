@@ -31,7 +31,7 @@ export default function MarketingNav({ active = "" }: { active?: string }) {
             Sign in
           </Link>
           <Link
-            href="/grades"
+            href="/sign-in"
             className="bg-maple hover:bg-maple-deep text-white font-bold text-[14.5px] px-5 py-2.5 rounded-[13px] transition-colors"
           >
             Start free trial

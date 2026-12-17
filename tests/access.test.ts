@@ -212,6 +212,7 @@ describe("accessInfoFor", () => {
   it("guests get the guest shape", () => {
     const info = accessInfoFor(null);
     expect(info.signedIn).toBe(false);
+    expect(info.userId).toBeNull();
     expect(info.state).toBe("guest");
     expect(info.plan).toBeNull();
     expect(info.profileAllowance).toBeNull();
@@ -226,6 +227,9 @@ describe("accessInfoFor", () => {
     // is relative to NOW (2026-11-29), which is in the past for the
     // real clock — so assert the shape, not the live state.
     expect(info.signedIn).toBe(true);
+    // The Academy user id rides along so the iOS shell can bind an
+    // in-app purchase to this account (RevenueCat app_user_id).
+    expect(info.userId).toBe("user-1");
     expect(info.trialEndsAt).toBe(inDays(5).toISOString());
     expect(info.hasBilling).toBe(false);
   });
